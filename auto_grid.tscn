@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://4cmrdfdqjox7"]
+
+[ext_resource type="Script" path="res://auto_grid.gd" id="1_07cdn"]
+[ext_resource type="MeshLibrary" uid="uid://cw6lj0sexgvvu" path="res://square_tiles.tres" id="2_7e26d"]
+
+[sub_resource type="PointMesh" id="PointMesh_wkjfg"]
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_5vben"]
+item/0/name = "Point"
+item/0/mesh = SubResource("PointMesh_wkjfg")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+
+[node name="AutoGrid" type="GridMap" node_paths=PackedStringArray("subgrid")]
+mesh_library = SubResource("MeshLibrary_5vben")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(4, 2, 0, 5, 3, 0, 6, 2, 0, 5, 4, 0, 6, 4, 0, 4, 7, 0, 4, 4, 0, 1, 65525, 0, 1, 65523, 0, 1, 65524, 0, 7, 65533, 0, 65528, 65526, 0, 0, 65521, 0, 65504, 12, 0, 65505, 3, 0, 65512, 65531, 0, 65513, 65527, 0, 65513, 65526, 0, 65524, 65516, 0, 65526, 65516, 0, 65527, 65516, 0, 65528, 65516, 0, 65530, 65515, 0, 65533, 65515, 0, 0, 65514, 0, 3, 65514, 0, 12, 65511, 0, 15, 65510, 0, 17, 65510, 0, 65530, 65514, 0, 65533, 65514, 0, 0, 65512, 0, 3, 65512, 0, 6, 65511, 0, 15, 65516, 0, 65522, 65524, 0, 4, 65519, 0, 2, 65512, 0, 65535, 65514, 0, 65535, 65515, 0, 1, 65514, 0, 2, 65514, 0, 5, 65519, 0, 6, 65515, 0, 4, 65514, 0, 65518, 65522, 0, 65524, 65520, 0, 65526, 65519, 0, 65520, 65529, 0, 65518, 65526, 0, 65530, 65522, 0, 65525, 65528, 0, 65515, 10, 0, 65527, 3, 0, 65530, 6, 0, 40, 65482, 0, 37, 65483, 0, 15, 65496, 0, 9, 65500, 0, 3, 65504, 0, 65526, 65517, 0, 65516, 65528, 0, 65513, 65532, 0, 65509, 1, 0, 65501, 18, 0, 65506, 7, 0, 65506, 8, 0, 65507, 7, 0, 65532, 65528, 0, 65533, 65528, 0, 65529, 65528, 0, 65544, 11, 0, 65552, 9, 0, 65547, 14, 0, 131048, 23, 0, 131066, 21, 0, 65550, 7, 0, 65552, 1, 0, 65545, 15, 0, 131071, 2, 0, 131067, 65534, 0, 65538, 13, 0, 2, 65534, 0, 0, 65529, 0, 65530, 65525, 0, 0, 65531, 0, 65535, 65531, 0)
+}
+script = ExtResource("1_07cdn")
+subgrid = NodePath("Subgrid")
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Subgrid" type="GridMap" parent="."]
+mesh_library = ExtResource("2_7e26d")
+cell_size = Vector3(1, 1, 1)
