@@ -1,4 +1,7 @@
-[gd_scene load_steps=5 format=4 uid="uid://bkfptgwchnb0c"]
+[gd_scene load_steps=10 format=4 uid="uid://bkfptgwchnb0c"]
+
+[ext_resource type="Script" uid="uid://cw5x47t3cj2j0" path="res://player.gd" id="1_86mcy"]
+[ext_resource type="Script" uid="uid://top4w7p2s71m" path="res://player_controller.gd" id="2_yx728"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 vertices = PackedVector3Array(-0.5, 0.5, -3.5, -0.75, 0.5, -5.5, -4, 0.5, -5.5, -4, 0.5, -1, -0.5, 0.5, -1, 0.25, 0.5, -0.75, 0.25, 0.5, 0.25, 2, 0.5, 0.25, 2.25, 0.5, -1, 2, 0.75, -3.5, 0.25, 0.75, -3.5, 4, 0.5, -5.5, 3, 0.5, -5.5, 3, 0.5, -3.5, 2, 1.25, -5.5, 0.25, 1.25, -5.5, 2, 1.25, -4.5, 0.25, 1.25, -4.5, 4, 0.5, -1, 0, 0.5, 1.25, 2.25, 0.5, 1.25, 4, 0.5, 5.5, 4, 0.5, 1, -4, 0.5, 1.25, -4, 0.5, 5.5)
@@ -23,6 +26,16 @@ _surfaces = [{
 "vertex_count": 180,
 "vertex_data": PackedByteArray("TqUUQMh8VD/MC7/AXoG4vch8VD/MC7/AXoG4vQAAAADMC7/AbYG4vQAAAAACul7AAAAgQAAAAAAAAAC/AAAgQAAAAAAAAAA/AACQQAAAAAAAAMBAAACQQAAAAAAAAMDAAACQQAAAgL8AAMDATqUUQAAAAADMC7/AAACQQAAAAAAAAMDATqUUQAAAAAACul7ATqUUQMh8VD+a7InATqUUQAAAAADMC7/ATqUUQAAAAAACul7ATqUUQAAAAAACul7AAACQQAAAAAAAAMDAAABgQAAAAAAAAAC/TqUUQAAAAAACul7AAABgQAAAAAAAAAC/AAAgQAAAAAAAAAC/AABgQAAAAAAAAAC/AACQQAAAAAAAAMDAAABgQAAAAAAAAAA/AACQwAAAgL8AAMBAAACQQAAAgL8AAMBAAACQQAAAgL8AAMDAAACQQAAAAAAAAMBAAACQQAAAgL8AAMBAAACQwAAAgL8AAMBA0D/RvgAAAAAAAAA/0D/RvgAAAAAAAAC/AACQQAAAAAAAAMBAAACQQAAAgL8AAMBAAACQQAAAAAAAAMBAAACQQAAAgL8AAMDAbYG4vQAAAAACul7AAAAgQAAAAAAAAAA/AACQQAAAAAAAAMBAAABgQAAAAAAAAAA/AACQQAAAAAAAAMDAAACQQAAAAAAAAMBAAABgQAAAAAAAAAA/AACQQAAAAAAAAMBAAAAgQAAAAAAAAAA/TqUUQAAAAAACul7AAAAgQAAAAAAAAAC/bYG4vQAAAAACul7AXoG4vch8VD/MC7/ATqUUQMh8VD+a7InAaIG4vch8VD+a7InATqUUQMh8VD/MC7/ATqUUQMh8VD+a7InAXoG4vch8VD/MC7/AaIG4vch8VD+a7InATqUUQMh8VD+a7InATqUUQAAAAAACul7ATqUUQMh8VD+a7InATqUUQMh8VD/MC7/ATqUUQAAAAADMC7/AAAAgQAAAAAAAAAA/AAAgQAAAAAAAAAC/AAAgQAAAAEAAAAC/AAAgQAAAAAAAAAC/AABgQAAAAAAAAAC/AAAgQAAAAEAAAAC/AABgQAAAAAAAAAC/AABgQAAAAEAAAAC/AAAgQAAAAEAAAAC/AABgQAAAAEAAAAC/AABgQAAAAEAAAAA/AAAgQAAAAEAAAAC/AABgQAAAAEAAAAA/AABgQAAAAEAAAAC/AABgQAAAAAAAAAC/AABgQAAAAAAAAAA/AAAgQAAAAAAAAAA/AABgQAAAAEAAAAA/AABgQAAAAEAAAAA/AABgQAAAAAAAAAC/AABgQAAAAAAAAAA/AAAgQAAAAEAAAAC/AAAgQAAAAEAAAAA/AAAgQAAAAAAAAAA/AAAgQAAAAAAAAAA/AAAgQAAAAEAAAAA/AABgQAAAAEAAAAA/AAAgQAAAAEAAAAC/AABgQAAAAEAAAAA/AAAgQAAAAEAAAAA/AACQwAAAAAAAAMBAAACQQAAAAAAAAMBAAACQwAAAgL8AAMBAAACQwAAAAAAAAMDABthlwAAAAAAAAAC/BthlwAAAAAAAAAA/BthlwAAAAAAAAAA/BthlwAAAAAAAAAC/BthlwAAAgD8AAAC/AACQwAAAAAAAAMDA0D/RvgAAAAAAAAC/BthlwAAAAAAAAAC/BthlwAAAAAAAAAC/0D/RvgAAAAAAAAC/BthlwAAAgD8AAAC/AACQQAAAgL8AAMDAAACQwAAAAAAAAMDAAACQwAAAgL8AAMDAAACQwAAAgL8AAMBAAACQQAAAgL8AAMDAAACQwAAAgL8AAMDAAACQwAAAAAAAAMDAXoG4vQAAAADMC7/AbYG4vQAAAAACul7ATqUUQAAAAADMC7/AXoG4vQAAAADMC7/AAACQwAAAAAAAAMDAbYG4vQAAAAACul7AXoG4vQAAAADMC7/AaIG4vch8VD+a7InAAACQwAAAAAAAAMDAbYG4vQAAAAACul7AAACQQAAAAAAAAMBAAACQQAAAAAAAAMBA0D/RvgAAAAAAAAC/AACQwAAAAAAAAMDAAACQwAAAAAAAAMDAAACQwAAAAAAAAMBAAACQwAAAgL8AAMBAAACQwAAAAAAAAMDABthlwAAAAAAAAAA/AACQwAAAAAAAAMBA0D/RvgAAAAAAAAA/AACQwAAAAAAAAMBABthlwAAAAAAAAAA/AACQwAAAgL8AAMBAAACQwAAAgL8AAMDAAACQwAAAAAAAAMDA0D/RvgAAgD8AAAA/0D/RvgAAAAAAAAA/BthlwAAAAAAAAAA/0D/RvgAAgD8AAAA/0D/RvgAAAAAAAAC/0D/RvgAAAAAAAAA/0D/RvgAAAAAAAAA/AACQQAAAAAAAAMBAAACQwAAAAAAAAMBAXoG4vQAAAADMC7/AXoG4vch8VD/MC7/AaIG4vch8VD+a7InA0D/RvgAAAAAAAAC/0D/RvgAAgD8AAAC/BthlwAAAgD8AAAC/0D/RvgAAgD8AAAC/0D/RvgAAgD8AAAA/BthlwAAAgD8AAAC/0D/RvgAAgD8AAAA/0D/RvgAAgD8AAAC/0D/RvgAAAAAAAAC/BthlwAAAgD8AAAC/BthlwAAAgD8AAAA/BthlwAAAAAAAAAA/BthlwAAAAAAAAAA/BthlwAAAgD8AAAA/0D/RvgAAgD8AAAA/BthlwAAAgD8AAAC/0D/RvgAAgD8AAAA/BthlwAAAgD8AAAA/AACQQAAAgL8AAMDAAACQQAAAAAAAAMDAAACQwAAAAAAAAMDATqUUQAAAAADMC7/AAACQwAAAAAAAAMDAAACQQAAAAAAAAMDAaIG4vch8VD+a7InATqUUQAAAAAACul7AbYG4vQAAAAACul7AXoG4vQAAAADMC7/ATqUUQAAAAADMC7/ATqUUQMh8VD/MC7/A/////////7//////////v/////////+//3//////AAD/f///AAAAAP9///8AAAAA////f/9//n////9//3/+f////3//f/5//3///wAAAAD/f///AAAAAP9///8AAAAA////f/////////9//////////3///////3///wAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAAAAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f/////8AAP9///8AAAAA////f/9//n////9//3/+f////3//f/5//3//////AAD/f///AAAAAP9///8AAAAA/3//////AAD/f///AAAAAP9///8AAAAA/3//////AAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAAAAP9//////wAA/3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3//v////7//f/+/////v/9//7////+/////f/////////9//////////3//////AAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9//////wAA/////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//////AAD/f///AAAAAP9//////wAA/3///wAAAAD/f///AAAAAP9//////wAAAAD/f/9//78AAP9//3//vwAA/3//f/+//3//////AAD/f/////8AAP9///8AAAAA/3///wAAAAD/f/////8AAP9//////wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9///8AAAAA/3///wAAAAD/f///AAAAAP9//////wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//3///wAAAAD/f///AAAAAP9///8AAAAAAAD/f/9//78AAP9//3//vwAA/3//f/+//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/////wAA/z//////AAD/P/////8AAP8//3///wAAAAD/f/////8AAP9///8AAAAA/3//v////7//f/+/////v/9//7////+//////////7//////////v/////////+/")
 }]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yx728"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ra2f1"]
+
+[sub_resource type="Environment" id="Environment_86mcy"]
+background_mode = 2
+background_energy_multiplier = 1.08
+ambient_light_color = Color(0.572493, 0.668994, 0.746958, 1)
+ambient_light_energy = 1.3
 
 [node name="Node3D" type="Node3D"]
 
@@ -57,3 +70,38 @@ shape = SubResource("ConcavePolygonShape3D_86mcy")
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/StaticBody3D"]
 mesh = SubResource("ArrayMesh_vlhxi")
 skeleton = NodePath("../../..")
+
+[node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.24539, 1, 3.04893)
+script = ExtResource("1_86mcy")
+target = NodePath("../Marker3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("CapsuleMesh_yx728")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_ra2f1")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Player"]
+avoidance_enabled = true
+debug_enabled = true
+
+[node name="PlayerNavigation" type="Node3D" parent="Player"]
+
+[node name="Marker3D" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38093, 0.622983, -4.41745)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_86mcy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.967859, 0, -0.251495, 0.188791, -0.66067, 0.726549, -0.166155, -0.750676, -0.639435, 0, 0, 0)
+light_angular_distance = 32.47
+shadow_enabled = true
+shadow_normal_bias = 9.0
+
+[node name="PlayerController" type="Node3D" parent="."]
+script = ExtResource("2_yx728")
+
+[node name="Camera3D" type="Camera3D" parent="PlayerController"]
+transform = Transform3D(0.68026, -0.383227, 0.624806, 2.98023e-08, 0.85243, 0.522841, -0.73297, -0.355668, 0.579875, 3.79905, 3.40401, 3.99012)
