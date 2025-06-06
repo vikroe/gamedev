@@ -15,6 +15,10 @@ run/main_scene="uid://bkfptgwchnb0c"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+NavigationManager="*res://navigation_manager.gd"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

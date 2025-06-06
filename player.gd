@@ -25,3 +25,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = direction.z * 2
 	
 	move_and_slide()
+
+
+func _on_player_controller_world_click(position: Vector3, collider: Object) -> void:
+	
