@@ -1,31 +1,40 @@
 extends CharacterBody3D
 
-@export var target: Marker3D
-@onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
+signal world_click(position: Vector3, collider: Object)
 
-const frames_to_recalc: int = 15
-var frames_since_recalc: int = 0
-var next_target: Vector3
+@onready var camera := $Camera3D
 
-func _ready() -> void:
-	navigation_agent.target_position = target.global_position
+@export var move_speed = 10
 
 
-func _process(_delta: ) -> void:
-	if frames_since_recalc >= frames_to_recalc:
-		frames_since_recalc = 0
-		next_target = navigation_agent.get_next_path_position()
-	else:
-		frames_since_recalc += 1
-		
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_pressed("MMB") and event is InputEventMouseMotion:
+		rotate_y(-event.relative.x * 0.005)
+
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("LMB"):
+		var result = _get_click_result()
+		if result[0]: 
+			emit_signal("world_click", result[0], result[1])
+
+
 func _physics_process(delta: float) -> void:
-	var direction := global_position.direction_to(next_target)
-	if direction:
-		velocity.x = direction.x * 2
-		velocity.z = direction.z * 2
+	var input_x = Input.get_axis("Left", "Right")
+	var input_z = Input.get_axis("Up", "Down")
+	var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
 	
+	velocity = direction * move_speed
 	move_and_slide()
 
 
-func _on_player_controller_world_click(position: Vector3, collider: Object) -> void:
+func _get_click_result() -> Array:
+	var mouse_position = camera.get_viewport().get_mouse_position()
+	var from = camera.project_ray_origin(mouse_position)
+	var to = from + camera.project_ray_normal(mouse_position) * 1000
 	
+	var ray_query = PhysicsRayQueryParameters3D.create(from, to)
+	var result = get_world_3d().direct_space_state.intersect_ray(ray_query)
+	if result and result.has("position"):
+		return [result.position, result.collider]
+	return [null, null]
