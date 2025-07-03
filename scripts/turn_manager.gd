@@ -1,0 +1,52 @@
+class_name TurnManager extends Node
+
+var actors: Array[Character] = []
+var initiatives = []
+var current_index = 0
+var waiting := true
+
+func add_actor(actor: Character):
+	var new_initiative = actor.calculate_initiative(0)
+	var found_place = false
+	for i in range(len(initiatives)):
+		if new_initiative > initiatives[i]:
+			initiatives.insert(i, new_initiative)
+			actors.insert(i, actor)
+			found_place = true
+			break
+	if not found_place:
+		initiatives.push_back(new_initiative)
+		actors.push_back(actor)
+	actor.join_encounter(self)
+
+func remove_actor(actor: Character):
+	for i in range(len(actors)):
+		if actor == actors[i]:
+			initiatives.remove_at(i)
+			actors.remove_at(i)
+			if current_index > i:
+				current_index -= 1
+			break
+
+# In the future we might have multiple encounters at once on one map
+func start_encounter():
+	var entities := get_tree().get_nodes_in_group('turn_taker')
+	for entity in entities:
+		if entity is Character:
+			add_actor(entity)
+	waiting = true
+	trigger_current_actor()
+	
+
+func _process(_delta: float) -> void:
+	if not waiting:
+		waiting = true
+		trigger_current_actor()
+
+func trigger_current_actor():
+	var current_actor = actors[current_index]
+	current_actor.act()
+	current_index = (current_index + 1) % len(actors)
+	
+func current_actor_did_action():
+	waiting = false

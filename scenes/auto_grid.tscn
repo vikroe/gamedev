@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://4cmrdfdqjox7"]
 
-[ext_resource type="Script" uid="uid://yb1jmocirye0" path="res://auto_grid.gd" id="1_07cdn"]
-[ext_resource type="MeshLibrary" uid="uid://cw6lj0sexgvvu" path="res://square_tiles.tres" id="2_7e26d"]
+[ext_resource type="Script" uid="uid://yb1jmocirye0" path="res://scripts/auto_grid.gd" id="1_07cdn"]
+[ext_resource type="MeshLibrary" uid="uid://cw6lj0sexgvvu" path="res://assets/gridmap/square_tiles.tres" id="2_7e26d"]
 
 [sub_resource type="PointMesh" id="PointMesh_wkjfg"]
 

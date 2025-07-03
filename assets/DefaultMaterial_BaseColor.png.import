@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwkwdqu8mpkgr"
-path.s3tc="res://.godot/imported/square_tiles_texture.png-87bde37c34e4eb7868e72d0356072006.s3tc.ctex"
+uid="uid://bw7egwhyky4kw"
+path.s3tc="res://.godot/imported/DefaultMaterial_BaseColor.png-6ff8e43b3b7bb665bf346dddeb45ac93.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "6d3c85b3c00c649ffe025ea3908779d7"
-}
 
 [deps]
 
-source_file="res://square_tiles_texture.png"
-dest_files=["res://.godot/imported/square_tiles_texture.png-87bde37c34e4eb7868e72d0356072006.s3tc.ctex"]
+source_file="res://assets/DefaultMaterial_BaseColor.png"
+dest_files=["res://.godot/imported/DefaultMaterial_BaseColor.png-6ff8e43b3b7bb665bf346dddeb45ac93.s3tc.ctex"]
 
 [params]
 

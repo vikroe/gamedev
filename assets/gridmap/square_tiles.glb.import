@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ltl7wamva4ba"
-path="res://.godot/imported/square_tiles.glb-635e932a7eb02ada8b67beceff758df5.scn"
+path="res://.godot/imported/square_tiles.glb-4ab0cf883717a81aa5c701bb28675727.scn"
 
 [deps]
 
-source_file="res://square_tiles.glb"
-dest_files=["res://.godot/imported/square_tiles.glb-635e932a7eb02ada8b67beceff758df5.scn"]
+source_file="res://assets/gridmap/square_tiles.glb"
+dest_files=["res://.godot/imported/square_tiles.glb-4ab0cf883717a81aa5c701bb28675727.scn"]
 
 [params]
 

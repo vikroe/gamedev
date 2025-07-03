@@ -5,11 +5,23 @@ signal world_click(position: Vector3, collider: Object)
 @onready var camera := $Camera3D
 
 @export var move_speed = 10
+@export var current_character: Character = null
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_pressed("MMB") and event is InputEventMouseMotion:
-		rotate_y(-event.relative.x * 0.005)
+	if event is InputEventMouseMotion:
+		var result = _get_click_result()
+		if result[0] and NavigationManager.is_traversable_point(result[0]):
+			var target = NavigationManager.find_point_on_map(result[0])
+			var path = NavigationManager.map_get_path(current_character.position, target)
+			var processed_path = NavigationManager.split_path_by_distance(path, current_character.turn_max_distance)
+			$PossiblePath.path = processed_path[0]
+			$RemainderPath.path = processed_path[1]
+		else:
+			$PossiblePath.path = []
+			$RemainderPath.path = []
+		if Input.is_action_pressed("MMB"):
+			rotate_y(-event.relative.x * 0.005)
 
 
 func _process(delta: float) -> void:

@@ -1,6 +1,6 @@
 [gd_resource type="MeshLibrary" load_steps=118 format=4 uid="uid://cw6lj0sexgvvu"]
 
-[ext_resource type="Texture2D" uid="uid://cwkwdqu8mpkgr" path="res://square_tiles_texture.png" id="1_mf06u"]
+[ext_resource type="Texture2D" uid="uid://cwkwdqu8mpkgr" path="res://assets/gridmap/square_tiles_texture.png" id="1_mf06u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jh8ao"]
 resource_name = "grass_brick"

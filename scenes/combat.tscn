@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://nd7qthxcyyk3"]
 
-[ext_resource type="Script" uid="uid://ct6snaqgalatn" path="res://actor_queue.gd" id="1_36udk"]
-[ext_resource type="MeshLibrary" uid="uid://cw6lj0sexgvvu" path="res://square_tiles.tres" id="2_4h2jt"]
-[ext_resource type="Script" uid="uid://yb1jmocirye0" path="res://auto_grid.gd" id="3_m0p28"]
+[ext_resource type="Script" uid="uid://ct6snaqgalatn" path="res://scripts/actor_queue.gd" id="1_36udk"]
+[ext_resource type="MeshLibrary" uid="uid://cw6lj0sexgvvu" path="res://assets/gridmap/square_tiles.tres" id="2_4h2jt"]
+[ext_resource type="Script" uid="uid://yb1jmocirye0" path="res://scripts/auto_grid.gd" id="3_m0p28"]
 
 [node name="Combat" type="Node3D"]
 
