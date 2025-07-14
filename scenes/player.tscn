@@ -1,10 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://1rcrh0dd71ux"]
+[gd_scene load_steps=6 format=3 uid="uid://1rcrh0dd71ux"]
 
 [ext_resource type="Script" uid="uid://eoyydl11bbwm" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="PackedScene" uid="uid://m23a0spjf87v" path="res://scenes/debug_point.tscn" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://scenes/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
 radius = 0.05
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_g2els"]
+resource_local_to_scene = true
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_qhqgy"]
+resource_local_to_scene = true
 
 [node name="Player" type="CharacterBody3D"]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
@@ -17,9 +23,11 @@ transform = Transform3D(1, 0, 0, 0, 0.85264, 0.522499, 0, -0.522498, 0.85264, 0,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 3.5)
 shape = SubResource("SphereShape3D_tlwt5")
 
-[node name="RemainderPath" parent="." instance=ExtResource("2_g2els")]
-skeleton = NodePath("../PossiblePath")
-color = Color(0.821911, 2.62313e-06, 7.70092e-07, 1)
+[node name="InaccessiblePath" parent="." instance=ExtResource("3_qhqgy")]
+instance_shader_parameters/tint_color = Color(1, 0.585611, 0.524716, 1)
+mesh = SubResource("ImmediateMesh_g2els")
+skeleton = NodePath("../PathGuide")
 
-[node name="PossiblePath" parent="." instance=ExtResource("2_g2els")]
-color = Color(0.884972, 0.891548, 0.899089, 1)
+[node name="PathGuide" parent="." instance=ExtResource("3_qhqgy")]
+instance_shader_parameters/tint_color = Color(0.5736, 0.674571, 1, 1)
+mesh = SubResource("ImmediateMesh_qhqgy")

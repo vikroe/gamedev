@@ -1,4 +1,4 @@
-extends CharacterBody3D
+class_name PlayerController extends CharacterBody3D
 
 signal world_click(position: Vector3, collider: Object)
 
@@ -10,18 +10,26 @@ signal world_click(position: Vector3, collider: Object)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		var result = _get_click_result()
-		if result[0] and NavigationManager.is_traversable_point(result[0]):
-			var target = NavigationManager.find_point_on_map(result[0])
-			var path = NavigationManager.map_get_path(current_character.position, target)
-			var processed_path = NavigationManager.split_path_by_distance(path, current_character.turn_max_distance)
-			$PossiblePath.path = processed_path[0]
-			$RemainderPath.path = processed_path[1]
-		else:
-			$PossiblePath.path = []
-			$RemainderPath.path = []
+		update_navigation_guide()
 		if Input.is_action_pressed("MMB"):
 			rotate_y(-event.relative.x * 0.005)
+
+
+func update_navigation_guide():
+	var target_position = _get_click_result()[0]
+	var origin = current_character.position
+	var distance = current_character.turn_max_distance - current_character.current_distance
+	if target_position and NavigationManager.is_traversable_point(target_position):
+		var target = NavigationManager.find_point_on_map(target_position)
+		var path = NavigationManager.map_get_path(origin, target)
+		if distance < 0.1:
+			distance = 0
+		var processed_path = NavigationManager.split_path_by_distance(path, distance)
+		$PathGuide.points = processed_path[0]
+		$InaccessiblePath.points = processed_path[1]
+	else:
+		$PathGuide.points = []
+		$InaccessiblePath.points = []
 
 
 func _process(delta: float) -> void:
@@ -35,6 +43,8 @@ func _physics_process(delta: float) -> void:
 	var input_x = Input.get_axis("Left", "Right")
 	var input_z = Input.get_axis("Up", "Down")
 	var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
+	if direction != Vector3.ZERO:
+		update_navigation_guide()
 	
 	velocity = direction * move_speed
 	move_and_slide()

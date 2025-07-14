@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://pqnxjxy3dupi"]
-
-[ext_resource type="Script" uid="uid://0jj4rg3ex2no" path="res://scripts/curve_renderer.gd" id="1_ecuqm"]
-
-[node name="CurveRenderer" type="MeshInstance3D"]
-script = ExtResource("1_ecuqm")

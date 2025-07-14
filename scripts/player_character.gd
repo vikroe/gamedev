@@ -1,6 +1,7 @@
 class_name Character extends CharacterBody3D
 
 signal finished_action
+signal travelled_distance(new_distance)
 
 @export var angular_speed := 8.0
 @export var turn_max_distance := 3.0
@@ -11,7 +12,12 @@ const y_offset := Vector3(0,0.5,0)
 var navigation_target: Vector3
 var next_target: Vector3
 var encounter: TurnManager = null
-var current_distance := 0.0
+var current_distance := 0.0: set = _set_current_distance
+
+
+func _set_current_distance(new_distance):
+	travelled_distance.emit(new_distance)
+	current_distance = new_distance
 
 
 func calculate_initiative(offset: int):
@@ -22,6 +28,7 @@ func _ready() -> void:
 	tree_exiting.connect(_deinitialize)
 	next_target = position
 	navigation_target = position + y_offset
+	finished_action.connect(_turn_ended)
 
 		
 func _physics_process(delta: float) -> void:
@@ -59,8 +66,6 @@ func _physics_process(delta: float) -> void:
 
 func act():
 	print("player is currently acting")
-	await get_tree().create_timer(2.0).timeout
-	finished_action.emit()
 
 
 func join_encounter(turn_manager: TurnManager):
@@ -69,18 +74,25 @@ func join_encounter(turn_manager: TurnManager):
 
 
 func _on_player_world_click(input_position: Vector3, collider: Object) -> void:
-	if NavigationManager.is_traversable_point(input_position):
+	var distance_offset = turn_max_distance - current_distance
+	
+	if NavigationManager.is_traversable_point(input_position) and distance_offset > 0.1:
 		var target = NavigationManager.find_point_on_map(input_position)
 		# Is it possible to simplify this?
 		navigation_agent.target_position = target
 		next_target = navigation_agent.get_next_path_position()
 		# It should be possible to not have to do two calculations at once.
 		var path = navigation_agent.get_current_navigation_path()
-		target = NavigationManager.trim_path(path, turn_max_distance)
+		target = NavigationManager.trim_path(path, distance_offset)
 		navigation_agent.target_position = target[-1]
 		next_target = navigation_agent.get_next_path_position()
 
 		navigation_target = target[-1]
+
+
+func _turn_ended():
+	current_distance = 0
+	next_target = position
 
 
 func _deinitialize():

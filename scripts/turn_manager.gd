@@ -4,6 +4,7 @@ var actors: Array[Character] = []
 var initiatives = []
 var current_index = 0
 var waiting := true
+var player_controller: PlayerController = null
 
 func add_actor(actor: Character):
 	var new_initiative = actor.calculate_initiative(0)
@@ -43,10 +44,17 @@ func _process(_delta: float) -> void:
 		waiting = true
 		trigger_current_actor()
 
+
 func trigger_current_actor():
 	var current_actor = actors[current_index]
 	current_actor.act()
 	current_index = (current_index + 1) % len(actors)
-	
+
+
 func current_actor_did_action():
 	waiting = false
+
+
+func end_turn_button_pressed():
+	if player_controller.current_character == actors[current_index]:
+		actors[current_index].finished_action.emit()
