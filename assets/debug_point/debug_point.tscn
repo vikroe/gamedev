@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://m23a0spjf87v"]
 
-[ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://scenes/debug_point/debug_point.gd" id="1_ae3jq"]
-[ext_resource type="Shader" uid="uid://bksv1joylto3j" path="res://scenes/debug_point/debug_point.gdshader" id="2_2j832"]
+[ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://assets/debug_point/debug_point.gd" id="1_ae3jq"]
+[ext_resource type="Shader" uid="uid://bksv1joylto3j" path="res://assets/debug_point/debug_point.gdshader" id="2_2j832"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3mxjd"]
 render_priority = 0

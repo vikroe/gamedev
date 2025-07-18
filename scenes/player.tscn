@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://1rcrh0dd71ux"]
 
 [ext_resource type="Script" uid="uid://eoyydl11bbwm" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://scenes/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://assets/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
 radius = 0.05

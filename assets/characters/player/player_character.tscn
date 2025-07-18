@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://cf3tngevtj1lr"]
 
-[ext_resource type="Script" uid="uid://cw5x47t3cj2j0" path="res://scripts/player_character.gd" id="1_02ohv"]
-[ext_resource type="Texture2D" uid="uid://bw7egwhyky4kw" path="res://assets/DefaultMaterial_BaseColor.png" id="3_4h0vy"]
-[ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://scripts/turn_agent.gd" id="4_4h0vy"]
-[ext_resource type="ArrayMesh" uid="uid://8d2y0yy68ek" path="res://assets/capsule.obj" id="4_uj7mf"]
-[ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://scripts/navigator.gd" id="5_uj7mf"]
+[ext_resource type="Script" uid="uid://cw5x47t3cj2j0" path="res://assets/characters/player/player_character.gd" id="1_02ohv"]
+[ext_resource type="Texture2D" uid="uid://bw7egwhyky4kw" path="res://assets/characters/player/DefaultMaterial_BaseColor.png" id="3_4h0vy"]
+[ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://assets/components/turnAgents/turn_agent.gd" id="4_4h0vy"]
+[ext_resource type="PackedScene" uid="uid://ogocewah7b71" path="res://assets/components/navigator/navigator.tscn" id="4_iwgda"]
+[ext_resource type="ArrayMesh" uid="uid://8d2y0yy68ek" path="res://assets/characters/player/capsule.obj" id="4_uj7mf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ra2f1"]
 
@@ -33,8 +33,7 @@ material_override = SubResource("StandardMaterial3D_2vmgx")
 mesh = ExtResource("4_uj7mf")
 skeleton = NodePath("")
 
-[node name="Navigator" type="Node3D" parent="."]
-script = ExtResource("5_uj7mf")
+[node name="Navigator" parent="." instance=ExtResource("4_iwgda")]
 
 [node name="TurnAgent" type="Node3D" parent="."]
 script = ExtResource("4_4h0vy")

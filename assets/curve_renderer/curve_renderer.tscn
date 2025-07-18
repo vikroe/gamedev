@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://pqnxjxy3dupi"]
 
-[ext_resource type="Shader" uid="uid://ia5lfy18peqn" path="res://scenes/curve_renderer/curve_renderer.gdshader" id="1_htlvm"]
-[ext_resource type="Script" uid="uid://0jj4rg3ex2no" path="res://scenes/curve_renderer/curve_renderer.gd" id="2_uxkvj"]
+[ext_resource type="Shader" uid="uid://ia5lfy18peqn" path="res://assets/curve_renderer/curve_renderer.gdshader" id="1_htlvm"]
+[ext_resource type="Script" uid="uid://0jj4rg3ex2no" path="res://assets/curve_renderer/curve_renderer.gd" id="2_uxkvj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_frk11"]
 render_priority = 0
