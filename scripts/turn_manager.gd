@@ -1,12 +1,12 @@
 class_name TurnManager extends Node
 
-var actors: Array[Character] = []
+var actors: Array[TurnAgent] = []
 var initiatives = []
 var current_index = 0
 var waiting := true
 var player_controller: PlayerController = null
 
-func add_actor(actor: Character):
+func add_actor(actor: TurnAgent):
 	var new_initiative = actor.calculate_initiative(0)
 	var found_place = false
 	for i in range(len(initiatives)):
@@ -20,7 +20,7 @@ func add_actor(actor: Character):
 		actors.push_back(actor)
 	actor.join_encounter(self)
 
-func remove_actor(actor: Character):
+func remove_actor(actor: TurnAgent):
 	for i in range(len(actors)):
 		if actor == actors[i]:
 			initiatives.remove_at(i)
@@ -33,7 +33,7 @@ func remove_actor(actor: Character):
 func start_encounter():
 	var entities := get_tree().get_nodes_in_group('turn_taker')
 	for entity in entities:
-		if entity is Character:
+		if entity is TurnAgent:
 			add_actor(entity)
 	waiting = true
 	trigger_current_actor()
@@ -56,5 +56,5 @@ func current_actor_did_action():
 
 
 func end_turn_button_pressed():
-	if player_controller.current_character == actors[current_index]:
+	if player_controller.current_character.turn_agent == actors[current_index]:
 		actors[current_index].finished_action.emit()

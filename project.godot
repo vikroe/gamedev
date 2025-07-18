@@ -21,7 +21,7 @@ NavigationManager="*res://scripts/navigation_manager.gd"
 
 [global_group]
 
-turn_taker=""
+TurnTaker=""
 
 [input]
 

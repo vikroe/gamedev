@@ -1,0 +1,86 @@
+extends Node3D
+class_name Navigator
+
+signal character_moved(from: Vector3, to: Vector3)
+signal reached_target
+
+const y_offset := Vector3(0,0.5,0)
+const gravity := 10.0
+
+@export var angular_speed := 8.0
+@export var speed := 2.0
+
+var navigation_agent: NavigationAgent3D = null
+var _navigation_target: Vector3
+var _next_target: Vector3
+var _moving := false
+
+
+func reset():
+	_navigation_target = owner.position
+	_next_target = owner.position
+	_moving = false
+
+
+func move_to_point(target: Vector3, max_distance: float):
+	if NavigationManager.is_traversable_point(target):
+		target = NavigationManager.find_point_on_map(target)
+		
+		navigation_agent.target_position = target
+		_next_target = navigation_agent.get_next_path_position()
+		
+		var path = navigation_agent.get_current_navigation_path()
+		var trimmed_path = NavigationManager.trim_path(path, max_distance)
+		navigation_agent.target_position = trimmed_path[-1]
+		_next_target = navigation_agent.get_next_path_position()
+
+		_navigation_target = trimmed_path[-1]
+		_moving = true
+
+
+func move(delta: float):
+	var pos = owner.position
+	var rot = owner.rotation
+	
+	# Check if we reached final target
+	if NavigationManager.horizontal_distance(pos, _navigation_target) < 0.05:
+		print("Reached the final target")
+		reached_target.emit()
+		_moving = false
+		return
+	
+	# Check if we reached waypoint and advance if so
+	if NavigationManager.horizontal_distance(pos, _next_target) < 0.05:
+		_next_target = navigation_agent.get_next_path_position()
+	
+	# Calculate angle to target position
+	var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
+	var to_target = -(target_pos - pos).normalized()
+	var target_angle = atan2(to_target.x, to_target.z)
+	var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+	
+	# Update rotation if it is needed
+	if abs(angle_diff) > 0.01:
+		rot.y += clamp(angle_diff, -angular_speed * delta, angular_speed * delta)
+	
+	# Update horizontal velocity
+	var velocity = Vector3.ZERO
+	if abs(angle_diff) < 0.5:
+		var direction := Vector3.FORWARD.rotated(Vector3.UP, rot.y)
+		velocity = direction * speed
+	
+	# Update vertical velocity (gravity)
+	if not owner.is_on_floor():
+		velocity.y -= 10.0 * delta
+	
+	# Move parent
+	owner.rotation = rot
+	owner.velocity = velocity
+	owner.move_and_slide()
+	
+	if owner.position != pos:
+		character_moved.emit(pos, owner.position)
+
+func _physics_process(delta: float) -> void:
+	if _moving:
+		move(delta)

@@ -2,8 +2,54 @@ extends Node3D
 class_name TurnAgent
 
 signal turn_started
+signal finished_action
+signal travelled_distance(new_distance)
 
-@export var base_initiative = 0
 
-func calculate_order(offset: int):
-	return randf_range(1, 20) + base_initiative + offset
+@export var base_initiative := 0
+@export var max_distance := 10.0
+
+var current_distance := 0.0: set = _set_current_distance
+var encounter: TurnManager = null
+
+
+func _set_current_distance(new_distance):
+	travelled_distance.emit(new_distance)
+	current_distance = new_distance
+
+
+func _ready():
+	finished_action.connect(_turn_ended)
+	add_to_group('turn_taker')
+
+
+func act():
+	print("player is currently acting")
+
+
+func get_distance() -> float:
+	if encounter:
+		return max_distance - current_distance
+	else:
+		return INF
+
+func _parent_moved(from: Vector3, to: Vector3):
+	current_distance += NavigationManager.horizontal(to - from).length()
+
+func calculate_initiative(offset: int):
+	return randf_range(1, 21) + base_initiative + offset
+
+
+func join_encounter(turn_manager: TurnManager):
+	encounter = turn_manager
+	finished_action.connect(encounter.current_actor_did_action)
+
+
+func _turn_ended():
+	current_distance = 0
+	# TODO: Reset current navigation target
+
+
+func deinitialize():
+	if encounter:
+		encounter.remove_actor(self)

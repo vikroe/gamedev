@@ -1,15 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://cf3tngevtj1lr"]
+[gd_scene load_steps=8 format=3 uid="uid://cf3tngevtj1lr"]
 
 [ext_resource type="Script" uid="uid://cw5x47t3cj2j0" path="res://scripts/player_character.gd" id="1_02ohv"]
 [ext_resource type="Texture2D" uid="uid://bw7egwhyky4kw" path="res://assets/DefaultMaterial_BaseColor.png" id="3_4h0vy"]
+[ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://scripts/turn_agent.gd" id="4_4h0vy"]
 [ext_resource type="ArrayMesh" uid="uid://8d2y0yy68ek" path="res://assets/capsule.obj" id="4_uj7mf"]
+[ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://scripts/navigator.gd" id="5_uj7mf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ra2f1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vmgx"]
 albedo_texture = ExtResource("3_4h0vy")
 
-[node name="PlayerCharacter" type="CharacterBody3D" groups=["turn_taker"]]
+[node name="PlayerCharacter" type="CharacterBody3D"]
 floor_constant_speed = true
 floor_snap_length = 0.3
 script = ExtResource("1_02ohv")
@@ -30,3 +32,11 @@ debug_enabled = true
 material_override = SubResource("StandardMaterial3D_2vmgx")
 mesh = ExtResource("4_uj7mf")
 skeleton = NodePath("")
+
+[node name="Navigator" type="Node3D" parent="."]
+script = ExtResource("5_uj7mf")
+
+[node name="TurnAgent" type="Node3D" parent="."]
+script = ExtResource("4_4h0vy")
+max_distance = 6.0
+metadata/_custom_type_script = "uid://cn4066dfvjha5"

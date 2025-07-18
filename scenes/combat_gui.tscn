@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://cjhxbeba5daug"]
 
-[ext_resource type="Script" uid="uid://cl0g5wonxapmr" path="res://scenes/combat_gui.gd" id="1_ieihl"]
-[ext_resource type="Script" uid="uid://drc1h2s1k0l0w" path="res://scenes/turn_gui.gd" id="2_ioosd"]
-[ext_resource type="Script" uid="uid://bgk3q2tebxe8c" path="res://scenes/distance_bar.gd" id="3_ioosd"]
-[ext_resource type="Script" uid="uid://0x6sj71wul3u" path="res://scenes/distance_label.gd" id="4_ww0u2"]
+[ext_resource type="Script" uid="uid://cl0g5wonxapmr" path="res://scripts/combat_gui.gd" id="1_ieihl"]
+[ext_resource type="Script" uid="uid://drc1h2s1k0l0w" path="res://scripts/turn_gui.gd" id="2_ioosd"]
+[ext_resource type="Script" uid="uid://bgk3q2tebxe8c" path="res://scripts/distance_bar.gd" id="3_ioosd"]
+[ext_resource type="Script" uid="uid://0x6sj71wul3u" path="res://scripts/distance_label.gd" id="4_ww0u2"]
 
 [node name="CombatGui" type="Control"]
 layout_mode = 3

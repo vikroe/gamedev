@@ -56,7 +56,9 @@ func trim_path(path: PackedVector3Array, max_distance: float) -> PackedVector3Ar
 # Similar to trim path but also returns the remainder
 func split_path_by_distance(path: PackedVector3Array, max_distance: float) -> Array[PackedVector3Array]:
 	if len(path) == 0:
-		return path
+		return [path, []]
+	if max_distance == INF:
+		return [path, []]
 	
 	var distance = 0
 	var actual_path: PackedVector3Array = [path[0]]
