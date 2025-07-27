@@ -22,7 +22,7 @@ func reset():
 	_moving = false
 
 
-func move_to_point(target: Vector3, max_distance: float):
+func move_to_point(target: Vector3, max_distance: float = INF):
 	if NavigationManager.is_traversable_point(target):
 		target = NavigationManager.find_point_on_map(target)
 		

@@ -26,6 +26,7 @@ target_desired_distance = 0.1
 path_height_offset = 0.5
 simplify_path = true
 simplify_epsilon = 0.045
+avoidance_enabled = true
 debug_enabled = true
 
 [node name="Capsule" type="MeshInstance3D" parent="."]

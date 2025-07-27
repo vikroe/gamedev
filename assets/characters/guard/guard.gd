@@ -6,6 +6,7 @@ class_name Guard extends CharacterBody3D
 
 # This will be implemented for when the guard is out of combat
 @export var patrol_path: Path3D = null
+@export var target: Node3D
 
 func _ready():
 	tree_exiting.connect(_deinitialize)
@@ -13,10 +14,13 @@ func _ready():
 	navigator.navigation_agent = navigation_agent
 	navigator.character_moved.connect(turn_agent._parent_moved)
 	turn_agent.turn_started.connect(_combat_turn)
-	
+
+
 func _deinitialize():
 	if turn_agent:
 		turn_agent.deinitialize()
 
 func _combat_turn():
-	pass
+	navigator.move_to_point(target.global_position, turn_agent.max_distance)
+	await navigator.reached_target
+	turn_agent.end_turn()

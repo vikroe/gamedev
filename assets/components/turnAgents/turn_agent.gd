@@ -11,6 +11,7 @@ signal travelled_distance(new_distance)
 
 var current_distance := 0.0: set = _set_current_distance
 var encounter: TurnManager = null
+var acting := false
 
 
 func _set_current_distance(new_distance):
@@ -19,13 +20,13 @@ func _set_current_distance(new_distance):
 
 
 func _ready():
-	finished_action.connect(_turn_ended)
 	add_to_group('turn_taker')
 
 
 func act():
+	acting = true
 	turn_started.emit()
-	print("player is currently acting")
+	print("{0} is currently acting".format([owner.name]))
 
 
 func get_distance() -> float:
@@ -37,6 +38,7 @@ func get_distance() -> float:
 func _parent_moved(from: Vector3, to: Vector3):
 	current_distance += NavigationManager.horizontal(to - from).length()
 
+
 func calculate_initiative(offset: int):
 	return randf_range(1, 21) + base_initiative + offset
 
@@ -46,7 +48,9 @@ func join_encounter(turn_manager: TurnManager):
 	finished_action.connect(encounter.current_actor_did_action)
 
 
-func _turn_ended():
+func end_turn():
+	acting = false
+	finished_action.emit()
 	current_distance = 0
 	# TODO: Reset current navigation target
 

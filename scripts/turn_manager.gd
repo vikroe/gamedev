@@ -36,7 +36,7 @@ func start_encounter():
 		if entity is TurnAgent:
 			add_actor(entity)
 	waiting = true
-	trigger_current_actor()
+	trigger_current_actor(true)
 	
 
 func _process(_delta: float) -> void:
@@ -45,10 +45,11 @@ func _process(_delta: float) -> void:
 		trigger_current_actor()
 
 
-func trigger_current_actor():
+func trigger_current_actor(first_turn = true):
+	if first_turn:
+		current_index = (current_index + 1) % len(actors)
 	var current_actor = actors[current_index]
 	current_actor.act()
-	current_index = (current_index + 1) % len(actors)
 
 
 func current_actor_did_action():
@@ -57,4 +58,4 @@ func current_actor_did_action():
 
 func end_turn_button_pressed():
 	if player_controller.current_character.turn_agent == actors[current_index]:
-		actors[current_index].finished_action.emit()
+		actors[current_index].end_turn()
