@@ -24,6 +24,7 @@ func _ready():
 
 
 func act():
+	turn_started.emit()
 	print("player is currently acting")
 
 

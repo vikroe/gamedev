@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://cxvsguho4oqp"]
+
+[ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://assets/characters/guard/guard.gd" id="1_og15d"]
+[ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://assets/characters/guard/walle.obj" id="2_5aika"]
+[ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://assets/components/navigator/navigator.gd" id="3_5nbw2"]
+[ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://assets/components/turnAgents/turn_agent.gd" id="4_kitoj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uiian"]
+size = Vector3(2.23633, 3.2677, 2.02734)
+
+[node name="Guard" type="CharacterBody3D"]
+script = ExtResource("1_og15d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.346755, 0)
+mesh = ExtResource("2_5aika")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00878906, 1.63947, 0.0263672)
+shape = SubResource("BoxShape3D_uiian")
+
+[node name="Navigator" type="Node3D" parent="."]
+script = ExtResource("3_5nbw2")
+metadata/_custom_type_script = "uid://cep1t4cdb7qpv"
+
+[node name="TurnAgent" type="Node3D" parent="."]
+script = ExtResource("4_kitoj")
+metadata/_custom_type_script = "uid://cn4066dfvjha5"
