@@ -2,12 +2,14 @@ extends Node3D
 class_name TurnAgent
 
 signal turn_started
-signal finished_action
+signal finished_action(rebake: bool)
 signal travelled_distance(new_distance)
 
 
 @export var base_initiative := 0
 @export var max_distance := 10.0
+@export var obstacle: NavigationObstacle3D = null
+
 
 var current_distance := 0.0: set = _set_current_distance
 var encounter: TurnManager = null
@@ -25,6 +27,7 @@ func _ready():
 
 func act():
 	acting = true
+	
 	turn_started.emit()
 	print("{0} is currently acting".format([owner.name]))
 
@@ -46,11 +49,13 @@ func calculate_initiative(offset: int):
 func join_encounter(turn_manager: TurnManager):
 	encounter = turn_manager
 	finished_action.connect(encounter.current_actor_did_action)
+	if obstacle:
+		obstacle.affect_navigation_mesh = true
 
 
 func end_turn():
 	acting = false
-	finished_action.emit()
+	finished_action.emit(obstacle != null)
 	current_distance = 0
 	# TODO: Reset current navigation target
 

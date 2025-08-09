@@ -19,7 +19,7 @@ func update_navigation_guide():
 	var target_position = _get_click_result()[0]
 	var origin = current_character.position
 	var distance = current_character.turn_agent.get_distance()
-	if target_position and NavigationManager.is_traversable_point(target_position):
+	if target_position and await NavigationManager.is_traversable_point(target_position):
 		var target = NavigationManager.find_point_on_map(target_position)
 		var path = NavigationManager.map_get_path(origin, target)
 		if distance < 0.1:
@@ -32,14 +32,14 @@ func update_navigation_guide():
 		$InaccessiblePath.points = []
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("LMB"):
 		var result = _get_click_result()
 		if result[0]: 
 			emit_signal("world_click", result[0], result[1])
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var input_x = Input.get_axis("Left", "Right")
 	var input_z = Input.get_axis("Up", "Down")
 	var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)

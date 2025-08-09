@@ -9,9 +9,12 @@ func _ready() -> void:
 	navigator.reset()
 	navigator.navigation_agent = navigation_agent
 	navigator.character_moved.connect(turn_agent._parent_moved)
+	
+	turn_agent.obstacle = $NavigationObstacle3D
+	turn_agent.obstacle.affect_navigation_mesh = true
 
 
-func _on_player_world_click(input_position: Vector3, collider: Object) -> void:
+func _on_player_world_click(input_position: Vector3, _collider: Object) -> void:
 	var distance_offset = turn_agent.get_distance()
 	if distance_offset <= 0.10 or not turn_agent.acting:
 		return

@@ -5,6 +5,7 @@ var initiatives = []
 var current_index = 0
 var waiting := true
 var player_controller: PlayerController = null
+var region: NavigationRegion3D = null
 
 func add_actor(actor: TurnAgent):
 	var new_initiative = actor.calculate_initiative(0)
@@ -30,13 +31,21 @@ func remove_actor(actor: TurnAgent):
 			break
 
 # In the future we might have multiple encounters at once on one map
-func start_encounter():
+func start_encounter(rebake: bool):
 	var entities := get_tree().get_nodes_in_group('turn_taker')
 	for entity in entities:
 		if entity is TurnAgent:
 			add_actor(entity)
 	waiting = true
-	trigger_current_actor(true)
+	
+	if rebake:
+		var obstacles: Array[NavigationObstacle3D] = []
+		for i in range(1, len(actors)):
+			if actors[i].obstacle:
+				obstacles.append(actors[i].obstacle)
+		await NavigationManager.rebake_with_obstacles(obstacles)
+	
+	trigger_current_actor()
 	
 
 func _process(_delta: float) -> void:
@@ -45,14 +54,23 @@ func _process(_delta: float) -> void:
 		trigger_current_actor()
 
 
-func trigger_current_actor(first_turn = true):
-	if first_turn:
-		current_index = (current_index + 1) % len(actors)
+func trigger_current_actor():
+	print("did trigger")
 	var current_actor = actors[current_index]
 	current_actor.act()
 
 
-func current_actor_did_action():
+func current_actor_did_action(rebake: bool):
+	current_index = (current_index + 1) % len(actors)
+	
+	if rebake:
+		var obstacles: Array[NavigationObstacle3D] = []
+		for i in range(len(actors)):
+			if i != current_index and actors[i].obstacle:
+				obstacles.append(actors[i].obstacle)
+		await NavigationManager.rebake_with_obstacles(obstacles)
+		
+	
 	waiting = false
 
 

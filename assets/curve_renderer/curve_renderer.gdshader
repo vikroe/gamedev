@@ -12,9 +12,9 @@ uniform float dash_speed: hint_range(-10,10) = 1.0;
 void fragment() {
 	vec2 centered_uv = UV * 2.0 - 1.0;
 	float fade = smoothstep(cutoff, cutoff + softness, abs(centered_uv.y));
-	
+
 	float dashed = step(0.5, fract(UV.x * dash_frequency + TIME * dash_speed)) / 4.0 + 0.75;
-	
+
 	ALBEDO = tint_color.rgb;
 	ALPHA = tint_color.a * (1.0 - fade) * dashed;
 }

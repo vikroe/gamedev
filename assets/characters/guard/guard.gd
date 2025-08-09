@@ -14,13 +14,21 @@ func _ready():
 	navigator.navigation_agent = navigation_agent
 	navigator.character_moved.connect(turn_agent._parent_moved)
 	turn_agent.turn_started.connect(_combat_turn)
+	turn_agent.obstacle = $NavigationObstacle3D
 
 
 func _deinitialize():
 	if turn_agent:
 		turn_agent.deinitialize()
 
+
 func _combat_turn():
-	navigator.move_to_point(target.global_position, turn_agent.max_distance)
+	# First I would like to find the target, for now preselected is ok
+	
+	# Second find best position next to target (the closest to guard)
+	
+	# If close to target, attack them 
+	
+	navigator.move_to_point(target.global_position, turn_agent.max_distance, false)
 	await navigator.reached_target
 	turn_agent.end_turn()

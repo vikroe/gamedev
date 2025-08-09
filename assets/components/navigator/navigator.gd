@@ -22,20 +22,25 @@ func reset():
 	_moving = false
 
 
-func move_to_point(target: Vector3, max_distance: float = INF):
-	if NavigationManager.is_traversable_point(target):
-		target = NavigationManager.find_point_on_map(target)
-		
-		navigation_agent.target_position = target
-		_next_target = navigation_agent.get_next_path_position()
-		
-		var path = navigation_agent.get_current_navigation_path()
-		var trimmed_path = NavigationManager.trim_path(path, max_distance)
-		navigation_agent.target_position = trimmed_path[-1]
-		_next_target = navigation_agent.get_next_path_position()
+func move_to_point(target: Vector3, max_distance: float = INF, check_traversable := true):
+	if NavigationServer3D.map_get_iteration_id(NavigationManager.current_map) == 0:
+		await NavigationServer3D.map_changed
+	
+	if check_traversable and not await NavigationManager.is_traversable_point(target):
+		return
+	
+	target = NavigationManager.find_point_on_map(target)
+	
+	navigation_agent.target_position = target
+	_next_target = navigation_agent.get_next_path_position()
+	
+	var path = navigation_agent.get_current_navigation_path()
+	var trimmed_path = NavigationManager.trim_path(path, max_distance)
+	navigation_agent.target_position = trimmed_path[-1]
+	_next_target = navigation_agent.get_next_path_position()
 
-		_navigation_target = trimmed_path[-1]
-		_moving = true
+	_navigation_target = trimmed_path[-1]
+	_moving = true
 
 
 func move(delta: float):

@@ -9,11 +9,13 @@ extends Node3D
 
 func _ready() -> void:
 	# Preparing navigation server
-	NavigationManager.current_map = region.get_navigation_map()
+	print(region.get_rid())
+	NavigationManager.setup_navigation_manager([region])
+	turn_manager.region = region
 	
 	# Player character and turn manager
 	player_controller.world_click.connect(current_character._on_player_world_click)
-	turn_manager.start_encounter()
+	turn_manager.start_encounter(true)
 	turn_manager.player_controller = player_controller
 
 	# GUI setters

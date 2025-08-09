@@ -19,12 +19,14 @@ mesh = ExtResource("2_5aika")
 transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0.00323084, 0.422194, 0.00211769)
 shape = SubResource("BoxShape3D_uiian")
 
-[node name="Navigator" type="Node3D" parent="."]
+[node name="Navigator" type="Node3D" parent="." groups=["Navigator"]]
 script = ExtResource("3_5nbw2")
 metadata/_custom_type_script = "uid://cep1t4cdb7qpv"
 
-[node name="TurnAgent" type="Node3D" parent="."]
+[node name="TurnAgent" type="Node3D" parent="." node_paths=PackedStringArray("obstacle")]
 script = ExtResource("4_kitoj")
+base_initiative = -10
+obstacle = NodePath("../NavigationObstacle3D")
 metadata/_custom_type_script = "uid://cn4066dfvjha5"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
@@ -32,6 +34,10 @@ path_desired_distance = 0.6
 target_desired_distance = 0.6
 avoidance_enabled = true
 
-[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." groups=["Obstacle"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.148943, 0)
 radius = 0.5
+height = 0.5
+vertices = PackedVector3Array(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0)
+affect_navigation_mesh = true
+avoidance_enabled = false

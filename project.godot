@@ -22,6 +22,8 @@ NavigationManager="*res://scripts/navigation_manager.gd"
 [global_group]
 
 TurnTaker=""
+Obstacle=""
+Navigator=""
 
 [input]
 
