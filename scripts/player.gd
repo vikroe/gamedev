@@ -16,9 +16,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func update_navigation_guide():
+	var turn_agent = current_character.turn_agent
+	if not turn_agent.acting and turn_agent.encounter:
+		return
+	
 	var target_position = _get_click_result()[0]
 	var origin = current_character.position
-	var distance = current_character.turn_agent.get_distance()
+	var distance = turn_agent.get_distance()
 	if target_position and await NavigationManager.is_traversable_point(target_position):
 		var target = NavigationManager.find_point_on_map(target_position)
 		var path = NavigationManager.map_get_path(origin, target)

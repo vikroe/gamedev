@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://cxvsguho4oqp"]
+[gd_scene load_steps=7 format=3 uid="uid://cxvsguho4oqp"]
 
 [ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://assets/characters/guard/guard.gd" id="1_og15d"]
 [ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://assets/characters/guard/walle.obj" id="2_5aika"]
 [ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://assets/components/navigator/navigator.gd" id="3_5nbw2"]
 [ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://assets/components/turnAgents/turn_agent.gd" id="4_kitoj"]
+[ext_resource type="PackedScene" uid="uid://m23a0spjf87v" path="res://assets/debug_point/debug_point.tscn" id="5_5aika"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uiian"]
 size = Vector3(0.680962, 0.813301, 0.509026)
@@ -33,6 +34,10 @@ metadata/_custom_type_script = "uid://cn4066dfvjha5"
 path_desired_distance = 0.6
 target_desired_distance = 0.6
 avoidance_enabled = true
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(0, 0.486275, 1, 1)
+debug_path_custom_point_size = 5.01
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." groups=["Obstacle"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.148943, 0)
@@ -41,3 +46,5 @@ height = 0.5
 vertices = PackedVector3Array(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0)
 affect_navigation_mesh = true
 avoidance_enabled = false
+
+[node name="DebugPoint" parent="." instance=ExtResource("5_5aika")]

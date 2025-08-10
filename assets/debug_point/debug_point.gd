@@ -1,4 +1,4 @@
-extends MeshInstance3D
+class_name DebugPoint extends MeshInstance3D
 
 @export var color: Color = Color.GREEN
 

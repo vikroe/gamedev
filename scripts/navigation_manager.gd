@@ -98,6 +98,8 @@ func horizontal_distance(vector1: Vector3, vector2: Vector3) -> float:
 func calculate_distance(start: Vector3, path: PackedVector3Array):
 	var distance = 0
 	var current_waypoint = start
+	if path.is_empty():
+		return 0
 	for waypoint in path:
 		distance += NavigationManager.horizontal_distance(current_waypoint, waypoint)
 		current_waypoint = waypoint
@@ -150,3 +152,51 @@ func split_path_by_distance(path: PackedVector3Array, max_distance: float) -> Ar
 		distance += step
 	
 	return [actual_path, remainder]
+
+# Helper function to find points in distance from target position
+# The neighbors need to be traversible and should be reachable (eh)
+func find_neighbors(origin: Vector3, target: Vector3, distance: float):
+	target = find_point_on_map(target)
+	origin = find_point_on_map(origin)
+	
+	var AB = (origin - target).normalized()
+	var normal = NavigationServer3D.map_get_closest_point_normal(current_map, target).normalized()
+	var projection = (AB - normal.dot(AB) * normal)
+	if projection.length() <= 1e-6:
+		printerr("The projection vector is degenerated, should not happen pls fix.")
+	projection = projection.normalized()
+	
+	var neighbors : PackedVector3Array = []
+	var distances : PackedFloat32Array = []
+	for i in range(6):
+		var angle = TAU * float(i) / 6.0
+		var neighbor = target + projection.rotated(normal, angle) * distance
+		if await is_traversable_point(neighbor):
+			neighbors.push_back(neighbor)
+			distances.push_back(neighbor.distance_to(target))
+	neighbors.push_back(target)
+	print(neighbors, distances, target)
+	return neighbors
+	
+func get_closest_point(origin: Vector3, candidates: PackedVector3Array):
+	var params := NavigationPathQueryParameters3D.new()
+	params.map = current_map
+	params.start_position = origin
+	
+	var result := NavigationPathQueryResult3D.new()
+	var closest := Vector3.ZERO
+	var closest_distance := INF
+
+	for c in candidates:
+		# If euclidian distance is longer the path also must be longer
+		if horizontal_distance(c, origin) > closest_distance:
+			continue
+		params.target_position = c
+		NavigationServer3D.query_path(params, result)
+		var path := result.path
+		var distance = calculate_distance(origin, path)
+		if distance < closest_distance:
+			closest_distance = distance
+			closest = c
+	return closest
+	
