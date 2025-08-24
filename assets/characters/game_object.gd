@@ -1,0 +1,17 @@
+class_name GameObject extends CharacterBody3D
+
+@onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
+@onready var turn_agent: TurnAgent = $TurnAgent
+@onready var navigator: Navigator = $Navigator
+@onready var obstacle: NavigationObstacle3D  = $NavigationObstacle3D
+
+func _ready():
+	tree_exiting.connect(_deinitialize)
+	navigator.reset()
+	navigator.navigation_agent = navigation_agent
+	navigator.character_moved.connect(turn_agent._parent_moved)
+	turn_agent.obstacle = obstacle
+	
+func _deinitialize():
+	if turn_agent:
+		turn_agent.deinitialize()

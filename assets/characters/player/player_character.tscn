@@ -42,5 +42,7 @@ max_distance = 6.0
 metadata/_custom_type_script = "uid://cn4066dfvjha5"
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="."]
+visible = false
 vertices = PackedVector3Array(0.210161, 0, -0.238901, 0.210161, 0, 0.235308, -0.202976, 0, 0.235308, -0.210161, 0, -0.228123)
 affect_navigation_mesh = true
+avoidance_enabled = false
