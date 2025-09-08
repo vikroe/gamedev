@@ -5,24 +5,22 @@ signal turn_started
 signal finished_action(rebake: bool)
 signal travelled_distance(new_distance)
 
-
 @export var base_initiative := 0
 @export var max_distance := 10.0
 @export var obstacle: NavigationObstacle3D = null
-
 
 var current_distance := 0.0: set = _set_current_distance
 var encounter: TurnManager = null
 var acting := false
 
 
+func _ready():
+	add_to_group('turn_taker')
+
+
 func _set_current_distance(new_distance):
 	travelled_distance.emit(new_distance)
 	current_distance = new_distance
-
-
-func _ready():
-	add_to_group('turn_taker')
 
 
 func act():
@@ -39,7 +37,7 @@ func get_distance() -> float:
 		return INF
 
 func _parent_moved(from: Vector3, to: Vector3):
-	current_distance += NavigationManager.horizontal(to - from).length()
+	current_distance += Math.horizontal(to - from).length()
 
 
 func calculate_initiative(offset: int):

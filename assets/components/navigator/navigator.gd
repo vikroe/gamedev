@@ -35,7 +35,7 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
 	_next_target = navigation_agent.get_next_path_position()
 	
 	var path = navigation_agent.get_current_navigation_path()
-	var trimmed_path = NavigationManager.trim_path(path, max_distance)
+	var trimmed_path = Math.trim_path(path, max_distance)
 	navigation_agent.target_position = trimmed_path[-1]
 	_next_target = navigation_agent.get_next_path_position()
 
@@ -48,14 +48,14 @@ func move(delta: float):
 	var rot = owner.rotation
 	
 	# Check if we reached final target
-	if NavigationManager.horizontal_distance(pos, _navigation_target) < 0.05:
+	if Math.horizontal_distance(pos, _navigation_target) < 0.05:
 		print("Reached the final target")
 		reached_target.emit()
 		_moving = false
 		return
 	
 	# Check if we reached waypoint and advance if so
-	if NavigationManager.horizontal_distance(pos, _next_target) < 0.05:
+	if Math.horizontal_distance(pos, _next_target) < 0.05:
 		_next_target = navigation_agent.get_next_path_position()
 	
 	# Calculate angle to target position

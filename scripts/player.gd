@@ -28,7 +28,7 @@ func update_navigation_guide():
 		var path = NavigationManager.map_get_path(origin, target)
 		if distance < 0.1:
 			distance = 0
-		var processed_path = NavigationManager.split_path_by_distance(path, distance)
+		var processed_path = Math.split_path_by_distance(path, distance)
 		$PathGuide.points = processed_path[0]
 		$InaccessiblePath.points = processed_path[1]
 	else:
