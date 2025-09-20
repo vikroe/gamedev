@@ -104,6 +104,8 @@ func sample_region(region: RID):
 	var aabb := NavigationServer3D.region_get_bounds(region)
 	if aabb.size == Vector3.ZERO: return []
 	
+	owner_range.set(region, PackedInt32Array())
+	
 	var y_start = Vector3(0, aabb.position.y, 0)
 	var y_end = Vector3(0, aabb.end.y, 0)
 	
@@ -134,16 +136,56 @@ func sample_region(region: RID):
 				continue
 			var id := add_node(point)
 			added.push_back(id)
+			owner_range[region].push_back(id)
 	return added
 
 
-func dijkstra(start_id: int, target: Vector3, max_distance: float, target_distance: float):
+func closest_node_in_region(region: RID, position: Vector3):
+	var range = owner_range.get(region, [])
+	
+	var best_node: int = -INF
+	var best_distance: float = INF
+	
+	for id in range:
+		var node_position = nodes[id]
+		var distance = node_position.distance_to(position)
+		if best_distance > distance:
+			best_distance = distance
+			best_node = id
+	
+	return best_node
+
+
+func bfs(start_id: int, target: Vector3, max_distance: float, check_quality: Callable):
+	var current_candidate = start_id
+	var candidate_score = -INF
+	
 	var frontier := [start_id]
 	var distances := {start_id: 0.0}
 	var visited: Array[int] = []
 	
 	while len(frontier):
 		var current_point = frontier.pop_front()
+		visited.push_back(current_point)
 		
+		var quality = check_quality.call(nodes[current_point], distances[current_point])
+		if quality > candidate_score:
+			candidate_score = quality
+			current_candidate = current_point
+		
+		var neighbors = get_bin_neighbors(current_point)
+		for n in neighbors:
+			if n in visited or n in frontier:
+				continue
+			
+			var step = nodes[current_point].distance_to(nodes[n])
+			var distance = distances.get(current_point) + step
+			if distance > max_distance:
+				continue
+			
+			distances.set(n, distance)
+			frontier.push_back(n)
 	
-	
+	if candidate_score == -INF:
+		return Vector3.INF
+	return nodes[current_candidate]

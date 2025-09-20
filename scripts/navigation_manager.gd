@@ -56,7 +56,7 @@ func wait_for_map_sync():
 		await NavigationServer3D.map_changed
 
 
-func get_navigation_region(position: Vector3):
+func get_navigation_region(position: Vector3) -> RID:
 	await wait_for_map_sync()
 	return NavigationServer3D.map_get_closest_point_owner(current_map, position)
 

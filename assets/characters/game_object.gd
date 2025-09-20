@@ -4,6 +4,7 @@ class_name GameObject extends CharacterBody3D
 @onready var turn_agent: TurnAgent = $TurnAgent
 @onready var navigator: Navigator = $Navigator
 @onready var obstacle: NavigationObstacle3D  = $NavigationObstacle3D
+@onready var collider: CollisionShape3D = $CollisionShape3D
 
 func _ready():
 	tree_exiting.connect(_deinitialize)
