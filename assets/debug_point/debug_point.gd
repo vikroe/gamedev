@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 			draw()
 
 func draw():
-	if len(path) == 0:
+	if len(path) < 2:
 		return
 	mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP, material)
 	for point in path:

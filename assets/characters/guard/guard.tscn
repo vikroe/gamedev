@@ -26,7 +26,6 @@ metadata/_custom_type_script = "uid://cep1t4cdb7qpv"
 
 [node name="TurnAgent" type="Node3D" parent="." node_paths=PackedStringArray("obstacle")]
 script = ExtResource("4_kitoj")
-base_initiative = -10
 obstacle = NodePath("../NavigationObstacle3D")
 metadata/_custom_type_script = "uid://cn4066dfvjha5"
 

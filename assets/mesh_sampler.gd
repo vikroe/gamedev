@@ -2,13 +2,13 @@ class_name MeshSampler extends RefCounted
 
 @export var cell_size := 0.5
 
-@export var nodes: PackedVector3Array = []
-@export var edges: PackedInt64Array = []
-@export var first_edge: PackedInt64Array = [] # Index of first edge in edges for node with id
-@export var degree: PackedInt64Array = [] # Number of edges for each node
+var nodes: PackedVector3Array = []
+var edges: PackedInt32Array = []
+var first_edge: PackedInt32Array = [] # Index of first edge in edges for node with id
+var degree: PackedInt32Array = [] # Number of edges for each node
 
-@export var bins: Dictionary[Vector3i, int] = {}
-@export var owner_range: Dictionary[RID, PackedInt64Array] = {}
+var bins: Dictionary[Vector3i, int] = {}
+var owner_range: Dictionary[RID, PackedInt32Array] = {}
 
 func add_node(p: Vector3) -> int:
 	var node_key = Vector3i(p / cell_size)
@@ -26,7 +26,7 @@ func get_neighbors(key: Vector3i) -> Array[Vector3i]:
 	if key not in keys:
 		return []
 	var result: Array[Vector3i] = []
-	var r := int(ceil(1.2 / cell_size))
+	var r := 2
 	for dx in range(-r, r + 1):
 		for dy in range(-r, r + 1):
 			for dz in range(-r, r + 1):
@@ -36,18 +36,17 @@ func get_neighbors(key: Vector3i) -> Array[Vector3i]:
 	return result
 
 
-func get_bin_neighbors(node: int) -> PackedInt64Array:
+func get_bin_neighbors(node: int) -> PackedInt32Array:
 	if node >= len(nodes):
 		printerr("Out of bounds check")
 		return []
 	var start := first_edge[node]
 	if start < 0: return []
-	return edges.slice(start, degree[node])
+	return edges.slice(start, start + degree[node])
 
 
 func check_reachability(start: Vector3, end: Vector3) -> bool:
 	var map = NavigationManager.current_map
-	print(NavigationServer3D.map_get_iteration_id(map))
 	var path := NavigationServer3D.map_get_path(map, start, end, true)
 	if len(path) < 2: return false
 	if path[-1].distance_to(end) > cell_size: return false
@@ -75,7 +74,7 @@ func build_adjacency(max_edge_distance: float) -> Array[Array]:
 			var j := bins[n_key]
 			if j <= i: continue
 			var neighbor := nodes[j]
-			if node.distance_to(neighbor) > max_edge_distance + 1: continue
+			if node.distance_to(neighbor) > max_edge_distance: continue
 			if check_reachability(node, neighbor):
 				adjacency[i].push_back(j)
 				adjacency[j].push_back(i)
@@ -86,14 +85,14 @@ func adjacency_to_csr(adjacency: Array[Array]):
 	var num_nodes = len(nodes)
 	first_edge.resize(num_nodes)
 	degree.resize(num_nodes)
-	edges = PackedInt64Array()
+	edges = PackedInt32Array()
 	
 	var offset = 0
 	for i in num_nodes:
 		var node_edges := adjacency[i]
 		degree[i] = len(node_edges)
 		if len(node_edges) == 0:
-			first_edge[i] == -1
+			first_edge[i] = -1
 		else:
 			edges.append_array(node_edges)
 			first_edge[i] = offset
@@ -101,10 +100,12 @@ func adjacency_to_csr(adjacency: Array[Array]):
 
 
 func sample_region(region: RID):
-	var added = PackedInt64Array()
+	var added = PackedInt32Array()
 	var aabb := NavigationServer3D.region_get_bounds(region)
 	if aabb.size == Vector3.ZERO: return []
-	var y = Vector3(0, aabb.position.y, 0)
+	
+	var y_start = Vector3(0, aabb.position.y, 0)
+	var y_end = Vector3(0, aabb.end.y, 0)
 	
 	var step_x := cell_size * sqrt(3.0)
 	var step_z := cell_size * 1.5
@@ -119,11 +120,30 @@ func sample_region(region: RID):
 		var z = zi * step_z
 		
 		for xi in range(min_xi, max_xi+1):
-			var original_point = Vector3(xi * step_x + x_offset, 0, z) + y
-			var point := NavigationServer3D.region_get_closest_point(region, original_point)
+			var horizontal = Vector3(xi * step_x + x_offset, 0, z)
+			var original_point_start = horizontal + y_start
+			var original_point_end = horizontal + y_end
+			var point := NavigationServer3D.region_get_closest_point_to_segment(
+				region,
+				original_point_start,
+				original_point_end
+			)
 			if point == Vector3.INF: continue
 			
-			if Math.horizontal_distance(point, original_point) > cell_size: continue
+			if Math.horizontal_distance(point, original_point_start) > cell_size:
+				continue
 			var id := add_node(point)
 			added.push_back(id)
 	return added
+
+
+func dijkstra(start_id: int, target: Vector3, max_distance: float, target_distance: float):
+	var frontier := [start_id]
+	var distances := {start_id: 0.0}
+	var visited: Array[int] = []
+	
+	while len(frontier):
+		var current_point = frontier.pop_front()
+		
+	
+	

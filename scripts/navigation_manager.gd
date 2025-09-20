@@ -46,8 +46,9 @@ func setup_sampler():
 	for rid in source_region_map.keys():
 		# Sampling step - needed for AI
 		sampler.sample_region(rid)
-	var adj = sampler.build_adjacency(1.0)
+	var adj = sampler.build_adjacency(1.2)
 	sampler.adjacency_to_csr(adj)
+
 
 func wait_for_map_sync():
 	while NavigationServer3D.map_get_iteration_id(current_map) == 0:
