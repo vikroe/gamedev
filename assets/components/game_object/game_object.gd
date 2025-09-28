@@ -5,13 +5,16 @@ class_name GameObject extends CharacterBody3D
 @onready var navigator: Navigator = $Navigator
 @onready var obstacle: NavigationObstacle3D  = $NavigationObstacle3D
 @onready var collider: CollisionShape3D = $CollisionShape3D
+@onready var health: Health = $Health
 
 func _ready():
 	tree_exiting.connect(_deinitialize)
 	navigator.reset()
 	navigator.navigation_agent = navigation_agent
 	navigator.character_moved.connect(turn_agent._parent_moved)
+	
 	turn_agent.obstacle = obstacle
+	turn_agent.finished_action.connect(navigator.reset)
 	
 func _deinitialize():
 	if turn_agent:

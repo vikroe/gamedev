@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bb7uki3e757h5"]
-
-[ext_resource type="Script" uid="uid://csq0kr7fauo1d" path="res://assets/characters/game_object.gd" id="1_m8k0q"]
-
-[node name="GameObject" type="CharacterBody3D"]
-script = ExtResource("1_m8k0q")

@@ -26,7 +26,7 @@ func remove_actor(actor: TurnAgent):
 		if actor == actors[i]:
 			initiatives.remove_at(i)
 			actors.remove_at(i)
-			if current_index > i:
+			if current_index > i or current_index == len(actors):
 				current_index -= 1
 			break
 
@@ -55,21 +55,24 @@ func _process(_delta: float) -> void:
 
 
 func trigger_current_actor():
-	print("did trigger")
+	print("Triggered action from ", actors[current_index].owner.name)
 	var current_actor = actors[current_index]
 	current_actor.act()
 
 
-func current_actor_did_action(rebake: bool):
+func current_actor_did_action():
+	# For now wait indefinitely if encounter ends
+	if len(actors) == 1:
+		return 
+	
 	current_index = (current_index + 1) % len(actors)
 	
-	if rebake:
-		var obstacles: Array[NavigationObstacle3D] = []
-		for i in range(len(actors)):
-			if i != current_index and actors[i].obstacle:
-				obstacles.append(actors[i].obstacle)
-		await NavigationManager.rebake_with_obstacles(obstacles)
-		
+	# Rebake navigation region
+	var obstacles: Array[NavigationObstacle3D] = []
+	for i in range(len(actors)):
+		if i != current_index and actors[i].obstacle:
+			obstacles.append(actors[i].obstacle)
+	await NavigationManager.rebake_with_obstacles(obstacles)
 	
 	waiting = false
 

@@ -12,8 +12,7 @@ func _ready():
 	turn_agent.turn_started.connect(_combat_turn)
 
 
-# it works! and it works pretty fast!
-func check_firing_pos_score(pos: Vector3, distance: float) -> float:
+func can_shoot_from_position(pos: Vector3) -> bool:
 	var can_fire = false
 	
 	var query = PhysicsRayQueryParameters3D.create(pos, target.position + Vector3(0, 0.5, 0))
@@ -23,11 +22,19 @@ func check_firing_pos_score(pos: Vector3, distance: float) -> float:
 	if hit_collider == target and pos.distance_to(target.position) <= max_fire_distance:
 		can_fire = true
 	
+	return can_fire
+
+
+# it works! and it works pretty fast!
+func check_firing_pos_score(pos: Vector3, distance: float) -> float:
+	var can_fire = can_shoot_from_position(pos)
 	return turn_agent.max_distance - distance if can_fire else -INF
 
 
 func _combat_turn():
 	# TODO: First I would like to find the target, for now preselected is ok
+	if is_instance_valid(target):
+		turn_agent.end_turn()
 	
 	# Second find best position next to target (the closest to guard)
 	var sampler = NavigationManager.sampler
@@ -46,9 +53,14 @@ func _combat_turn():
 	else:
 		navigator.move_to_point(pos, turn_agent.max_distance, false)
 	
-	# This is not guaranteed, we should check if agent is stuck
+	# TODO: Check stuck condition
 	await navigator.reached_target
-
+	
 	# TODO: If close to target, attack them
+	if can_shoot_from_position(position + Vector3(0,0.5,0)):
+		# Deal damage
+		var damage = Math.die_roll([6], 2)
+		print("Guard deals ", damage, " damage to Player.")
+		target.health.update_health(-damage)
 	
 	turn_agent.end_turn()

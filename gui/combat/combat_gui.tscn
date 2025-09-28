@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cjhxbeba5daug"]
+[gd_scene load_steps=4 format=3 uid="uid://cjhxbeba5daug"]
 
 [ext_resource type="Script" uid="uid://cl0g5wonxapmr" path="res://gui/combat/combat_gui.gd" id="1_ieihl"]
 [ext_resource type="Script" uid="uid://drc1h2s1k0l0w" path="res://gui/combat/turn_gui.gd" id="2_ioosd"]
-[ext_resource type="Script" uid="uid://bgk3q2tebxe8c" path="res://gui/combat/distance_bar.gd" id="3_ioosd"]
-[ext_resource type="Script" uid="uid://0x6sj71wul3u" path="res://gui/combat/distance_label.gd" id="4_ww0u2"]
+[ext_resource type="PackedScene" uid="uid://dq8f4saprynwt" path="res://assets/extended_progess_bar/extended_progress_bar.tscn" id="3_ra8gh"]
 
 [node name="CombatGui" type="Control"]
 layout_mode = 3
@@ -21,23 +20,12 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ioosd")
 
-[node name="DistanceBar" type="ProgressBar" parent="TurnGUI"]
-custom_minimum_size = Vector2(0, 32)
+[node name="HealthBar" parent="TurnGUI" instance=ExtResource("3_ra8gh")]
 layout_mode = 2
-size_flags_vertical = 3
-show_percentage = false
-script = ExtResource("3_ioosd")
 
-[node name="DistanceLabel" type="Label" parent="TurnGUI/DistanceBar"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("4_ww0u2")
+[node name="DistanceBar" parent="TurnGUI" instance=ExtResource("3_ra8gh")]
+layout_mode = 2
+precision = 1
 
 [node name="EndTurnButton" type="Button" parent="TurnGUI"]
 layout_mode = 2

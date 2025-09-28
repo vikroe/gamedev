@@ -43,6 +43,10 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
 	_moving = true
 
 
+func look_at_point(pos: Vector3):
+	pass
+
+
 func move(delta: float):
 	var pos = owner.position
 	var rot = owner.rotation
@@ -85,6 +89,7 @@ func move(delta: float):
 	
 	if owner.position != pos:
 		character_moved.emit(pos, owner.position)
+
 
 func _physics_process(delta: float) -> void:
 	if _moving:

@@ -2,7 +2,7 @@ extends Node3D
 class_name TurnAgent
 
 signal turn_started
-signal finished_action(rebake: bool)
+signal finished_action
 signal travelled_distance(new_distance)
 
 @export var base_initiative := 0
@@ -53,9 +53,8 @@ func join_encounter(turn_manager: TurnManager):
 
 func end_turn():
 	acting = false
-	finished_action.emit(obstacle != null)
+	finished_action.emit()
 	current_distance = 0
-	# TODO: Reset current navigation target
 
 
 func deinitialize():

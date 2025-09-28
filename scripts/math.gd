@@ -66,3 +66,9 @@ func split_path_by_distance(path: PackedVector3Array, max_distance: float) -> Ar
 		distance += step
 	
 	return [actual_path, remainder]
+	
+func die_roll(dice: Array[int], coefficient: int = 0):
+	var result = coefficient
+	for die in dice:
+		result += randi_range(1, die)
+	return result
