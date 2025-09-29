@@ -7,6 +7,7 @@ class_name ExtendedProgressBar extends ProgressBar
 
 func _ready():
 	show_percentage = false
+	label.precision = precision
 
 
 func on_value_changed(new_value: float):

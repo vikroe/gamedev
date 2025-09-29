@@ -10,6 +10,11 @@ class_name Guard extends GameObject
 func _ready():
 	super._ready()
 	turn_agent.turn_started.connect(_combat_turn)
+	target.health.dies.connect(_unset_target)
+
+
+func _unset_target():
+	target = null
 
 
 func can_shoot_from_position(pos: Vector3) -> bool:
@@ -33,8 +38,9 @@ func check_firing_pos_score(pos: Vector3, distance: float) -> float:
 
 func _combat_turn():
 	# TODO: First I would like to find the target, for now preselected is ok
-	if is_instance_valid(target):
-		turn_agent.end_turn()
+	if target == null:
+		# Stop the game for now if player is killed
+		return
 	
 	# Second find best position next to target (the closest to guard)
 	var sampler = NavigationManager.sampler

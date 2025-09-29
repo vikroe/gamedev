@@ -5,7 +5,17 @@ signal world_click(position: Vector3, collider: Object)
 @onready var camera := $Camera3D
 
 @export var move_speed = 10
-@export var current_character: Character = null
+var current_character: Character = null: set = _set_current_character
+
+
+func _set_current_character(new_character: Character):
+	current_character = new_character
+	if new_character != null:
+		new_character.health.dies.connect(_unset_current_character)
+
+
+func _unset_current_character():
+	current_character = null
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -16,6 +26,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func update_navigation_guide():
+	if not current_character:
+		return
+	
 	var turn_agent = current_character.turn_agent
 	if not turn_agent.acting and turn_agent.encounter:
 		return

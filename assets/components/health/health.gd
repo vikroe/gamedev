@@ -13,9 +13,9 @@ func update_health(change: int):
 	# Emit signals and handle death
 	health_changed.emit(current_health)
 	if current_health == 0:
-		dies.emit()
 		_die()
 
 
 func _die():
+	dies.emit()
 	owner.queue_free()
