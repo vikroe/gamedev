@@ -15,7 +15,7 @@ var csr: MeshSampler = null
 func _ready():
 	mesh = ImmediateMesh.new()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	match type:
 		DEBUG_POINT_SOURCE.PATH:
 			mesh.clear_surfaces()

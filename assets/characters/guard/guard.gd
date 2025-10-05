@@ -46,7 +46,7 @@ func _combat_turn():
 	var sampler = NavigationManager.sampler
 	var region := await NavigationManager.get_navigation_region(position)
 	var node = sampler.closest_node_in_region(region, position)
-	var pos = sampler.bfs(node, target.position, turn_agent.max_distance, check_firing_pos_score)
+	var pos = sampler.bfs(node, turn_agent.max_distance, check_firing_pos_score)
 	
 	if pos == Vector3.INF:
 		var neighbors = await NavigationManager.find_neighbors(position, target.global_position, target.navigation_agent.radius + navigation_agent.radius)
@@ -64,9 +64,6 @@ func _combat_turn():
 	
 	# TODO: If close to target, attack them
 	if can_shoot_from_position(position + Vector3(0,0.5,0)):
-		# Deal damage
-		var damage = Math.die_roll([6], 2)
-		print("Guard deals ", damage, " damage to Player.")
-		target.health.update_health(-damage)
+		ability_caster.cast_ability('attack', target, target.position)
 	
 	turn_agent.end_turn()

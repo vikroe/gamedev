@@ -17,9 +17,9 @@ func on_value_changed(new_value: float):
 	value = precise_value
 
 
-func initialize(max_value: float, current_value: float, update_value: Signal):
-	self.max_value = max_value
-	label.max_value = max_value
+func initialize(maximum: float, current_value: float, update_value: Signal):
+	self.max_value = maximum
+	label.max_value = maximum
 	
 	value = current_value
 	label.value = current_value

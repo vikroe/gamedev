@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ActionEffect" load_steps=2 format=3 uid="uid://cgnkjaogh4uqb"]
+
+[ext_resource type="Script" uid="uid://c4cb65hmtscu6" path="res://assets/actions/effects/action_effect.gd" id="1_fda8i"]
+
+[resource]
+script = ExtResource("1_fda8i")
+metadata/_custom_type_script = "uid://c4cb65hmtscu6"

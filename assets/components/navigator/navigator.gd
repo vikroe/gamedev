@@ -44,6 +44,7 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
 
 
 func look_at_point(pos: Vector3):
+	print(pos)
 	pass
 
 

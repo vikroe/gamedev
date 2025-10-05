@@ -141,12 +141,12 @@ func sample_region(region: RID):
 
 
 func closest_node_in_region(region: RID, position: Vector3):
-	var range = owner_range.get(region, [])
+	var _range = owner_range.get(region, [])
 	
-	var best_node: int = -INF
+	var best_node: int = -1
 	var best_distance: float = INF
 	
-	for id in range:
+	for id in _range:
 		var node_position = nodes[id]
 		var distance = node_position.distance_to(position)
 		if best_distance > distance:
@@ -156,7 +156,7 @@ func closest_node_in_region(region: RID, position: Vector3):
 	return best_node
 
 
-func bfs(start_id: int, target: Vector3, max_distance: float, check_quality: Callable):
+func bfs(start_id: int, max_distance: float, check_quality: Callable):
 	var current_candidate = start_id
 	var candidate_score = -INF
 	

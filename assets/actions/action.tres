@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="Action" load_steps=2 format=3 uid="uid://dglnfp2cms6vu"]
+
+[ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="1_g27wn"]
+
+[resource]
+script = ExtResource("1_g27wn")

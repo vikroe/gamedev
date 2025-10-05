@@ -17,7 +17,6 @@ func _ready() -> void:
 	# Player character and turn manager
 	player_controller.world_click.connect(current_character._on_player_world_click)
 	player_controller.current_character = current_character
-	turn_manager.start_encounter(true)
 	turn_manager.player_controller = player_controller
 
 	# GUI setters
@@ -25,6 +24,7 @@ func _ready() -> void:
 	gui.player_controller = player_controller
 
 func _on_map_synced(map: RID):
-	if (map == NavigationManager.current_map and NavigationServer3D.map_get_iteration_id(map) == 1):
+	if (map == NavigationManager.current_map and NavigationServer3D.map_get_iteration_id(map) == 2):
 		NavigationManager.setup_sampler.call_deferred()
+		turn_manager.start_encounter.call_deferred(true)
 	$DebugPoint.draw_csr()
