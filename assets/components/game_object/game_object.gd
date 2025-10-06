@@ -7,6 +7,7 @@ class_name GameObject extends CharacterBody3D
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var health: Health = $Health
 @onready var ability_caster: AbilityCaster = $AbilityCaster
+@onready var mesh: MeshInstance3D = $Mesh
 
 func _ready():
 	tree_exiting.connect(_deinitialize)

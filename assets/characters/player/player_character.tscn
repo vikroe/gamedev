@@ -12,6 +12,8 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vmgx"]
 albedo_texture = ExtResource("3_4h0vy")
+stencil_flags = 2
+stencil_outline_thickness = 0.03
 
 [node name="PlayerCharacter" type="CharacterBody3D"]
 floor_constant_speed = true
@@ -31,7 +33,7 @@ simplify_epsilon = 0.045
 avoidance_enabled = true
 debug_enabled = true
 
-[node name="Capsule" type="MeshInstance3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_2vmgx")
 mesh = ExtResource("4_uj7mf")
 skeleton = NodePath("")

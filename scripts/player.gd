@@ -20,12 +20,14 @@ func _unset_current_character():
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		update_navigation_guide()
+		var ray_hit = _get_ray_hit()
+		update_navigation_guide(ray_hit[0])
+		update_outline(ray_hit[1])
 		if Input.is_action_pressed("MMB"):
 			rotate_y(-event.relative.x * 0.005)
 
 
-func update_navigation_guide():
+func update_navigation_guide(ray_position):
 	if not current_character:
 		return
 	
@@ -33,11 +35,10 @@ func update_navigation_guide():
 	if not turn_agent.acting and turn_agent.encounter:
 		return
 	
-	var target_position = _get_click_result()[0]
 	var origin = current_character.position
 	var distance = turn_agent.get_distance()
-	if target_position and await NavigationManager.is_traversable_point(target_position):
-		var target = NavigationManager.find_point_on_map(target_position)
+	if ray_position and await NavigationManager.is_traversable_point(ray_position):
+		var target = NavigationManager.find_point_on_map(ray_position)
 		var path = NavigationManager.map_get_path(origin, target)
 		if distance < 0.1:
 			distance = 0
@@ -48,10 +49,19 @@ func update_navigation_guide():
 		$PathGuide.points = []
 		$InaccessiblePath.points = []
 
+func update_outline(ray_collider: Node3D) -> void:
+	if ray_collider is GameObject:
+		var mesh = ray_collider.mesh
+		if Highlighter.outlined_object != ray_collider.mesh:
+			Highlighter.outlined_object = ray_collider.mesh
+	else:
+		if Highlighter.outlined_object != null:
+			Highlighter.outlined_object = null
+
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("LMB"):
-		var result = _get_click_result()
+		var result = _get_ray_hit()
 		if result[0]: 
 			emit_signal("world_click", result[0], result[1])
 
@@ -61,13 +71,14 @@ func _physics_process(_delta: float) -> void:
 	var input_z = Input.get_axis("Up", "Down")
 	var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
 	if direction != Vector3.ZERO:
-		update_navigation_guide()
+		var ray_hit = _get_ray_hit()
+		update_navigation_guide(ray_hit[0])
 	
 	velocity = direction * move_speed
 	move_and_slide()
 
 
-func _get_click_result() -> Array:
+func _get_ray_hit() -> Array:
 	var mouse_position = camera.get_viewport().get_mouse_position()
 	var from = camera.project_ray_origin(mouse_position)
 	var to = from + camera.project_ray_normal(mouse_position) * 1000

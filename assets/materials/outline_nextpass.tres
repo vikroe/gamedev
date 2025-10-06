@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ih5snhsr5srj"]
+
+[resource]
+render_priority = 1
+transparency = 4
+no_depth_test = true
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(1, 0, 0.23137255, 0.78431374)
+disable_receive_shadows = true
+grow = true
+grow_amount = 0.08
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
