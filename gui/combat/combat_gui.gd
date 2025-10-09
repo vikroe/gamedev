@@ -5,7 +5,9 @@ extends Control
 
 func _set_player_controller(controller: PlayerController):
 	player_controller = controller
-	$TurnGUI.player_controller = controller
+	$ActionBar.action_callback = player_controller.action_callback
+	player_controller.changed_character.connect($ActionBar.update_action_bar)
+	player_controller.changed_character.connect($TurnGUI.set_up)
 
 func _set_turn_manager(manager: TurnManager):
 	turn_manager = manager

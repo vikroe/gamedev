@@ -3,15 +3,14 @@ extends VBoxContainer
 @onready var health_bar: ExtendedProgressBar = $HealthBar
 @onready var distance_bar: ExtendedProgressBar = $DistanceBar
 
-var player_controller: PlayerController = null: set = _set_controller
 var turn_manager: TurnManager = null: set = _set_turn_manager
 	
-func _set_controller(controller: PlayerController):
-	player_controller = controller
+func set_up(character: Character):
+	if character == null:
+		return
 	
-	# TODO: handle changes in the player_controller current character
 	#HealthBar connection
-	var health := controller.current_character.health
+	var health := character.health
 	health_bar.initialize(
 		health.max_health,
 		health.current_health,
@@ -19,7 +18,7 @@ func _set_controller(controller: PlayerController):
 	)
 	
 	# Distance bar is connected here
-	var turn_agent := controller.current_character.turn_agent
+	var turn_agent := character.turn_agent
 	distance_bar.initialize(
 		turn_agent.max_distance,
 		turn_agent.current_distance,

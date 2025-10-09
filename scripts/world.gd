@@ -8,6 +8,10 @@ extends Node3D
 
 
 func _ready() -> void:
+	# GUI setters
+	gui.turn_manager = turn_manager
+	gui.player_controller = player_controller
+	
 	# Preparing navigation server
 	NavigationManager.setup_navigation_manager([region])
 	turn_manager.region = region
@@ -19,9 +23,6 @@ func _ready() -> void:
 	player_controller.current_character = current_character
 	turn_manager.player_controller = player_controller
 
-	# GUI setters
-	gui.turn_manager = turn_manager
-	gui.player_controller = player_controller
 
 func _on_map_synced(map: RID):
 	if (map == NavigationManager.current_map and NavigationServer3D.map_get_iteration_id(map) == 2):

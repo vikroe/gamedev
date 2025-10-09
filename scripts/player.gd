@@ -1,11 +1,11 @@
 class_name PlayerController extends CharacterBody3D
 
 signal world_click(position: Vector3, collider: Object)
+signal changed_character(character: Character)
 
 @onready var camera := $Camera3D
 
 @export var move_speed = 10
-@export var action_bar: ActionBar = null: set = update_action_bar
 
 var current_character: Character = null: set = _set_current_character
 var selected_action : Action = null
@@ -15,16 +15,12 @@ func _set_current_character(new_character: Character):
 	current_character = new_character
 	if new_character != null:
 		new_character.tree_exited.connect(_unset_current_character)
+		changed_character.emit(new_character)
 
 
 func _unset_current_character():
 	current_character = null
-
-
-func update_action_bar(new_action_bar: ActionBar) -> void:
-	action_bar = new_action_bar
-	action_bar.update_action_bar(current_character.ability_caster.collect_abilities())
-	action_bar.action_callback = action_callback
+	changed_character.emit(null)
 
 
 func action_callback(action: Action) -> void:
@@ -38,6 +34,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		update_outline(ray_hit[1])
 		if Input.is_action_pressed("MMB"):
 			rotate_y(-event.relative.x * 0.005)
+	if Input.is_action_just_pressed("LMB"):
+		var result = _get_ray_hit()
+		if result[0]: 
+			emit_signal("world_click", result[0], result[1])
 
 
 func update_navigation_guide(ray_position):
@@ -70,13 +70,6 @@ func update_outline(ray_collider: Node3D) -> void:
 	else:
 		if Highlighter.outlined_object != null:
 			Highlighter.outlined_object = null
-
-
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("LMB"):
-		var result = _get_ray_hit()
-		if result[0]: 
-			emit_signal("world_click", result[0], result[1])
 
 
 func _physics_process(_delta: float) -> void:
