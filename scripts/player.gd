@@ -5,17 +5,30 @@ signal world_click(position: Vector3, collider: Object)
 @onready var camera := $Camera3D
 
 @export var move_speed = 10
+@export var action_bar: ActionBar = null: set = update_action_bar
+
 var current_character: Character = null: set = _set_current_character
+var selected_action : Action = null
 
 
 func _set_current_character(new_character: Character):
 	current_character = new_character
 	if new_character != null:
-		new_character.health.dies.connect(_unset_current_character)
+		new_character.tree_exited.connect(_unset_current_character)
 
 
 func _unset_current_character():
 	current_character = null
+
+
+func update_action_bar(new_action_bar: ActionBar) -> void:
+	action_bar = new_action_bar
+	action_bar.update_action_bar(current_character.ability_caster.collect_abilities())
+	action_bar.action_callback = action_callback
+
+
+func action_callback(action: Action) -> void:
+	selected_action = action
 
 
 func _unhandled_input(event: InputEvent) -> void:

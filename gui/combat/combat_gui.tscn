@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cjhxbeba5daug"]
+[gd_scene load_steps=6 format=3 uid="uid://cjhxbeba5daug"]
 
 [ext_resource type="Script" uid="uid://cl0g5wonxapmr" path="res://gui/combat/combat_gui.gd" id="1_ieihl"]
 [ext_resource type="Script" uid="uid://drc1h2s1k0l0w" path="res://gui/combat/turn_gui.gd" id="2_ioosd"]
 [ext_resource type="PackedScene" uid="uid://dq8f4saprynwt" path="res://gui/extended_progess_bar/extended_progress_bar.tscn" id="3_ra8gh"]
 [ext_resource type="PackedScene" uid="uid://c8kg8rltqnf3s" path="res://gui/action_button/action_button.tscn" id="4_jvf1t"]
+[ext_resource type="Script" uid="uid://bhxfd6ws6ncwm" path="res://gui/combat/action_bar.gd" id="4_ra8gh"]
 
 [node name="CombatGui" type="Control"]
 layout_mode = 3
@@ -46,6 +47,7 @@ offset_top = -40.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
+script = ExtResource("4_ra8gh")
 
 [node name="Action1" parent="ActionBar" instance=ExtResource("4_jvf1t")]
 layout_mode = 2

@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Action" load_steps=5 format=3 uid="uid://cfui1qtlcqwx1"]
+[gd_resource type="Resource" script_class="Action" load_steps=6 format=3 uid="uid://cfui1qtlcqwx1"]
 
 [ext_resource type="Script" uid="uid://c4cb65hmtscu6" path="res://assets/actions/effects/action_effect.gd" id="1_xgkw2"]
 [ext_resource type="Script" uid="uid://dtte5xle2rna7" path="res://assets/actions/effects/damage_effect.gd" id="2_kbaes"]
 [ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="2_qykpl"]
+[ext_resource type="Texture2D" uid="uid://cw2hvxvm14vq3" path="res://icon.svg" id="3_kbaes"]
 
 [sub_resource type="Resource" id="Resource_x8hhi"]
 script = ExtResource("2_kbaes")
@@ -10,5 +11,7 @@ metadata/_custom_type_script = "uid://dtte5xle2rna7"
 
 [resource]
 script = ExtResource("2_qykpl")
+icon = ExtResource("3_kbaes")
+name = "Attack"
 effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_x8hhi")])
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

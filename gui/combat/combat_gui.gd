@@ -10,3 +10,9 @@ func _set_player_controller(controller: PlayerController):
 func _set_turn_manager(manager: TurnManager):
 	turn_manager = manager
 	$TurnGUI.turn_manager = manager
+
+func _ready():
+	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	var children = get_children() as Array[Control]
+	for child in children:
+		child.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED

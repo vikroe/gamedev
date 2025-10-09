@@ -15,3 +15,10 @@ func cast_ability(ability_name: String, target: GameObject, target_position: Vec
 		#return ability.can_cast()
 	#else:
 		#printerr(owner.name, " does not have ability ", ability_name)
+
+## Collects abilities from different sources on the player character:
+##    - equipments
+##    - base actions
+##    - learned actions
+func collect_abilities() -> Array[Action]:
+	return cached_abilities.values()
