@@ -17,7 +17,7 @@ size = Vector3(0.680962, 0.813301, 0.509026)
 script = ExtResource("1_og15d")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.25, 0, -2.18557e-08, 0, 0.25, 0, 2.18557e-08, 0, -0.25, 0, 0.0925643, 0)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.0925643, 0)
 mesh = ExtResource("2_5aika")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

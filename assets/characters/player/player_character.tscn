@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cf3tngevtj1lr"]
+[gd_scene load_steps=12 format=3 uid="uid://cf3tngevtj1lr"]
 
 [ext_resource type="Script" uid="uid://cw5x47t3cj2j0" path="res://assets/characters/player/player_character.gd" id="1_02ohv"]
 [ext_resource type="Texture2D" uid="uid://bw7egwhyky4kw" path="res://assets/characters/player/DefaultMaterial_BaseColor.png" id="3_4h0vy"]
@@ -7,6 +7,8 @@
 [ext_resource type="ArrayMesh" uid="uid://8d2y0yy68ek" path="res://assets/characters/player/capsule.obj" id="4_uj7mf"]
 [ext_resource type="PackedScene" uid="uid://cqlg0a2x66y16" path="res://assets/components/health/health.tscn" id="6_r8ijg"]
 [ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://assets/components/ability_caster/ability_caster.gd" id="7_l5brm"]
+[ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="8_mwecl"]
+[ext_resource type="Resource" uid="uid://cfui1qtlcqwx1" path="res://assets/actions/attack.tres" id="9_mn8pj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ra2f1"]
 
@@ -55,4 +57,7 @@ avoidance_enabled = false
 
 [node name="AbilityCaster" type="Node" parent="."]
 script = ExtResource("7_l5brm")
+cached_abilities = Dictionary[String, ExtResource("8_mwecl")]({
+"attack": ExtResource("9_mn8pj")
+})
 metadata/_custom_type_script = "uid://cf38jutqekv7s"

@@ -1,17 +1,47 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://ih5snhsr5srj"]
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://ih5snhsr5srj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjobn"]
+render_priority = 2
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+stencil_mode = 3
+stencil_flags = 4
+stencil_reference = 2
+
+[sub_resource type="Shader" id="Shader_kjobn"]
+code = "shader_type spatial;
+render_mode cull_front, unshaded, depth_draw_never;
+stencil_mode read, compare_not_equal, 1;
+
+uniform vec4 albedo : source_color;
+uniform float grow : hint_range(0.0, 5.0, 1.0);
+
+void vertex() {
+    // Transform to view space
+    vec4 view_pos = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+    vec3 view_normal = normalize((MODELVIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+
+    // Pixel size in view space:
+    float pixel_size = grow / VIEWPORT_SIZE.y;
+
+    // Multiply by distance so that the screen-space width stays constant
+    float dist = abs(view_pos.z);
+    view_pos.xyz += view_normal * pixel_size * dist;
+
+    // Transform back to object space
+    VERTEX = (inverse(MODELVIEW_MATRIX) * view_pos).xyz;
+	//VERTEX = 0.03 * NORMAL;
+}
+
+void fragment() {
+	ALBEDO = albedo.rgb;
+	ALPHA *= albedo.a;
+}
+"
 
 [resource]
 render_priority = 1
-transparency = 4
-no_depth_test = true
-shading_mode = 0
-disable_ambient_light = true
-disable_fog = true
-disable_specular_occlusion = true
-albedo_color = Color(1, 0, 0.23137255, 0.78431374)
-disable_receive_shadows = true
-grow = true
-grow_amount = 0.08
-stencil_mode = 3
-stencil_flags = 1
-stencil_compare = 5
+next_pass = SubResource("StandardMaterial3D_kjobn")
+shader = SubResource("Shader_kjobn")
+shader_parameter/albedo = Color(0.9607843, 0.4627451, 0.4627451, 0.7294118)
+shader_parameter/grow = 3.0

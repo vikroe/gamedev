@@ -7,5 +7,6 @@ next_pass = ExtResource("1_0lybl")
 transparency = 1
 shading_mode = 0
 albedo_color = Color(1, 0.15686275, 1, 0)
+grow_amount = 3.315
 stencil_mode = 3
 stencil_flags = 2

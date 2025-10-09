@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8kg8rltqnf3s"]
+
+[ext_resource type="Texture2D" uid="uid://dafj3rpkm7fm7" path="res://gui/action_button/action_button.png" id="1_6ehr7"]
+[ext_resource type="Script" uid="uid://dm2ry4y6ktrif" path="res://gui/action_button/action_button.gd" id="2_gvgj2"]
+
+[node name="ActionButton" type="TextureRect"]
+anchors_preset = -1
+anchor_right = 0.055555556
+anchor_bottom = 0.09876543
+texture = ExtResource("1_6ehr7")
+stretch_mode = 2
+script = ExtResource("2_gvgj2")
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="TextureButton" parent="."]
+layout_mode = 0
+ignore_texture_size = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="Shortcut" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "1"
+vertical_alignment = 2

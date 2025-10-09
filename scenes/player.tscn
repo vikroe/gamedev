@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://1rcrh0dd71ux"]
+[gd_scene load_steps=8 format=3 uid="uid://1rcrh0dd71ux"]
 
 [ext_resource type="Script" uid="uid://eoyydl11bbwm" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Material" uid="uid://d2y2aa3jrmx5v" path="res://assets/materials/stencil_masker.tres" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://assets/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
@@ -11,6 +12,9 @@ resource_local_to_scene = true
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_qhqgy"]
 resource_local_to_scene = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qlg0r"]
+orientation = 2
 
 [node name="Player" type="CharacterBody3D"]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
@@ -31,3 +35,10 @@ skeleton = NodePath("../PathGuide")
 [node name="PathGuide" parent="." instance=ExtResource("3_qhqgy")]
 instance_shader_parameters/tint_color = Color(0.5736, 0.674571, 1, 1)
 mesh = SubResource("ImmediateMesh_qhqgy")
+
+[node name="StencilMasker" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StencilMasker"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("3_dqkch")
+mesh = SubResource("PlaneMesh_qlg0r")

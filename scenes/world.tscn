@@ -130,6 +130,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28722, 0, -24.3084)
 target = NodePath("../PlayerCharacter")
 
 [node name="DebugPoint" type="MeshInstance3D" parent="."]
+visible = false
 script = ExtResource("7_i7141")
 type = 1
 metadata/_custom_type_script = "uid://1ob7i86hhkt7"
