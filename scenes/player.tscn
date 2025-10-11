@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://1rcrh0dd71ux"]
+[gd_scene load_steps=11 format=3 uid="uid://1rcrh0dd71ux"]
 
 [ext_resource type="Script" uid="uid://eoyydl11bbwm" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Material" uid="uid://d2y2aa3jrmx5v" path="res://assets/materials/stencil_masker.tres" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://assets/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
+[ext_resource type="Shader" uid="uid://ia5lfy18peqn" path="res://assets/materials/guides/curve_renderer.gdshader" id="3_qlg0r"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
 radius = 0.05
@@ -10,8 +11,26 @@ radius = 0.05
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_g2els"]
 resource_local_to_scene = true
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
+render_priority = 0
+shader = ExtResource("3_qlg0r")
+shader_parameter/tint_color = Color(1, 0.31764707, 0.29411766, 1)
+shader_parameter/softness = 0.5
+shader_parameter/cutoff = 0.2
+shader_parameter/dash_frequency = 2.5
+shader_parameter/dash_speed = -0.33
+
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_qhqgy"]
 resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tuyoq"]
+render_priority = 0
+shader = ExtResource("3_qlg0r")
+shader_parameter/tint_color = Color(0.13491628, 0.6545313, 0.7931022, 1)
+shader_parameter/softness = 0.5
+shader_parameter/cutoff = 0.2
+shader_parameter/dash_frequency = 2.5
+shader_parameter/dash_speed = -0.33
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_qlg0r"]
 orientation = 2
@@ -28,13 +47,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 3.5)
 shape = SubResource("SphereShape3D_tlwt5")
 
 [node name="InaccessiblePath" parent="." instance=ExtResource("3_qhqgy")]
-instance_shader_parameters/tint_color = Color(1, 0.585611, 0.524716, 1)
+material_override = null
 mesh = SubResource("ImmediateMesh_g2els")
 skeleton = NodePath("../PathGuide")
+material = SubResource("ShaderMaterial_dqkch")
 
 [node name="PathGuide" parent="." instance=ExtResource("3_qhqgy")]
-instance_shader_parameters/tint_color = Color(0.5736, 0.674571, 1, 1)
+material_override = null
 mesh = SubResource("ImmediateMesh_qhqgy")
+material = SubResource("ShaderMaterial_tuyoq")
 
 [node name="StencilMasker" type="Node3D" parent="."]
 

@@ -1,12 +1,30 @@
 extends MeshInstance3D
 
+enum Type {
+	PATH,
+	CURVE,
+}
+
 var points: PackedVector3Array = []
+var curve: Curve3D = null
+
 @export var thickness := 0.1
+@export var samples := 16
 @export var corner_steps := 3
+@export var type := Type.PATH
+@export var material: Material:
+	set(mat):
+		material = mat
+		if mat and mesh.get_surface_count() != 0:
+			mesh.surface_set_material(0, mat)
+	
 
 var camera: Camera3D
 
 func _preprocess_points() -> PackedVector3Array:
+	if type: Type = Type.CURVE:
+		points = _sample_curve(16)
+	
 	if len(points) < 2:
 		return []
 	var processed_points = [points[0]]
@@ -15,6 +33,19 @@ func _preprocess_points() -> PackedVector3Array:
 			continue
 		processed_points.push_back(points[i])
 	return processed_points
+
+
+func _sample_curve() -> PackedVector3Array:
+	if not curve:
+		return []
+	
+	var result = PackedVector3Array([])
+	var length = curve.get_baked_length()
+	for i in samples:
+		var point = curve.sample_baked((float(i) / float(samples - 1)) * length)
+		result.push_back(point)
+	return result
+
 
 func _calc_ortho(camera_origin: Vector3, A: Vector3, B: Vector3):
 	var AB = B-A
@@ -78,6 +109,7 @@ func _process(_delta: float):
 				UV_remainder += corner(B, B - BC_ortho, B2, corner_steps, UV_remainder, false)
 	
 	mesh.surface_end()
+	mesh.surface_set_material(0, material)
 
 func corner(center: Vector3, start: Vector3, end: Vector3, num_steps: int, UV_offset: float, cw: bool):
 	var point_array: Array[Vector3] = []

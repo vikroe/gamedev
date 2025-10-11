@@ -55,7 +55,9 @@ func handle_guides(ray_position: Vector3, ray_collider: Node3D):
 	
 	var turn_agent = current_character.turn_agent
 	if selected_action:
-		pass
+		var target: GameObject = null if ray_collider is not GameObject else ray_collider
+		if selected_action.can_cast(current_character, target, ray_position):
+			print("Whoa how many times will this trigger?")
 	
 	if turn_agent.acting or not turn_agent.encounter:
 		_update_navigation_guide(ray_position)

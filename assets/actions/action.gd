@@ -36,7 +36,7 @@ func can_cast_from_position(origin: GameObject, position: Vector3, target: GameO
 	if position.distance_to(target_position) > max_distance:
 		return false
 	
-	var query = PhysicsRayQueryParameters3D.create(position, target.origin)
+	var query = PhysicsRayQueryParameters3D.create(position, target_position)
 	var result := origin.get_world_3d().direct_space_state.intersect_ray(query)
 
 	var hit_collider = result.get('collider')

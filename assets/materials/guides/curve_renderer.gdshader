@@ -2,11 +2,11 @@ shader_type spatial;
 
 render_mode blend_mix, depth_draw_opaque, cull_back, unshaded;
 
-instance uniform vec4 tint_color : source_color = vec4(1.0);
+uniform vec4 tint_color : source_color = vec4(1.0);
 uniform float softness : hint_range(0, 1.0) = 0.5;
-uniform float cutoff : hint_range(0.0, 1.0) = 0.5;
-uniform float dash_frequency: hint_range(0.0,100.0) = 10.0;
-uniform float dash_speed: hint_range(-10,10) = 1.0;
+uniform float cutoff : hint_range(0.0, 1.0) = 0.2;
+uniform float dash_frequency: hint_range(0.0,100.0) = 2.5;
+uniform float dash_speed: hint_range(-10,10) = -0.33;
 
 
 void fragment() {
