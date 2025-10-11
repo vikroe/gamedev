@@ -20,7 +20,6 @@ func _unset_target():
 
 # it works! and it works pretty fast!
 func check_firing_pos_score(pos: Vector3, distance: float) -> float:
-	print(target.origin, target.global_position)
 	var can_fire = ability.can_cast_from_position(self, pos, target, target.origin)
 	return turn_agent.max_distance - distance if can_fire else -INF
 

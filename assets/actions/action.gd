@@ -27,7 +27,6 @@ func can_cast_from_position(origin: GameObject, position: Vector3, target: GameO
 	match target_type:
 		TargetType.SINGLE:
 			if target:
-				print(target.origin)
 				target_position = target.origin
 		TargetType.ENTITY:
 			if not target:
