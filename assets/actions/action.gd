@@ -43,6 +43,7 @@ func can_cast_from_position(origin: GameObject, position: Vector3, target: GameO
 	if target and hit_collider != target:
 		return false
 	elif not target && hit_collider:
+		print(hit_collider.name)
 		return false
 	
 	return true

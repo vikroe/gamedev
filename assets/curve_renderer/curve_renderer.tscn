@@ -21,5 +21,3 @@ cast_shadow = 0
 mesh = SubResource("ImmediateMesh_ecuqm")
 script = ExtResource("2_uxkvj")
 thickness = 0.05
-corner_steps = null
-type = null

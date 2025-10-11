@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://1rcrh0dd71ux"]
+[gd_scene load_steps=14 format=3 uid="uid://1rcrh0dd71ux"]
 
 [ext_resource type="Script" uid="uid://eoyydl11bbwm" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Material" uid="uid://d2y2aa3jrmx5v" path="res://assets/materials/stencil_masker.tres" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://assets/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
 [ext_resource type="Shader" uid="uid://ia5lfy18peqn" path="res://assets/materials/guides/curve_renderer.gdshader" id="3_qlg0r"]
+[ext_resource type="Script" uid="uid://0jj4rg3ex2no" path="res://assets/curve_renderer/curve_renderer.gd" id="5_qlg0r"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
 radius = 0.05
@@ -35,6 +36,17 @@ shader_parameter/dash_speed = -0.33
 [sub_resource type="PlaneMesh" id="PlaneMesh_qlg0r"]
 orientation = 2
 
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_tuyoq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fjrip"]
+render_priority = 0
+shader = ExtResource("3_qlg0r")
+shader_parameter/tint_color = Color(0, 0, 1, 1)
+shader_parameter/softness = 0.5
+shader_parameter/cutoff = 0.2
+shader_parameter/dash_frequency = 0.0
+shader_parameter/dash_speed = 4.7500000022182576e-07
+
 [node name="Player" type="CharacterBody3D"]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
 script = ExtResource("1_3vyb7")
@@ -63,3 +75,11 @@ material = SubResource("ShaderMaterial_tuyoq")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 material_override = ExtResource("3_dqkch")
 mesh = SubResource("PlaneMesh_qlg0r")
+
+[node name="ActionCurve" type="MeshInstance3D" parent="."]
+mesh = SubResource("ImmediateMesh_tuyoq")
+script = ExtResource("5_qlg0r")
+thickness = 0.03
+type = 1
+material = SubResource("ShaderMaterial_fjrip")
+metadata/_custom_type_script = "uid://0jj4rg3ex2no"

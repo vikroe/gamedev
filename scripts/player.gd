@@ -4,6 +4,7 @@ signal world_click(position: Vector3, collider: Object)
 signal changed_character(character: Character)
 
 @onready var camera := $Camera3D
+@onready var action_curve : CurveRenderer = $ActionCurve
 
 @export var move_speed = 10
 
@@ -27,6 +28,10 @@ func action_callback(action: Action) -> void:
 	if not current_character:
 		return
 		
+	if selected_action and action == null:
+		selected_action = null
+		return
+		
 	var turn_agent = current_character.turn_agent
 	
 	if turn_agent.acting or not turn_agent.encounter:
@@ -35,29 +40,56 @@ func action_callback(action: Action) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	
+	var ray_hit = _get_ray_hit()
 	if event is InputEventMouseMotion:
-		var ray_hit = _get_ray_hit()
 		if ray_hit[0]:
 			handle_guides(ray_hit[0], ray_hit[1])
 			update_outline(ray_hit[1])
 		if Input.is_action_pressed("MMB"):
 			rotate_y(-event.relative.x * 0.005)
 	if Input.is_action_just_pressed("LMB"):
-		var result = _get_ray_hit()
-		if result[0]: 
-			emit_signal("world_click", result[0], result[1])
+		if ray_hit[0]: 
+			emit_signal("world_click", ray_hit[0], ray_hit[1])
+	if Input.is_action_just_pressed("ui_cancel"):
+		if ray_hit[0]: 
+			handle_guides(ray_hit[0], ray_hit[1])
+		selected_action = null
 
 ## Geological jokes? Limestone gets harder on contact with fire, weaker on water
 
+
+func reset_guides():
+	$PathGuide.hide()
+	$InaccessiblePath.hide()
+	action_curve.hide()
+
+
 func handle_guides(ray_position: Vector3, ray_collider: Node3D):
+	reset_guides()
 	if not current_character:
 		return
 	
 	var turn_agent = current_character.turn_agent
 	if selected_action:
 		var target: GameObject = null if ray_collider is not GameObject else ray_collider
-		if selected_action.can_cast(current_character, target, ray_position):
-			print("Whoa how many times will this trigger?")
+		var can_cast = selected_action.can_cast(
+				current_character,
+				target,
+				ray_position + Vector3.UP * 0.5
+		)
+		var material = action_curve.material as ShaderMaterial
+		if can_cast:
+			material.set_shader_parameter("tint_color", Color.BLUE)
+		else:
+			material.set_shader_parameter("tint_color", Color.RED)
+			
+		action_curve.create_pseudo_ballistic(
+				current_character.origin,
+				target.origin if target else ray_position + Vector3.UP * 0.5,
+		)
+		action_curve.show()
+		return
 	
 	if turn_agent.acting or not turn_agent.encounter:
 		_update_navigation_guide(ray_position)
@@ -72,10 +104,9 @@ func _update_navigation_guide(ray_position):
 			distance = 0
 		var processed_path = Math.split_path_by_distance(path, distance)
 		$PathGuide.points = processed_path[0]
+		$PathGuide.show()
 		$InaccessiblePath.points = processed_path[1]
-	else:
-		$PathGuide.points = []
-		$InaccessiblePath.points = []
+		$InaccessiblePath.show()
 
 func update_outline(ray_collider: Node3D) -> void:
 	if ray_collider is GameObject:

@@ -52,6 +52,7 @@ ambient_light_energy = 1.3
 script = ExtResource("1_tlwt5")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+visible = false
 
 [node name="TestRoom" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -88,14 +89,14 @@ size = Vector3(8.81366, 2, 1)
 [node name="Region" type="NavigationRegion3D" parent="." groups=["Obstacle"]]
 navigation_mesh = SubResource("NavigationMesh_vlhxi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Region" groups=["Obstacle"]]
+[node name="Map" type="StaticBody3D" parent="Region" groups=["Obstacle"]]
 physics_material_override = SubResource("PhysicsMaterial_86mcy")
 
-[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="Region/StaticBody3D"]
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="Region/Map"]
 mesh = SubResource("ArrayMesh_i7141")
 skeleton = NodePath("../../..")
 
-[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Region/StaticBody3D"]
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Region/Map"]
 shape = SubResource("ConcavePolygonShape3D_4mrxx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]

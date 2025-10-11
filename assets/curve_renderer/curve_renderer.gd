@@ -1,4 +1,4 @@
-extends MeshInstance3D
+class_name CurveRenderer extends MeshInstance3D
 
 enum Type {
 	PATH,
@@ -12,18 +12,14 @@ var curve: Curve3D = null
 @export var samples := 16
 @export var corner_steps := 3
 @export var type := Type.PATH
-@export var material: Material:
-	set(mat):
-		material = mat
-		if mat and mesh.get_surface_count() != 0:
-			mesh.surface_set_material(0, mat)
-	
+@export var material: Material
 
 var camera: Camera3D
 
+
 func _preprocess_points() -> PackedVector3Array:
-	if type: Type = Type.CURVE:
-		points = _sample_curve(16)
+	if type == Type.CURVE and curve:
+		points = curve.get_baked_points()
 	
 	if len(points) < 2:
 		return []
@@ -45,11 +41,37 @@ func _sample_curve() -> PackedVector3Array:
 		var point = curve.sample_baked((float(i) / float(samples - 1)) * length)
 		result.push_back(point)
 	return result
-
+	
+func create_pseudo_ballistic(origin: Vector3, target: Vector3):
+	if not curve:
+		curve = Curve3D.new()
+		curve.bake_interval = 0.05
+	curve.clear_points()
+	
+	var mid := origin.lerp(target, 0.5) + Vector3.UP * 0.3
+	var ab = (mid - origin)
+	var bc = (target - mid)
+	var dir := (target - origin).normalized()
+	var distance := origin.distance_to(target)
+	
+	@warning_ignore("standalone_ternary")
+	curve.add_point(origin)
+	curve.set_point_out(0, ab * 0.5 )
+	
+	@warning_ignore("standalone_ternary")
+	curve.add_point(mid)
+	curve.set_point_in(1, -dir * (distance * 0.25))
+	curve.set_point_out(1, dir * (distance * 0.25))
+	
+	@warning_ignore("standalone_ternary")
+	curve.add_point(target)
+	curve.set_point_in(2, -bc * 0.5)
+	
 
 func _calc_ortho(camera_origin: Vector3, A: Vector3, B: Vector3):
 	var AB = B-A
 	return (camera_origin - (A + B) / 2).cross(AB).normalized() * thickness
+
 
 func _process(_delta: float):
 	mesh.clear_surfaces()
@@ -110,6 +132,7 @@ func _process(_delta: float):
 	
 	mesh.surface_end()
 	mesh.surface_set_material(0, material)
+
 
 func corner(center: Vector3, start: Vector3, end: Vector3, num_steps: int, UV_offset: float, cw: bool):
 	var point_array: Array[Vector3] = []
