@@ -39,6 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if result[0]: 
 			emit_signal("world_click", result[0], result[1])
 
+## Geological jokes? Limestone gets harder on contact with fire, weaker on water
 
 func update_navigation_guide(ray_position):
 	if not current_character:
