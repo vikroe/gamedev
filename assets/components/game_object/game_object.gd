@@ -9,6 +9,11 @@ class_name GameObject extends CharacterBody3D
 @onready var ability_caster: AbilityCaster = $AbilityCaster
 @onready var mesh: MeshInstance3D = $Mesh
 
+var origin: Vector3: get = _get_global_position
+
+func _get_global_position():
+	return global_position + Vector3(0,0.5,0)
+
 func _ready():
 	tree_exiting.connect(_deinitialize)
 	navigator.reset()

@@ -57,6 +57,6 @@ avoidance_enabled = false
 [node name="AbilityCaster" type="Node" parent="."]
 script = ExtResource("7_kitoj")
 cached_abilities = Dictionary[String, ExtResource("8_xxblk")]({
-"attack": ExtResource("9_p77u0")
+"Attack": ExtResource("9_p77u0")
 })
 metadata/_custom_type_script = "uid://cf38jutqekv7s"

@@ -24,14 +24,22 @@ func _unset_current_character():
 
 
 func action_callback(action: Action) -> void:
-	selected_action = action
+	if not current_character:
+		return
+		
+	var turn_agent = current_character.turn_agent
+	
+	if turn_agent.acting or not turn_agent.encounter:
+		if selected_action != action:
+			selected_action = action
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var ray_hit = _get_ray_hit()
-		update_navigation_guide(ray_hit[0])
-		update_outline(ray_hit[1])
+		if ray_hit[0]:
+			handle_guides(ray_hit[0], ray_hit[1])
+			update_outline(ray_hit[1])
 		if Input.is_action_pressed("MMB"):
 			rotate_y(-event.relative.x * 0.005)
 	if Input.is_action_just_pressed("LMB"):
@@ -41,16 +49,20 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Geological jokes? Limestone gets harder on contact with fire, weaker on water
 
-func update_navigation_guide(ray_position):
+func handle_guides(ray_position: Vector3, ray_collider: Node3D):
 	if not current_character:
 		return
 	
 	var turn_agent = current_character.turn_agent
-	if not turn_agent.acting and turn_agent.encounter:
-		return
+	if selected_action:
+		pass
 	
+	if turn_agent.acting or not turn_agent.encounter:
+		_update_navigation_guide(ray_position)
+
+func _update_navigation_guide(ray_position):
 	var origin = current_character.position
-	var distance = turn_agent.get_distance()
+	var distance = current_character.turn_agent.get_distance()
 	if ray_position and await NavigationManager.is_traversable_point(ray_position):
 		var target = NavigationManager.find_point_on_map(ray_position)
 		var path = NavigationManager.map_get_path(origin, target)
@@ -79,7 +91,8 @@ func _physics_process(_delta: float) -> void:
 	var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
 	if direction != Vector3.ZERO:
 		var ray_hit = _get_ray_hit()
-		update_navigation_guide(ray_hit[0])
+		if ray_hit[0]:
+			handle_guides(ray_hit[0], ray_hit[1])
 	
 	velocity = direction * move_speed
 	move_and_slide()

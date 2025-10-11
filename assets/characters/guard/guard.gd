@@ -1,6 +1,7 @@
 class_name Guard extends GameObject
 
 @onready var debug_point: DebugPoint = $DebugPoint
+@onready var ability: Action = ability_caster.cached_abilities.get("Attack")
 
 # This will be implemented for when the guard is out of combat
 @export var patrol_path: Path3D = null
@@ -17,22 +18,10 @@ func _unset_target():
 	target = null
 
 
-func can_shoot_from_position(pos: Vector3) -> bool:
-	var can_fire = false
-	
-	var query = PhysicsRayQueryParameters3D.create(pos, target.position + Vector3(0, 0.5, 0))
-	var result := get_world_3d().direct_space_state.intersect_ray(query)
-	
-	var hit_collider = result.get('collider')
-	if hit_collider == target and pos.distance_to(target.position) <= max_fire_distance:
-		can_fire = true
-	
-	return can_fire
-
-
 # it works! and it works pretty fast!
 func check_firing_pos_score(pos: Vector3, distance: float) -> float:
-	var can_fire = can_shoot_from_position(pos)
+	print(target.origin, target.global_position)
+	var can_fire = ability.can_cast_from_position(self, pos, target, target.origin)
 	return turn_agent.max_distance - distance if can_fire else -INF
 
 
@@ -62,8 +51,7 @@ func _combat_turn():
 	# TODO: Check stuck condition
 	await navigator.reached_target
 	
-	# TODO: If close to target, attack them
-	if can_shoot_from_position(position + Vector3(0,0.5,0)):
-		ability_caster.cast_ability('attack', target, target.position)
+	if ability.can_cast(self, target, target.position):
+		ability_caster.cast_ability(ability.name, target, target.position)
 	
 	turn_agent.end_turn()
