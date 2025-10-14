@@ -1,6 +1,7 @@
 class_name PlayerController extends CharacterBody3D
 
-signal world_click(position: Vector3, collider: Object)
+signal world_click(position: Vector3, collider: Node3D, action: Action)
+signal new_hover(object: GameObject)
 signal changed_character(character: Character)
 
 @onready var camera := $Camera3D
@@ -9,7 +10,8 @@ signal changed_character(character: Character)
 @export var move_speed = 10
 
 var current_character: Character = null: set = _set_current_character
-var selected_action : Action = null
+var selected_action : Action = null : set = set_action
+var hovered_object: GameObject = null
 
 
 func _set_current_character(new_character: Character):
@@ -24,15 +26,17 @@ func _unset_current_character():
 	changed_character.emit(null)
 
 
-func action_callback(action: Action) -> void:
+func set_action(action: Action) -> void:
 	if not current_character:
 		return
 		
-	if selected_action and action == null:
-		selected_action = null
+	if action == null:
+		selected_action = action
 		return
 		
 	var turn_agent = current_character.turn_agent
+	if not current_character.ability_caster.cached_abilities.has(action.name):
+		return
 	
 	if turn_agent.acting or not turn_agent.encounter:
 		if selected_action != action:
@@ -40,7 +44,6 @@ func action_callback(action: Action) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	
 	var ray_hit = _get_ray_hit()
 	if event is InputEventMouseMotion:
 		if ray_hit[0]:
@@ -50,7 +53,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			rotate_y(-event.relative.x * 0.005)
 	if Input.is_action_just_pressed("LMB"):
 		if ray_hit[0]: 
-			emit_signal("world_click", ray_hit[0], ray_hit[1])
+			world_click.emit(ray_hit[0], ray_hit[1], selected_action)
+			set_action(null)
 	if Input.is_action_just_pressed("ui_cancel"):
 		if ray_hit[0]: 
 			handle_guides(ray_hit[0], ray_hit[1])
@@ -76,23 +80,21 @@ func handle_guides(ray_position: Vector3, ray_collider: Node3D):
 		var can_cast = selected_action.can_cast(
 				current_character,
 				target,
-				ray_position + Vector3.UP * 0.5
+				ray_position
 		)
 		var material = action_curve.material as ShaderMaterial
 		if can_cast:
 			material.set_shader_parameter("tint_color", Color.BLUE)
-		else:
-			material.set_shader_parameter("tint_color", Color.RED)
-			
-		action_curve.create_pseudo_ballistic(
-				current_character.origin,
-				target.origin if target else ray_position + Vector3.UP * 0.5,
-		)
-		action_curve.show()
+			action_curve.curve = selected_action.get_guide(
+				current_character.origin, 
+				ray_position,
+			)
+			action_curve.show()
 		return
 	
 	if turn_agent.acting or not turn_agent.encounter:
 		_update_navigation_guide(ray_position)
+
 
 func _update_navigation_guide(ray_position):
 	var origin = current_character.position
@@ -108,14 +110,16 @@ func _update_navigation_guide(ray_position):
 		$InaccessiblePath.points = processed_path[1]
 		$InaccessiblePath.show()
 
+
 func update_outline(ray_collider: Node3D) -> void:
-	if ray_collider is GameObject:
-		var mesh = ray_collider.mesh
-		if Highlighter.outlined_object != ray_collider.mesh:
-			Highlighter.outlined_object = ray_collider.mesh
-	else:
-		if Highlighter.outlined_object != null:
-			Highlighter.outlined_object = null
+	var object = ray_collider if ray_collider is GameObject else null
+	if hovered_object != object:
+		new_hover.emit(object)
+		hovered_object = object
+
+
+func _ready():
+	new_hover.connect(Highlighter._set_outlined_object)
 
 
 func _physics_process(_delta: float) -> void:

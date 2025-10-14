@@ -42,31 +42,6 @@ func _sample_curve() -> PackedVector3Array:
 		result.push_back(point)
 	return result
 	
-func create_pseudo_ballistic(origin: Vector3, target: Vector3):
-	if not curve:
-		curve = Curve3D.new()
-		curve.bake_interval = 0.05
-	curve.clear_points()
-	
-	var mid := origin.lerp(target, 0.5) + Vector3.UP * 0.3
-	var ab = (mid - origin)
-	var bc = (target - mid)
-	var dir := (target - origin).normalized()
-	var distance := origin.distance_to(target)
-	
-	@warning_ignore("standalone_ternary")
-	curve.add_point(origin)
-	curve.set_point_out(0, ab * 0.5 )
-	
-	@warning_ignore("standalone_ternary")
-	curve.add_point(mid)
-	curve.set_point_in(1, -dir * (distance * 0.25))
-	curve.set_point_out(1, dir * (distance * 0.25))
-	
-	@warning_ignore("standalone_ternary")
-	curve.add_point(target)
-	curve.set_point_in(2, -bc * 0.5)
-	
 
 func _calc_ortho(camera_origin: Vector3, A: Vector3, B: Vector3):
 	var AB = B-A

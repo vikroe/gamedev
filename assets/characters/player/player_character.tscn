@@ -21,6 +21,7 @@ stencil_outline_thickness = 0.03
 floor_constant_speed = true
 floor_snap_length = 0.3
 script = ExtResource("1_02ohv")
+origin_offset = Vector3(0, 1.5, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -58,6 +59,6 @@ avoidance_enabled = false
 [node name="AbilityCaster" type="Node" parent="."]
 script = ExtResource("7_l5brm")
 cached_abilities = Dictionary[String, ExtResource("8_mwecl")]({
-"attack": ExtResource("9_mn8pj")
+"Attack": ExtResource("9_mn8pj")
 })
 metadata/_custom_type_script = "uid://cf38jutqekv7s"

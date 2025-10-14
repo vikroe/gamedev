@@ -50,7 +50,7 @@ func _combat_turn():
 	# TODO: Check stuck condition
 	await navigator.reached_target
 	
-	if ability.can_cast(self, target, target.position):
-		ability_caster.cast_ability(ability.name, target, target.position)
+	if ability.can_cast(self, target, target.origin):
+		ability_caster.cast_ability(ability.name, target, target.origin)
 	
 	turn_agent.end_turn()

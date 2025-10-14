@@ -7,7 +7,7 @@ func cast_ability(ability_name: String, target: GameObject, target_position: Vec
 		print(owner.name, " does not have ability ", ability_name)
 	
 	var ability := cached_abilities[ability_name]
-	ability.apply(owner, target, target_position)
+	ability.launch_projectile(owner, target, target_position)
 
 
 func can_cast(ability_name: String, target: GameObject, target_position: Vector3) -> bool:

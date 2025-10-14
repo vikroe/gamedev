@@ -9,8 +9,6 @@ void vertex() {
 }
 
 void fragment() {
-	//vec3 screen_rgb = texture(screen_texture, SCREEN_UV).rgb;
-	//screen_rgb.r += 0.1;
 	ALBEDO = vec3(0.7,0.1,0.3);
 	ALPHA = 0.7;
 }

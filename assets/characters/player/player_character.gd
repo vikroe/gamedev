@@ -4,9 +4,15 @@ func _ready() -> void:
 	super._ready()
 
 
-func _on_player_world_click(input_position: Vector3, _collider: Object) -> void:
+func _on_player_world_click(pos: Vector3, col: Node3D, action: Action) -> void:
+	if action and ability_caster.cached_abilities.has(action.name):
+		var target = col if col is GameObject else null
+		if ability_caster.can_cast(action.name, target, pos):
+			ability_caster.cast_ability(action.name, target, pos)
+		return
+	
 	var distance_offset = turn_agent.get_distance()
 	if distance_offset <= 0.10 or not turn_agent.acting:
 		return
 	
-	navigator.move_to_point(input_position, distance_offset)
+	navigator.move_to_point(pos, distance_offset)

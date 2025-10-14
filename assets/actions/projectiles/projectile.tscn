@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bybv6rch25vnd"]
+
+[ext_resource type="Script" uid="uid://caahd83q0i11w" path="res://assets/actions/projectiles/projectile.gd" id="1_cyjjq"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_cyjjq"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45kds"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Projectile" type="StaticBody3D"]
+script = ExtResource("1_cyjjq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_cyjjq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_45kds")

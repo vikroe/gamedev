@@ -3,11 +3,11 @@ extends Node
 @onready var outline_material: StandardMaterial3D = \
 	preload("res://assets/materials/outline.tres")
 
-var outlined_object: MeshInstance3D = null: set = _set_outlined_object
+var outlined_object: GameObject = null: set = _set_outlined_object
 
-func _set_outlined_object(object: MeshInstance3D) -> void:
-	if outlined_object and is_instance_valid(outlined_object):
-		outlined_object.material_overlay = null
+func _set_outlined_object(object: GameObject) -> void:
+	if outlined_object and outlined_object.mesh and is_instance_valid(outlined_object):
+		outlined_object.mesh.material_overlay = null
 	outlined_object = object
-	if object:
-		object.material_overlay = outline_material
+	if object and object.mesh:
+		object.mesh.material_overlay = outline_material

@@ -3,9 +3,12 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjobn"]
 render_priority = 2
 transparency = 1
+depth_draw_mode = 2
+depth_test = 1
+shading_mode = 0
 albedo_color = Color(1, 1, 1, 0)
 stencil_mode = 3
-stencil_flags = 4
+stencil_flags = 2
 stencil_reference = 2
 
 [sub_resource type="Shader" id="Shader_kjobn"]
@@ -30,7 +33,6 @@ void vertex() {
 
     // Transform back to object space
     VERTEX = (inverse(MODELVIEW_MATRIX) * view_pos).xyz;
-	//VERTEX = 0.03 * NORMAL;
 }
 
 void fragment() {
