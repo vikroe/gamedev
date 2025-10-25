@@ -1,7 +1,9 @@
 class_name Character extends GameObject
 
+
 func _ready() -> void:
 	super._ready()
+	$AnimationPlayer.current_animation = "Idle"
 
 
 func _on_player_world_click(pos: Vector3, col: Node3D, action: Action) -> void:

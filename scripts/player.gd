@@ -119,7 +119,9 @@ func update_outline(ray_collider: Node3D) -> void:
 
 
 func _ready():
-	new_hover.connect(Highlighter._set_outlined_object)
+	pass
+	# TODO: FIX ME!
+	# new_hover.connect(Highlighter._set_outlined_object)
 
 
 func _physics_process(_delta: float) -> void:
