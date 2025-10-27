@@ -1,9 +1,10 @@
 class_name Character extends GameObject
 
+@onready var animator: Animator = $Animator
+
 
 func _ready() -> void:
 	super._ready()
-	$AnimationPlayer.current_animation = "Idle"
 
 
 func _on_player_world_click(pos: Vector3, col: Node3D, action: Action) -> void:

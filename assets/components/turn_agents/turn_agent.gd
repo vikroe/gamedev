@@ -36,6 +36,7 @@ func get_distance() -> float:
 	else:
 		return INF
 
+
 func _parent_moved(from: Vector3, to: Vector3):
 	current_distance += Math.horizontal(to - from).length()
 

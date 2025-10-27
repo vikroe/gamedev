@@ -52,10 +52,15 @@ func move(delta: float):
 	var pos = owner.position
 	var rot = owner.rotation
 	
-	# Check if we reached final target
+	# Check if we reached final target and finalize
 	if Math.horizontal_distance(pos, _navigation_target) < 0.05:
 		print("Reached the final target")
 		reached_target.emit()
+		
+		# Reset owner properties 
+		owner.velocity = Vector3.ZERO
+		owner.angular_speed = 0
+		
 		_moving = false
 		return
 	
@@ -71,7 +76,12 @@ func move(delta: float):
 	
 	# Update rotation if it is needed
 	if abs(angle_diff) > 0.01:
-		rot.y += clamp(angle_diff, -angular_speed * delta, angular_speed * delta)
+		owner.angular_speed = clamp(
+				angle_diff,
+				-angular_speed * delta,
+				angular_speed * delta,
+			)
+		rot.y += owner.angular_speed
 	
 	# Update horizontal velocity
 	var velocity = Vector3.ZERO

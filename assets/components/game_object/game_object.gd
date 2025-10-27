@@ -12,6 +12,7 @@ class_name GameObject extends CharacterBody3D
 @export var origin_offset: Vector3 = Vector3.UP * 0.5
 
 var origin: Vector3: get = _get_global_position
+var angular_speed: float = 0.0
 
 func _get_global_position():
 	return global_position + origin_offset

@@ -10,15 +10,24 @@ signal changed_character(character: Character)
 @export var move_speed = 10
 
 var current_character: Character = null: set = _set_current_character
-var selected_action : Action = null : set = set_action
+var selected_action: Action = null : set = set_action
 var hovered_object: GameObject = null
+var cached_ray_cast: Variant = [null, null]
 
 
 func _set_current_character(new_character: Character):
+	if current_character and current_character.navigator:
+		current_character.navigator.character_moved.disconnect(_on_current_character_moved)
+	
 	current_character = new_character
 	if new_character != null:
 		new_character.tree_exited.connect(_unset_current_character)
+		new_character.navigator.character_moved.connect(_on_current_character_moved)
 		changed_character.emit(new_character)
+
+
+func _on_current_character_moved(_from, _to):
+	handle_guides()
 
 
 func _unset_current_character():
@@ -69,9 +78,12 @@ func reset_guides():
 	action_curve.hide()
 
 
-func handle_guides(ray_position: Vector3, ray_collider: Node3D):
+func handle_guides(
+		ray_position = cached_ray_cast[0], 
+		ray_collider = cached_ray_cast[1],
+):
 	reset_guides()
-	if not current_character:
+	if not current_character or not ray_position:
 		return
 	
 	var turn_agent = current_character.turn_agent
@@ -145,5 +157,7 @@ func _get_ray_hit() -> Array:
 	var ray_query = PhysicsRayQueryParameters3D.create(from, to)
 	var result = get_world_3d().direct_space_state.intersect_ray(ray_query)
 	if result and result.has("position"):
-		return [result.position, result.collider]
-	return [null, null]
+		cached_ray_cast = [result.position, result.collider]
+	else:
+		cached_ray_cast = [null, null]
+	return cached_ray_cast
