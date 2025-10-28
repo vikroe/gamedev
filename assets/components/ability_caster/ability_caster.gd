@@ -3,7 +3,7 @@ class_name AbilityCaster extends Node
 @export var cached_abilities: Dictionary[String, Action] = {}
 
 func cast_ability(ability_name: String, target: GameObject, target_position: Vector3):
-	if owner.animator:
+	if "animator" in owner:
 		await owner.animator.one_shot_await("ThrowOneShot")
 	
 	if not cached_abilities.has(ability_name):

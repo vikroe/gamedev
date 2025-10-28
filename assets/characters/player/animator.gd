@@ -36,3 +36,8 @@ func one_shot_await(node_name: String):
 
 func animation_callback(animation_id: String):
 	reached_marker.emit(animation_id)
+
+
+func health_animation_handler(health_change: int):
+	if health_change < 0:
+		one_shot("HitOneShot")

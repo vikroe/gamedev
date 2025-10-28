@@ -26,6 +26,7 @@ shape = SubResource("BoxShape3D_uiian")
 
 [node name="Navigator" type="Node3D" parent="." groups=["Navigator"]]
 script = ExtResource("3_5nbw2")
+speed = 4.0
 metadata/_custom_type_script = "uid://cep1t4cdb7qpv"
 
 [node name="TurnAgent" type="Node3D" parent="." node_paths=PackedStringArray("obstacle")]
