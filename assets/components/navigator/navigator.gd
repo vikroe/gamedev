@@ -15,6 +15,9 @@ var _navigation_target: Vector3
 var _next_target: Vector3
 var _moving := false
 
+var _rotation_offset := 0.0
+var _rotating := false
+
 
 func reset():
 	_navigation_target = owner.position
@@ -43,9 +46,35 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
 	_moving = true
 
 
-func look_at_point(pos: Vector3):
-	print(pos)
-	pass
+func look_at_point(target: Vector3):
+	var pos = owner.position
+	var rot = owner.rotation
+	
+	var target_pos = Vector3(target.x, pos.y, target.z)
+	var to_target = -(target_pos - pos).normalized()
+	var target_angle = atan2(to_target.x, to_target.z)
+	var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+	
+	if abs(angle_diff) > 0.01:
+		_rotation_offset = angle_diff
+		_rotating = true
+
+
+func rotate_to(delta: float):
+	if abs(_rotation_offset) < 0.1:
+		_rotating = false
+		_rotation_offset = 0.0
+		owner.angular_speed = 0.0
+		reached_target.emit()
+		return
+	
+	owner.angular_speed = clamp(
+			_rotation_offset,
+			-angular_speed * delta,
+			angular_speed * delta,
+		)
+	_rotation_offset -= owner.angular_speed
+	owner.rotation.y += owner.angular_speed
 
 
 func move(delta: float):
@@ -103,5 +132,8 @@ func move(delta: float):
 
 
 func _physics_process(delta: float) -> void:
+	if _rotating:
+		rotate_to(delta)
+		return
 	if _moving:
 		move(delta)

@@ -11,7 +11,7 @@ func update_health(change: int):
 	current_health = mini(max_health, maxi(new_health, 0))
 	
 	# Emit signals and handle death
-	health_changed.emit(current_health)
+	health_changed.emit(current_health, change)
 	if current_health == 0:
 		_die()
 

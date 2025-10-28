@@ -38,6 +38,6 @@ func animation_callback(animation_id: String):
 	reached_marker.emit(animation_id)
 
 
-func health_animation_handler(health_change: int):
-	if health_change < 0:
+func health_animation_handler(_new_health, change: int):
+	if change < 0:
 		one_shot("HitOneShot")

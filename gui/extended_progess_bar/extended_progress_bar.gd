@@ -10,7 +10,7 @@ func _ready():
 	label.precision = precision
 
 
-func on_value_changed(new_value: float):
+func on_value_changed(new_value: float, ..._rest):
 	var magnitude = 10 ** precision
 	var precise_value: float = roundf(new_value * magnitude) / magnitude
 	label.value = precise_value
