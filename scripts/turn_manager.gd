@@ -48,6 +48,10 @@ func start_encounter(rebake: bool):
 	trigger_current_actor()
 	
 
+func _enter_tree():
+	SaveManager.turn_manager = self
+
+
 func _process(_delta: float) -> void:
 	if not waiting:
 		waiting = true
@@ -80,3 +84,14 @@ func current_actor_did_action():
 func end_turn_button_pressed():
 	if player_controller.current_character.turn_agent == actors[current_index]:
 		actors[current_index].end_turn()
+
+
+func get_save_data():
+	var data = { 'current_index': current_index }
+	var actor_guids = []
+	if len(actors):
+		data.set('initiatives', initiatives)
+		for a in actors:
+			actor_guids.push_back(a.owner.guid)
+		data.set('actors', actor_guids)
+	return data

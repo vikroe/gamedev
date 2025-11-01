@@ -61,3 +61,10 @@ func end_turn():
 func deinitialize():
 	if encounter:
 		encounter.remove_actor(self)
+
+
+func get_save_data():
+	return {
+		'acting': acting,
+		'current_distance': current_distance
+	}

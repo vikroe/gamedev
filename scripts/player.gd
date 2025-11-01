@@ -130,6 +130,10 @@ func update_outline(ray_collider: Node3D) -> void:
 		hovered_object = object
 
 
+func _enter_tree():
+	SaveManager.player = self
+
+
 func _ready():
 	pass
 	# TODO: FIX ME!
@@ -161,3 +165,10 @@ func _get_ray_hit() -> Array:
 	else:
 		cached_ray_cast = [null, null]
 	return cached_ray_cast
+
+
+func get_save_data() -> Dictionary:
+	return {
+		'transform': transform,
+		'current_character': current_character.guid
+	}

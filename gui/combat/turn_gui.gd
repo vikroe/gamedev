@@ -27,6 +27,8 @@ func set_up(character: Character):
 	
 	# End turn button is connected here
 	$EndTurnButton.pressed.connect(turn_manager.end_turn_button_pressed)
+	# Temporary save button is saved here
+	$SaveGameButton.pressed.connect(SaveManager.save_world)
 	
 func _set_turn_manager(manager: TurnManager):
 	turn_manager = manager

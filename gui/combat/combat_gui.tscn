@@ -38,6 +38,10 @@ precision = 1
 layout_mode = 2
 text = "End turn"
 
+[node name="SaveGameButton" type="Button" parent="TurnGUI"]
+layout_mode = 2
+text = "Save Game"
+
 [node name="EnemyGUI" type="VBoxContainer" parent="."]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 1

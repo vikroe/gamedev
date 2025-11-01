@@ -6,6 +6,7 @@ signal health_changed
 @export var max_health := 12
 @export var current_health := 12
 
+
 func update_health(change: int):
 	var new_health := current_health + change
 	current_health = mini(max_health, maxi(new_health, 0))
@@ -19,3 +20,10 @@ func update_health(change: int):
 func _die():
 	dies.emit()
 	owner.queue_free()
+
+
+func get_save_data():
+	return {
+		'current_health': current_health,
+		'max_health': max_health
+	}
