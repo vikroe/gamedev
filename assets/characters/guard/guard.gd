@@ -1,4 +1,4 @@
-class_name Guard extends GameObject
+class_name Guard extends Character
 
 @onready var debug_point: DebugPoint = $DebugPoint
 @onready var ability: Action = ability_caster.cached_abilities.get("Attack")

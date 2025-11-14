@@ -2,6 +2,7 @@ class_name Character extends GameObject
 
 @onready var animator: Animator = $Animator
 
+@export var attack_ability: Action = preload("res://assets/actions/attack.tres")
 
 func _ready() -> void:
 	super._ready()
