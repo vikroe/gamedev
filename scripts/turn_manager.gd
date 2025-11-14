@@ -25,6 +25,7 @@ func remove_actor(actor: TurnAgent):
 	for i in range(len(actors)):
 		if actor == actors[i]:
 			initiatives.remove_at(i)
+			actors[i].leave_encounter()
 			actors.remove_at(i)
 			if current_index > i or current_index == len(actors):
 				current_index -= 1
@@ -95,3 +96,22 @@ func get_save_data():
 			actor_guids.push_back(a.owner.guid)
 		data.set('actors', actor_guids)
 	return data
+
+
+func load_save_data(data: Dictionary):
+	# First unload the previous encounter
+	for actor in actors:
+		remove_actor(actor)
+	
+	current_index = data.get('current_index', current_index)
+	var inits = data.get('initiatives', [])
+	var actor_guids = data.get('actors', [])
+	initiatives = []
+	actors = []
+	waiting = true
+	for i in len(actor_guids):
+		initiatives.push_back(inits[i])
+		if SaveManager.saveable_db.has(actor_guids[i]):
+			var turn_agent = SaveManager.saveable_db[actor_guids[i]].turn_agent
+			actors.push_back(turn_agent)
+			turn_agent.join_encounter(self)

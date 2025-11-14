@@ -52,6 +52,13 @@ func join_encounter(turn_manager: TurnManager):
 		obstacle.affect_navigation_mesh = true
 
 
+func leave_encounter():
+	finished_action.disconnect(encounter.current_actor_did_action)
+	if obstacle:
+		obstacle.affect_navigation_mesh = false
+	encounter = null
+
+
 func end_turn():
 	acting = false
 	finished_action.emit()
@@ -68,3 +75,8 @@ func get_save_data():
 		'acting': acting,
 		'current_distance': current_distance
 	}
+
+
+func load_save_data(data: Dictionary):
+	acting = data.get('acting', acting)
+	current_distance = data.get('current_distance', current_distance)

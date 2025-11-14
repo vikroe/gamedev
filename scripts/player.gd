@@ -4,7 +4,7 @@ signal world_click(position: Vector3, collider: Node3D, action: Action)
 signal new_hover(object: GameObject)
 signal changed_character(character: Character)
 
-@onready var camera := $Camera3D
+@onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
 @onready var action_curve : CurveRenderer = $ActionCurve
 
 @export var move_speed = 10
@@ -134,8 +134,14 @@ func _enter_tree():
 	SaveManager.player = self
 
 
+func _on_camera_zoom():
+	var ray_hit = _get_ray_hit()
+	if ray_hit[0]:
+		handle_guides(ray_hit[0], ray_hit[1])
+
+
 func _ready():
-	pass
+	$CameraController.camera_zoomed.connect(_on_camera_zoom)
 	# TODO: FIX ME!
 	# new_hover.connect(Highlighter._set_outlined_object)
 
@@ -172,3 +178,10 @@ func get_save_data() -> Dictionary:
 		'transform': transform,
 		'current_character': current_character.guid
 	}
+
+
+func load_save_data(data: Dictionary):
+	transform = data.get('transform', transform)
+	var character_guid = data.get('current_character', '')
+	if SaveManager.saveable_db.has(character_guid):
+		current_character = SaveManager.saveable_db[character_guid]

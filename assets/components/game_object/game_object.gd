@@ -52,3 +52,11 @@ func get_save_data():
 		save_data.set('health', health.get_save_data())
 	
 	return save_data
+
+
+func load_save_data(data: Dictionary):
+	transform = data.get('transform', transform)
+	if turn_agent and data.has('turn_agent'):
+		turn_agent.load_save_data(data['turn_agent'])
+	if health and data.has('health'):
+		health.load_save_data(data['health'])

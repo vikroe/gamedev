@@ -27,3 +27,8 @@ func get_save_data():
 		'current_health': current_health,
 		'max_health': max_health
 	}
+
+
+func load_save_data(data: Dictionary):
+	max_health = data.get('max_health', max_health)
+	current_health = data.get('current_health', current_health)
