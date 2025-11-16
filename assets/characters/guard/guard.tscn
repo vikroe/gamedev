@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cxvsguho4oqp"]
+[gd_scene load_steps=9 format=3 uid="uid://cxvsguho4oqp"]
 
 [ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://assets/characters/guard/guard.gd" id="1_og15d"]
 [ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://assets/characters/guard/walle.obj" id="2_5aika"]
@@ -7,8 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://m23a0spjf87v" path="res://assets/debug_point/debug_point.tscn" id="5_5aika"]
 [ext_resource type="PackedScene" uid="uid://cqlg0a2x66y16" path="res://assets/components/health/health.tscn" id="6_5nbw2"]
 [ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://assets/components/ability_caster/ability_caster.gd" id="7_kitoj"]
-[ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="8_xxblk"]
-[ext_resource type="Resource" uid="uid://cfui1qtlcqwx1" path="res://assets/actions/attack.tres" id="9_p77u0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uiian"]
 size = Vector3(0.680962, 0.813301, 0.509026)
@@ -57,7 +55,4 @@ avoidance_enabled = false
 
 [node name="AbilityCaster" type="Node" parent="."]
 script = ExtResource("7_kitoj")
-cached_abilities = Dictionary[String, ExtResource("8_xxblk")]({
-"Attack": ExtResource("9_p77u0")
-})
 metadata/_custom_type_script = "uid://cf38jutqekv7s"

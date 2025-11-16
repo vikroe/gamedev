@@ -6,8 +6,7 @@ class_name GameObject extends CharacterBody3D
 @onready var obstacle: NavigationObstacle3D  = $NavigationObstacle3D
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var health: Health = $Health
-@onready var ability_caster: AbilityCaster = $AbilityCaster
-@onready var mesh: MeshInstance3D = $Mesh
+@onready var animator: Animator = $Animator
 
 @export var guid: StringName = &""
 @export var origin_offset: Vector3 = Vector3.UP * 0.5

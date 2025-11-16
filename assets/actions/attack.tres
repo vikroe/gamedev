@@ -6,14 +6,17 @@
 [ext_resource type="Texture2D" uid="uid://cw2hvxvm14vq3" path="res://icon.svg" id="3_kbaes"]
 [ext_resource type="Resource" uid="uid://dwb3dexxw57re" path="res://assets/actions/projectiles/bullet.tres" id="4_x8hhi"]
 
-[sub_resource type="Resource" id="Resource_x8hhi"]
+[sub_resource type="Resource" id="Resource_kbaes"]
+resource_local_to_scene = true
 script = ExtResource("2_kbaes")
+dice = Array[int]([6, 6])
 metadata/_custom_type_script = "uid://dtte5xle2rna7"
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("2_qykpl")
 icon = ExtResource("3_kbaes")
 name = "Attack"
-effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_x8hhi")])
+effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_kbaes")])
 projectile = ExtResource("4_x8hhi")
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

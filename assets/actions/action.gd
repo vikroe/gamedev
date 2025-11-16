@@ -16,13 +16,16 @@ enum TargetType {	## Selects the target type
 
 var cached_curve: Curve3D = null
 
-func launch_projectile(origin: GameObject, target: GameObject, target_position: Vector3):
+func cast(origin: GameObject, target: GameObject, target_position: Vector3):
 	if not cached_curve: get_guide(origin.origin, target_position)
-	var instance = projectile.instantiate(
-		cached_curve, 
-		apply.bind(origin, target, target_position)
-	)
-	origin.add_child(instance)
+	if projectile:
+		var instance = projectile.instantiate(
+				cached_curve, 
+				apply.bind(origin, target, target_position)
+			)
+		origin.add_child(instance)
+	else:
+		apply(origin, target, target_position)
 
 func apply(origin: GameObject, target: GameObject, target_position: Vector3):
 	for effect in effects:

@@ -1,7 +1,6 @@
 class_name Guard extends Character
 
 @onready var debug_point: DebugPoint = $DebugPoint
-@onready var ability: Action = ability_caster.cached_abilities.get("Attack")
 
 # This will be implemented for when the guard is out of combat
 @export var patrol_path: Path3D = null
@@ -20,7 +19,7 @@ func _unset_target():
 
 # it works! and it works pretty fast!
 func check_firing_pos_score(pos: Vector3, distance: float) -> float:
-	var can_fire = ability.can_cast_from_position(self, pos, target, target.origin)
+	var can_fire = attack_ability.can_cast_from_position(self, pos, target, target.origin)
 	return turn_agent.max_distance - distance if can_fire else -INF
 
 
@@ -50,7 +49,7 @@ func _combat_turn():
 	# TODO: Check stuck condition
 	await navigator.reached_target
 	
-	if ability.can_cast(self, target, target.origin):
-		ability_caster.cast_ability(ability.name, target, target.origin)
+	if attack_ability.can_cast(self, target, target.origin):
+		ability_caster.cast_ability(attack_ability.name, target, target.origin)
 	
 	turn_agent.end_turn()

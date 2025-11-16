@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Equipable" load_steps=4 format=3 uid="uid://130oipayylru"]
+
+[ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="1_ff0ys"]
+[ext_resource type="Script" uid="uid://drn8a4qqk1p3w" path="res://assets/items/equipable.gd" id="2_7c4r5"]
+[ext_resource type="Resource" uid="uid://cfui1qtlcqwx1" path="res://assets/actions/attack.tres" id="2_fhswg"]
+
+[resource]
+script = ExtResource("2_7c4r5")
+attack_ability = ExtResource("2_fhswg")
+accepted_slots = Array[int]([1])
+metadata/_custom_type_script = "uid://drn8a4qqk1p3w"
