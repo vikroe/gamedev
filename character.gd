@@ -31,6 +31,10 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: Action) -> void:
 			ability_caster.cast_ability(action.name, target, pos)
 		return
 	
+	if col is Item and equipmentManager:
+		print(col, ", data: ", col.data)
+		equipmentManager.equip(col.data, col, EquipmentManager.EquipmentSlot.WEAPON)
+	
 	var distance_offset = turn_agent.get_distance()
 	if distance_offset <= 0.10 or not turn_agent.acting:
 		return

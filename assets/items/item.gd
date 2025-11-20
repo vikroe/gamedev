@@ -1,4 +1,7 @@
-class_name Item extends Resource
+class_name Item extends RigidBody3D
 
-@export var base_value := 1
-@export var weight := 0.1
+@export var _data_path: StringName = ''
+var data: ItemData
+
+func _ready():
+	data = load(_data_path)

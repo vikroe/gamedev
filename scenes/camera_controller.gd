@@ -22,7 +22,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	var current_progress = progress.progress_ratio
 	if abs(target_progress - current_progress) > 0.001:
-		print(target_progress, " ", current_progress)
 		var diff = target_progress - current_progress
 		current_progress += roundf(sign(diff) * change_speed * delta * 100)/100
 		var new_diff = target_progress - current_progress

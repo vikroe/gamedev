@@ -11,7 +11,7 @@ fadein_time = 0.1
 fadeout_time = 0.1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mn8pj"]
-animation = &"Idle"
+animation = &"Idle_Combat"
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mwecl"]
 
@@ -48,6 +48,7 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [resource]
+graph_offset = Vector2(-119.9483, -84.585205)
 nodes/output/position = Vector2(1660, 60)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_mn8pj")
 nodes/Idle/position = Vector2(160, 80)

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvv1pg8naddix"
-path.s3tc="res://.godot/imported/skeleton_mage_skeleton_texture.png-e08e06bae2381d9e2b6dda47044126cf.s3tc.ctex"
+path.s3tc="res://.godot/imported/skeleton_mage_skeleton_texture.png-d1b7edcb7bb4fa9a6495e89cac7738a5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/characters/player/skeleton_mage_skeleton_texture.png"
-dest_files=["res://.godot/imported/skeleton_mage_skeleton_texture.png-e08e06bae2381d9e2b6dda47044126cf.s3tc.ctex"]
+source_file="res://scenes/characters/player/model/skeleton_mage_skeleton_texture.png"
+dest_files=["res://.godot/imported/skeleton_mage_skeleton_texture.png-d1b7edcb7bb4fa9a6495e89cac7738a5.s3tc.ctex"]
 
 [params]
 

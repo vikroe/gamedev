@@ -1,12 +1,13 @@
-[gd_scene load_steps=16 format=4 uid="uid://bkfptgwchnb0c"]
+[gd_scene load_steps=17 format=4 uid="uid://bkfptgwchnb0c"]
 
 [ext_resource type="Script" uid="uid://beudo61go50cs" path="res://scripts/world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://1rcrh0dd71ux" path="res://scenes/player.tscn" id="2_4wyf3"]
-[ext_resource type="PackedScene" uid="uid://cf3tngevtj1lr" path="res://assets/characters/player/player_character.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://cf3tngevtj1lr" path="res://scenes/characters/player/player_character.tscn" id="3_4wyf3"]
 [ext_resource type="Script" uid="uid://b66hadr1yf086" path="res://scripts/turn_manager.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://cjhxbeba5daug" path="res://gui/combat/combat_gui.tscn" id="5_71j4m"]
-[ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://assets/characters/guard/guard.tscn" id="6_qfnet"]
+[ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://scenes/characters/guard/guard.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://assets/debug_point/debug_point.gd" id="7_i7141"]
+[ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://assets/items/weapons/rifle.tscn" id="8_4mrxx"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -139,3 +140,6 @@ visible = false
 script = ExtResource("7_i7141")
 type = 1
 metadata/_custom_type_script = "uid://1ob7i86hhkt7"
+
+[node name="Rifle" parent="." instance=ExtResource("8_4mrxx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60891986, -2.6394253)

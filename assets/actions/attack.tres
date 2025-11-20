@@ -10,6 +10,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_kbaes")
 dice = Array[int]([6, 6])
+modifier = 4
 metadata/_custom_type_script = "uid://dtte5xle2rna7"
 
 [resource]
