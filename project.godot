@@ -22,6 +22,10 @@ Math="*res://scripts/math.gd"
 Highlighter="*res://scripts/highlighter.gd"
 SaveManager="*res://scripts/save_manager.gd"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
 [global_group]
 
 TurnTaker=""
