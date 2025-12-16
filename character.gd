@@ -1,6 +1,7 @@
 class_name Character extends GameObject
 
 @onready var equipmentManager: EquipmentManager = $EquipmentManager
+@onready var inventory: Inventory = $Inventory
 @onready var ability_caster: AbilityCaster = $AbilityCaster
 
 @export var attack_ability: Action = load("res://assets/actions/attack.tres")
@@ -32,8 +33,7 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: Action) -> void:
 		return
 	
 	if col is Item and equipmentManager:
-		print(col, ", data: ", col.data)
-		equipmentManager.equip(col.data, col, EquipmentManager.EquipmentSlot.WEAPON)
+		inventory.insert_item_node(col)
 	
 	var distance_offset = turn_agent.get_distance()
 	if distance_offset <= 0.10 or not turn_agent.acting:

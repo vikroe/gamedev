@@ -12,20 +12,33 @@ func _ready():
 			.reduce(func (x: ItemData): return x.stack_size * x.weight, 0.0)
 
 
-func _find_unfilled_stack(item: ItemData):
+func _find_unfilled_stack(item: ItemData, count: int):
 	for i in len(items):
-		if id 
+		if items[i].name == item.name:
+			if item_stacks[i] + count <= item.max_stack_size:
+				item_stacks[i] += count
+				return
 
 
-func insert_item(item: ItemData, picked_slot := -1):
-	if item.max_stack_size > 1:
-		
-	
-	if picked_slot == -1 or picked_slot >= len(items):
-		items.push_back(item)
+# Would be nice to test this
+func insert_item(item: ItemData, picked_slot := -1, count := 1):
+	if picked_slot != -1 and picked_slot < len(items):
+		items.insert(picked_slot, item)
+		item_stacks.insert(picked_slot, count)
 		return
 	
-	items.insert(picked_slot, item)
+	if item.max_stack_size > 1:
+		_find_unfilled_stack(item, count)
+		return
+	
+	items.push_back(item)
+	item_stacks.push_back(count)
+
+
+func insert_item_node(item: Item, picked_slot := -1):
+	insert_item(item.data, picked_slot)
+	print(items)
+	item.queue_free()
 
 
 func drop_item():

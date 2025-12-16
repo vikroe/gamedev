@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Equipable" load_steps=5 format=3 uid="uid://130oipayylru"]
+[gd_resource type="Resource" script_class="EquipableData" load_steps=5 format=3 uid="uid://130oipayylru"]
 
 [ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="1_ff0ys"]
 [ext_resource type="Script" uid="uid://drn8a4qqk1p3w" path="res://assets/items/equipable_data.gd" id="2_7c4r5"]
@@ -9,5 +9,6 @@
 script = ExtResource("2_7c4r5")
 attack_ability = ExtResource("2_fhswg")
 accepted_slots = Array[int]([1])
+name = &"Rifle"
 scene = ExtResource("3_fhswg")
 metadata/_custom_type_script = "uid://drn8a4qqk1p3w"
