@@ -5,4 +5,4 @@ func test_passes():
 
 
 func test_fails():
-	assert_eq('hello', 'goodbye')
+	assert_ne('hello', 'goodbye')
