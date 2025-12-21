@@ -1,0 +1,35 @@
+[gd_scene load_steps=2 format=3 uid="uid://1eud8v84io7a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_63v54"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="EquipmentCanvas" type="Control"]
+layout_mode = 3
+anchor_right = 0.1736111
+anchor_bottom = 0.30864197
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="EquipmentBackground" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_63v54")
+metadata/_edit_use_anchors_ = true
+
+[node name="EquipmentContainer" type="VBoxContainer" parent="EquipmentBackground"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

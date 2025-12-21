@@ -8,10 +8,11 @@ var registry: Dictionary[String, Node] = {}
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		if not _close_menu("inventory"):
-			var inventory := inventory_scene.instantiate()
+			var inventory := inventory_scene.instantiate() as InventoryCard
 			add_child(inventory)
 			inventory.close_button.button_up.connect(_close_menu.bind("inventory"))
-			inventory.player = player
+			inventory.character = player.current_character
+			player.changed_character.connect(inventory.set_character)
 			registry.set("inventory", inventory)
 
 
