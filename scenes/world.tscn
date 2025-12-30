@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://assets/items/weapons/rifle.tscn" id="8_4mrxx"]
 [ext_resource type="Resource" uid="uid://dwb3dexxw57re" path="res://assets/actions/projectiles/bullet.tres" id="8_lakw3"]
 [ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="9_pm21f"]
-[ext_resource type="Script" uid="uid://ctnmdbnyqtqdm" path="res://scenes/gui.gd" id="13_2lf6f"]
+[ext_resource type="Script" uid="uid://ctnmdbnyqtqdm" path="res://gui/gui.gd" id="13_2lf6f"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -169,6 +169,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("13_2lf6f")
 

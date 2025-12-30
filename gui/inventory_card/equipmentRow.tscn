@@ -1,9 +1,13 @@
-[gd_scene format=3 uid="uid://xyblowybnt01"]
+[gd_scene load_steps=2 format=3 uid="uid://xyblowybnt01"]
+
+[ext_resource type="Script" uid="uid://bfobydedgc7j3" path="res://gui/inventory_card/equipment_row.gd" id="1_uswyu"]
 
 [node name="EquipmentRow" type="HBoxContainer"]
 anchors_preset = -1
 anchor_right = 0.21614583
 anchor_bottom = 0.03549383
+size_flags_horizontal = 3
+script = ExtResource("1_uswyu")
 metadata/_edit_use_anchors_ = true
 
 [node name="SlotType" type="Label" parent="."]

@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://1eud8v84io7a"]
+[gd_scene load_steps=3 format=3 uid="uid://1eud8v84io7a"]
+
+[ext_resource type="Script" uid="uid://ddbk3jpnhew8e" path="res://gui/inventory_card/equipment_canvas.gd" id="1_soc3r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_63v54"]
 corner_radius_top_left = 4
@@ -12,6 +14,7 @@ anchor_right = 0.1736111
 anchor_bottom = 0.30864197
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_soc3r")
 metadata/_edit_use_anchors_ = true
 
 [node name="EquipmentBackground" type="Panel" parent="."]
@@ -26,10 +29,17 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_63v54")
 metadata/_edit_use_anchors_ = true
 
-[node name="EquipmentContainer" type="VBoxContainer" parent="EquipmentBackground"]
+[node name="MarginContainer" type="MarginContainer" parent="EquipmentBackground"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="EquipmentContainer" type="VBoxContainer" parent="EquipmentBackground/MarginContainer"]
+layout_mode = 2

@@ -1,6 +1,6 @@
 class_name Character extends GameObject
 
-@onready var equipmentManager: EquipmentManager = $EquipmentManager
+@onready var equipment_manager: EquipmentManager = $EquipmentManager
 @onready var inventory: Inventory = $Inventory
 @onready var ability_caster: AbilityCaster = $AbilityCaster
 
@@ -12,13 +12,13 @@ func _ready() -> void:
 	if health and animator:
 		health.health_changed.connect(animator.health_animation_handler)
 	
-	if equipmentManager and ability_caster:
+	if equipment_manager and ability_caster:
 		ability_caster.sources = [
-				equipmentManager.get_attack_ability,
-				equipmentManager.get_equipment_abilities,
+				equipment_manager.get_attack_ability,
+				equipment_manager.get_equipment_abilities,
 			]
-		equipmentManager.updated_equipment.connect(ability_caster.update_cache)
-	if not equipmentManager and ability_caster:
+		equipment_manager.updated_equipment.connect(ability_caster.update_cache)
+	if not equipment_manager and ability_caster:
 		ability_caster.sources = [func (): return attack_ability]
 	
 	if ability_caster:
@@ -32,7 +32,7 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: Action) -> void:
 			ability_caster.cast_ability(action.name, target, pos)
 		return
 	
-	if col is Item and equipmentManager:
+	if col is Item and equipment_manager:
 		inventory.insert_item_node(col)
 	
 	var distance_offset = turn_agent.get_distance()

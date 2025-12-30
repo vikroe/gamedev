@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://e436xv2v1jfb"]
+[gd_scene load_steps=5 format=3 uid="uid://e436xv2v1jfb"]
 
-[ext_resource type="PackedScene" uid="uid://c7xpy6y5162na" path="res://gui/inventory_card/inventory_row.tscn" id="1_a0wv4"]
+[ext_resource type="Script" uid="uid://87aixvlqhmx5" path="res://gui/inventory_card/inventory_canvas.gd" id="1_a0wv4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_63v54"]
 corner_radius_top_left = 4
@@ -8,10 +8,16 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tjoh"]
+
+[sub_resource type="Theme" id="Theme_154eg"]
+Label/colors/font_color = Color(0, 0, 0, 1)
+
 [node name="InventoryCanvas" type="Control"]
 layout_mode = 3
 anchor_right = 0.234375
 anchor_bottom = 0.30864197
+script = ExtResource("1_a0wv4")
 metadata/_edit_use_anchors_ = true
 
 [node name="InventoryBackground" type="Panel" parent="."]
@@ -20,6 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_63v54")
 metadata/_edit_use_anchors_ = true
 
@@ -31,17 +38,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="InventoryRow" parent="InventoryBackground/InnerContainer" instance=ExtResource("1_a0wv4")]
+[node name="HeaderRow" type="Panel" parent="InventoryBackground/InnerContainer"]
+custom_minimum_size = Vector2(0, 27)
 layout_mode = 2
-locked = true
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tjoh")
 
-[node name="Name" parent="InventoryBackground/InnerContainer/InventoryRow/Margin/HBoxContainer" index="0"]
+[node name="Margin" type="MarginContainer" parent="InventoryBackground/InnerContainer/HeaderRow"]
+layout_mode = 0
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="InventoryBackground/InnerContainer/HeaderRow/Margin"]
+layout_mode = 2
+theme = SubResource("Theme_154eg")
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="InventoryBackground/InnerContainer/HeaderRow/Margin/HBoxContainer"]
+layout_mode = 2
 text = "Name"
 
-[node name="Amount" parent="InventoryBackground/InnerContainer/InventoryRow/Margin/HBoxContainer" index="1"]
+[node name="Amount" type="Label" parent="InventoryBackground/InnerContainer/HeaderRow/Margin/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Amount"
+horizontal_alignment = 1
 
-[node name="Weight" parent="InventoryBackground/InnerContainer/InventoryRow/Margin/HBoxContainer" index="2"]
+[node name="Weight" type="Label" parent="InventoryBackground/InnerContainer/HeaderRow/Margin/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
 text = "Weight"
-
-[editable path="InventoryBackground/InnerContainer/InventoryRow"]
+horizontal_alignment = 2

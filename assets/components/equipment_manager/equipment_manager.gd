@@ -19,7 +19,12 @@ func _slot_requirements(_equipment: EquipableData, slot: EquipmentSlot) -> bool:
 	return true
 
 
-func equip(equipable: EquipableData, item: Item, slot: EquipmentSlot):
+func get_allowed_slots() -> Array[EquipmentSlot]:
+	if not character_rig: return []
+	return character_rig.equipment_slots.keys()
+
+
+func equip(equipable: EquipableData, slot: EquipmentSlot, item: Item = null):
 	if not _slot_requirements(equipable, slot):
 		return
 	
