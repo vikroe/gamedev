@@ -1,7 +1,8 @@
 class_name InventoryRow extends Control
 
-signal row_set(data: ItemData)
-signal row_emptied(stack: int)
+# Signal that sends the data arriving to the row up to the parent Inventory class
+# First it is emitted to inventory_canvas that re-emits it to inventory
+signal row_set(data: ItemData, stack: int)
 
 
 var _item_data: ItemData = null
@@ -21,10 +22,9 @@ func set_row(item: ItemData, stack: int):
 	_weight_label.text = str(item.weight)
 
 
-func clear():
-	_item_data = null
-	_stack = 0
-	row_emptied.emit()
+# Emits the row_set signal with negative stack to show that stuff was removed
+func clear(data: DragData):
+	row_set.emit(data.data, -data.stack)
 
 
 func _get_drag_data(_pos: Vector2):
@@ -44,13 +44,5 @@ func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 
 func _drop_data(_pos: Vector2, data: Variant) -> void:
 	var cast := data as DragData
-	cast.source.clear()
-	row_set.emit(cast.data)
-
-
-func _notification(notification_type: int):
-	match notification_type:
-		NOTIFICATION_DRAG_BEGIN:
-			print("Drag started")
-		NOTIFICATION_DRAG_END:
-			print("Drag ended")
+	cast.source.clear(data)
+	row_set.emit(cast.data, cast.stack)

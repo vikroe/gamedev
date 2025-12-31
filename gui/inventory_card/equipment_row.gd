@@ -45,5 +45,5 @@ func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
 
 func _drop_data(_pos: Vector2, data: Variant) -> void:
 	var cast := data as DragData
-	cast.source.clear()
+	cast.source.clear(cast)
 	drop_received.emit(cast.data)

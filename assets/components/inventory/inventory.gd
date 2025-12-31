@@ -22,8 +22,7 @@ func _find_unfilled_stack(item: ItemData, count: int):
 				return
 
 
-# Would be nice to test this
-func insert_item(item: ItemData, picked_slot := -1, count := 1):
+func insert_item(item: ItemData, count := 1, picked_slot := -1):
 	if picked_slot != -1 and picked_slot < len(items):
 		items.insert(picked_slot, item)
 		item_stacks.insert(picked_slot, count)
@@ -39,7 +38,7 @@ func insert_item(item: ItemData, picked_slot := -1, count := 1):
 
 
 func insert_item_node(item: Item, picked_slot := -1):
-	insert_item(item.data, picked_slot)
+	insert_item(item.data, 1, picked_slot)
 	item.queue_free()
 
 

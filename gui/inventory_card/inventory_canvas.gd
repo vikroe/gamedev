@@ -1,5 +1,9 @@
 class_name InventoryCanvas extends Control
 
+
+signal row_updated(data: ItemData, stack: int, row_id: int)
+
+
 var inventory: Inventory = null: set = _set_inventory
 var _rows: Array[InventoryRow] = []
 var _row_scene =  preload("res://gui/inventory_card/inventory_row.tscn")
@@ -10,9 +14,11 @@ var _row_scene =  preload("res://gui/inventory_card/inventory_row.tscn")
 func _set_inventory(new_inventory: Inventory):
 	if inventory and is_instance_valid(inventory):
 		inventory.updated_inventory.disconnect(_update_rows)
+		row_updated.disconnect(inventory.insert_item)
 
 	inventory = new_inventory
 	inventory.updated_inventory.connect(_update_rows)
+	row_updated.connect(inventory.insert_item)
 	_update_rows()
 
 
@@ -33,10 +39,15 @@ func _update_rows():
 
 
 func _add_row(item: ItemData, stack: int):
-	var scene = _row_scene.instantiate() as InventoryRow
-	_inner_container.add_child(scene)
-	_rows.push_back(scene)
-	scene.set_row(item, stack)
+	var row_scene = _row_scene.instantiate() as InventoryRow
+	_inner_container.add_child(row_scene)
+	_rows.push_back(row_scene)
+	row_scene.row_set.connect(_on_row_set.bindv([len(_rows) - 1]))
+	row_scene.set_row(item, stack)
+
+
+func _on_row_set(item: ItemData, stack: int, row_index: int):
+	row_updated.emit(item, stack, row_index)
 
 
 func _remove_row(slot: int):
