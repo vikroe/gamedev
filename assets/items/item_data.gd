@@ -6,3 +6,4 @@ class_name ItemData extends Resource
 @export var weight := 0.1
 @export var scene: PackedScene = null
 @export var max_stack_size := 1
+@export var icon: Texture2D = null

@@ -48,6 +48,7 @@ func _add_row(item: ItemData, stack: int):
 
 func _on_row_set(item: ItemData, stack: int, row_index: int):
 	row_updated.emit(item, stack, row_index)
+	# TODO: Add behaviour for emptied rows
 
 
 func _remove_row(slot: int):

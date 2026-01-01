@@ -13,21 +13,31 @@ var _row_scene = preload("res://gui/inventory_card/equipmentRow.tscn")
 func _setup(new_equipment_manager: EquipmentManager):
 	_clear_rows()
 	
-	if equipment_manager and slot_updated.is_connected(equipment_manager.equip):
-		slot_updated.disconnect(equipment_manager.equip)
+	if equipment_manager:
+		if slot_updated.is_connected(equipment_manager.equip):
+			slot_updated.disconnect(equipment_manager.equip)
+		equipment_manager.equipment_updated.disconnect(update_slots)
 
 	equipment_manager = new_equipment_manager
 	slot_updated.connect(equipment_manager.equip)
+	equipment_manager.equipment_updated.connect(update_slots)
 	
-	
+	update_slots()
+
+
+func update_slots():
 	var slots = equipment_manager.get_allowed_slots()
 	for slot in slots:
-		var scene := _row_scene.instantiate() as EquipmentRow
-		_row_container.add_child(scene)
-		scene.slot = slot
-		scene.equipable_data = equipment_manager.equipment_data.get(slot)
-		scene.drop_received.connect(_on_row_drop_received.bindv([slot]))
-		_current_rows.set(slot, scene)
+		if _current_rows.has(slot):
+			var scene = _current_rows.get(slot)
+			scene.equipable_data = equipment_manager.equipment_data.get(slot)
+		else: 
+			var scene := _row_scene.instantiate() as EquipmentRow
+			_row_container.add_child(scene)
+			scene.slot = slot
+			scene.equipable_data = equipment_manager.equipment_data.get(slot)
+			scene.drop_received.connect(_on_row_drop_received.bindv([slot]))
+			_current_rows.set(slot, scene)
 
 
 func _clear_rows():

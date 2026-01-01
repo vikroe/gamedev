@@ -17,7 +17,7 @@ func _ready() -> void:
 				equipment_manager.get_attack_ability,
 				equipment_manager.get_equipment_abilities,
 			]
-		equipment_manager.updated_equipment.connect(ability_caster.update_cache)
+		equipment_manager.equipment_updated.connect(ability_caster.update_cache)
 	if not equipment_manager and ability_caster:
 		ability_caster.sources = [func (): return attack_ability]
 	

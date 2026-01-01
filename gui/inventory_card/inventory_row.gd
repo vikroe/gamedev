@@ -17,9 +17,14 @@ func set_row(item: ItemData, stack: int):
 	_item_data = item
 	_stack = stack
 	
-	_name_label.text = item.name
-	_amount_label.text = str(stack)
-	_weight_label.text = str(item.weight)
+	if not item:
+		_name_label.text = ''
+		_amount_label.text = ''
+		_weight_label.text = ''
+	else:
+		_name_label.text = item.name
+		_amount_label.text = str(stack)
+		_weight_label.text = str(item.weight)
 
 
 # Emits the row_set signal with negative stack to show that stuff was removed
@@ -30,6 +35,10 @@ func clear(data: DragData):
 func _get_drag_data(_pos: Vector2):
 	if not _item_data:
 		return null
+
+	var preview = DragPlaceholder.new()
+	preview.fill(_item_data.icon, _item_data.name)
+	set_drag_preview(preview)
 	
 	return DragData.new(_stack, _item_data, self)
 

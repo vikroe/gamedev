@@ -1,6 +1,6 @@
 class_name EquipmentManager extends Node
 
-signal updated_equipment
+signal equipment_updated
 
 enum EquipmentSlot {
 	HELMET,
@@ -47,7 +47,7 @@ func equip(equipable: EquipableData, slot: EquipmentSlot, item: Item = null):
 			item.freeze = true
 			equipment_nodes.set(slot, item)
 	
-	updated_equipment.emit()
+	equipment_updated.emit()
 
 
 func _unequip_slot(slot: EquipmentSlot):
@@ -62,7 +62,7 @@ func _unequip_slot(slot: EquipmentSlot):
 		equipment_nodes.erase(slot)
 	
 	equipment_data.erase(slot)
-	updated_equipment.emit()
+	equipment_updated.emit()
 
 
 func get_equipment_abilities() -> Array[Action]:
