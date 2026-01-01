@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://assets/actions/action.gd" id="1_ff0ys"]
 [ext_resource type="Script" uid="uid://drn8a4qqk1p3w" path="res://assets/items/equipable_data.gd" id="2_7c4r5"]
 [ext_resource type="Resource" uid="uid://cfui1qtlcqwx1" path="res://assets/actions/attack.tres" id="2_fhswg"]
-[ext_resource type="Texture2D" path="res://assets/icons/Icon29_21.png" id="3_0rw6j"]
+[ext_resource type="Texture2D" uid="uid://bou8u7hd705h1" path="res://assets/icons/Free-Guns-Icon-32x32-Pixel-Pack/Icon29_22.png" id="3_0rw6j"]
 [ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://assets/items/weapons/rifle.tscn" id="3_fhswg"]
 
 [resource]

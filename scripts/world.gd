@@ -29,3 +29,8 @@ func _on_map_synced(map: RID):
 		NavigationManager.setup_sampler.call_deferred()
 		turn_manager.start_encounter.call_deferred(true)
 	$DebugPoint.draw_csr()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().quit()

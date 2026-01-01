@@ -60,14 +60,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			update_outline(ray_hit[1])
 		if Input.is_action_pressed("MMB"):
 			rotate_y(-event.relative.x * 0.005)
-	if Input.is_action_just_pressed("LMB"):
+	elif Input.is_action_just_pressed("LMB"):
 		if ray_hit[0]: 
 			world_click.emit(ray_hit[0], ray_hit[1], selected_action)
 			set_action(null)
-	if Input.is_action_just_pressed("ui_cancel"):
+	elif Input.is_action_just_pressed("ui_cancel"):
+		if selected_action:
+			get_viewport().set_input_as_handled()
+		selected_action = null
 		if ray_hit[0]: 
 			handle_guides(ray_hit[0], ray_hit[1])
-		selected_action = null
+
+	
 
 ## Geological jokes? Limestone gets harder on contact with fire, weaker on water
 
