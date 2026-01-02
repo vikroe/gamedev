@@ -29,8 +29,10 @@ func equip(equipable: EquipableData, slot: EquipmentSlot, item: Item = null):
 		return
 	
 	_unequip_slot(slot)
-	
-	print(equipable)
+
+	if not equipable:
+		return
+
 	equipment_data.set(slot, equipable)
 	
 	# TODO: Update animation on different equip
@@ -50,16 +52,18 @@ func equip(equipable: EquipableData, slot: EquipmentSlot, item: Item = null):
 	equipment_updated.emit()
 
 
-func _unequip_slot(slot: EquipmentSlot):
+func _unequip_slot(slot: EquipmentSlot, dropped := false):
 	if not equipment_data.has(slot): return
 	# TODO: Remove node from animation
 	
 	var scene := equipment_nodes.get(slot) as Item
-	if scene: 
+	if dropped and scene: 
 		# Reparent to 
 		scene.reparent(owner.owner)
 		scene.freeze = false
 		equipment_nodes.erase(slot)
+	elif scene:
+		scene.queue_free()
 	
 	equipment_data.erase(slot)
 	equipment_updated.emit()

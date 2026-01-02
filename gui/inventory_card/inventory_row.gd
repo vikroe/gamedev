@@ -1,4 +1,4 @@
-class_name InventoryRow extends Control
+class_name InventoryRow extends DragSlot
 
 # Signal that sends the data arriving to the row up to the parent Inventory class
 # First it is emitted to inventory_canvas that re-emits it to inventory
@@ -32,26 +32,18 @@ func clear(data: DragData):
 	row_set.emit(data.data, -data.stack)
 
 
-func _get_drag_data(_pos: Vector2):
+func _build_payload() -> DragData:
 	if not _item_data:
 		return null
-
-	var preview = DragPlaceholder.new()
-	preview.fill(_item_data.icon, _item_data.name)
-	set_drag_preview(preview)
-	
 	return DragData.new(_stack, _item_data, self)
 
 
-func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
-	if is_instance_of(data, DragData):
-		match data.data_type:
-			DragData.Type.ITEM, DragData.Type.EQUIPABLE:
-				return true
+func _can_accept(data: DragData) -> bool:
+	match data.data_type:
+		DragData.Type.ITEM, DragData.Type.EQUIPABLE:
+			return true
 	return false
 
 
-func _drop_data(_pos: Vector2, data: Variant) -> void:
-	var cast := data as DragData
-	cast.source.clear(data)
-	row_set.emit(cast.data, cast.stack)
+func _accept(data: DragData) -> void:
+	row_set.emit(data.data, data.stack)

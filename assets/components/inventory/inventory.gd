@@ -51,10 +51,12 @@ func insert_item(item: ItemData, count := 1, picked_slot := -1):
 	if picked_slot != -1 and picked_slot < len(items):
 		items.insert(picked_slot, item)
 		item_stacks.insert(picked_slot, count)
+		updated_inventory.emit()
 		return
 	
 	if item.max_stack_size > 1:
 		_find_unfilled_stack(item, count)
+		updated_inventory.emit()
 		return
 	
 	items.push_back(item)

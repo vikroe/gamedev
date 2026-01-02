@@ -11,8 +11,10 @@ func fill(icon: Texture2D, item_name: String) -> void:
     if not icon:
         var label = Label.new()
         label.text = item_name
+        label.position.x = -size.x / 2
         add_child(label)
     else:
         var texture_rect = TextureRect.new()
         texture_rect.texture = icon
+        texture_rect.position = -size / 2
         add_child(texture_rect)

@@ -1,4 +1,4 @@
-class_name EquipmentRow extends HBoxContainer
+class_name EquipmentRow extends DragSlot
 
 signal drop_received(data: EquipableData)
 
@@ -35,15 +35,23 @@ func _set_item(new_item: EquipableData):
 		_name_label.text = "-"
 
 
-func _can_drop_data(_pos: Vector2, data: Variant) -> bool:
-	if is_instance_of(data, DragData):
-		match data.data_type:
-			DragData.Type.EQUIPABLE:
+func clear(_d: DragData):
+	drop_received.emit(null)
+
+
+func _can_accept(data: DragData) -> bool:
+	match data.data_type:
+		DragData.Type.EQUIPABLE:
+			if slot in data.data.accepted_slots:
 				return true
 	return false
 
 
-func _drop_data(_pos: Vector2, data: Variant) -> void:
-	var cast := data as DragData
-	cast.source.clear(cast)
-	drop_received.emit(cast.data)
+func _accept(data: DragData) -> void:
+	drop_received.emit(data)
+
+
+func _build_payload() -> DragData:
+	if not equipable_data:
+		return null
+	return DragData.new(1, equipable_data, self)
