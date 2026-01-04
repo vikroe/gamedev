@@ -7,10 +7,10 @@ signal row_set(data: ItemData, stack: int)
 
 var _item_data: ItemData = null
 var _stack: int = 0
+var square_side := 64
 
-@onready var _name_label: Label = $Margin/HBoxContainer/Name
-@onready var _amount_label: Label = $Margin/HBoxContainer/Amount
-@onready var _weight_label: Label = $Margin/HBoxContainer/Weight
+@onready var _name: Label = $PanelContainer/Name
+@onready var _icon: TextureRect = $PanelContainer/Icon
 
 
 func set_row(item: ItemData, stack: int):
@@ -18,13 +18,12 @@ func set_row(item: ItemData, stack: int):
 	_stack = stack
 	
 	if not item:
-		_name_label.text = ''
-		_amount_label.text = ''
-		_weight_label.text = ''
+		_icon.texture = null
+		_name.text = ''
 	else:
-		_name_label.text = item.name
-		_amount_label.text = str(stack)
-		_weight_label.text = str(item.weight)
+		_icon.texture = item.icon
+		if not _icon.texture:
+			_name.text = item.name
 
 
 # Emits the row_set signal with negative stack to show that stuff was removed

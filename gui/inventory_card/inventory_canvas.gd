@@ -8,6 +8,8 @@ var inventory: Inventory = null: set = _set_inventory
 var _rows: Array[InventoryRow] = []
 var _row_scene =  preload("res://gui/inventory_card/inventory_row.tscn")
 
+@export var columns = 5
+
 @onready var _inner_container = $InventoryBackground/InnerContainer
 
 

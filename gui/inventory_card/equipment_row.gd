@@ -48,7 +48,7 @@ func _can_accept(data: DragData) -> bool:
 
 
 func _accept(data: DragData) -> void:
-	drop_received.emit(data)
+	drop_received.emit(data.data)
 
 
 func _build_payload() -> DragData:

@@ -1,51 +1,28 @@
-[gd_scene load_steps=3 format=3 uid="uid://c7xpy6y5162na"]
+[gd_scene load_steps=2 format=3 uid="uid://c7xpy6y5162na"]
 
 [ext_resource type="Script" uid="uid://beinfcq271yat" path="res://gui/inventory_card/inventory_row.gd" id="1_3345g"]
 
-[sub_resource type="Theme" id="Theme_154eg"]
-Label/colors/font_color = Color(0, 0, 0, 1)
-
 [node name="InventoryRow" type="Control"]
-custom_minimum_size = Vector2(50, 27)
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 3
-anchor_right = 1.0
-anchor_bottom = 0.025
-grow_horizontal = 2
-size_flags_horizontal = 3
+anchor_right = 0.033333335
+anchor_bottom = 0.05925926
+size_flags_stretch_ratio = 0.0
 mouse_default_cursor_shape = 2
 script = ExtResource("1_3345g")
 metadata/_edit_use_anchors_ = true
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 0
 anchor_right = 1.0
-offset_bottom = 23.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 10
+grow_vertical = 2
+mouse_filter = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Margin"]
+[node name="Icon" type="TextureRect" parent="PanelContainer"]
 layout_mode = 2
-theme = SubResource("Theme_154eg")
-theme_override_constants/separation = 8
 
-[node name="Name" type="Label" parent="Margin/HBoxContainer"]
+[node name="Name" type="Label" parent="PanelContainer"]
 layout_mode = 2
 mouse_filter = 1
-text = "Template"
-
-[node name="Amount" type="Label" parent="Margin/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 1
-text = "Text"
-horizontal_alignment = 1
-
-[node name="Weight" type="Label" parent="Margin/HBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 1
-text = "tesxts"
-horizontal_alignment = 2
