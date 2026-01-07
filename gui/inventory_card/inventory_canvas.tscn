@@ -2,34 +2,24 @@
 
 [ext_resource type="Script" uid="uid://87aixvlqhmx5" path="res://gui/inventory_card/inventory_canvas.gd" id="1_a0wv4"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_63v54"]
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0wv4"]
+bg_color = Color(0.7079665, 0.7079665, 0.7079664, 1)
 
-[node name="InventoryCanvas" type="Control"]
-layout_mode = 3
-anchor_right = 0.234375
-anchor_bottom = 0.30864197
+[node name="InventoryCanvas" type="PanelContainer"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_a0wv4")
 script = ExtResource("1_a0wv4")
 metadata/_edit_use_anchors_ = true
 
-[node name="InventoryBackground" type="Panel" parent="."]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="InventoryBackground" type="MarginContainer" parent="."]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_63v54")
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 metadata/_edit_use_anchors_ = true
 
 [node name="InnerContainer" type="GridContainer" parent="InventoryBackground"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 columns = 5

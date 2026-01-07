@@ -13,7 +13,14 @@ var _row_scene =  preload("res://gui/inventory_card/inventory_row.tscn")
 @onready var _inner_container = $InventoryBackground/InnerContainer
 
 
+func _populate():
+	pass
+
+
 func _set_inventory(new_inventory: Inventory):
+	if not len(_rows):
+		_populate()
+
 	if inventory and is_instance_valid(inventory):
 		inventory.updated_inventory.disconnect(_update_rows)
 		row_updated.disconnect(inventory.insert_item)
