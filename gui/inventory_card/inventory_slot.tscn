@@ -1,15 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://c7xpy6y5162na"]
+[gd_scene load_steps=2 format=3 uid="uid://dusfxdqhbha3f"]
 
-[ext_resource type="Script" uid="uid://beinfcq271yat" path="res://gui/inventory_card/inventory_row.gd" id="1_3345g"]
+[ext_resource type="Script" path="res://gui/inventory_card/inventory_slot.gd" id="1_gr1u4"]
 
-[node name="InventoryRow" type="Control"]
+[node name="InventorySlot" type="Control"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 3
 anchor_right = 0.033333335
 anchor_bottom = 0.05925926
 size_flags_stretch_ratio = 0.0
 mouse_default_cursor_shape = 2
-script = ExtResource("1_3345g")
+script = ExtResource("1_gr1u4")
 metadata/_edit_use_anchors_ = true
 
 [node name="PanelContainer" type="PanelContainer" parent="."]

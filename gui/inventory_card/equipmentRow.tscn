@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bnt4lefdtnmc2"]
 
-[ext_resource type="Script" uid="uid://bfobydedgc7j3" path="res://gui/inventory_card/equipment_row.gd" id="1_uswyu"]
+[ext_resource type="Script" uid="uid://bfobydedgc7j3" path="res://gui/inventory_card/equipment_slot.gd" id="1_uswyu"]
 
 [node name="EquipmentRow" type="HBoxContainer"]
 anchors_preset = -1

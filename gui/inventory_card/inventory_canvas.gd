@@ -1,68 +1,117 @@
 class_name InventoryCanvas extends Control
 
 
-signal row_updated(data: ItemData, stack: int, row_id: int)
+signal slot_updated(data: ItemData, stack: int, slot_id: int)
 
 
 var inventory: Inventory = null: set = _set_inventory
-var _rows: Array[InventoryRow] = []
-var _row_scene =  preload("res://gui/inventory_card/inventory_row.tscn")
+var _slots: Array[InventorySlot] = []
+var _slot_scene =  preload("res://gui/inventory_card/inventory_slot.tscn")
 
-@export var columns = 5
+@export var columns := 5
 
-@onready var _inner_container = $InventoryBackground/InnerContainer
+@onready var _inner_container := $InventoryBackground/InnerContainer as GridContainer
+@onready var _margins := $InventoryBackground as MarginContainer
 
 
+## Returns the current maximum used slot in inventory + at least 1 empty row of slots
+func _get_needed_slots() -> int:
+	var max_slot := inventory.get_highest_filled_slot()
+	return int(ceil(float(max_slot) / float(columns) + 1)) * columns
+
+
+func _find_row_count():
+	var v_separation = _inner_container.get_theme_constant("v_separation")
+	var height = (size.y
+		- _margins.get_theme_constant("margin_top")
+		- _margins.get_theme_constant("margin_bottom")
+		+ v_separation)
+	var cell_height = InventorySlot.new().square_side + v_separation
+	
+	return height / cell_height
+
+
+# TODO: This can generate an impressive amount of nodes, might be a good idea
+# 		to figure out a way of doing this without slot nodes
+#		eg. just having item mapped to a position on a grid node
 func _populate():
-	pass
+	var needed_slots = _get_needed_slots()
+	var minimum_slot_count = max(
+		columns * 2, 
+		_find_row_count() * columns, 
+		needed_slots
+	)
 
+	var instance = _slot_scene.instantiate() as InventorySlot
+	for slot in minimum_slot_count:
+		var dupe := instance.duplicate()
+		_add_slot(null, 0, dupe)
+
+
+func _adjust_slot_count():
+	var needed_slots = _get_needed_slots()
+	var cur_count = len(_slots)
+	if needed_slots == cur_count:
+		return
+	if needed_slots < cur_count:
+		for slot in range(cur_count - 1, needed_slots - 1, -1):
+			_remove_slot(slot)
+	if needed_slots > cur_count:
+		var instance = _slot_scene.instantiate() as InventorySlot
+		for slot in range(cur_count, needed_slots):
+			var dupe = instance.duplicate()
+			_add_slot(null, 0, dupe)
+ 
 
 func _set_inventory(new_inventory: Inventory):
-	if not len(_rows):
-		_populate()
-
 	if inventory and is_instance_valid(inventory):
-		inventory.updated_inventory.disconnect(_update_rows)
-		row_updated.disconnect(inventory.insert_item)
+		inventory.updated_inventory.disconnect(_update_slots)
+		slot_updated.disconnect(inventory.insert_item)
 
 	inventory = new_inventory
-	inventory.updated_inventory.connect(_update_rows)
-	row_updated.connect(inventory.insert_item)
-	_update_rows()
+	inventory.updated_inventory.connect(_update_slots)
+	slot_updated.connect(inventory.insert_item)
+	
+	if not len(_slots):
+		_populate.call_deferred()
+
+	_update_slots()
 
 
-func _update_rows():
-	if inventory:
-		var items = inventory.items
-		var stacks = inventory.item_stacks
-		# Rewrite the items or create new rows
-		for i in len(items):
-			if i < len(_rows):
-				_rows[i].set_row(items[i], stacks[i])
-			else:
-				_add_row(items[i], stacks[i])
-		# Remove extra rows if they are no longer needed
-		if len(items) < len(_rows):
-			for i in range(len(_rows) - 1, len(items) - 1, -1):
-				_remove_row(i)
+func _update_slots():
+	if not inventory:
+		return
+
+	var items = inventory.items
+	var stacks = inventory.item_stacks
+
+	_adjust_slot_count()
+	
+	# TODO: This needs to be updated to do incremental updates
+	for s in len(_slots):
+		if items.get(s):
+			print("resetting slot ", s)
+			_slots[s].set_slot(items[s], stacks[s])
+		else:
+			_slots[s].set_slot(null, 0)
 
 
-func _add_row(item: ItemData, stack: int):
-	var row_scene = _row_scene.instantiate() as InventoryRow
-	_inner_container.add_child(row_scene)
-	_rows.push_back(row_scene)
-	row_scene.row_set.connect(_on_row_set.bindv([len(_rows) - 1]))
-	row_scene.set_row(item, stack)
+func _add_slot(item: ItemData, stack: int, scene: InventorySlot = null):
+	var slot_scene = scene if scene else _slot_scene.instantiate() as InventorySlot
+	_inner_container.add_child(slot_scene)
+	_slots.push_back(slot_scene)
+	slot_scene.slot_set.connect(_on_slot_set.bindv([len(_slots) - 1]))
+	slot_scene.set_slot(item, stack)
 
 
-func _on_row_set(item: ItemData, stack: int, row_index: int):
-	row_updated.emit(item, stack, row_index)
+func _on_slot_set(item: ItemData, stack: int, slot_index: int):
+	slot_updated.emit(item, stack, slot_index)
 	# TODO: Add behaviour for emptied rows
 
 
-func _remove_row(slot: int):
+func _remove_slot(slot: int):
 	# slot + 1 since header needs to be counted as well
 	# TODO: Move header elsewhere
-	var row = _inner_container.get_child(slot + 1)
-	_rows.remove_at(slot)
-	row.queue_free()
+	var slot_scene = _inner_container.get_child(slot + 1)
+	_slots.remove_at(slot)
+	slot_scene.queue_free()

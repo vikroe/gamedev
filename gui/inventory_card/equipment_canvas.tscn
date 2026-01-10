@@ -1,45 +1,42 @@
-[gd_scene load_steps=3 format=3 uid="uid://1eud8v84io7a"]
+[gd_scene load_steps=4 format=3 uid="uid://1eud8v84io7a"]
 
 [ext_resource type="Script" uid="uid://ddbk3jpnhew8e" path="res://gui/inventory_card/equipment_canvas.gd" id="1_soc3r"]
+[ext_resource type="PackedScene" uid="uid://02ypkvichq5t" path="res://gui/inventory_card/equipment_slot.tscn" id="2_iy5t8"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_63v54"]
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soc3r"]
+bg_color = Color(0.78352344, 0.78352344, 0.78352326, 1)
 
-[node name="EquipmentCanvas" type="Control"]
-layout_mode = 3
-anchor_right = 0.1736111
-anchor_bottom = 0.30864197
+[node name="EquipmentCanvas" type="PanelContainer"]
+anchors_preset = -1
+anchor_right = 0.0375
+anchor_bottom = 0.31851852
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_soc3r")
 script = ExtResource("1_soc3r")
 metadata/_edit_use_anchors_ = true
 
-[node name="EquipmentBackground" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_63v54")
-metadata/_edit_use_anchors_ = true
-
-[node name="MarginContainer" type="MarginContainer" parent="EquipmentBackground"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 10
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="EquipmentContainer" type="VBoxContainer" parent="EquipmentBackground/MarginContainer"]
+[node name="EquipmentContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Helmet" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+layout_mode = 2
+
+[node name="Armor" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+layout_mode = 2
+
+[node name="Gloves" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+layout_mode = 2
+
+[node name="Weapon" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+layout_mode = 2
+
+[node name="Boots" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
 layout_mode = 2

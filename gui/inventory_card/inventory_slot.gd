@@ -1,8 +1,8 @@
-class_name InventoryRow extends DragSlot
+class_name InventorySlot extends DragSlot
 
 # Signal that sends the data arriving to the row up to the parent Inventory class
 # First it is emitted to inventory_canvas that re-emits it to inventory
-signal row_set(data: ItemData, stack: int)
+signal slot_set(data: ItemData, stack: int)
 
 
 var _item_data: ItemData = null
@@ -13,7 +13,7 @@ var square_side := 64
 @onready var _icon: TextureRect = $PanelContainer/Icon
 
 
-func set_row(item: ItemData, stack: int):
+func set_slot(item: ItemData, stack: int):
 	_item_data = item
 	_stack = stack
 	
@@ -26,9 +26,9 @@ func set_row(item: ItemData, stack: int):
 			_name.text = item.name
 
 
-# Emits the row_set signal with negative stack to show that stuff was removed
+# Emits the slot_set signal with negative stack to show that stuff was removed
 func clear(data: DragData):
-	row_set.emit(data.data, -data.stack)
+	slot_set.emit(data.data, -data.stack)
 
 
 func _build_payload() -> DragData:
@@ -45,4 +45,4 @@ func _can_accept(data: DragData) -> bool:
 
 
 func _accept(data: DragData) -> void:
-	row_set.emit(data.data, data.stack)
+	slot_set.emit(data.data, data.stack)

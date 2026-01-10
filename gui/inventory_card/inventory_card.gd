@@ -1,11 +1,11 @@
 class_name InventoryCard extends Draggable
 
 @onready var close_button: Button = \
-	$Margins/OuterContainer/NavBar/CloseButton
+	$Background/Margins/OuterContainer/NavBar/CloseButton
 @onready var _inventory_canvas = \
-	$Margins/OuterContainer/Content/InventoryCanvas
+	$Background/Margins/OuterContainer/Content/InventoryCanvas
 @onready var _equipment_canvas = \
-	$Margins/OuterContainer/Content/EquipmentCanvas
+	$Background/Margins/OuterContainer/Content/EquipmentCanvas
 
 var character: Character = null: set = set_character
 

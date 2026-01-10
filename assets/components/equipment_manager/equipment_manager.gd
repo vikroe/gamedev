@@ -5,6 +5,7 @@ signal equipment_updated
 enum EquipmentSlot {
 	HELMET,
 	WEAPON,
+	GLOVES,
 	ARMOR,
 	BOOTS,
 }
@@ -37,7 +38,7 @@ func equip(equipable: EquipableData, slot: EquipmentSlot, item: Item = null):
 	
 	# TODO: Update animation on different equip
 	if character_rig:
-		var attachment := character_rig.equipment_slots[slot] as BoneAttachment3D
+		var attachment := character_rig.equipment_slots.get(slot) as BoneAttachment3D
 		if not item:
 			var equipment_scene = equipable.scene.instantiate() as Item
 			attachment.add_child(equipment_scene)
@@ -79,7 +80,7 @@ func get_equipment_abilities() -> Array[Action]:
 func get_attack_ability() -> Action:
 	var ability: Action = null
 	if equipment_data.has(EquipmentSlot.WEAPON):
-		print(equipment_data[EquipmentSlot.WEAPON])
+		print(equipment_data.get(EquipmentSlot.WEAPON))
 		ability = equipment_data.get(EquipmentSlot.WEAPON).attack_ability
 	else:
 		ability = owner.attack_ability

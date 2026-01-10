@@ -14,12 +14,13 @@ corner_radius_bottom_left = 4
 
 [node name="InventoryCard" type="MarginContainer"]
 custom_minimum_size = Vector2(120, 38)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_top = -0.032407407
+anchor_right = 0.90729165
+anchor_bottom = 1.0324074
 offset_left = 240.0
 offset_top = 240.0
-offset_right = -1040.0
+offset_right = -1126.0
 offset_bottom = -504.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -28,18 +29,13 @@ size_flags_vertical = 3
 script = ExtResource("1_l07en")
 metadata/_edit_use_anchors_ = true
 
-[node name="Background" type="Panel" parent="."]
+[node name="Background" type="PanelContainer" parent="."]
 layout_mode = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_16bt2")
 
 [node name="Margins" type="MarginContainer" parent="Background"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
@@ -66,15 +62,17 @@ theme_override_colors/font_hover_color = Color(0.25565857, 0.2556588, 0.2556594,
 theme_override_colors/font_hover_pressed_color = Color(0.46618086, 0.4661808, 0.4661808, 1)
 
 [node name="Content" type="HBoxContainer" parent="Background/Margins/OuterContainer"]
+custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
 [node name="EquipmentCanvas" parent="Background/Margins/OuterContainer/Content" instance=ExtResource("3_gat8c")]
+custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="InventoryCanvas" parent="Background/Margins/OuterContainer/Content" instance=ExtResource("4_fru5t")]
-custom_minimum_size = Vector2(336, 0)
+custom_minimum_size = Vector2(344, 344)
 layout_mode = 2
 size_flags_horizontal = 3

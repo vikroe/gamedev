@@ -36,6 +36,9 @@ func _find_first_unfilled_stack(item: ItemData) -> int:
 	return -1
 
 
+func get_highest_filled_slot() -> int: return items.keys().max() or 0
+
+
 func _remove_item(item: ItemData, count: int, picked_slot: int):
 	var current_item = items.get(picked_slot)
 	var current_stack = item_stacks.get(picked_slot, 0)

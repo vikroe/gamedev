@@ -7,7 +7,7 @@ var _current_rows: Dictionary[EquipmentManager.EquipmentSlot, Control] = {}
 
 var _row_scene = preload("res://gui/inventory_card/equipmentRow.tscn")
 
-@onready var _row_container = $EquipmentBackground/MarginContainer/EquipmentContainer
+@onready var _row_container = $MarginContainer/EquipmentContainer
 
 
 func _setup(new_equipment_manager: EquipmentManager):
