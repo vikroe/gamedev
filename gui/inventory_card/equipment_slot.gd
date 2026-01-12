@@ -5,7 +5,7 @@ signal drop_received(data: EquipableData)
 var equipable_data: EquipableData: set = _set_item
 @onready var icon := $Background/Icon as TextureRect
 
-@export var slot: EquipmentManager.EquipmentSlot
+@export var slot_type: EquipmentManager.EquipmentSlotType
 @export var placeholder_icon: Texture2D
 
 
@@ -31,7 +31,7 @@ func clear(_d: DragData):
 func _can_accept(data: DragData) -> bool:
 	match data.data_type:
 		DragData.Type.EQUIPABLE:
-			if slot in data.data.accepted_slots:
+			if slot_type in data.data.accepted_slots:
 				return true
 	return false
 

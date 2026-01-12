@@ -2,7 +2,7 @@ class_name EquipmentManager extends Node
 
 signal equipment_updated
 
-enum EquipmentSlot {
+enum EquipmentSlotType {
 	HELMET,
 	WEAPON,
 	GLOVES,
@@ -11,21 +11,21 @@ enum EquipmentSlot {
 }
 
 @export var character_rig: CharacterRig = null
-@onready var equipment_data: Dictionary[EquipmentSlot, EquipableData] = {}
-@onready var equipment_nodes: Dictionary[EquipmentSlot, Node] = {}
+@onready var equipment_data: Dictionary[EquipmentSlotType, EquipableData] = {}
+@onready var equipment_nodes: Dictionary[EquipmentSlotType, Node] = {}
 
-func _slot_requirements(_equipment: EquipableData, slot: EquipmentSlot) -> bool:
+func _slot_requirements(_equipment: EquipableData, slot: EquipmentSlotType) -> bool:
 	if character_rig and not character_rig.equipment_slots.has(slot):
 		return false
 	return true
 
 
-func get_allowed_slots() -> Array[EquipmentSlot]:
+func get_allowed_slots() -> Array[EquipmentSlotType]:
 	if not character_rig: return []
 	return character_rig.equipment_slots.keys()
 
 
-func equip(equipable: EquipableData, slot: EquipmentSlot, item: Item = null):
+func equip(equipable: EquipableData, slot: EquipmentSlotType, item: Item = null):
 	if not _slot_requirements(equipable, slot):
 		return
 	
@@ -53,7 +53,7 @@ func equip(equipable: EquipableData, slot: EquipmentSlot, item: Item = null):
 	equipment_updated.emit()
 
 
-func _unequip_slot(slot: EquipmentSlot, dropped := false):
+func _unequip_slot(slot: EquipmentSlotType, dropped := false):
 	if not equipment_data.has(slot): return
 	# TODO: Remove node from animation
 	
@@ -79,9 +79,9 @@ func get_equipment_abilities() -> Array[Action]:
 
 func get_attack_ability() -> Action:
 	var ability: Action = null
-	if equipment_data.has(EquipmentSlot.WEAPON):
-		print(equipment_data.get(EquipmentSlot.WEAPON))
-		ability = equipment_data.get(EquipmentSlot.WEAPON).attack_ability
+	if equipment_data.has(EquipmentSlotType.WEAPON):
+		print(equipment_data.get(EquipmentSlotType.WEAPON))
+		ability = equipment_data.get(EquipmentSlotType.WEAPON).attack_ability
 	else:
 		ability = owner.attack_ability
 	return ability

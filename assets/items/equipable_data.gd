@@ -4,4 +4,4 @@ class_name EquipableData extends ItemData
 @export var attack_ability: Action = null
 
 # TODO: Fix circular dependency!
-@export var accepted_slots: Array[EquipmentManager.EquipmentSlot] = []
+@export var accepted_slots: Array[EquipmentManager.EquipmentSlotType] = []

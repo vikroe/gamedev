@@ -31,12 +31,16 @@ layout_mode = 2
 
 [node name="Armor" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
 layout_mode = 2
+slot_type = 3
 
 [node name="Gloves" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
 layout_mode = 2
+slot_type = 2
 
 [node name="Weapon" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
 layout_mode = 2
+slot_type = 1
 
 [node name="Boots" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
 layout_mode = 2
+slot_type = 4

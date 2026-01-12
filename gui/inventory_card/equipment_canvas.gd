@@ -1,18 +1,21 @@
 extends Control
 
-signal slot_updated(data: EquipableData, slot: EquipmentManager.EquipmentSlot)
+signal slot_updated(data: EquipableData, slot: EquipmentManager.EquipmentSlotType)
 
 var equipment_manager: EquipmentManager = null: set = _setup
-var _current_rows: Dictionary[EquipmentManager.EquipmentSlot, Control] = {}
+var _current_slots: Array[EquipmentSlot] = []
 
-var _row_scene = preload("res://gui/inventory_card/equipmentRow.tscn")
+@onready var _slot_container = $MarginContainer/EquipmentContainer
 
-@onready var _row_container = $MarginContainer/EquipmentContainer
+
+func _ready():
+	var slots := _slot_container.get_children()
+	for slot in slots:
+		_current_slots.push_back(slot)
+		slot.drop_received.connect(_on_slot_drop_received.bindv([slot.slot_type]))
 
 
 func _setup(new_equipment_manager: EquipmentManager):
-	_clear_rows()
-	
 	if equipment_manager:
 		if slot_updated.is_connected(equipment_manager.equip):
 			slot_updated.disconnect(equipment_manager.equip)
@@ -26,25 +29,9 @@ func _setup(new_equipment_manager: EquipmentManager):
 
 
 func update_slots():
-	var slots = equipment_manager.get_allowed_slots()
-	for slot in slots:
-		if _current_rows.has(slot):
-			var scene = _current_rows.get(slot)
-			scene.equipable_data = equipment_manager.equipment_data.get(slot)
-		else: 
-			var scene := _row_scene.instantiate() as EquipmentRow
-			_row_container.add_child(scene)
-			scene.slot = slot
-			scene.equipable_data = equipment_manager.equipment_data.get(slot)
-			scene.drop_received.connect(_on_row_drop_received.bindv([slot]))
-			_current_rows.set(slot, scene)
+	for slot in _current_slots:
+		slot.equipable_data = equipment_manager.equipment_data.get(slot.slot_type)
 
 
-func _clear_rows():
-	var children = _row_container.get_children()
-	for child in children:
-		child.queue_free()
-
-
-func _on_row_drop_received(data: EquipableData, slot: EquipmentManager.EquipmentSlot):
+func _on_slot_drop_received(data: EquipableData, slot: EquipmentManager.EquipmentSlotType):
 	slot_updated.emit(data, slot, null)

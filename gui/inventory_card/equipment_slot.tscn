@@ -19,6 +19,7 @@ anchor_right = 0.033333335
 anchor_bottom = 0.05925926
 offset_right = -24.0
 offset_bottom = -24.0
+mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Icon" type="TextureRect" parent="Background"]

@@ -16,8 +16,15 @@ var _slot_scene =  preload("res://gui/inventory_card/inventory_slot.tscn")
 
 ## Returns the current maximum used slot in inventory + at least 1 empty row of slots
 func _get_needed_slots() -> int:
-	var max_slot := inventory.get_highest_filled_slot()
-	return int(ceil(float(max_slot) / float(columns) + 1)) * columns
+	var max_used_slot := float(inventory.get_highest_filled_slot() + 1)
+	var needed_slots_by_use = ceili(max_used_slot / float(columns)) * columns
+
+	var needed_slots_by_height = _find_row_count() * columns
+
+	var minimum_slots = columns * 2
+
+	var result = max(needed_slots_by_height, needed_slots_by_use, minimum_slots)
+	return result
 
 
 func _find_row_count():
@@ -34,20 +41,6 @@ func _find_row_count():
 # TODO: This can generate an impressive amount of nodes, might be a good idea
 # 		to figure out a way of doing this without slot nodes
 #		eg. just having item mapped to a position on a grid node
-func _populate():
-	var needed_slots = _get_needed_slots()
-	var minimum_slot_count = max(
-		columns * 2, 
-		_find_row_count() * columns, 
-		needed_slots
-	)
-
-	var instance = _slot_scene.instantiate() as InventorySlot
-	for slot in minimum_slot_count:
-		var dupe := instance.duplicate()
-		_add_slot(null, 0, dupe)
-
-
 func _adjust_slot_count():
 	var needed_slots = _get_needed_slots()
 	var cur_count = len(_slots)
@@ -71,9 +64,6 @@ func _set_inventory(new_inventory: Inventory):
 	inventory = new_inventory
 	inventory.updated_inventory.connect(_update_slots)
 	slot_updated.connect(inventory.insert_item)
-	
-	if not len(_slots):
-		_populate.call_deferred()
 
 	_update_slots()
 
@@ -106,12 +96,9 @@ func _add_slot(item: ItemData, stack: int, scene: InventorySlot = null):
 
 func _on_slot_set(item: ItemData, stack: int, slot_index: int):
 	slot_updated.emit(item, stack, slot_index)
-	# TODO: Add behaviour for emptied rows
 
 
 func _remove_slot(slot: int):
-	# slot + 1 since header needs to be counted as well
-	# TODO: Move header elsewhere
-	var slot_scene = _inner_container.get_child(slot + 1)
+	var slot_scene = _inner_container.get_child(slot)
 	_slots.remove_at(slot)
 	slot_scene.queue_free()
