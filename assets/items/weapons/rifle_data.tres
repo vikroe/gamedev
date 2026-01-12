@@ -13,4 +13,5 @@ accepted_slots = Array[int]([1])
 name = &"Rifle"
 scene = ExtResource("3_fhswg")
 icon = ExtResource("3_0rw6j")
+uuid = "f822477c-8627-4745-8c33-d6a10238c9f8"
 metadata/_custom_type_script = "uid://drn8a4qqk1p3w"

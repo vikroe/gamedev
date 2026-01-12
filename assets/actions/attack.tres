@@ -20,4 +20,5 @@ icon = ExtResource("3_x8hhi")
 name = "Attack"
 effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_kbaes")])
 projectile = ExtResource("4_x8hhi")
+uuid = "06381693-391a-4d27-ace2-c41600b540c3"
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

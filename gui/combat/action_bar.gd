@@ -1,6 +1,7 @@
 class_name ActionBar extends HBoxContainer
 
 var action_callback: Callable : set = _set_action_callback
+var _character: Character = null
 
 ## Handle reconnecting the signals of child buttons
 ## honestly pretty unnecessary
@@ -16,11 +17,27 @@ func _set_action_callback(new_callback: Callable) -> void:
 	action_callback = new_callback
 
 
-func update_action_bar(character: Character):
-	var actions = character.ability_caster.collect_abilities() if character != null else []
-	var children = get_children() as Array[ActionButton]
-	for i in len(children):
-		var child = children[i]
+func _update_actions():
+	var actions = []
+	if _character and _character.ability_caster:
+		actions = _character.ability_caster.collect_abilities()
+		
+	var hotkeys = get_children() as Array[ActionButton]
+	for i in len(hotkeys):
+		var child = hotkeys[i]
 		var action = actions[i] if len(actions) > i else null
 		
 		child.action = action
+
+
+func update_character(character: Character):
+	if _character and _character.ability_caster:
+		_character.ability_caster.updated_cache.disconnect(_update_actions)
+
+	_character = character
+	if _character and _character.ability_caster:
+		_character.ability_caster.updated_cache.connect(_update_actions)
+
+	_update_actions()
+
+

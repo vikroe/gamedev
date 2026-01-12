@@ -6,7 +6,7 @@ extends Control
 func _set_player_controller(controller: PlayerController):
 	player_controller = controller
 	$ActionBar.action_callback = player_controller.set_action
-	player_controller.changed_character.connect($ActionBar.update_action_bar)
+	player_controller.changed_character.connect($ActionBar.update_character)
 	player_controller.changed_character.connect($TurnGUI.set_up)
 	player_controller.new_hover.connect($EnemyGUI.set_hovered_object)
 

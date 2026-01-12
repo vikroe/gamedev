@@ -44,7 +44,7 @@ func set_action(action: Action) -> void:
 		return
 		
 	var turn_agent = current_character.turn_agent
-	if not current_character.ability_caster.cached_abilities.has(action.name):
+	if not current_character.ability_caster.cached_abilities.has(action.uuid):
 		return
 	
 	if turn_agent.acting or not turn_agent.encounter:

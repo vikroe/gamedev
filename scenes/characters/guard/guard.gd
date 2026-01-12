@@ -50,6 +50,6 @@ func _combat_turn():
 	await navigator.reached_target
 	
 	if attack_ability.can_cast(self, target, target.origin):
-		ability_caster.cast_ability(attack_ability.name, target, target.origin)
+		ability_caster.cast_ability(attack_ability.uuid, target, target.origin)
 	
 	turn_agent.end_turn()

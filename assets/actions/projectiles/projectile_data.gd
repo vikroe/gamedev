@@ -1,4 +1,5 @@
-class_name ProjectileData extends Resource
+@tool
+class_name ProjectileData extends ResourceWithUUID
 
 @export var scene: PackedScene = null
 @export var speed: float = 30.0

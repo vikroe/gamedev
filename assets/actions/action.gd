@@ -1,4 +1,5 @@
-class_name Action extends Resource
+@tool
+class_name Action extends ResourceWithUUID
 
 enum TargetType {	## Selects the target type
 	SINGLE, 		## can target any position or single entity

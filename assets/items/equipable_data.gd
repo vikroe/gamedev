@@ -1,3 +1,4 @@
+@tool
 class_name EquipableData extends ItemData
 
 @export var abilities: Array[Action] = []
