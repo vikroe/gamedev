@@ -2,30 +2,22 @@ class_name EquipmentManager extends Node
 
 signal equipment_updated
 
-enum EquipmentSlotType {
-	HELMET,
-	WEAPON,
-	GLOVES,
-	ARMOR,
-	BOOTS,
-}
-
 @export var character_rig: CharacterRig = null
-@onready var equipment_data: Dictionary[EquipmentSlotType, EquipableData] = {}
-@onready var equipment_nodes: Dictionary[EquipmentSlotType, Node] = {}
+@onready var equipment_data: Dictionary[Globals.EquipmentSlotType, EquipableData] = {}
+@onready var equipment_nodes: Dictionary[Globals.EquipmentSlotType, Node] = {}
 
-func _slot_requirements(_equipment: EquipableData, slot: EquipmentSlotType) -> bool:
+func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotType) -> bool:
 	if character_rig and not character_rig.equipment_slots.has(slot):
 		return false
 	return true
 
 
-func get_allowed_slots() -> Array[EquipmentSlotType]:
+func get_allowed_slots() -> Array[Globals.EquipmentSlotType]:
 	if not character_rig: return []
 	return character_rig.equipment_slots.keys()
 
 
-func equip(equipable: EquipableData, slot: EquipmentSlotType, item: Item = null):
+func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item = null):
 	if not _slot_requirements(equipable, slot):
 		return
 	
@@ -53,7 +45,7 @@ func equip(equipable: EquipableData, slot: EquipmentSlotType, item: Item = null)
 	equipment_updated.emit()
 
 
-func _unequip_slot(slot: EquipmentSlotType, dropped := false):
+func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
 	if not equipment_data.has(slot): return
 	# TODO: Remove node from animation
 	
@@ -79,9 +71,9 @@ func get_equipment_abilities() -> Array[Action]:
 
 func get_attack_ability() -> Action:
 	var ability: Action = null
-	if equipment_data.has(EquipmentSlotType.WEAPON):
-		print(equipment_data.get(EquipmentSlotType.WEAPON))
-		ability = equipment_data.get(EquipmentSlotType.WEAPON).attack_ability
+	if equipment_data.has(Globals.EquipmentSlotType.WEAPON):
+		print("Equipment: ", equipment_data.get(Globals.EquipmentSlotType.WEAPON).name, ", Action: ", equipment_data.get(Globals.EquipmentSlotType.WEAPON).attack_ability.name)
+		ability = equipment_data.get(Globals.EquipmentSlotType.WEAPON).attack_ability
 	else:
 		ability = owner.attack_ability
 	return ability

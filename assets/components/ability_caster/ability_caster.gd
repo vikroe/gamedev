@@ -3,21 +3,34 @@ class_name AbilityCaster extends Node
 signal updated_cache
 
 @onready var cached_abilities: Dictionary[String, Action] = {}
+
 var sources: Array[Callable] = []
 
+var _cached_curve: Curve3D = null
+
 func cast_ability(ability_id: String, target: GameObject, target_position: Vector3):
+	if not cached_abilities.has(ability_id):
+		push_warning(owner.name, " does not have ability ", ability_id)
+		return
+	
+	# Preparation before casting
 	owner.navigator.look_at_point(target_position)
 	await owner.navigator.reached_target
 	
 	if owner.animator:
 		await owner.animator.one_shot_await("ThrowOneShot")
 	
-	if not cached_abilities.has(ability_id):
-		push_warning(owner.name, " does not have ability ", ability_id)
-		return
-	
-	var ability := cached_abilities[ability_id]
+	var ability := cached_abilities.get(ability_id) as Action
 	ability.cast(owner, target, target_position)
+	if not _cached_curve: _get_guide(owner.origin, target_position)
+	if ability.projectile:
+		var instance = ability.projectile.instantiate(
+				_cached_curve, 
+				_apply_effects.bind(ability, owner, target, target_position)
+			)
+		owner.add_child(instance)
+	else:
+		_apply_effects(ability, owner, target, target_position)
 
 
 func can_cast(ability_id: String, target: GameObject, target_position: Vector3) -> bool:
@@ -26,7 +39,7 @@ func can_cast(ability_id: String, target: GameObject, target_position: Vector3) 
 		return false
 	
 	var ability := cached_abilities[ability_id]
-	return ability.can_cast(owner, target, target_position)
+	return _can_cast_from_position(ability, owner.origin, target, target_position)
 
 
 func register_equipment_manager(manager: EquipmentManager):
@@ -39,31 +52,17 @@ func register_equipment_manager(manager: EquipmentManager):
 
 # Triggered by signal when any sources is updated
 func update_cache():
-	var update_checker := {}
-	for key in cached_abilities.keys():
-		update_checker.set(key, false)
-	print("This is at start ", owner.name, " ", cached_abilities)
-	
-	for source in sources:
-		var source_abilities = source.call()
-		print(source, " ", source_abilities)
-		if source_abilities is Array:
-			for ability in source_abilities:
-				print("source: ", source, ", ability; ", ability)
-				# TODO: Possible compare abilities already present to new one
-				if not cached_abilities.has(ability.uuid):
-					print("already present")
-					cached_abilities.set(ability.uuid, ability)
-				update_checker.set(ability.uuid, true)
-		else:
-			# TODO: Possible compare abilities already present to new one
-			if not cached_abilities.has(source_abilities.uuid):
-				cached_abilities.set(source_abilities.uuid, source_abilities)
-			update_checker.set(source_abilities.uuid, true)
+	var next: Dictionary[String, Action] = {}
 
-	var updated_keys := update_checker.keys().filter(func (x): return not update_checker[x])
-	for key in updated_keys:
-		cached_abilities.erase(key)
+	for source in sources:
+		var s = source.call()
+		if s is Array:
+			for a in s:
+				if a: next[a.uuid] = a
+		else:
+			if s: next[s.uuid] = s
+
+	cached_abilities = next
 	updated_cache.emit()
 
 
@@ -73,3 +72,51 @@ func update_cache():
 ##    - learned actions
 func collect_abilities() -> Array[Action]:
 	return cached_abilities.values()
+
+
+func _get_guide(start: Vector3, end: Vector3) -> Curve3D:
+	if not _cached_curve:
+		_cached_curve = Curve3D.new()
+		_cached_curve.bake_interval = 0.05
+	_cached_curve.clear_points()
+	
+	var mid := start.lerp(end, 0.5) + Vector3.UP * 0.3
+	var dir := (end - start).normalized()
+	var distance := start.distance_to(end)
+	
+	_cached_curve.add_point(start)
+	
+	_cached_curve.add_point(mid)
+	_cached_curve.set_point_in(1, -dir * (distance * 0.25))
+	_cached_curve.set_point_out(1, dir * (distance * 0.25))
+	
+	_cached_curve.add_point(end)
+	return _cached_curve
+
+
+func _can_cast_from_position(ability: Action, position: Vector3, target: GameObject, ray_position: Vector3):
+	if ability.target_type == Globals.AbilityTargetType.ENTITY and not target:
+		return false
+	if position.distance_to(ray_position) > ability.max_distance:
+		return false
+	
+	var query = PhysicsRayQueryParameters3D.create(position, ray_position)
+	var result := (owner as Node3D).get_world_3d().direct_space_state.intersect_ray(query)
+	
+	if not result:
+		return true
+	
+	var hit_collider = result.get('collider')
+	var hit_position = result.get('position')
+	if target and hit_collider != target:
+		return false
+	elif not target and hit_collider and hit_position.distance_to(ray_position) > 0.05:
+		return false
+	
+	return true
+
+
+func _apply_effects(ability: Action, origin: GameObject, target: GameObject, target_position: Vector3):
+	for effect in ability.effects:
+		effect.apply(origin, target, target_position)
+	_cached_curve = null

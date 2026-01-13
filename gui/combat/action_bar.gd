@@ -18,6 +18,7 @@ func _set_action_callback(new_callback: Callable) -> void:
 
 
 func _update_actions():
+	print("updated actions")
 	var actions = []
 	if _character and _character.ability_caster:
 		actions = _character.ability_caster.collect_abilities()
@@ -25,9 +26,12 @@ func _update_actions():
 	var hotkeys = get_children() as Array[ActionButton]
 	for i in len(hotkeys):
 		var child = hotkeys[i]
-		var action = actions[i] if len(actions) > i else null
 		
-		child.action = action
+		if len(actions) > i:
+			child.action = actions.get(i)
+		else:
+			child.action = null
+		print(child.action)
 
 
 func update_character(character: Character):

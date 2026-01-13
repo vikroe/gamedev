@@ -21,6 +21,7 @@ NavigationManager="*res://scripts/navigation_manager.gd"
 Math="*res://scripts/math.gd"
 Highlighter="*res://scripts/highlighter.gd"
 SaveManager="*res://scripts/save_manager.gd"
+Globals="*res://scripts/globals.gd"
 
 [display]
 

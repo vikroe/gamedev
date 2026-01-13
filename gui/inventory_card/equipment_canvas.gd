@@ -1,6 +1,6 @@
 extends Control
 
-signal slot_updated(data: EquipableData, slot: EquipmentManager.EquipmentSlotType)
+signal slot_updated(data: EquipableData, slot: Globals.EquipmentSlotType)
 
 var equipment_manager: EquipmentManager = null: set = _setup
 var _current_slots: Array[EquipmentSlot] = []
@@ -33,5 +33,5 @@ func update_slots():
 		slot.equipable_data = equipment_manager.equipment_data.get(slot.slot_type)
 
 
-func _on_slot_drop_received(data: EquipableData, slot: EquipmentManager.EquipmentSlotType):
+func _on_slot_drop_received(data: EquipableData, slot: Globals.EquipmentSlotType):
 	slot_updated.emit(data, slot, null)
