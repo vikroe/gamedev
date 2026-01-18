@@ -28,10 +28,10 @@ func _update_actions():
 		var child = hotkeys[i]
 		
 		if len(actions) > i:
-			child.action = actions.get(i)
+			var entry = actions.get(i) as Globals.AbilityEntry
+			child.action = entry.action
 		else:
 			child.action = null
-		print(child.action)
 
 
 func update_character(character: Character):

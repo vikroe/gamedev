@@ -2,7 +2,7 @@ class_name AbilityCaster extends Node
 
 signal updated_cache
 
-@onready var cached_abilities: Dictionary[String, Action] = {}
+@onready var cached_abilities: Dictionary[String, Globals.AbilityEntry] = {}
 
 var sources: Array[Callable] = []
 
@@ -17,10 +17,14 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
 	owner.navigator.look_at_point(target_position)
 	await owner.navigator.reached_target
 	
+	# Play the casting animation
 	if owner.animator:
 		await owner.animator.one_shot_await("ThrowOneShot")
 	
-	var ability := cached_abilities.get(ability_id) as Action
+
+	var entry := cached_abilities.get(ability_id) as Globals.AbilityEntry
+	var ability = entry.action
+	
 	ability.cast(owner, target, target_position)
 	if not _cached_curve: _get_guide(owner.origin, target_position)
 	if ability.projectile:
@@ -38,7 +42,7 @@ func can_cast(ability_id: String, target: GameObject, target_position: Vector3) 
 		push_warning(owner.name, " does not have ability ", ability_id)
 		return false
 	
-	var ability := cached_abilities[ability_id]
+	var ability := cached_abilities[ability_id].action
 	return _can_cast_from_position(ability, owner.origin, target, target_position)
 
 
@@ -52,7 +56,7 @@ func register_equipment_manager(manager: EquipmentManager):
 
 # Triggered by signal when any sources is updated
 func update_cache():
-	var next: Dictionary[String, Action] = {}
+	var next: Dictionary[String, Globals.AbilityEntry] = {}
 
 	for source in sources:
 		var s = source.call()
@@ -70,7 +74,7 @@ func update_cache():
 ##    - equipments
 ##    - base actions
 ##    - learned actions
-func collect_abilities() -> Array[Action]:
+func collect_abilities() -> Array[Globals.AbilityEntry]:
 	return cached_abilities.values()
 
 
@@ -120,3 +124,5 @@ func _apply_effects(ability: Action, origin: GameObject, target: GameObject, tar
 	for effect in ability.effects:
 		effect.apply(origin, target, target_position)
 	_cached_curve = null
+
+

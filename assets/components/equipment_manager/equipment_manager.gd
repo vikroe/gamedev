@@ -62,18 +62,33 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
 	equipment_updated.emit()
 
 
-func get_equipment_abilities() -> Array[Action]:
-	var abilities: Array[Action] = []
+func get_equipment_abilities() -> Array[Globals.AbilityEntry]:
+	var abilities: Array[Globals.AbilityEntry] = []
 	for slot in equipment_data.keys():
-		abilities.append_array(equipment_data[slot].abilities)
+		for ability in equipment_data[slot].abilities:
+			var entry := Globals.AbilityEntry.new()
+			entry.id = ability.uuid + equipment_data[slot].uuid
+			entry.action = ability
+			entry.source_slot = slot
+			entry.source_item = equipment_data[slot]
+
+			abilities.push_back(entry)
 	return abilities
 
 
-func get_attack_ability() -> Action:
-	var ability: Action = null
-	if equipment_data.has(Globals.EquipmentSlotType.WEAPON):
-		print("Equipment: ", equipment_data.get(Globals.EquipmentSlotType.WEAPON).name, ", Action: ", equipment_data.get(Globals.EquipmentSlotType.WEAPON).attack_ability.name)
-		ability = equipment_data.get(Globals.EquipmentSlotType.WEAPON).attack_ability
+func get_attack_ability() -> Globals.AbilityEntry:
+	var ability: Globals.AbilityEntry = Globals.AbilityEntry.new()
+	var _slot = Globals.EquipmentSlotType.WEAPON
+	if equipment_data.has(_slot):
+		var attack := equipment_data[_slot].attack_ability
+
+		ability.uuid = attack.uuid + ' ' + equipment_data[_slot].uuid
+		ability.action = attack
+		ability.source_slot = _slot
+		ability.source_item = equipment_data[_slot]
 	else:
-		ability = owner.attack_ability
+		ability.uuid = owner.attack_ability.uuid + ' unarmed'
+		ability.action = owner.attack_ability
+		ability.source_slot = _slot
+		ability.source_item = equipment_data[_slot]
 	return ability
