@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://cxvsguho4oqp"]
+[gd_scene load_steps=10 format=3 uid="uid://cxvsguho4oqp"]
 
 [ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://scenes/characters/guard/guard.gd" id="1_og15d"]
 [ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://scenes/characters/guard/walle.obj" id="2_5aika"]
+[ext_resource type="Resource" uid="uid://cfui1qtlcqwx1" path="res://assets/actions/attack.tres" id="2_jlmoh"]
 [ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://assets/components/navigator/navigator.gd" id="3_5nbw2"]
 [ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://assets/components/turn_agents/turn_agent.gd" id="4_kitoj"]
 [ext_resource type="PackedScene" uid="uid://m23a0spjf87v" path="res://assets/debug_point/debug_point.tscn" id="5_5aika"]
@@ -13,6 +14,7 @@ size = Vector3(0.680962, 0.813301, 0.509026)
 
 [node name="Guard" type="CharacterBody3D"]
 script = ExtResource("1_og15d")
+attack_ability = ExtResource("2_jlmoh")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.0925643, 0)

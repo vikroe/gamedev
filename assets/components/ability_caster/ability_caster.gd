@@ -2,7 +2,7 @@ class_name AbilityCaster extends Node
 
 signal updated_cache
 
-@onready var cached_abilities: Dictionary[String, Globals.AbilityEntry] = {}
+@onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
 
 var sources: Array[Callable] = []
 
@@ -22,11 +22,11 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
 		await owner.animator.one_shot_await("ThrowOneShot")
 	
 
-	var entry := cached_abilities.get(ability_id) as Globals.AbilityEntry
+	var entry := cached_abilities.get(ability_id) as AbilityEntry
 	var ability = entry.action
 	
-	ability.cast(owner, target, target_position)
-	if not _cached_curve: _get_guide(owner.origin, target_position)
+	_apply_effects(ability, owner, target, target_position)
+	if not _cached_curve: get_guide(owner.origin, target_position)
 	if ability.projectile:
 		var instance = ability.projectile.instantiate(
 				_cached_curve, 
@@ -35,15 +35,6 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
 		owner.add_child(instance)
 	else:
 		_apply_effects(ability, owner, target, target_position)
-
-
-func can_cast(ability_id: String, target: GameObject, target_position: Vector3) -> bool:
-	if not cached_abilities.has(ability_id):
-		push_warning(owner.name, " does not have ability ", ability_id)
-		return false
-	
-	var ability := cached_abilities[ability_id].action
-	return _can_cast_from_position(ability, owner.origin, target, target_position)
 
 
 func register_equipment_manager(manager: EquipmentManager):
@@ -56,15 +47,17 @@ func register_equipment_manager(manager: EquipmentManager):
 
 # Triggered by signal when any sources is updated
 func update_cache():
-	var next: Dictionary[String, Globals.AbilityEntry] = {}
+	var next: Dictionary[String, AbilityEntry] = {}
 
 	for source in sources:
+		print(source)
 		var s = source.call()
+		print(s)
 		if s is Array:
 			for a in s:
-				if a: next[a.uuid] = a
+				if a: next[a.id] = a
 		else:
-			if s: next[s.uuid] = s
+			if s: next[s.id] = s
 
 	cached_abilities = next
 	updated_cache.emit()
@@ -74,11 +67,27 @@ func update_cache():
 ##    - equipments
 ##    - base actions
 ##    - learned actions
-func collect_abilities() -> Array[Globals.AbilityEntry]:
+func get_abilities() -> Array[AbilityEntry]:
 	return cached_abilities.values()
 
 
-func _get_guide(start: Vector3, end: Vector3) -> Curve3D:
+func _default_filter(x: AbilityEntry):
+	if x:
+		return true
+	return false
+
+
+func find_abilities(filter: Callable = _default_filter) -> Array[AbilityEntry]:
+	var out: Array[AbilityEntry] = []
+	var entries = get_abilities()
+	print(entries)
+	for entry in entries:
+		if filter.call(entry):
+			out.push_back(entry)
+	return out
+
+
+func get_guide(start: Vector3, end: Vector3) -> Curve3D:
 	if not _cached_curve:
 		_cached_curve = Curve3D.new()
 		_cached_curve.bake_interval = 0.05
@@ -98,7 +107,16 @@ func _get_guide(start: Vector3, end: Vector3) -> Curve3D:
 	return _cached_curve
 
 
-func _can_cast_from_position(ability: Action, position: Vector3, target: GameObject, ray_position: Vector3):
+func can_cast(ability_id: String, target: GameObject, target_position: Vector3) -> bool:
+	if not cached_abilities.has(ability_id):
+		push_warning(owner.name, " does not have ability ", ability_id)
+		return false
+	
+	var ability := cached_abilities[ability_id].action
+	return can_cast_from_position(ability, owner.origin, target, target_position)
+
+
+func can_cast_from_position(ability: Ability, position: Vector3, target: GameObject, ray_position: Vector3):
 	if ability.target_type == Globals.AbilityTargetType.ENTITY and not target:
 		return false
 	if position.distance_to(ray_position) > ability.max_distance:
@@ -120,9 +138,7 @@ func _can_cast_from_position(ability: Action, position: Vector3, target: GameObj
 	return true
 
 
-func _apply_effects(ability: Action, origin: GameObject, target: GameObject, target_position: Vector3):
+func _apply_effects(ability: Ability, origin: GameObject, target: GameObject, target_position: Vector3):
 	for effect in ability.effects:
 		effect.apply(origin, target, target_position)
 	_cached_curve = null
-
-

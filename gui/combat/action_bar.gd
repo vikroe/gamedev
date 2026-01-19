@@ -21,15 +21,15 @@ func _update_actions():
 	print("updated actions")
 	var actions = []
 	if _character and _character.ability_caster:
-		actions = _character.ability_caster.collect_abilities()
+		actions = _character.ability_caster.get_abilities()
 		
 	var hotkeys = get_children() as Array[ActionButton]
 	for i in len(hotkeys):
 		var child = hotkeys[i]
 		
 		if len(actions) > i:
-			var entry = actions.get(i) as Globals.AbilityEntry
-			child.action = entry.action
+			var entry = actions.get(i) as AbilityEntry
+			child.action = entry
 		else:
 			child.action = null
 

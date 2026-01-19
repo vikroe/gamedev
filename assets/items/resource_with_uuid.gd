@@ -1,12 +1,12 @@
 @tool
 class_name ResourceWithUUID extends Resource
 
-@export var uuid: String = "": 
+@export var id: String = "": 
     set(new_uuid):
-        uuid = new_uuid
+        id = new_uuid
 
-        if Engine.is_editor_hint() and uuid.is_empty():
-            uuid = _new_uuid_v4()
+        if Engine.is_editor_hint() and id.is_empty():
+            id = _new_uuid_v4()
             notify_property_list_changed()
 
 

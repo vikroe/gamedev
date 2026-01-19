@@ -24,5 +24,5 @@ func _init(i_stack: int, i_data: Variant, i_source: Node) -> void:
 		data_type = Type.EQUIPABLE
 	elif is_instance_of(i_data, ItemData):
 		data_type = Type.ITEM
-	elif is_instance_of(i_data, Action):
+	elif is_instance_of(i_data, Ability):
 		data_type = Type.ABILITY

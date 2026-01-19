@@ -4,7 +4,7 @@ class_name Character extends GameObject
 @onready var inventory: Inventory = $Inventory
 @onready var ability_caster: AbilityCaster = $AbilityCaster
 
-@export var attack_ability: Action = load("res://assets/actions/attack.tres")
+@export var attack_ability: Ability = load("res://assets/actions/attack.tres")
 
 func _ready() -> void:
 	super._ready()
@@ -16,15 +16,24 @@ func _ready() -> void:
 		if equipment_manager:
 			ability_caster.register_equipment_manager(equipment_manager)
 		else:
-			ability_caster.sources = [func (): return attack_ability]
+			print("happening here for guard")
+			var unarmed_action = func unarmed_action():
+				var entry = AbilityEntry.new()
+				entry.id = attack_ability.id + "_unarmed"
+				entry.source = self
+				entry.action = attack_ability
+				entry.source_type = Globals.AbilitySourceType.CHARACTER
+				return entry
+
+			ability_caster.sources = [unarmed_action]
 		ability_caster.update_cache()
 
 
-func _on_player_world_click(pos: Vector3, col: Node3D, action: Action) -> void:
-	if action and ability_caster.cached_abilities.has(action.uuid):
+func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
+	if action and ability_caster.cached_abilities.has(action.id):
 		var target = col if col is GameObject else null
-		if ability_caster.can_cast(action.uuid, target, pos):
-			ability_caster.cast_ability(action.uuid, target, pos)
+		if ability_caster.can_cast(action.id, target, pos):
+			ability_caster.cast_ability(action.id, target, pos)
 		return
 	
 	if col is Item and equipment_manager:

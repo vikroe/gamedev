@@ -1,13 +1,13 @@
 class_name ActionButton extends TextureButton
 
-signal action_selected(action: Action)
+signal action_selected(action: AbilityEntry)
 
-@export var action: Action = null: set = _set_action
+var action: AbilityEntry = null: set = _set_action
 
-func _set_action(new_action: Action) -> void:
+func _set_action(new_action: AbilityEntry) -> void:
 	if new_action != null:
-		if new_action.icon != null:
-			texture_normal = new_action.icon
+		if new_action.action.icon != null:
+			texture_normal = new_action.action.icon
 		disabled = false
 	if new_action == null:
 		texture_normal = load("res://gui/action_button/action_button.png")

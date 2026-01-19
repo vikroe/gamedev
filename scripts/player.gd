@@ -1,6 +1,6 @@
 class_name PlayerController extends CharacterBody3D
 
-signal world_click(position: Vector3, collider: Node3D, action: Action)
+signal world_click(position: Vector3, collider: Node3D, action: AbilityEntry)
 signal new_hover(object: GameObject)
 signal changed_character(character: Character)
 
@@ -10,7 +10,7 @@ signal changed_character(character: Character)
 @export var move_speed = 10
 
 var current_character: Character = null: set = _set_current_character
-var selected_action: Action = null : set = set_action
+var selected_action: AbilityEntry = null : set = set_action
 var hovered_object: GameObject = null
 var cached_ray_cast: Variant = [null, null]
 
@@ -35,7 +35,7 @@ func _unset_current_character():
 	changed_character.emit(null)
 
 
-func set_action(action: Action) -> void:
+func set_action(action: AbilityEntry) -> void:
 	if not current_character:
 		return
 		
@@ -44,7 +44,7 @@ func set_action(action: Action) -> void:
 		return
 		
 	var turn_agent = current_character.turn_agent
-	if not current_character.ability_caster.cached_abilities.has(action.uuid):
+	if not current_character.ability_caster.cached_abilities.has(action.id):
 		return
 	
 	if turn_agent.acting or not turn_agent.encounter:
@@ -91,17 +91,18 @@ func handle_guides(
 		return
 	
 	var turn_agent = current_character.turn_agent
-	if selected_action:
+	var ability_caster := current_character.ability_caster
+	if selected_action and ability_caster.cached_abilities.has(selected_action.id):
 		var target: GameObject = null if ray_collider is not GameObject else ray_collider
-		var can_cast = selected_action.can_cast(
-				current_character,
+		var can_cast = ability_caster.can_cast(
+				selected_action.id,
 				target,
 				ray_position
 		)
 		var material = action_curve.material as ShaderMaterial
 		if can_cast:
 			material.set_shader_parameter("tint_color", Color.BLUE)
-			action_curve.curve = selected_action.get_guide(
+			action_curve.curve = ability_caster.get_guide(
 				current_character.origin, 
 				ray_position,
 			)

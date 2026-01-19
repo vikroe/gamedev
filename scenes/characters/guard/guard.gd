@@ -19,8 +19,14 @@ func _unset_target():
 
 # it works! and it works pretty fast!
 func check_firing_pos_score(pos: Vector3, distance: float) -> float:
-	var can_fire = attack_ability.can_cast_from_position(self, pos, target, target.origin)
+	var can_fire = ability_caster.can_cast_from_position(attack_ability, pos, target, target.origin)
 	return turn_agent.max_distance - distance if can_fire else -INF
+
+
+func _find_combat_ability(ability: AbilityEntry):
+	if ability.action.role == Globals.AbilityRole.WEAPON_ATTACK:
+		return true
+	return false
 
 
 func _combat_turn():
@@ -29,6 +35,10 @@ func _combat_turn():
 		# Stop the game for now if player is killed
 		return
 	
+
+	var attacks := ability_caster.find_abilities(_find_combat_ability)
+	var attack := attacks[0]
+
 	# Second find best position next to target (the closest to guard)
 	var sampler = NavigationManager.sampler
 	var region := await NavigationManager.get_navigation_region(position)
@@ -49,7 +59,7 @@ func _combat_turn():
 	# TODO: Check stuck condition
 	await navigator.reached_target
 	
-	if attack_ability.can_cast(self, target, target.origin):
-		ability_caster.cast_ability(attack_ability.uuid, target, target.origin)
+	if ability_caster.can_cast(attack.id, target, target.origin):
+		ability_caster.cast_ability(attack.id, target, target.origin)
 	
 	turn_agent.end_turn()
