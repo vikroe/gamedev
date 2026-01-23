@@ -6,12 +6,12 @@ class_name ProjectileData extends ResourceWithUUID
 @export var life_time: float = 180.0
 
 func instantiate(curve: Curve3D, callback: Callable) -> Node:
-	if not scene:
-		return
-	var projectile := scene.instantiate()
-	projectile.curve = curve
-	projectile.speed = speed
-	projectile.life_time = life_time
-	projectile.hit.connect(callback)
-	
-	return projectile
+  if not scene:
+    return
+  var projectile := scene.instantiate()
+  projectile.curve = curve
+  projectile.speed = speed
+  projectile.life_time = life_time
+  projectile.hit.connect(callback)
+  
+  return projectile

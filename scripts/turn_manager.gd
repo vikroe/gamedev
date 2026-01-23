@@ -8,110 +8,110 @@ var player_controller: PlayerController = null
 var region: NavigationRegion3D = null
 
 func add_actor(actor: TurnAgent):
-	var new_initiative = actor.calculate_initiative(0)
-	var found_place = false
-	for i in range(len(initiatives)):
-		if new_initiative > initiatives[i]:
-			initiatives.insert(i, new_initiative)
-			actors.insert(i, actor)
-			found_place = true
-			break
-	if not found_place:
-		initiatives.push_back(new_initiative)
-		actors.push_back(actor)
-	actor.join_encounter(self)
+  var new_initiative = actor.calculate_initiative(0)
+  var found_place = false
+  for i in range(len(initiatives)):
+    if new_initiative > initiatives[i]:
+      initiatives.insert(i, new_initiative)
+      actors.insert(i, actor)
+      found_place = true
+      break
+  if not found_place:
+    initiatives.push_back(new_initiative)
+    actors.push_back(actor)
+  actor.join_encounter(self)
 
 func remove_actor(actor: TurnAgent):
-	for i in range(len(actors)):
-		if actor == actors[i]:
-			initiatives.remove_at(i)
-			actors[i].leave_encounter()
-			actors.remove_at(i)
-			if current_index > i or current_index == len(actors):
-				current_index -= 1
-			break
+  for i in range(len(actors)):
+    if actor == actors[i]:
+      initiatives.remove_at(i)
+      actors[i].leave_encounter()
+      actors.remove_at(i)
+      if current_index > i or current_index == len(actors):
+        current_index -= 1
+      break
 
 # In the future we might have multiple encounters at once on one map
 func start_encounter(rebake: bool):
-	var entities := get_tree().get_nodes_in_group('turn_taker')
-	for entity in entities:
-		if entity is TurnAgent:
-			add_actor(entity)
-	waiting = true
-	
-	if rebake:
-		var obstacles: Array[NavigationObstacle3D] = []
-		for i in range(1, len(actors)):
-			if actors[i].obstacle:
-				obstacles.append(actors[i].obstacle)
-		await NavigationManager.rebake_with_obstacles(obstacles)
-	
-	trigger_current_actor()
-	
+  var entities := get_tree().get_nodes_in_group('turn_taker')
+  for entity in entities:
+    if entity is TurnAgent:
+      add_actor(entity)
+  waiting = true
+  
+  if rebake:
+    var obstacles: Array[NavigationObstacle3D] = []
+    for i in range(1, len(actors)):
+      if actors[i].obstacle:
+        obstacles.append(actors[i].obstacle)
+    await NavigationManager.rebake_with_obstacles(obstacles)
+  
+  trigger_current_actor()
+  
 
 func _enter_tree():
-	SaveManager.turn_manager = self
+  SaveManager.turn_manager = self
 
 
 func _process(_delta: float) -> void:
-	if not waiting:
-		waiting = true
-		trigger_current_actor()
+  if not waiting:
+    waiting = true
+    trigger_current_actor()
 
 
 func trigger_current_actor():
-	print("Triggered action from ", actors[current_index].owner.name)
-	var current_actor = actors[current_index]
-	current_actor.act()
+  print("Triggered action from ", actors[current_index].owner.name)
+  var current_actor = actors[current_index]
+  current_actor.act()
 
 
 func current_actor_did_action():
-	# For now wait indefinitely if encounter ends
-	if len(actors) == 1:
-		return 
-	
-	current_index = (current_index + 1) % len(actors)
-	
-	# Rebake navigation region
-	var obstacles: Array[NavigationObstacle3D] = []
-	for i in range(len(actors)):
-		if i != current_index and actors[i].obstacle:
-			obstacles.append(actors[i].obstacle)
-	await NavigationManager.rebake_with_obstacles(obstacles)
-	
-	waiting = false
+  # For now wait indefinitely if encounter ends
+  if len(actors) == 1:
+    return 
+  
+  current_index = (current_index + 1) % len(actors)
+  
+  # Rebake navigation region
+  var obstacles: Array[NavigationObstacle3D] = []
+  for i in range(len(actors)):
+    if i != current_index and actors[i].obstacle:
+      obstacles.append(actors[i].obstacle)
+  await NavigationManager.rebake_with_obstacles(obstacles)
+  
+  waiting = false
 
 
 func end_turn_button_pressed():
-	if player_controller.current_character.turn_agent == actors[current_index]:
-		actors[current_index].end_turn()
+  if player_controller.current_character.turn_agent == actors[current_index]:
+    actors[current_index].end_turn()
 
 
 func get_save_data():
-	var data = { 'current_index': current_index }
-	var actor_guids = []
-	if len(actors):
-		data.set('initiatives', initiatives)
-		for a in actors:
-			actor_guids.push_back(a.owner.guid)
-		data.set('actors', actor_guids)
-	return data
+  var data = { 'current_index': current_index }
+  var actor_guids = []
+  if len(actors):
+    data.set('initiatives', initiatives)
+    for a in actors:
+      actor_guids.push_back(a.owner.guid)
+    data.set('actors', actor_guids)
+  return data
 
 
 func load_save_data(data: Dictionary):
-	# First unload the previous encounter
-	for actor in actors:
-		remove_actor(actor)
-	
-	current_index = data.get('current_index', current_index)
-	var inits = data.get('initiatives', [])
-	var actor_guids = data.get('actors', [])
-	initiatives = []
-	actors = []
-	waiting = true
-	for i in len(actor_guids):
-		initiatives.push_back(inits[i])
-		if SaveManager.saveable_db.has(actor_guids[i]):
-			var turn_agent = SaveManager.saveable_db[actor_guids[i]].turn_agent
-			actors.push_back(turn_agent)
-			turn_agent.join_encounter(self)
+  # First unload the previous encounter
+  for actor in actors:
+    remove_actor(actor)
+  
+  current_index = data.get('current_index', current_index)
+  var inits = data.get('initiatives', [])
+  var actor_guids = data.get('actors', [])
+  initiatives = []
+  actors = []
+  waiting = true
+  for i in len(actor_guids):
+    initiatives.push_back(inits[i])
+    if SaveManager.saveable_db.has(actor_guids[i]):
+      var turn_agent = SaveManager.saveable_db[actor_guids[i]].turn_agent
+      actors.push_back(turn_agent)
+      turn_agent.join_encounter(self)

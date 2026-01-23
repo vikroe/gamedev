@@ -5,10 +5,10 @@ stencil_mode read, compare_equal, 2;
 uniform sampler2D screen_texture : hint_screen_texture;
 
 void vertex() {
-	POSITION = vec4(VERTEX, 1.0);
+  POSITION = vec4(VERTEX, 1.0);
 }
 
 void fragment() {
-	ALBEDO = vec3(0.7,0.1,0.3);
-	ALPHA = 0.7;
+  ALBEDO = vec3(0.7,0.1,0.3);
+  ALPHA = 0.7;
 }

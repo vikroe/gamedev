@@ -20,120 +20,120 @@ var _rotating := false
 
 
 func reset():
-	_navigation_target = owner.position
-	_next_target = owner.position
-	_moving = false
+  _navigation_target = owner.position
+  _next_target = owner.position
+  _moving = false
 
 
 func move_to_point(target: Vector3, max_distance: float = INF, check_traversable := true):
-	if NavigationServer3D.map_get_iteration_id(NavigationManager.current_map) == 0:
-		await NavigationServer3D.map_changed
-	
-	if check_traversable and not await NavigationManager.is_traversable_point(target):
-		return
-	
-	target = NavigationManager.find_point_on_map(target)
-	
-	navigation_agent.target_position = target
-	_next_target = navigation_agent.get_next_path_position()
-	
-	var path = navigation_agent.get_current_navigation_path()
-	var trimmed_path = Math.trim_path(path, max_distance)
-	navigation_agent.target_position = trimmed_path[-1]
-	_next_target = navigation_agent.get_next_path_position()
+  if NavigationServer3D.map_get_iteration_id(NavigationManager.current_map) == 0:
+    await NavigationServer3D.map_changed
+  
+  if check_traversable and not await NavigationManager.is_traversable_point(target):
+    return
+  
+  target = NavigationManager.find_point_on_map(target)
+  
+  navigation_agent.target_position = target
+  _next_target = navigation_agent.get_next_path_position()
+  
+  var path = navigation_agent.get_current_navigation_path()
+  var trimmed_path = Math.trim_path(path, max_distance)
+  navigation_agent.target_position = trimmed_path[-1]
+  _next_target = navigation_agent.get_next_path_position()
 
-	_navigation_target = trimmed_path[-1]
-	_moving = true
+  _navigation_target = trimmed_path[-1]
+  _moving = true
 
 
 func look_at_point(target: Vector3):
-	var pos = owner.position
-	var rot = owner.rotation
-	
-	var target_pos = Vector3(target.x, pos.y, target.z)
-	var to_target = -(target_pos - pos).normalized()
-	var target_angle = atan2(to_target.x, to_target.z)
-	var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
-	
-	if abs(angle_diff) > 0.01:
-		_rotation_offset = angle_diff
-		_rotating = true
+  var pos = owner.position
+  var rot = owner.rotation
+  
+  var target_pos = Vector3(target.x, pos.y, target.z)
+  var to_target = -(target_pos - pos).normalized()
+  var target_angle = atan2(to_target.x, to_target.z)
+  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+  
+  if abs(angle_diff) > 0.01:
+    _rotation_offset = angle_diff
+    _rotating = true
 
 
 func rotate_to(delta: float):
-	if abs(_rotation_offset) < 0.1:
-		_rotating = false
-		_rotation_offset = 0.0
-		owner.angular_speed = 0.0
-		reached_target.emit()
-		return
-	
-	owner.angular_speed = clamp(
-			_rotation_offset,
-			-angular_speed * delta,
-			angular_speed * delta,
-		)
-	_rotation_offset -= owner.angular_speed
-	owner.rotation.y += owner.angular_speed
+  if abs(_rotation_offset) < 0.1:
+    _rotating = false
+    _rotation_offset = 0.0
+    owner.angular_speed = 0.0
+    reached_target.emit()
+    return
+  
+  owner.angular_speed = clamp(
+      _rotation_offset,
+      -angular_speed * delta,
+      angular_speed * delta,
+    )
+  _rotation_offset -= owner.angular_speed
+  owner.rotation.y += owner.angular_speed
 
 
 func move(delta: float):
-	var pos = owner.position
-	var rot = owner.rotation
-	
-	# Check if we reached final target and finalize
-	if Math.horizontal_distance(pos, _navigation_target) < 0.05:
-		print("Reached the final target")
-		reached_target.emit()
-		
-		# Reset owner properties 
-		owner.velocity = Vector3.ZERO
-		owner.angular_speed = 0
-		
-		_moving = false
-		return
-	
-	# Check if we reached waypoint and advance if so
-	if Math.horizontal_distance(pos, _next_target) < 0.05:
-		_next_target = navigation_agent.get_next_path_position()
-	
-	# Calculate angle to target position
-	var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
-	var to_target = -(target_pos - pos).normalized()
-	var target_angle = atan2(to_target.x, to_target.z)
-	var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
-	
-	# Update rotation if it is needed
-	if abs(angle_diff) > 0.01:
-		owner.angular_speed = clamp(
-				angle_diff,
-				-angular_speed * delta,
-				angular_speed * delta,
-			)
-		rot.y += owner.angular_speed
-	
-	# Update horizontal velocity
-	var velocity = Vector3.ZERO
-	if abs(angle_diff) < 0.5:
-		var direction := Vector3.FORWARD.rotated(Vector3.UP, rot.y)
-		velocity = direction * speed
-	
-	# Update vertical velocity (gravity)
-	if not owner.is_on_floor():
-		velocity.y -= 10.0 * delta
-	
-	# Move parent
-	owner.rotation = rot
-	owner.velocity = velocity
-	owner.move_and_slide()
-	
-	if owner.position != pos:
-		character_moved.emit(pos, owner.position)
+  var pos = owner.position
+  var rot = owner.rotation
+  
+  # Check if we reached final target and finalize
+  if Math.horizontal_distance(pos, _navigation_target) < 0.05:
+    print("Reached the final target")
+    reached_target.emit()
+    
+    # Reset owner properties 
+    owner.velocity = Vector3.ZERO
+    owner.angular_speed = 0
+    
+    _moving = false
+    return
+  
+  # Check if we reached waypoint and advance if so
+  if Math.horizontal_distance(pos, _next_target) < 0.05:
+    _next_target = navigation_agent.get_next_path_position()
+  
+  # Calculate angle to target position
+  var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
+  var to_target = -(target_pos - pos).normalized()
+  var target_angle = atan2(to_target.x, to_target.z)
+  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+  
+  # Update rotation if it is needed
+  if abs(angle_diff) > 0.01:
+    owner.angular_speed = clamp(
+        angle_diff,
+        -angular_speed * delta,
+        angular_speed * delta,
+      )
+    rot.y += owner.angular_speed
+  
+  # Update horizontal velocity
+  var velocity = Vector3.ZERO
+  if abs(angle_diff) < 0.5:
+    var direction := Vector3.FORWARD.rotated(Vector3.UP, rot.y)
+    velocity = direction * speed
+  
+  # Update vertical velocity (gravity)
+  if not owner.is_on_floor():
+    velocity.y -= 10.0 * delta
+  
+  # Move parent
+  owner.rotation = rot
+  owner.velocity = velocity
+  owner.move_and_slide()
+  
+  if owner.position != pos:
+    character_moved.emit(pos, owner.position)
 
 
 func _physics_process(delta: float) -> void:
-	if _rotating:
-		rotate_to(delta)
-		return
-	if _moving:
-		move(delta)
+  if _rotating:
+    rotate_to(delta)
+    return
+  if _moving:
+    move(delta)

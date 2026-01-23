@@ -15,68 +15,68 @@ var acting := false
 
 
 func _ready():
-	add_to_group('turn_taker')
+  add_to_group('turn_taker')
 
 
 func _set_current_distance(new_distance):
-	travelled_distance.emit(new_distance)
-	current_distance = new_distance
+  travelled_distance.emit(new_distance)
+  current_distance = new_distance
 
 
 func act():
-	acting = true
-	
-	turn_started.emit()
-	print("{0} is currently acting".format([owner.name]))
+  acting = true
+  
+  turn_started.emit()
+  print("{0} is currently acting".format([owner.name]))
 
 
 func get_distance() -> float:
-	if encounter:
-		return max_distance - current_distance
-	else:
-		return INF
+  if encounter:
+    return max_distance - current_distance
+  else:
+    return INF
 
 
 func _parent_moved(from: Vector3, to: Vector3):
-	current_distance += Math.horizontal(to - from).length()
+  current_distance += Math.horizontal(to - from).length()
 
 
 func calculate_initiative(offset: int):
-	return randf_range(1, 21) + base_initiative + offset
+  return randf_range(1, 21) + base_initiative + offset
 
 
 func join_encounter(turn_manager: TurnManager):
-	encounter = turn_manager
-	finished_action.connect(encounter.current_actor_did_action)
-	if obstacle:
-		obstacle.affect_navigation_mesh = true
+  encounter = turn_manager
+  finished_action.connect(encounter.current_actor_did_action)
+  if obstacle:
+    obstacle.affect_navigation_mesh = true
 
 
 func leave_encounter():
-	finished_action.disconnect(encounter.current_actor_did_action)
-	if obstacle:
-		obstacle.affect_navigation_mesh = false
-	encounter = null
+  finished_action.disconnect(encounter.current_actor_did_action)
+  if obstacle:
+    obstacle.affect_navigation_mesh = false
+  encounter = null
 
 
 func end_turn():
-	acting = false
-	finished_action.emit()
-	current_distance = 0
+  acting = false
+  finished_action.emit()
+  current_distance = 0
 
 
 func deinitialize():
-	if encounter:
-		encounter.remove_actor(self)
+  if encounter:
+    encounter.remove_actor(self)
 
 
 func get_save_data():
-	return {
-		'acting': acting,
-		'current_distance': current_distance
-	}
+  return {
+    'acting': acting,
+    'current_distance': current_distance
+  }
 
 
 func load_save_data(data: Dictionary):
-	acting = data.get('acting', acting)
-	current_distance = data.get('current_distance', current_distance)
+  acting = data.get('acting', acting)
+  current_distance = data.get('current_distance', current_distance)

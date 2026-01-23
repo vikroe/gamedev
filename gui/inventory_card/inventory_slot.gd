@@ -14,35 +14,35 @@ var square_side := 64
 
 
 func set_slot(item: ItemData, stack: int):
-	_item_data = item
-	_stack = stack
-	
-	if not item:
-		_icon.texture = null
-		_name.text = ''
-	else:
-		_icon.texture = item.icon
-		if not _icon.texture:
-			_name.text = item.name
+  _item_data = item
+  _stack = stack
+  
+  if not item:
+    _icon.texture = null
+    _name.text = ''
+  else:
+    _icon.texture = item.icon
+    if not _icon.texture:
+      _name.text = item.name
 
 
 # Emits the slot_set signal with negative stack to show that stuff was removed
 func clear(data: DragData):
-	slot_set.emit(data.data, -data.stack)
+  slot_set.emit(data.data, -data.stack)
 
 
 func _build_payload() -> DragData:
-	if not _item_data:
-		return null
-	return DragData.new(_stack, _item_data, self)
+  if not _item_data:
+    return null
+  return DragData.new(_stack, _item_data, self)
 
 
 func _can_accept(data: DragData) -> bool:
-	match data.data_type:
-		DragData.Type.ITEM, DragData.Type.EQUIPABLE:
-			return true
-	return false
+  match data.data_type:
+    DragData.Type.ITEM, DragData.Type.EQUIPABLE:
+      return true
+  return false
 
 
 func _accept(data: DragData) -> void:
-	slot_set.emit(data.data, data.stack)
+  slot_set.emit(data.data, data.stack)

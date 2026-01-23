@@ -4,4 +4,4 @@ class_name Item extends RigidBody3D
 var data: ItemData
 
 func _ready():
-	data = load(_data_path)
+  data = load(_data_path)
