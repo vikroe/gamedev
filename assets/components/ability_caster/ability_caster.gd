@@ -50,9 +50,7 @@ func update_cache():
 	var next: Dictionary[String, AbilityEntry] = {}
 
 	for source in sources:
-		print(source)
 		var s = source.call()
-		print(s)
 		if s is Array:
 			for a in s:
 				if a: next[a.id] = a
@@ -64,9 +62,9 @@ func update_cache():
 
 
 ## Collects abilities from different sources on the player character:
-##    - equipments
-##    - base actions
-##    - learned actions
+##	- equipments
+##	- base actions
+##	- learned actions
 func get_abilities() -> Array[AbilityEntry]:
 	return cached_abilities.values()
 

@@ -1,12 +1,16 @@
 class_name GameObject extends CharacterBody3D
 
-@onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var turn_agent: TurnAgent = $TurnAgent
-@onready var navigator: Navigator = $Navigator
-@onready var obstacle: NavigationObstacle3D  = $NavigationObstacle3D
-@onready var collider: CollisionShape3D = $CollisionShape3D
-@onready var health: Health = $Health
-@onready var animator: Animator = $Animator
+@export var navigation_agent: NavigationAgent3D
+@export var turn_agent: TurnAgent
+@export var navigator: Navigator
+@export var obstacle: NavigationObstacle3D 
+@export var collider: CollisionShape3D
+@export var health: Health
+@export var animator: Animator
+@export var equipment_manager: EquipmentManager
+@export var inventory: Inventory
+@export var ability_caster: AbilityCaster
+@export var behavior: Behavior
 
 @export var guid: StringName = &""
 @export var origin_offset: Vector3 = Vector3.UP * 0.5

@@ -173,6 +173,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28722, 0, -24.3084)
 target = NodePath("../PlayerCharacter")
 attack_ability = SubResource("Resource_7iits")
 
+[node name="Guard2" parent="." node_paths=PackedStringArray("target") instance=ExtResource("6_qfnet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9630604, -0.0658524, 4.4650187)
+target = NodePath("../PlayerCharacter")
+attack_ability = SubResource("Resource_7iits")
+
 [node name="TurnManager" type="Node" parent="."]
 script = ExtResource("4_k0juu")
 

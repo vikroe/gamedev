@@ -1,5 +1,10 @@
 extends Node
 
+enum Faction {
+	Players,
+	Guards,
+}
+
 enum EquipmentSlotType {
 	HELMET,
 	WEAPON,
@@ -9,9 +14,9 @@ enum EquipmentSlotType {
 }
 
 enum AbilityTargetType {	## Selects the target type
-	SINGLE, 		        ## can target any position or single entity
-	ENTITY, 		        ## targets single entity
-	AREA,			        ## targets a position and causes effects in an area
+	SINGLE, 				## can target any position or single entity
+	ENTITY, 				## targets single entity
+	AREA,					## targets a position and causes effects in an area
 }
 
 enum AbilitySourceType {

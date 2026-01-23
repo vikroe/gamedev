@@ -1,10 +1,7 @@
 class_name Character extends GameObject
 
-@onready var equipment_manager: EquipmentManager = $EquipmentManager
-@onready var inventory: Inventory = $Inventory
-@onready var ability_caster: AbilityCaster = $AbilityCaster
-
 @export var attack_ability: Ability = load("res://assets/actions/attack.tres")
+@export var faction: Globals.Faction
 
 func _ready() -> void:
 	super._ready()
@@ -16,7 +13,6 @@ func _ready() -> void:
 		if equipment_manager:
 			ability_caster.register_equipment_manager(equipment_manager)
 		else:
-			print("happening here for guard")
 			var unarmed_action = func unarmed_action():
 				var entry = AbilityEntry.new()
 				entry.id = attack_ability.id + "_unarmed"

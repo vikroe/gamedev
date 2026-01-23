@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cxvsguho4oqp"]
+[gd_scene load_steps=11 format=3 uid="uid://cxvsguho4oqp"]
 
 [ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://scenes/characters/guard/guard.gd" id="1_og15d"]
 [ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://scenes/characters/guard/walle.obj" id="2_5aika"]
@@ -8,13 +8,23 @@
 [ext_resource type="PackedScene" uid="uid://m23a0spjf87v" path="res://assets/debug_point/debug_point.tscn" id="5_5aika"]
 [ext_resource type="PackedScene" uid="uid://cqlg0a2x66y16" path="res://assets/components/health/health.tscn" id="6_5nbw2"]
 [ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://assets/components/ability_caster/ability_caster.gd" id="7_kitoj"]
+[ext_resource type="Script" uid="uid://c78xfdxnc8ug1" path="res://assets/components/behavior/guard_behavior.gd" id="9_snmkp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uiian"]
 size = Vector3(0.680962, 0.813301, 0.509026)
 
-[node name="Guard" type="CharacterBody3D"]
+[node name="Guard" type="CharacterBody3D" node_paths=PackedStringArray("navigation_agent", "turn_agent", "navigator", "obstacle", "collider", "health", "ability_caster", "behavior")]
 script = ExtResource("1_og15d")
 attack_ability = ExtResource("2_jlmoh")
+faction = 1
+navigation_agent = NodePath("NavigationAgent3D")
+turn_agent = NodePath("TurnAgent")
+navigator = NodePath("Navigator")
+obstacle = NodePath("NavigationObstacle3D")
+collider = NodePath("CollisionShape3D")
+health = NodePath("Health")
+ability_caster = NodePath("AbilityCaster")
+behavior = NodePath("GuardBehavior")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.0925643, 0)
@@ -58,3 +68,6 @@ avoidance_enabled = false
 [node name="AbilityCaster" type="Node" parent="."]
 script = ExtResource("7_kitoj")
 metadata/_custom_type_script = "uid://cf38jutqekv7s"
+
+[node name="GuardBehavior" type="Node" parent="."]
+script = ExtResource("9_snmkp")
