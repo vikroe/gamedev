@@ -1,6 +1,6 @@
 class_name GuardBehavior extends Behavior
 
-func idle_behaviour():
+func idle_behavior():
   pass
 
 
@@ -16,32 +16,44 @@ func _find_combat_ability(ability: AbilityEntry):
   # 3. We evaluate feasibility and utility of each combination of action / target
   # 4. Some actions could just be escape so we need that utility as well
 
-func combat_behaviour():
+func get_combat_action() -> Dictionary[String, Variant]:
   var targets = _get_enemies()
   if not len(targets):
-    return
+    return {}
   var target = targets[0]
-
-
-  var position = owner.position
 
   var attacks := ability_caster.find_abilities(_find_combat_ability)
   var attack := attacks[0]
 
+  # At this point we should get score and feasibility of action
+  # Do the feasible action with highest score, or move towards best target 
+  # Something like get_best_action_target(targets, actions) -> {pos, action, target}
 
-  var check_firing_pos_score = func (posi: Vector3, dist: float) -> float:
-    var can_fire = ability_caster.can_cast_from_position(owner.attack_ability, posi, target, target.origin)
-    return turn_agent.max_distance - dist if can_fire else -INF
+  var pos = await ability_caster.find_casting_position(
+    attack.id, 
+    target, 
+    func (_p, d, max_d): return max_d - d
+  )
+
+  return { 'action': attack, 'target': Character, 'position': pos }
 
 
-  # Second find best position next to target (the closest to guard)
-  var sampler = NavigationManager.sampler
-  var region := await NavigationManager.get_navigation_region(position)
-  var node = sampler.closest_node_in_region(region, position)
-  var pos = sampler.bfs(node, turn_agent.max_distance, check_firing_pos_score)
+func combat_behavior():
+  var combat_action = await get_combat_action()
+  if combat_action.is_empty():
+    turn_agent.end_turn()
+  var pos := combat_action.get("position", Vector3.INF) as Vector3
+  var ability := combat_action.get('action') as AbilityEntry
+  var target := combat_action.get('target') as Character
 
   if pos == Vector3.INF:
-    var neighbors = await NavigationManager.find_neighbors(position, target.global_position, target.navigation_agent.radius + navigation_agent.radius)
+    var position = owner.position
+    var min_distance = target.navigation_agent.radius + navigation_agent.radius
+    var neighbors = await NavigationManager.find_neighbors(
+      owner.position,
+      target.global_position,
+      min_distance
+    )
     if neighbors.is_empty():
       # TODO: Act if can't find target
       print("Did not find a suitable position")
@@ -54,7 +66,7 @@ func combat_behaviour():
   # TODO: Check stuck condition
   await navigator.reached_target
 
-  if ability_caster.can_cast(attack.id, target, target.origin):
-    ability_caster.cast_ability(attack.id, target, target.origin)
+  if ability_caster.can_cast(ability.id, target, target.origin):
+    ability_caster.cast_ability(ability.id, target, target.origin)
 
   turn_agent.end_turn()

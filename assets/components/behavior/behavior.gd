@@ -20,7 +20,7 @@ func _get_enemies() -> Array[Character]:
   return enemies
 
 @abstract
-func idle_behaviour()
+func idle_behavior()
 
 @abstract
-func combat_behaviour()
+func combat_behavior()

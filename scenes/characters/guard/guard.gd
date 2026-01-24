@@ -10,7 +10,7 @@ func _ready():
   super._ready()
 
   if behavior and behavior is GuardBehavior:
-    turn_agent.turn_started.connect(behavior.combat_behaviour)
+    turn_agent.turn_started.connect(behavior.combat_behavior)
     behavior.ability_caster = ability_caster
     behavior.turn_agent = turn_agent
     behavior.navigator = navigator

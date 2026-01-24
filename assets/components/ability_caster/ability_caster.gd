@@ -3,16 +3,16 @@ class_name AbilityCaster extends Node
 signal updated_cache
 
 @onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
+@export var turn_agent: TurnAgent
 
 var sources: Array[Callable] = []
 
 var _cached_curve: Curve3D = null
 
 func cast_ability(ability_id: String, target: GameObject, target_position: Vector3):
-  if not cached_abilities.has(ability_id):
-    push_warning(owner.name, " does not have ability ", ability_id)
-    return
-  
+  var ability := get_ability_by_id(ability_id)
+  if not ability: return
+
   # Preparation before casting
   owner.navigator.look_at_point(target_position)
   await owner.navigator.reached_target
@@ -20,10 +20,6 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   # Play the casting animation
   if owner.animator:
     await owner.animator.one_shot_await("ThrowOneShot")
-  
-
-  var entry := cached_abilities.get(ability_id) as AbilityEntry
-  var ability = entry.action
   
   _apply_effects(ability, owner, target, target_position)
   if not _cached_curve: get_guide(owner.origin, target_position)
@@ -69,6 +65,14 @@ func get_abilities() -> Array[AbilityEntry]:
   return cached_abilities.values()
 
 
+func get_ability_by_id(id: String) -> Ability:
+  if not cached_abilities.has(id):
+    push_warning(owner.name, " does not have ability ", id)
+    return null
+  
+  return cached_abilities[id].action
+
+
 func _default_filter(x: AbilityEntry):
   if x:
     return true
@@ -106,11 +110,9 @@ func get_guide(start: Vector3, end: Vector3) -> Curve3D:
 
 
 func can_cast(ability_id: String, target: GameObject, target_position: Vector3) -> bool:
-  if not cached_abilities.has(ability_id):
-    push_warning(owner.name, " does not have ability ", ability_id)
-    return false
-  
-  var ability := cached_abilities[ability_id].action
+  var ability := get_ability_by_id(ability_id)
+  if not ability: return false
+
   return can_cast_from_position(ability, owner.origin, target, target_position)
 
 
@@ -140,3 +142,23 @@ func _apply_effects(ability: Ability, origin: GameObject, target: GameObject, ta
   for effect in ability.effects:
     effect.apply(origin, target, target_position)
   _cached_curve = null
+
+
+func find_casting_position(ability_id: StringName, target: Character, filter: Callable):
+  var position = owner.position
+
+  var max_distance := 10.0
+  if turn_agent: max_distance = turn_agent.max_distance
+
+  var ability := get_ability_by_id(ability_id)
+  if not ability: return 
+
+  var check_firing_pos_score = func (posi: Vector3, dist: float, max_dist: float) -> float:
+    if not can_cast_from_position(ability, posi, target, target.origin):
+      return -INF
+    return filter.call(posi, dist, max_dist)
+
+  var sampler = NavigationManager.sampler
+  var region := await NavigationManager.get_navigation_region(position)
+  var node = sampler.closest_node_in_region(region, position)
+  return sampler.bfs(node, max_distance, check_firing_pos_score)
