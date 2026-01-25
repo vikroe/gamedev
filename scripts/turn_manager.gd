@@ -32,7 +32,7 @@ func remove_actor(actor: TurnAgent):
       break
 
 # In the future we might have multiple encounters at once on one map
-func start_encounter(rebake: bool):
+func start_encounter(rebake := true):
   var entities := get_tree().get_nodes_in_group('turn_taker')
   for entity in entities:
     if entity is TurnAgent:
@@ -47,7 +47,19 @@ func start_encounter(rebake: bool):
     await NavigationManager.rebake_with_obstacles(obstacles)
   
   trigger_current_actor()
+
+
+func end_encounter(rebake := true):
+  if rebake:
+    var obstacles: Array[NavigationObstacle3D] = []
+    for i in range(1, len(actors)):
+      if actors[i].obstacle:
+        obstacles.append(actors[i].obstacle)
+    await NavigationManager.rebake_with_obstacles(obstacles)
   
+  for actor in actors:
+    actor.leave_encounter()
+
 
 func _enter_tree():
   SaveManager.turn_manager = self
