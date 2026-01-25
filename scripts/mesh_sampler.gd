@@ -156,7 +156,11 @@ func closest_node_in_region(region: RID, position: Vector3):
   return best_node
 
 
-func bfs(start_id: int, max_distance: float, check_quality: Callable) -> Vector3:
+func bfs(
+  start_id: int, 
+  max_distance: float,
+  quality_func: Callable
+) -> Vector3:
   var current_candidate = start_id
   var candidate_score = -INF
   
@@ -168,7 +172,7 @@ func bfs(start_id: int, max_distance: float, check_quality: Callable) -> Vector3
     var current_point = frontier.pop_front()
     visited.push_back(current_point)
     
-    var quality = check_quality.call(nodes[current_point], distances[current_point], max_distance)
+    var quality = quality_func.call(nodes[current_point], distances[current_point], max_distance)
     if quality > candidate_score:
       candidate_score = quality
       current_candidate = current_point

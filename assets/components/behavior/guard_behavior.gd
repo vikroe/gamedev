@@ -1,7 +1,26 @@
 class_name GuardBehavior extends Behavior
 
+@export var idle_step_time: float = 0.2
+var _running = true
+
+
+func _idle_step():
+  # Check visibility
+  var possible_enemies: Array[Character] = get_tree() \
+    .get_nodes_in_group('turn_taker') \
+    .map(func (t): return t.owner) \
+    .filter(func (c): return true if c.faction != owner.faction else false)
+
+  for enemy in possible_enemies:
+    
+
+  await get_tree().create_timer(idle_step_time).timeout
+
+
+# Run the idle behavior in an interruptible loop in process
 func idle_behavior():
-  pass
+  while _running:
+    await _idle_step()
 
 
 func _find_combat_ability(ability: AbilityEntry):
