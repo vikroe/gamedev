@@ -1,4 +1,4 @@
-[gd_resource type="AnimationNodeBlendTree" load_steps=11 format=3 uid="uid://canmpqt40tsle"]
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://canmpqt40tsle"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d7gsd"]
 animation = &"Death_A"

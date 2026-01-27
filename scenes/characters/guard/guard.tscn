@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cxvsguho4oqp"]
+[gd_scene format=3 uid="uid://cxvsguho4oqp"]
 
 [ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://scenes/characters/guard/guard.gd" id="1_og15d"]
 [ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://scenes/characters/guard/walle.obj" id="2_5aika"]
@@ -9,11 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://cqlg0a2x66y16" path="res://assets/components/health/health.tscn" id="6_5nbw2"]
 [ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://assets/components/ability_caster/ability_caster.gd" id="7_kitoj"]
 [ext_resource type="Script" uid="uid://c78xfdxnc8ug1" path="res://assets/components/behavior/guard_behavior.gd" id="9_snmkp"]
+[ext_resource type="Script" uid="uid://bj10m5fx8qc0j" path="res://scenes/characters/guard/vision_area.gd" id="10_yjwqp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uiian"]
 size = Vector3(0.680962, 0.813301, 0.509026)
 
-[node name="Guard" type="CharacterBody3D" node_paths=PackedStringArray("navigation_agent", "turn_agent", "navigator", "obstacle", "collider", "health", "ability_caster", "behavior")]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_523wj"]
+
+[node name="Guard" type="CharacterBody3D" unique_id=770045775 node_paths=PackedStringArray("navigation_agent", "turn_agent", "navigator", "obstacle", "collider", "health", "ability_caster", "behavior")]
 script = ExtResource("1_og15d")
 attack_ability = ExtResource("2_jlmoh")
 faction = 1
@@ -26,25 +29,25 @@ health = NodePath("Health")
 ability_caster = NodePath("AbilityCaster")
 behavior = NodePath("GuardBehavior")
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=29493788]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.0925643, 0)
 mesh = ExtResource("2_5aika")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1500802596]
 transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0.00323084, 0.422194, 0.00211769)
 shape = SubResource("BoxShape3D_uiian")
 
-[node name="Navigator" type="Node3D" parent="." groups=["Navigator"]]
+[node name="Navigator" type="Node3D" parent="." unique_id=143478496 groups=["Navigator"]]
 script = ExtResource("3_5nbw2")
 speed = 4.0
 metadata/_custom_type_script = "uid://cep1t4cdb7qpv"
 
-[node name="TurnAgent" type="Node3D" parent="." node_paths=PackedStringArray("obstacle")]
+[node name="TurnAgent" type="Node3D" parent="." unique_id=921477058 node_paths=PackedStringArray("obstacle")]
 script = ExtResource("4_kitoj")
 obstacle = NodePath("../NavigationObstacle3D")
 metadata/_custom_type_script = "uid://cn4066dfvjha5"
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=106265720]
 path_desired_distance = 0.6
 target_desired_distance = 0.6
 avoidance_enabled = true
@@ -53,7 +56,7 @@ debug_use_custom = true
 debug_path_custom_color = Color(0, 0.486275, 1, 1)
 debug_path_custom_point_size = 5.01
 
-[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." groups=["Obstacle"]]
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1882452422 groups=["Obstacle"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.148943, 0)
 radius = 0.5
 height = 0.5
@@ -61,13 +64,19 @@ vertices = PackedVector3Array(0.244795, 0, -0.261963, -0.248553, 0, -0.25989, -0
 affect_navigation_mesh = true
 avoidance_enabled = false
 
-[node name="DebugPoint" parent="." instance=ExtResource("5_5aika")]
+[node name="DebugPoint" parent="." unique_id=1732484142 instance=ExtResource("5_5aika")]
 
-[node name="Health" parent="." instance=ExtResource("6_5nbw2")]
+[node name="Health" parent="." unique_id=1353856277 instance=ExtResource("6_5nbw2")]
 
-[node name="AbilityCaster" type="Node" parent="."]
+[node name="AbilityCaster" type="Node" parent="." unique_id=1753152507]
 script = ExtResource("7_kitoj")
 metadata/_custom_type_script = "uid://cf38jutqekv7s"
 
-[node name="GuardBehavior" type="Node" parent="."]
+[node name="GuardBehavior" type="Node" parent="." unique_id=613908593]
 script = ExtResource("9_snmkp")
+
+[node name="VisionArea" type="Area3D" parent="." unique_id=1980796254]
+script = ExtResource("10_yjwqp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisionArea" unique_id=1114062608]
+shape = SubResource("ConvexPolygonShape3D_523wj")
