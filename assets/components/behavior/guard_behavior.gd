@@ -12,7 +12,7 @@ func _idle_step():
     .filter(func (c): return true if c.faction != owner.faction else false)
 
   for enemy in possible_enemies:
-    
+    pass
 
   await get_tree().create_timer(idle_step_time).timeout
 
@@ -40,6 +40,7 @@ func get_combat_action() -> Dictionary[String, Variant]:
   if not len(targets):
     return {}
   var target = targets[0]
+  print("Guard selected target: ", target)
 
   var attacks := ability_caster.find_abilities(_find_combat_ability)
   var attack := attacks[0]
@@ -54,7 +55,7 @@ func get_combat_action() -> Dictionary[String, Variant]:
     func (_p, d, max_d): return max_d - d
   )
 
-  return { 'action': attack, 'target': Character, 'position': pos }
+  return { 'action': attack, 'target': target, 'position': pos }
 
 
 func combat_behavior():
