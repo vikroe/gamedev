@@ -1,10 +1,10 @@
 @abstract
 class_name Behavior extends Node
 
-@export var ability_caster: AbilityCaster
-@export var turn_agent: TurnAgent
-@export var navigation_agent: NavigationAgent3D
-@export var navigator: Navigator
+var ability_caster: AbilityCaster
+var turn_agent: TurnAgent
+var navigation_agent: NavigationAgent3D
+var navigator: Navigator
 
 
 # If you are not with me you are against me!

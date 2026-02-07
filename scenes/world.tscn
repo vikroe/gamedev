@@ -168,9 +168,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -7)
 wall_min_slide_angle = 0.879646
 attack_ability = SubResource("Resource_xo05s")
 
-[node name="Guard" parent="." unique_id=1646717677 instance=ExtResource("6_qfnet")]
+[node name="Guard" parent="." unique_id=1646717677 node_paths=PackedStringArray("patrol_waypoints") instance=ExtResource("6_qfnet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28722, 0, -24.3084)
+patrol_waypoints = NodePath("../PatrolWaypoints")
+max_fire_distance = null
 attack_ability = SubResource("Resource_dss4m")
+guid = null
+origin_offset = null
 
 [node name="TurnManager" type="Node" parent="." unique_id=2078656557]
 script = ExtResource("4_k0juu")
@@ -197,3 +201,17 @@ metadata/_custom_type_script = "uid://1ob7i86hhkt7"
 
 [node name="Rifle" parent="." unique_id=1425378954 instance=ExtResource("8_4mrxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60891986, -2.6394253)
+
+[node name="PatrolWaypoints" type="Node3D" parent="." unique_id=1175420712]
+
+[node name="Waypoint" type="Marker3D" parent="PatrolWaypoints" unique_id=1104206815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5879183, 0.5, -26.248886)
+
+[node name="Waypoint2" type="Marker3D" parent="PatrolWaypoints" unique_id=743462619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.102956, 0.5, -26.168493)
+
+[node name="Waypoint3" type="Marker3D" parent="PatrolWaypoints" unique_id=1915943745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.102956, 0.5, -15.8506)
+
+[node name="Waypoint4" type="Marker3D" parent="PatrolWaypoints" unique_id=1956842373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0521, 0.5, -15.8506)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Ability" load_steps=7 format=3 uid="uid://cfui1qtlcqwx1"]
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://cfui1qtlcqwx1"]
 
 [ext_resource type="Script" uid="uid://c4cb65hmtscu6" path="res://assets/actions/effects/action_effect.gd" id="1_xgkw2"]
 [ext_resource type="Script" uid="uid://dtte5xle2rna7" path="res://assets/actions/effects/damage_effect.gd" id="2_kbaes"]

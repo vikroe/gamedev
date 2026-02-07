@@ -2,7 +2,7 @@ extends Node3D
 class_name Navigator
 
 signal character_moved(from: Vector3, to: Vector3)
-signal reached_target
+signal reached_target(interrupt: bool)
 
 const y_offset := Vector3(0,0.5,0)
 const gravity := 10.0
@@ -18,11 +18,24 @@ var _moving := false
 var _rotation_offset := 0.0
 var _rotating := false
 
+var _interrupted = false
+
+func register_interrupt(interrupt: Signal, flag = 0):
+  if not interrupt.is_connected(_on_interrupt):
+    interrupt.connect(_on_interrupt, flag)
+
+
+func _on_interrupt(..._a):
+  _interrupted = true
+
 
 func reset():
   _navigation_target = owner.position
   _next_target = owner.position
   _moving = false
+  _rotation_offset = 0.0
+  _rotating = false
+  _interrupted = false
 
 
 func move_to_point(target: Vector3, max_distance: float = INF, check_traversable := true):
@@ -132,6 +145,10 @@ func move(delta: float):
 
 
 func _physics_process(delta: float) -> void:
+  if (_rotating or _moving) and _interrupted:
+    reached_target.emit()
+    reset()
+
   if _rotating:
     rotate_to(delta)
     return

@@ -1,24 +1,32 @@
+
 class_name GuardBehavior extends Behavior
 
+var vision_area: VisionArea
 @export var idle_step_time: float = 0.2
+
+var waypoints: Node3D
+var _current_target: int = 0
 var _running = true
 
 
-func _idle_step():
-  # Check visibility
-  var possible_enemies: Array[Character] = get_tree() \
-    .get_nodes_in_group('turn_taker') \
-    .map(func (t): return t.owner) \
-    .filter(func (c): return true if c.faction != owner.faction else false)
+func _idle_step(first := true):
+  var points := waypoints.get_children() as Array[Marker3D]
+  if not first:
+    _current_target += 1
+    if _current_target >= len(points):
+      _current_target = 0
 
-  for enemy in possible_enemies:
-    pass
-
-  await get_tree().create_timer(idle_step_time).timeout
+  var current_point := points[_current_target]
+  navigator.move_to_point(current_point.global_position)
+  var args = await navigator.reached_target
+  if args[0]: 
+    _running = false
 
 
 # Run the idle behavior in an interruptible loop in process
 func idle_behavior():
+  navigator.register_interrupt(vision_area.object_seen)
+
   while _running:
     await _idle_step()
 
