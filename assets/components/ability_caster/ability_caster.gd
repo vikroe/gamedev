@@ -23,7 +23,6 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   if owner.animator:
     await owner.animator.one_shot_await("ThrowOneShot")
   
-  _apply_effects(ability, owner, target, target_position)
   if not _cached_curve: get_guide(owner.origin, target_position)
   if ability.projectile:
     var instance = ability.projectile.instantiate(
