@@ -1,4 +1,3 @@
-
 class_name GuardBehavior extends Behavior
 
 var vision_area: VisionArea
@@ -18,8 +17,8 @@ func _idle_step(first := true):
 
   var current_point := points[_current_target]
   navigator.move_to_point(current_point.global_position)
-  var args = await navigator.reached_target
-  if args[0]: 
+  var result = await navigator.target_reached
+  if Signals.was_interrupted(result):
     _running = false
 
 
@@ -92,7 +91,10 @@ func combat_behavior():
     navigator.move_to_point(pos, turn_agent.max_distance, false)
 
   # TODO: Check stuck condition
-  await navigator.reached_target
+  var result = await navigator.target_reached
+  if Signals.was_interrupted(result):
+    turn_agent.end_turn()
+    return
 
   if ability_caster.can_cast(ability.id, target, target.origin):
     ability_caster.cast_ability(ability.id, target, target.origin)

@@ -36,11 +36,11 @@ func _update_actions():
 
 func update_character(character: Character):
   if _character and _character.ability_caster:
-    _character.ability_caster.updated_cache.disconnect(_update_actions)
+    _character.ability_caster.cache_updated.disconnect(_update_actions)
 
   _character = character
   if _character and _character.ability_caster:
-    _character.ability_caster.updated_cache.connect(_update_actions)
+    _character.ability_caster.cache_updated.connect(_update_actions)
 
   _update_actions()
 

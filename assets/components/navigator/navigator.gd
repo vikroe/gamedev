@@ -2,7 +2,7 @@ extends Node3D
 class_name Navigator
 
 signal character_moved(from: Vector3, to: Vector3)
-signal reached_target(interrupt: bool)
+signal target_reached(args: Dictionary[String, Variant])
 
 const y_offset := Vector3(0,0.5,0)
 const gravity := 10.0
@@ -45,6 +45,7 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   if check_traversable and not await NavigationManager.is_traversable_point(target):
     return
   
+  _interrupted = false
   target = NavigationManager.find_point_on_map(target)
   
   navigation_agent.target_position = target
@@ -59,7 +60,8 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   _moving = true
 
 
-func look_at_point(target: Vector3):
+func look_at_point(target: Vector3) -> bool:
+  _interrupted = false
   var pos = owner.position
   var rot = owner.rotation
   
@@ -71,6 +73,9 @@ func look_at_point(target: Vector3):
   if abs(angle_diff) > 0.01:
     _rotation_offset = angle_diff
     _rotating = true
+    return true
+  
+  return false
 
 
 func rotate_to(delta: float):
@@ -78,7 +83,8 @@ func rotate_to(delta: float):
     _rotating = false
     _rotation_offset = 0.0
     owner.angular_speed = 0.0
-    reached_target.emit()
+    _interrupted = false
+    target_reached.emit({'interrupted': false})
     return
   
   owner.angular_speed = clamp(
@@ -97,13 +103,14 @@ func move(delta: float):
   # Check if we reached final target and finalize
   if Math.horizontal_distance(pos, _navigation_target) < 0.05:
     print("Reached the final target")
-    reached_target.emit()
-    
+
     # Reset owner properties 
     owner.velocity = Vector3.ZERO
     owner.angular_speed = 0
     
     _moving = false
+    _interrupted = false
+    target_reached.emit({'interrupted': false})
     return
   
   # Check if we reached waypoint and advance if so
@@ -146,8 +153,9 @@ func move(delta: float):
 
 func _physics_process(delta: float) -> void:
   if (_rotating or _moving) and _interrupted:
-    reached_target.emit()
     reset()
+    target_reached.emit({'interrupted': true})
+    return
 
   if _rotating:
     rotate_to(delta)

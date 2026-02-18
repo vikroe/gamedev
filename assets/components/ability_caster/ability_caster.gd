@@ -1,6 +1,6 @@
 class_name AbilityCaster extends Node
 
-signal updated_cache
+signal cache_updated
 
 @onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
 @export var turn_agent: TurnAgent
@@ -14,8 +14,10 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   if not ability: return
 
   # Preparation before casting
-  owner.navigator.look_at_point(target_position)
-  await owner.navigator.reached_target
+  if owner.navigator.look_at_point(target_position):
+    var result = await owner.navigator.target_reached
+    if Signals.was_interrupted(result):
+      return
   
   # Play the casting animation
   if owner.animator:
@@ -54,7 +56,7 @@ func update_cache():
       if s: next[s.id] = s
 
   cached_abilities = next
-  updated_cache.emit()
+  cache_updated.emit()
 
 
 ## Collects abilities from different sources on the player character:
