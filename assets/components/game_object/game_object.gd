@@ -36,7 +36,7 @@ func _ready():
   navigator.character_moved.connect(turn_agent._parent_moved)
   
   turn_agent.obstacle = obstacle
-  turn_agent.finished_action.connect(navigator.reset)
+  turn_agent.action_finished.connect(navigator.reset)
 
 
 func _deinitialize():

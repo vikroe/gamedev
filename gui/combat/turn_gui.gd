@@ -24,7 +24,7 @@ func set_up(character: Character):
   distance_bar.initialize(
     turn_agent.max_distance,
     turn_agent.current_distance,
-    turn_agent.travelled_distance
+    turn_agent.distance_travelled
   )
   
   # End turn button is connected here

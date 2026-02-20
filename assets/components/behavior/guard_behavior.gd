@@ -25,9 +25,17 @@ func _idle_step(first := true):
 # Run the idle behavior in an interruptible loop in process
 func idle_behavior():
   navigator.register_interrupt(vision_area.object_seen)
+  vision_area.object_seen.connect(_initiate_combat)
 
   while _running:
     await _idle_step()
+
+
+func _initiate_combat(target: GameObject):
+  if target.turn_agent and target.turn_agent.encounter:
+    turn_agent.join_encounter(target.turn_agent.encounter)
+  else:
+    turn_agent.start_encounter()
 
 
 func _find_combat_ability(ability: AbilityEntry):
