@@ -44,6 +44,7 @@ func _deinitialize():
     turn_agent.deinitialize()
 
 
+#region save utils
 func get_save_data():
   var save_data = {
     'lifecycle': SaveManager.LifeCycle.PRESENT,
@@ -63,3 +64,4 @@ func load_save_data(data: Dictionary):
     turn_agent.load_save_data(data['turn_agent'])
   if health and data.has('health'):
     health.load_save_data(data['health'])
+#endregion

@@ -7,6 +7,13 @@ var waiting := true
 var player_controller: PlayerController = null
 var region: NavigationRegion3D = null
 
+
+func _process(_delta: float) -> void:
+  if not waiting:
+    waiting = true
+    trigger_current_actor()
+
+
 func add_actor(actor: TurnAgent):
   var new_initiative = actor.calculate_initiative(0)
   var found_place = false
@@ -21,6 +28,7 @@ func add_actor(actor: TurnAgent):
     actors.push_back(actor)
   actor.join_encounter(self)
 
+
 func remove_actor(actor: TurnAgent):
   for i in range(len(actors)):
     if actor == actors[i]:
@@ -30,6 +38,7 @@ func remove_actor(actor: TurnAgent):
       if current_index > i or current_index == len(actors):
         current_index -= 1
       break
+
 
 # In the future we might have multiple encounters at once on one map
 func start_encounter(rebake := true):
@@ -61,16 +70,6 @@ func end_encounter(rebake := true):
     actor.leave_encounter()
 
 
-func _enter_tree():
-  SaveManager.turn_manager = self
-
-
-func _process(_delta: float) -> void:
-  if not waiting:
-    waiting = true
-    trigger_current_actor()
-
-
 func trigger_current_actor():
   print("Triggered action from ", actors[current_index].owner.name)
   var current_actor = actors[current_index]
@@ -99,7 +98,12 @@ func end_turn_button_pressed():
     actors[current_index].end_turn()
 
 
-func get_save_data():
+#region save utils
+func _enter_tree():
+  SaveManager.turn_manager = self
+
+
+func get_save_dat():
   var data = { 'current_index': current_index }
   var actor_guids = []
   if len(actors):
@@ -127,3 +131,4 @@ func load_save_data(data: Dictionary):
       var turn_agent = SaveManager.saveable_db[actor_guids[i]].turn_agent
       actors.push_back(turn_agent)
       turn_agent.join_encounter(self)
+#endregion

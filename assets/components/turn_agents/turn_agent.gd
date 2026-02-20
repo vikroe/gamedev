@@ -45,10 +45,6 @@ func calculate_initiative(offset: int):
   return randf_range(1, 21) + base_initiative + offset
 
 
-func start_encounter():
-  pass
-
-
 func join_encounter(turn_manager: TurnManager):
   encounter = turn_manager
   action_finished.connect(encounter.current_actor_did_action)

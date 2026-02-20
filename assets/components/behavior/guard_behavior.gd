@@ -1,5 +1,7 @@
 class_name GuardBehavior extends Behavior
 
+signal combat_initiated
+
 var vision_area: VisionArea
 @export var idle_step_time: float = 0.2
 
@@ -35,7 +37,7 @@ func _initiate_combat(target: GameObject):
   if target.turn_agent and target.turn_agent.encounter:
     turn_agent.join_encounter(target.turn_agent.encounter)
   else:
-    turn_agent.start_encounter()
+    combat_initiated.emit()
 
 
 func _find_combat_ability(ability: AbilityEntry):
