@@ -23,7 +23,7 @@ config/icon="res://icon.svg"
 
 NavigationManager="*res://scripts/autoloads/navigation_manager.gd"
 Math="*res://scripts/autoloads/math.gd"
-Highlighter="*res://scripts/highlighter.gd"
+Highlighter="*res://scripts/autoloads/highlighter.gd"
 SaveManager="*res://scripts/autoloads/save_manager.gd"
 Globals="*res://scripts/autoloads/globals.gd"
 Signals="*uid://wmo7afguyfr"
