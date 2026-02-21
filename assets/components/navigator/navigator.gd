@@ -39,10 +39,10 @@ func reset():
 
 
 func move_to_point(target: Vector3, max_distance: float = INF, check_traversable := true):
-  if NavigationServer3D.map_get_iteration_id(NavigationManager.current_map) == 0:
-    await NavigationServer3D.map_changed
-  
+  await NavigationManager.wait_for_map_sync()
+
   if check_traversable and not await NavigationManager.is_traversable_point(target):
+    target_reached.emit({'interrupted': true, 'reason': 'not_traversable'})
     return
   
   _interrupted = false
@@ -53,6 +53,10 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   
   var path = navigation_agent.get_current_navigation_path()
   var trimmed_path = Math.trim_path(path, max_distance)
+  if trimmed_path.is_empty():
+    target_reached.emit({'interrupted': true, 'reason': 'no_path'})
+    return
+
   navigation_agent.target_position = trimmed_path[-1]
   _next_target = navigation_agent.get_next_path_position()
 
@@ -102,8 +106,6 @@ func move(delta: float):
   
   # Check if we reached final target and finalize
   if Math.horizontal_distance(pos, _navigation_target) < 0.05:
-    print("Reached the final target")
-
     # Reset owner properties 
     owner.velocity = Vector3.ZERO
     owner.angular_speed = 0
@@ -149,6 +151,10 @@ func move(delta: float):
   
   if owner.position != pos:
     character_moved.emit(pos, owner.position)
+
+
+func _ready():
+  target_reached.connect(Signals.log_emission.bind(owner, 'target_reached'))
 
 
 func _physics_process(delta: float) -> void:

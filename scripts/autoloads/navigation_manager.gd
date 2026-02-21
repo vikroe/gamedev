@@ -51,6 +51,9 @@ func setup_sampler():
 
 
 func wait_for_map_sync():
+  while not current_map.is_valid():
+    await get_tree().process_frame
+
   while NavigationServer3D.map_get_iteration_id(current_map) == 0:
     NavigationServer3D.map_force_update(current_map)
     await NavigationServer3D.map_changed

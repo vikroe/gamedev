@@ -20,6 +20,7 @@ var angular_speed: float = 0.0
 
 
 func _enter_tree():
+  add_to_group('game_objects')
   if not len(guid):
     guid = name + "_" + str(get_instance_id())
   SaveManager.register_object(self)
@@ -37,6 +38,16 @@ func _ready():
   
   turn_agent.obstacle = obstacle
   turn_agent.action_finished.connect(navigator.reset)
+
+
+func check_in(world: World):
+  if not world or not is_instance_valid(world):
+    return
+  
+  if behavior and is_instance_valid(behavior):
+    behavior.check_in(world)
+  
+  print("checked in!")
 
 
 func _deinitialize():

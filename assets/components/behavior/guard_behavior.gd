@@ -1,23 +1,41 @@
 class_name GuardBehavior extends Behavior
 
-signal combat_initiated
-
 var vision_area: VisionArea
 @export var idle_step_time: float = 0.2
 
 var waypoints: Node3D
 var _current_target: int = 0
-var _running = true
+var _running = false
 
+
+func start_idle():
+  if _running:
+    return
+
+  _running = true
+  _start_idle_async()
+
+
+func _start_idle_async():
+  await NavigationManager.wait_for_map_sync()
+  if not _running:
+    return
+  await idle_behavior()
+  
 
 func _idle_step(first := true):
-  var points := waypoints.get_children() as Array[Marker3D]
+  var points := waypoints.get_children()
+  if points.is_empty():
+    _running = false
+    return
+
   if not first:
     _current_target += 1
     if _current_target >= len(points):
       _current_target = 0
 
   var current_point := points[_current_target]
+  print("guard moving to point {0}".format([current_point]))
   navigator.move_to_point(current_point.global_position)
   var result = await navigator.target_reached
   if Signals.was_interrupted(result):
@@ -26,14 +44,20 @@ func _idle_step(first := true):
 
 # Run the idle behavior in an interruptible loop in process
 func idle_behavior():
+  vision_area.start_tracking()
+
   navigator.register_interrupt(vision_area.object_seen)
   vision_area.object_seen.connect(_initiate_combat)
 
+  var first_step := true
   while _running:
-    await _idle_step()
+    await _idle_step(first_step)
+    first_step = false
 
 
 func _initiate_combat(target: GameObject):
+  vision_area.end_tracking()
+
   if target.turn_agent and target.turn_agent.encounter:
     turn_agent.join_encounter(target.turn_agent.encounter)
   else:

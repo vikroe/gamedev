@@ -1,6 +1,8 @@
 @abstract
 class_name Behavior extends Node
 
+signal combat_initiated
+
 var ability_caster: AbilityCaster
 var turn_agent: TurnAgent
 var navigation_agent: NavigationAgent3D
@@ -19,8 +21,16 @@ func _get_enemies() -> Array[Character]:
       enemies.push_back(a.owner)
   return enemies
 
+
+func check_in(world: World):
+  if world.turn_manager and is_instance_valid(world.turn_manager):
+    if not combat_initiated.is_connected(world.turn_manager.start_encounter):
+      combat_initiated.connect(world.turn_manager.start_encounter)
+
+
 @abstract
 func idle_behavior()
+
 
 @abstract
 func combat_behavior()

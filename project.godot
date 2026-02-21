@@ -43,6 +43,7 @@ enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 TurnTaker=""
 Obstacle=""
 Navigator=""
+GameObjects="Main entity group for registering to systems"
 
 [input]
 

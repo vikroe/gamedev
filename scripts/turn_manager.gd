@@ -42,6 +42,10 @@ func remove_actor(actor: TurnAgent):
 
 # In the future we might have multiple encounters at once on one map
 func start_encounter(rebake := true):
+  if len(actors):
+    printerr("Could not start an encounter as one is already started")
+    return
+
   var entities := get_tree().get_nodes_in_group('turn_taker')
   for entity in entities:
     if entity is TurnAgent:

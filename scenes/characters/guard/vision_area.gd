@@ -24,23 +24,24 @@ func _generate_cone() -> void:
   var _points = PackedVector3Array()
   _points.push_back(Vector3.ZERO)
 
-  var point = Vector3.FORWARD.rotated(Vector3.RIGHT, deg_to_rad(angle))
+  var point = Vector3.BACK.rotated(Vector3.RIGHT, deg_to_rad(angle))
   point *= distance
   for p in num_points:
     if p != 0:
-      point = point.rotated(Vector3.FORWARD, 2*PI/float(num_points))
+      point = point.rotated(Vector3.BACK, 2*PI/float(num_points))
     _points.push_back(point)
   shape.points = _points
 
   _vision_cone.shape = shape
 
 
-func _start_tracking():
+func start_tracking():
   _visible_bodies.clear()
   monitoring = true
 
 
-func _end_tracking():
+func end_tracking():
+  _visible_bodies.clear()
   monitoring = false
 
 
@@ -49,7 +50,7 @@ func _check_visibility(delta: float):
   var tracked_bodies: Dictionary[Node3D, bool] = {}
 
   for body in detected_bodies:
-    if body is GameObject:
+    if body is GameObject and body != owner:
       tracked_bodies[body] = true
 
   #TODO: Should only track if objects are also visible by raycast
@@ -59,7 +60,8 @@ func _check_visibility(delta: float):
     _visible_bodies[character] = new_value
 
     if new_value >= threshold:
-      object_seen.emit(character)      
+      print("Spotted an enemy body {0}".format([character.name]))
+      object_seen.emit(character)
 
   keys = _visible_bodies.keys()
   for k in keys:

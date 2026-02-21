@@ -1,9 +1,9 @@
-extends Node3D
+class_name World extends Node3D
 
 @onready var region = $Region
 @onready var current_character = $PlayerCharacter
 @onready var player_controller = $Player
-@onready var turn_manager = $TurnManager
+@onready var turn_manager: TurnManager = $TurnManager
 @onready var gui = $CombatGui
 
 
@@ -23,11 +23,24 @@ func _ready() -> void:
   player_controller.current_character = current_character
   turn_manager.player_controller = player_controller
 
+  # Check in game_objects already in scene
+  var game_objects = get_tree().get_nodes_in_group('game_objects') as Array[GameObject]
+  for character in game_objects:
+    if character is GameObject:
+      character.check_in(self)
+
+  # Check in new game_objects
+  get_tree().node_added.connect(_check_in_game_object)
+
+
+func _check_in_game_object(node: Node):
+  if node is GameObject:
+    node.check_in(self)
+
 
 func _on_map_synced(map: RID):
   if (map == NavigationManager.current_map and NavigationServer3D.map_get_iteration_id(map) == 2):
     NavigationManager.setup_sampler.call_deferred()
-    turn_manager.start_encounter.call_deferred(true)
   $DebugPoint.draw_csr()
 
 
