@@ -171,10 +171,7 @@ attack_ability = SubResource("Resource_xo05s")
 [node name="Guard" parent="." unique_id=1646717677 node_paths=PackedStringArray("patrol_waypoints") instance=ExtResource("6_qfnet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28722, 0, -24.3084)
 patrol_waypoints = NodePath("../PatrolWaypoints")
-max_fire_distance = null
 attack_ability = SubResource("Resource_dss4m")
-guid = null
-origin_offset = null
 
 [node name="TurnManager" type="Node" parent="." unique_id=2078656557]
 script = ExtResource("4_k0juu")
