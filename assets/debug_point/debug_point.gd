@@ -1,25 +1,25 @@
 class_name DebugPoint extends MeshInstance3D
 
-enum DEBUG_POINT_SOURCE {
-  PATH,
-  CSR
-}
+enum DebugPointSource { PATH, CSR }
 
-@export var type := DEBUG_POINT_SOURCE.PATH
+@export var type := DebugPointSource.PATH
 @export var color: Color = Color.GREEN
 @export var material: ShaderMaterial
 
 var path: PackedVector3Array = []
 var csr: MeshSampler = null
 
+
 func _ready():
   mesh = ImmediateMesh.new()
 
+
 func _process(_delta: float) -> void:
   match type:
-    DEBUG_POINT_SOURCE.PATH:
+    DebugPointSource.PATH:
       mesh.clear_surfaces()
       draw()
+
 
 func draw():
   if len(path) < 2:
@@ -29,13 +29,15 @@ func draw():
     mesh.surface_add_vertex(to_local(point))
   mesh.surface_end()
 
+
 func draw_csr():
   if csr == null or not len(csr.nodes):
     return
   mesh.surface_begin(Mesh.PRIMITIVE_LINES, material)
   for i in len(csr.nodes):
     var first_edge = csr.first_edge[i]
-    if first_edge == -1: continue
+    if first_edge == -1:
+      continue
     var degree = csr.degree[i]
     var node = to_local(csr.nodes[i])
     for e in degree:

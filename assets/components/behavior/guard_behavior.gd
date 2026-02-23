@@ -1,8 +1,8 @@
 class_name GuardBehavior extends Behavior
 
-var vision_area: VisionArea
 @export var idle_step_time: float = 0.2
 
+var vision_area: VisionArea
 var waypoints: Node3D
 var _current_target: int = 0
 var _running = false
@@ -11,7 +11,6 @@ var _running = false
 func start_idle():
   if _running:
     return
-
   _running = true
   _start_idle_async()
 
@@ -21,19 +20,17 @@ func _start_idle_async():
   if not _running:
     return
   await idle_behavior()
-  
+
 
 func _idle_step(first := true):
   var points := waypoints.get_children()
   if points.is_empty():
     _running = false
     return
-
   if not first:
     _current_target += 1
     if _current_target >= len(points):
       _current_target = 0
-
   var current_point := points[_current_target]
   print("guard moving to point {0}".format([current_point]))
   navigator.move_to_point(current_point.global_position)
@@ -71,15 +68,20 @@ func _find_combat_ability(ability: AbilityEntry):
 
 
 # What happens here is:
-  # 1. We get abilities
-  # 2. We get possible targets
-  # 3. We evaluate feasibility and utility of each combination of action / target
-  # 4. Some actions could just be escape so we need that utility as well
+# 1. We get abilities
+# 2. We get possible targets
+# 3. We evaluate feasibility and utility of each combination of action / target
+# 4. Some actions could just be escape so we need that utility as well
+
 
 func get_combat_action() -> Dictionary[String, Variant]:
   var targets = _get_enemies()
   if not len(targets):
     return {}
+
+  # At this point we should get score and feasibility of action
+  # Do the feasible action with highest score, or move towards best target
+  # Something like get_best_action_target(targets, actions) -> {pos, action, target}
   var target = targets[0]
   print("Guard selected target: ", target)
 
@@ -87,40 +89,44 @@ func get_combat_action() -> Dictionary[String, Variant]:
   var attack := attacks[0]
 
   # At this point we should get score and feasibility of action
-  # Do the feasible action with highest score, or move towards best target 
+  # Do the feasible action with highest score, or move towards best target
   # Something like get_best_action_target(targets, actions) -> {pos, action, target}
 
   var pos = await ability_caster.find_casting_position(
-    attack.id, 
-    target, 
-    func (_p, d, max_d): return max_d - d
+    attack.id, target, func(_p, d, max_d): return max_d - d
   )
 
-  return { 'action': attack, 'target': target, 'position': pos }
+  return {"action": attack, "target": target, "position": pos}
 
 
 func combat_behavior():
   var combat_action = await get_combat_action()
   if combat_action.is_empty():
     turn_agent.end_turn()
+
+  # TODO: Act if can't find target
+
+  # TODO: Check stuck condition
   var pos := combat_action.get("position", Vector3.INF) as Vector3
-  var ability := combat_action.get('action') as AbilityEntry
-  var target := combat_action.get('target') as Character
+  var ability := combat_action.get("action") as AbilityEntry
+  var target := combat_action.get("target") as Character
 
   if pos == Vector3.INF:
     var position = owner.position
     var min_distance = target.navigation_agent.radius + navigation_agent.radius
     var neighbors = await NavigationManager.find_neighbors(
-      owner.position,
-      target.global_position,
-      min_distance
+      owner.position, target.global_position, min_distance
     )
     if neighbors.is_empty():
       # TODO: Act if can't find target
       print("Did not find a suitable position")
       turn_agent.end_turn()
+
+    # TODO: Check stuck condition
     var target_point = NavigationManager.get_closest_point(position, neighbors)
     navigator.move_to_point(target_point, turn_agent.max_distance, false)
+
+  # TODO: Check stuck condition
   else:
     navigator.move_to_point(pos, turn_agent.max_distance, false)
 
@@ -129,8 +135,6 @@ func combat_behavior():
   if Signals.was_interrupted(result):
     turn_agent.end_turn()
     return
-
   if ability_caster.can_cast(ability.id, target, target.origin):
     ability_caster.cast_ability(ability.id, target, target.origin)
-
   turn_agent.end_turn()

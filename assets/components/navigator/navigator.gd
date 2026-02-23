@@ -1,11 +1,10 @@
-extends Node3D
-class_name Navigator
+class_name Navigator extends Node3D
 
 signal character_moved(from: Vector3, to: Vector3)
 signal target_reached(args: Dictionary[String, Variant])
 
-const y_offset := Vector3(0,0.5,0)
-const gravity := 10.0
+const Y_OFFSET := Vector3(0, 0.5, 0)
+const GRAVITY := 10.0
 
 @export var angular_speed := 8.0
 @export var speed := 2.0
@@ -19,6 +18,7 @@ var _rotation_offset := 0.0
 var _rotating := false
 
 var _interrupted = false
+
 
 func register_interrupt(interrupt: Signal, flag = 0):
   if not interrupt.is_connected(_on_interrupt):
@@ -42,21 +42,19 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   await NavigationManager.wait_for_map_sync()
 
   if check_traversable and not await NavigationManager.is_traversable_point(target):
-    target_reached.emit({'interrupted': true, 'reason': 'not_traversable'})
+    target_reached.emit({"interrupted": true, "reason": "not_traversable"})
     return
-  
   _interrupted = false
   target = NavigationManager.find_point_on_map(target)
-  
+
   navigation_agent.target_position = target
   _next_target = navigation_agent.get_next_path_position()
-  
+
   var path = navigation_agent.get_current_navigation_path()
   var trimmed_path = Math.trim_path(path, max_distance)
   if trimmed_path.is_empty():
-    target_reached.emit({'interrupted': true, 'reason': 'no_path'})
+    target_reached.emit({"interrupted": true, "reason": "no_path"})
     return
-
   navigation_agent.target_position = trimmed_path[-1]
   _next_target = navigation_agent.get_next_path_position()
 
@@ -68,17 +66,16 @@ func look_at_point(target: Vector3) -> bool:
   _interrupted = false
   var pos = owner.position
   var rot = owner.rotation
-  
+
   var target_pos = Vector3(target.x, pos.y, target.z)
   var to_target = -(target_pos - pos).normalized()
   var target_angle = atan2(to_target.x, to_target.z)
   var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
-  
+
   if abs(angle_diff) > 0.01:
     _rotation_offset = angle_diff
     _rotating = true
     return true
-  
   return false
 
 
@@ -88,14 +85,13 @@ func rotate_to(delta: float):
     _rotation_offset = 0.0
     owner.angular_speed = 0.0
     _interrupted = false
-    target_reached.emit({'interrupted': false})
+    target_reached.emit({"interrupted": false})
     return
-  
   owner.angular_speed = clamp(
-      _rotation_offset,
-      -angular_speed * delta,
-      angular_speed * delta,
-    )
+    _rotation_offset,
+    -angular_speed * delta,
+    angular_speed * delta,
+  )
   _rotation_offset -= owner.angular_speed
   owner.rotation.y += owner.angular_speed
 
@@ -103,66 +99,65 @@ func rotate_to(delta: float):
 func move(delta: float):
   var pos = owner.position
   var rot = owner.rotation
-  
+
   # Check if we reached final target and finalize
   if Math.horizontal_distance(pos, _navigation_target) < 0.05:
-    # Reset owner properties 
+    # Reset owner properties
     owner.velocity = Vector3.ZERO
     owner.angular_speed = 0
-    
+
     _moving = false
     _interrupted = false
-    target_reached.emit({'interrupted': false})
+    target_reached.emit({"interrupted": false})
     return
-  
+
   # Check if we reached waypoint and advance if so
   if Math.horizontal_distance(pos, _next_target) < 0.05:
     _next_target = navigation_agent.get_next_path_position()
-  
+
   # Calculate angle to target position
   var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
   var to_target = -(target_pos - pos).normalized()
   var target_angle = atan2(to_target.x, to_target.z)
   var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
-  
+
   # Update rotation if it is needed
   if abs(angle_diff) > 0.01:
     owner.angular_speed = clamp(
-        angle_diff,
-        -angular_speed * delta,
-        angular_speed * delta,
-      )
+      angle_diff,
+      -angular_speed * delta,
+      angular_speed * delta,
+    )
     rot.y += owner.angular_speed
-  
+
   # Update horizontal velocity
   var velocity = Vector3.ZERO
   if abs(angle_diff) < 0.5:
     var direction := Vector3.FORWARD.rotated(Vector3.UP, rot.y)
     velocity = direction * speed
-  
-  # Update vertical velocity (gravity)
+
+  # Update vertical velocity (GRAVITY)
   if not owner.is_on_floor():
     velocity.y -= 10.0 * delta
-  
+
   # Move parent
   owner.rotation = rot
   owner.velocity = velocity
   owner.move_and_slide()
-  
+
   if owner.position != pos:
     character_moved.emit(pos, owner.position)
 
 
 func _ready():
-  target_reached.connect(Signals.log_emission.bind(owner, 'target_reached'))
+  target_reached.connect(Signals.log_emission.bind(owner, "target_reached"))
 
 
 func _physics_process(delta: float) -> void:
   if (_rotating or _moving) and _interrupted:
     reset()
-    target_reached.emit({'interrupted': true, 'reason': 'external'})
+    target_reached.emit({"interrupted": true, "reason": "external"})
     return
-
   if _rotating:
     rotate_to(delta)
     return

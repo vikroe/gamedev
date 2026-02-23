@@ -2,11 +2,13 @@ class_name EquipmentSlot extends DragSlot
 
 signal drop_received(data: EquipableData)
 
-var equipable_data: EquipableData: set = _set_item
-@onready var icon := $Background/Icon as TextureRect
-
 @export var slot_type: Globals.EquipmentSlotType
 @export var placeholder_icon: Texture2D
+
+var equipable_data: EquipableData:
+  set = _set_item
+
+@onready var icon := $Background/Icon as TextureRect
 
 
 func _ready() -> void:

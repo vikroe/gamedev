@@ -2,7 +2,9 @@ class_name ActionButton extends TextureButton
 
 signal action_selected(action: AbilityEntry)
 
-var action: AbilityEntry = null: set = _set_action
+var action: AbilityEntry = null:
+  set = _set_action
+
 
 func _set_action(new_action: AbilityEntry) -> void:
   if new_action != null:
@@ -17,7 +19,7 @@ func _set_action(new_action: AbilityEntry) -> void:
 
 func _ready():
   pressed.connect(_on_pushed)
-    
+
 
 func _on_pushed() -> void:
   if action != null and not disabled:

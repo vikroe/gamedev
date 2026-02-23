@@ -10,7 +10,7 @@ signal health_changed
 func update_health(change: int):
   var new_health := current_health + change
   current_health = mini(max_health, maxi(new_health, 0))
-  
+
   # Emit signals and handle death
   health_changed.emit(current_health, change)
   if current_health == 0:
@@ -23,12 +23,9 @@ func _die():
 
 
 func get_save_data():
-  return {
-    'current_health': current_health,
-    'max_health': max_health
-  }
+  return {"current_health": current_health, "max_health": max_health}
 
 
 func load_save_data(data: Dictionary):
-  max_health = data.get('max_health', max_health)
-  current_health = data.get('current_health', current_health)
+  max_health = data.get("max_health", max_health)
+  current_health = data.get("current_health", current_health)

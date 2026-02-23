@@ -7,19 +7,20 @@ var source_mesh_map: Dictionary[RID, NavigationMesh] = {}
 var source_region_map: Dictionary[RID, NavigationRegion3D] = {}
 var sampler: MeshSampler
 
+
 func setup_navigation_manager(regions: Array[NavigationRegion3D]):
   # Create and setup a map
   current_map = NavigationServer3D.map_create()
   NavigationServer3D.map_set_cell_size(current_map, 0.1)
   NavigationServer3D.map_set_active(current_map, true)
-  
+
   sampler = MeshSampler.new()
-  
+
   # Create a copy of map without obstacles
   clean_map = NavigationServer3D.map_create()
   NavigationServer3D.map_set_cell_size(clean_map, 0.1)
   NavigationServer3D.map_set_active(clean_map, true)
-  
+
   # Add the regions to the map and save their data
   for region in regions:
     var rid = region.get_rid()
@@ -30,11 +31,11 @@ func setup_navigation_manager(regions: Array[NavigationRegion3D]):
     source_data_map.set(rid, source_data)
     source_mesh_map.set(rid, navigation_mesh)
     source_region_map.set(rid, region)
-    
+
     var clean_region = NavigationServer3D.region_create()
     NavigationServer3D.region_set_navigation_mesh(clean_region, navigation_mesh.duplicate(true))
     NavigationServer3D.region_set_map(clean_region, clean_map)
-  
+
   # Assign navigators to the new map
   var navigators = get_tree().get_nodes_in_group("Navigator")
   for navigator in navigators:
@@ -53,7 +54,6 @@ func setup_sampler():
 func wait_for_map_sync():
   while not current_map.is_valid():
     await get_tree().process_frame
-
   while NavigationServer3D.map_get_iteration_id(current_map) < 2:
     NavigationServer3D.map_force_update(current_map)
     await NavigationServer3D.map_changed
@@ -64,10 +64,11 @@ func get_navigation_region(position: Vector3) -> RID:
   return NavigationServer3D.map_get_closest_point_owner(current_map, position)
 
 
-# In the future we could try doing some caching of obstacles per navigation region
+# In the future we could try doing some
+# caching of obstacles per navigation region
 func rebake_with_obstacles(obstacles: Array[NavigationObstacle3D]):
   await wait_for_map_sync()
-  
+
   var regions_to_update: Dictionary[RID, Array] = {}
   for obstacle in obstacles:
     if obstacle.affect_navigation_mesh:
@@ -76,7 +77,6 @@ func rebake_with_obstacles(obstacles: Array[NavigationObstacle3D]):
         regions_to_update.set(region, [obstacle])
       else:
         regions_to_update[region].append(obstacle)
-
   for region in regions_to_update.keys():
     var source_data := source_data_map[region].duplicate() as NavigationMeshSourceGeometryData3D
     var navigation_mesh := source_mesh_map[region]
@@ -86,33 +86,30 @@ func rebake_with_obstacles(obstacles: Array[NavigationObstacle3D]):
         for vertex in obstacle.vertices:
           vertices.append(obstacle.to_global(vertex))
         source_data.add_projected_obstruction(
-            vertices,
-            obstacle.global_position.y,
-            obstacle.height,
-            obstacle.carve_navigation_mesh
-          )
-    NavigationServer3D.bake_from_source_geometry_data(
-      navigation_mesh,
-      source_data
-    )
+          vertices, obstacle.global_position.y, obstacle.height, obstacle.carve_navigation_mesh
+        )
+    NavigationServer3D.bake_from_source_geometry_data(navigation_mesh, source_data)
     source_region_map[region].navigation_mesh = navigation_mesh
   await NavigationServer3D.map_changed
 
 
 func is_traversable_point(pos: Vector3, tolerance := 0.8) -> bool:
-  if not current_map.is_valid(): return false
+  if not current_map.is_valid():
+    return false
   await wait_for_map_sync()
   var closest = NavigationServer3D.map_get_closest_point(current_map, pos)
   return closest.distance_to(pos) <= tolerance
 
 
 func find_point_on_map(pos: Vector3, map := current_map) -> Vector3:
-  if not map.is_valid(): printerr("Current map is not valid!")
+  if not map.is_valid():
+    printerr("Current map is not valid!")
   return NavigationServer3D.map_get_closest_point(map, pos)
 
 
 func map_get_path(start: Vector3, end: Vector3) -> PackedVector3Array:
-  if not current_map.is_valid(): printerr("Current map is not valid!")
+  if not current_map.is_valid():
+    printerr("Current map is not valid!")
   return NavigationServer3D.map_get_path(current_map, start, end, true)
 
 
@@ -121,14 +118,14 @@ func map_get_path(start: Vector3, end: Vector3) -> PackedVector3Array:
 func find_neighbors(origin: Vector3, target: Vector3, distance: float):
   origin = find_point_on_map(origin)
   target = find_point_on_map(target, clean_map)
-  var AB = (origin - target).normalized()
+  var ab = (origin - target).normalized()
   var normal = NavigationServer3D.map_get_closest_point_normal(current_map, target).normalized()
-  var projection = (AB - normal.dot(AB) * normal)
+  var projection = ab - normal.dot(ab) * normal
   if projection.length() <= 1e-6:
     printerr("The projection vector is degenerated, should not happen pls fix.")
   projection = projection.normalized()
-  
-  var neighbors : PackedVector3Array = []
+
+  var neighbors: PackedVector3Array = []
   for i in range(6):
     var angle = TAU * float(i) / 6.0
     var neighbor = target + projection.rotated(normal, angle) * distance
@@ -142,7 +139,7 @@ func get_closest_point(origin: Vector3, candidates: PackedVector3Array):
   var params := NavigationPathQueryParameters3D.new()
   params.map = current_map
   params.start_position = origin
-  
+
   var result := NavigationPathQueryResult3D.new()
   var closest := Vector3.ZERO
   var closest_distance := INF

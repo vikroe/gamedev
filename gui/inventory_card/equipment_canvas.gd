@@ -2,7 +2,8 @@ extends Control
 
 signal slot_updated(data: EquipableData, slot: Globals.EquipmentSlotType)
 
-var equipment_manager: EquipmentManager = null: set = _setup
+var equipment_manager: EquipmentManager = null:
+  set = _setup
 var _current_slots: Array[EquipmentSlot] = []
 
 @onready var _slot_container = $MarginContainer/EquipmentContainer
@@ -20,11 +21,10 @@ func _setup(new_equipment_manager: EquipmentManager):
     if slot_updated.is_connected(equipment_manager.equip):
       slot_updated.disconnect(equipment_manager.equip)
     equipment_manager.equipment_updated.disconnect(update_slots)
-
   equipment_manager = new_equipment_manager
   slot_updated.connect(equipment_manager.equip)
   equipment_manager.equipment_updated.connect(update_slots)
-  
+
   update_slots()
 
 

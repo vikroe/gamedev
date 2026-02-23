@@ -1,5 +1,5 @@
-extends Node3D
 class_name TurnAgent
+extends Node3D
 
 signal turn_started
 signal action_finished
@@ -9,13 +9,14 @@ signal distance_travelled(new_distance)
 @export var max_distance := 10.0
 @export var obstacle: NavigationObstacle3D = null
 
-var current_distance := 0.0: set = _set_current_distance
+var current_distance := 0.0:
+  set = _set_current_distance
 var encounter: TurnManager
 var acting := false
 
 
 func _ready():
-  add_to_group('turn_taker')
+  add_to_group("turn_taker")
 
 
 func _set_current_distance(new_distance):
@@ -25,7 +26,7 @@ func _set_current_distance(new_distance):
 
 func act():
   acting = true
-  
+
   turn_started.emit()
   print("{0} is currently acting".format([owner.name]))
 
@@ -71,12 +72,9 @@ func deinitialize():
 
 
 func get_save_data():
-  return {
-    'acting': acting,
-    'current_distance': current_distance
-  }
+  return {"acting": acting, "current_distance": current_distance}
 
 
 func load_save_data(data: Dictionary):
-  acting = data.get('acting', acting)
-  current_distance = data.get('current_distance', current_distance)
+  acting = data.get("acting", acting)
+  current_distance = data.get("current_distance", current_distance)

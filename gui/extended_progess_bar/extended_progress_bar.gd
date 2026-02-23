@@ -20,8 +20,8 @@ func on_value_changed(new_value: float, ..._rest):
 func initialize(maximum: float, current_value: float, update_value: Signal):
   self.max_value = maximum
   label.max_value = maximum
-  
+
   value = current_value
   label.value = current_value
-  
+
   update_value.connect(on_value_changed)

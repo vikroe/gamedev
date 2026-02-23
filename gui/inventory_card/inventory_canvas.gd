@@ -1,14 +1,13 @@
 class_name InventoryCanvas extends Control
 
-
 signal slot_updated(data: ItemData, stack: int, slot_id: int)
 
-
-var inventory: Inventory = null: set = _set_inventory
-var _slots: Array[InventorySlot] = []
-var _slot_scene =  preload("res://gui/inventory_card/inventory_slot.tscn")
-
 @export var columns := 5
+
+var inventory: Inventory = null:
+  set = _set_inventory
+var _slots: Array[InventorySlot] = []
+var _slot_scene = preload("res://gui/inventory_card/inventory_slot.tscn")
 
 @onready var _inner_container := $InventoryBackground/InnerContainer as GridContainer
 @onready var _margins := $InventoryBackground as MarginContainer
@@ -29,12 +28,14 @@ func _get_needed_slots() -> int:
 
 func _find_row_count():
   var v_separation = _inner_container.get_theme_constant("v_separation")
-  var height = (size.y
+  var height = (
+    size.y
     - _margins.get_theme_constant("margin_top")
     - _margins.get_theme_constant("margin_bottom")
-    + v_separation)
+    + v_separation
+  )
   var cell_height = InventorySlot.new().square_side + v_separation
-  
+
   return height / cell_height
 
 
@@ -54,13 +55,12 @@ func _adjust_slot_count():
     for slot in range(cur_count, needed_slots):
       var dupe = instance.duplicate()
       _add_slot(null, 0, dupe)
- 
+
 
 func _set_inventory(new_inventory: Inventory):
   if inventory and is_instance_valid(inventory):
     inventory.updated_inventory.disconnect(_update_slots)
     slot_updated.disconnect(inventory.insert_item)
-
   inventory = new_inventory
   inventory.updated_inventory.connect(_update_slots)
   slot_updated.connect(inventory.insert_item)
@@ -72,11 +72,12 @@ func _update_slots():
   if not inventory:
     return
 
+  # TODO: This needs to be updated to do incremental updates
   var items = inventory.items
   var stacks = inventory.item_stacks
 
   _adjust_slot_count()
-  
+
   # TODO: This needs to be updated to do incremental updates
   for s in len(_slots):
     if items.get(s):

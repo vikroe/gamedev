@@ -2,8 +2,9 @@ class_name DragSlot extends Control
 
 #region OVERRIDABLE
 
+
 func _build_payload() -> DragData:
-  return null 
+  return null
 
 
 func _build_preview(_drag_data: Variant) -> Control:
@@ -27,14 +28,14 @@ func _accept(_data: DragData) -> void:
 #endregion
 #region BUILT-IN
 
+
 func _get_drag_data(_pos):
   var payload := _build_payload()
   if not payload:
     return null
-  
   var preview := _build_preview(payload.data)
-  if preview: set_drag_preview(preview)
-
+  if preview:
+    set_drag_preview(preview)
   return payload
 
 

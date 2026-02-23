@@ -4,10 +4,9 @@ class_name InventorySlot extends DragSlot
 # First it is emitted to inventory_canvas that re-emits it to inventory
 signal slot_set(data: ItemData, stack: int)
 
-
+var square_side := 64
 var _item_data: ItemData = null
 var _stack: int = 0
-var square_side := 64
 
 @onready var _name: Label = $PanelContainer/Name
 @onready var _icon: TextureRect = $PanelContainer/Icon
@@ -16,10 +15,10 @@ var square_side := 64
 func set_slot(item: ItemData, stack: int):
   _item_data = item
   _stack = stack
-  
+
   if not item:
     _icon.texture = null
-    _name.text = ''
+    _name.text = ""
   else:
     _icon.texture = item.icon
     if not _icon.texture:

@@ -7,31 +7,31 @@ signal reached_marker(animation_id: String)
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 
+
 func _physics_process(_delta: float) -> void:
   var speed = Math.horizontal(owner.velocity).length()
   var angular_speed = owner.angular_speed
   if not speed and not angular_speed:
     animation_tree["parameters/movement_state/transition_request"] = "idle"
-  else: 
+  else:
     animation_tree["parameters/movement_state/transition_request"] = "run"
 
 
 func one_shot(node_name: String):
   var node_path = "parameters/" + node_name + "/"
-  animation_tree[node_path + "request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+  animation_tree[node_path + "request"] = (AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
 func one_shot_await(node_name: String):
   var node_path = "parameters/" + node_name + "/"
-  animation_tree[node_path + "request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
-  
+  animation_tree[node_path + "request"] = (AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
   if not one_shot_library.has(node_name):
     return
-  
   while true:
     var signal_return = await reached_marker
     if signal_return == one_shot_library[node_name]:
-      return 
+      return
 
 
 func animation_callback(animation_id: String):

@@ -1,5 +1,6 @@
 extends Node
 
+
 func horizontal(vector: Vector3) -> Vector3:
   return Vector3(vector.x, 0, vector.z)
 
@@ -22,17 +23,16 @@ func calculate_distance(start: Vector3, path: PackedVector3Array) -> float:
 func trim_path(path: PackedVector3Array, max_distance: float) -> PackedVector3Array:
   if len(path) == 0:
     return path
-  
   var distance = 0
   var trimmed_path: PackedVector3Array = [path[0]]
   for i in range(len(path)):
     if i == len(path) - 1:
       break
-    var step = horizontal_distance(path[i], path[i+1])
+    var step = horizontal_distance(path[i], path[i + 1])
     if step + distance < max_distance:
-      trimmed_path.push_back(path[i+1])
+      trimmed_path.push_back(path[i + 1])
     else:
-      var last_stretch = path[i+1] - path[i]
+      var last_stretch = path[i + 1] - path[i]
       last_stretch *= (max_distance - distance) / step
       trimmed_path.push_back(path[i] + last_stretch)
       break
@@ -41,32 +41,33 @@ func trim_path(path: PackedVector3Array, max_distance: float) -> PackedVector3Ar
 
 
 # Similar to trim path but also returns the remainder
-func split_path_by_distance(path: PackedVector3Array, max_distance: float) -> Array[PackedVector3Array]:
+func split_path_by_distance(
+  path: PackedVector3Array, max_distance: float
+) -> Array[PackedVector3Array]:
   if len(path) == 0:
     return [path, []]
   if max_distance == INF:
     return [path, []]
-  
   var distance = 0
   var actual_path: PackedVector3Array = [path[0]]
   var remainder: PackedVector3Array = []
   for i in range(len(path)):
     if i == len(path) - 1:
       break
-    var step = horizontal_distance(path[i], path[i+1])
+    var step = horizontal_distance(path[i], path[i + 1])
     if step + distance < max_distance:
-      actual_path.push_back(path[i+1])
+      actual_path.push_back(path[i + 1])
     else:
-      var last_stretch = path[i+1] - path[i]
+      var last_stretch = path[i + 1] - path[i]
       last_stretch *= (max_distance - distance) / step
       actual_path.push_back(path[i] + last_stretch)
       remainder.push_back(path[i] + last_stretch)
-      remainder.append_array(path.slice(i+1))
+      remainder.append_array(path.slice(i + 1))
       break
     distance += step
-  
   return [actual_path, remainder]
-  
+
+
 func die_roll(dice: Array[int], coefficient: int = 0):
   var result = coefficient
   for die in dice:

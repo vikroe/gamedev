@@ -2,13 +2,15 @@ class_name VisionArea extends Area3D
 
 signal object_seen(object: GameObject)
 
-@onready var _vision_cone: CollisionShape3D = $VisionCone
 @export var distance: float = 10.0
 @export var angle: float = 30.0
 @export var num_points: int = 6
 @export var threshold: float = 0.1
 
 var _visible_bodies: Dictionary[Node3D, float] = {}
+
+@onready var _vision_cone: CollisionShape3D = $VisionCone
+
 
 func _ready() -> void:
   _generate_cone()
@@ -21,16 +23,16 @@ func _physics_process(delta: float) -> void:
 
 func _generate_cone() -> void:
   var shape = ConvexPolygonShape3D.new()
-  var _points = PackedVector3Array()
-  _points.push_back(Vector3.ZERO)
+  var points = PackedVector3Array()
+  points.push_back(Vector3.ZERO)
 
   var point = Vector3.BACK.rotated(Vector3.RIGHT, deg_to_rad(angle))
   point *= distance
   for p in num_points:
     if p != 0:
-      point = point.rotated(Vector3.BACK, 2*PI/float(num_points))
-    _points.push_back(point)
-  shape.points = _points
+      point = point.rotated(Vector3.BACK, 2 * PI / float(num_points))
+    points.push_back(point)
+  shape.points = points
 
   _vision_cone.shape = shape
 
@@ -62,7 +64,6 @@ func _check_visibility(delta: float):
     if new_value >= threshold:
       print("Spotted an enemy body {0}".format([character.name]))
       object_seen.emit(character)
-
   keys = _visible_bodies.keys()
   for k in keys:
     if not tracked_bodies.has(k):

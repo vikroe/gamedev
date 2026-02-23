@@ -11,20 +11,20 @@ func _ready() -> void:
   # GUI setters
   gui.turn_manager = turn_manager
   gui.player_controller = player_controller
-  
+
   # Preparing navigation server
   NavigationManager.setup_navigation_manager([region])
   turn_manager.region = region
   NavigationServer3D.map_changed.connect(_on_map_synced)
   $DebugPoint.csr = NavigationManager.sampler
-  
+
   # Player character and turn manager
   player_controller.world_click.connect(current_character._on_player_world_click)
   player_controller.current_character = current_character
   turn_manager.player_controller = player_controller
 
   # Check in game_objects already in scene
-  var game_objects = get_tree().get_nodes_in_group('game_objects') as Array[GameObject]
+  var game_objects = get_tree().get_nodes_in_group("game_objects") as Array[GameObject]
   for character in game_objects:
     if character is GameObject:
       character.check_in(self)
@@ -39,7 +39,7 @@ func _check_in_game_object(node: Node):
 
 
 func _on_map_synced(map: RID):
-  if (map == NavigationManager.current_map and NavigationServer3D.map_get_iteration_id(map) == 2):
+  if map == NavigationManager.current_map and NavigationServer3D.map_get_iteration_id(map) == 2:
     NavigationManager.setup_sampler.call_deferred()
   $DebugPoint.draw_csr()
 

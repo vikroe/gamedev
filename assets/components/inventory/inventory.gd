@@ -6,8 +6,7 @@ signal updated_inventory
 
 var items: Dictionary[int, ItemData] = {}
 var item_stacks: Dictionary[int, int] = {}
-var current_weight: float = 0 # Do not consider in evaluation
-
+var current_weight: float = 0  # Do not consider in evaluation
 
 # func _ready():
 #   current_weight = items.values()  \
@@ -36,7 +35,8 @@ func _find_first_unfilled_stack(item: ItemData) -> int:
   return -1
 
 
-func get_highest_filled_slot() -> int: return items.keys().max() or 0
+func get_highest_filled_slot() -> int:
+  return items.keys().max() or 0
 
 
 func _remove_item(item: ItemData, count: int, picked_slot: int):
@@ -44,14 +44,20 @@ func _remove_item(item: ItemData, count: int, picked_slot: int):
   var current_stack = item_stacks.get(picked_slot, 0)
   if not current_item or current_stack == 0:
     return
-
   if current_item.name != item.name:
-    printerr("Trying to remove item {0} from slot where {1} is present.".format([item.name, items[picked_slot]]))
+    printerr(
+      "Trying to remove item {0} from slot where {1} is present.".format(
+        [item.name, items[picked_slot]]
+      )
+    )
     return
-
   var new_stack_size = current_stack - count
   if new_stack_size < 0:
-    printerr("Trying to remove stack size {0} where only {1} is present.".format([count, item_stacks[picked_slot]]))
+    printerr(
+      "Trying to remove stack size {0} where only {1} is present.".format(
+        [count, item_stacks[picked_slot]]
+      )
+    )
     return
   elif new_stack_size == 0:
     items.erase(picked_slot)
@@ -67,9 +73,8 @@ func _fill_stack(item: ItemData, count: int, slot: int):
 
   if current_item and current_item.name != item.name:
     return
-
   var new_count = current_stack + count
-  if new_count > item.max_stack_size:    
+  if new_count > item.max_stack_size:
     item_stacks.set(slot, item.max_stack_size)
     insert_item(item, new_count - item.max_stack_size, -1, false)
   else:
@@ -80,25 +85,22 @@ func _fill_stack(item: ItemData, count: int, slot: int):
 func insert_item(item: ItemData, count := 1, picked_slot := -1, emit := true):
   if count == 0 or item == null:
     return
-  
   if count < 0:
     _remove_item(item, abs(count), picked_slot)
     return
-
   var slot = picked_slot
   if slot != -1:
     var current_item = items.get(slot)
     if current_item and current_item.name != item.name:
       slot = -1
-
   if slot == -1:
     if item.max_stack_size > 1:
       slot = _find_first_unfilled_stack(item)
     if slot == -1:
       slot = _find_first_empty_slot()
-
   _fill_stack(item, count, slot)
-  if emit: updated_inventory.emit()
+  if emit:
+    updated_inventory.emit()
 
 
 func insert_item_node(item: Item, picked_slot := -1):

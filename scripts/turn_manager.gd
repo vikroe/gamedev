@@ -45,20 +45,18 @@ func start_encounter(rebake := true):
   if len(actors):
     printerr("Could not start an encounter as one is already started")
     return
-
-  var entities := get_tree().get_nodes_in_group('turn_taker')
+  var entities := get_tree().get_nodes_in_group("turn_taker")
   for entity in entities:
     if entity is TurnAgent:
       add_actor(entity)
   waiting = true
-  
+
   if rebake:
     var obstacles: Array[NavigationObstacle3D] = []
     for i in range(1, len(actors)):
       if actors[i].obstacle:
         obstacles.append(actors[i].obstacle)
     await NavigationManager.rebake_with_obstacles(obstacles)
-  
   trigger_current_actor()
 
 
@@ -69,7 +67,6 @@ func end_encounter(rebake := true):
       if actors[i].obstacle:
         obstacles.append(actors[i].obstacle)
     await NavigationManager.rebake_with_obstacles(obstacles)
-  
   for actor in actors:
     actor.leave_encounter()
 
@@ -83,17 +80,18 @@ func trigger_current_actor():
 func current_actor_did_action():
   # For now wait indefinitely if encounter ends
   if len(actors) == 1:
-    return 
-  
+    return
+
+  # Rebake navigation region
   current_index = (current_index + 1) % len(actors)
-  
+
   # Rebake navigation region
   var obstacles: Array[NavigationObstacle3D] = []
   for i in range(len(actors)):
     if i != current_index and actors[i].obstacle:
       obstacles.append(actors[i].obstacle)
   await NavigationManager.rebake_with_obstacles(obstacles)
-  
+
   waiting = false
 
 
@@ -108,13 +106,13 @@ func _enter_tree():
 
 
 func get_save_dat():
-  var data = { 'current_index': current_index }
+  var data = {"current_index": current_index}
   var actor_guids = []
   if len(actors):
-    data.set('initiatives', initiatives)
+    data.set("initiatives", initiatives)
     for a in actors:
       actor_guids.push_back(a.owner.guid)
-    data.set('actors', actor_guids)
+    data.set("actors", actor_guids)
   return data
 
 
@@ -122,10 +120,9 @@ func load_save_data(data: Dictionary):
   # First unload the previous encounter
   for actor in actors:
     remove_actor(actor)
-  
-  current_index = data.get('current_index', current_index)
-  var inits = data.get('initiatives', [])
-  var actor_guids = data.get('actors', [])
+  current_index = data.get("current_index", current_index)
+  var inits = data.get("initiatives", [])
+  var actor_guids = data.get("actors", [])
   initiatives = []
   actors = []
   waiting = true

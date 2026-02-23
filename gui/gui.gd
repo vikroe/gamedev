@@ -1,8 +1,9 @@
 class_name GUI extends Control
 
+var registry: Dictionary[String, Node] = {}
+
 @onready var inventory_scene := preload("res://gui/inventory_card/inventory_card.tscn")
 @onready var player: PlayerController = get_node("../Player")
-var registry: Dictionary[String, Node] = {}
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -13,7 +13,6 @@ var navigator: Navigator
 func _get_enemies() -> Array[Character]:
   if not turn_agent.encounter:
     return []
-
   var enemies: Array[Character] = []
   var actors = turn_agent.encounter.actors
   for a in actors:
@@ -28,9 +27,6 @@ func check_in(world: World):
       combat_initiated.connect(world.turn_manager.start_encounter)
 
 
-@abstract
-func idle_behavior()
+@abstract func idle_behavior()
 
-
-@abstract
-func combat_behavior()
+@abstract func combat_behavior()
