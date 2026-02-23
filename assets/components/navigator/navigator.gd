@@ -160,7 +160,7 @@ func _ready():
 func _physics_process(delta: float) -> void:
   if (_rotating or _moving) and _interrupted:
     reset()
-    target_reached.emit({'interrupted': true})
+    target_reached.emit({'interrupted': true, 'reason': 'external'})
     return
 
   if _rotating:
