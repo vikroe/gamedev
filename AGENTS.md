@@ -15,4 +15,6 @@ if needed search [gut docs](https://gut.readthedocs.io/en/v9.5.0/Command-Line.ht
 Before you submit any code, run `gdlint .` on it and use `gdformat .`
 
 ## General notes
-Never hallucinate. Use godot documentation for the stable version to compare against 
+Never hallucinate. Use godot documentation for the stable version to compare against.
+
+If I want you to look at files from addons always ask form confirmation.
