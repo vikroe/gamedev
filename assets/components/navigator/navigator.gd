@@ -38,6 +38,8 @@ func reset():
   _navigation_target = owner.position
   _next_target = owner.position
   _moving = false
+  owner.velocity = Vector3.ZERO
+  owner.angular_speed = 0.0
   _rotation_offset = 0.0
   _rotating = false
   _interrupted = false
@@ -160,9 +162,9 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
   if _interrupted:
-    reset()
     if _rotating or _moving:
       target_reached.emit({"interrupted": true, "reason": "external"})
+    reset()
     return
   if _rotating:
     rotate_to(delta)

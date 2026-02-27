@@ -23,7 +23,7 @@ func _ready():
 func _set_current_distance(new_distance):
   distance_travelled.emit(new_distance)
   current_distance = new_distance
-  if current_distance >= max_distance:
+  if current_distance >= max_distance - 0.01:
     max_distance_reached.emit()
 
 

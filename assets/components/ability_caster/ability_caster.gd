@@ -6,8 +6,6 @@ signal cache_updated
 
 var sources: Array[Callable] = []
 
-var _cached_curve: Curve3D = null
-
 @onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
 
 
@@ -19,7 +17,8 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   # Preparation before casting
 
   # Play the casting animation
-  if owner.navigator.look_at_point(target_position):
+  var rotating = owner.navigator.look_at_point(target_position)
+  if rotating:
     var result = await owner.navigator.target_reached
     if Signals.was_interrupted(result):
       return
@@ -27,11 +26,10 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   # Play the casting animation
   if owner.animator:
     await owner.animator.one_shot_await("ThrowOneShot")
-  if not _cached_curve:
-    get_guide(owner.origin, target_position)
+  var curve := get_guide(owner.origin, target_position)
   if ability.projectile:
     var instance = ability.projectile.instantiate(
-      _cached_curve, _apply_effects.bind(ability, owner, target, target_position)
+      curve, _apply_effects.bind(ability, owner, target, target_position)
     )
     owner.add_child(instance)
   else:
@@ -95,23 +93,21 @@ func find_abilities(filter: Callable = _default_filter) -> Array[AbilityEntry]:
 
 
 func get_guide(start: Vector3, end: Vector3) -> Curve3D:
-  if not _cached_curve:
-    _cached_curve = Curve3D.new()
-    _cached_curve.bake_interval = 0.05
-  _cached_curve.clear_points()
+  var curve := Curve3D.new()
+  curve.bake_interval = 0.05
 
   var mid := start.lerp(end, 0.5) + Vector3.UP * 0.3
   var dir := (end - start).normalized()
   var distance := start.distance_to(end)
 
-  _cached_curve.add_point(start)
+  curve.add_point(start)
 
-  _cached_curve.add_point(mid)
-  _cached_curve.set_point_in(1, -dir * (distance * 0.25))
-  _cached_curve.set_point_out(1, dir * (distance * 0.25))
+  curve.add_point(mid)
+  curve.set_point_in(1, -dir * (distance * 0.25))
+  curve.set_point_out(1, dir * (distance * 0.25))
 
-  _cached_curve.add_point(end)
-  return _cached_curve
+  curve.add_point(end)
+  return curve
 
 
 func can_cast(ability_id: String, target: GameObject, target_position: Vector3) -> bool:
@@ -147,7 +143,6 @@ func _apply_effects(
 ):
   for effect in ability.effects:
     effect.apply(origin, target, target_position)
-  _cached_curve = null
 
 
 func find_casting_position(ability_id: StringName, target: Character, filter: Callable):

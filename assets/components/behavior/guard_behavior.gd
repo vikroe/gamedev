@@ -25,7 +25,7 @@ func _start_idle_async():
 
 func _idle_step(first := true):
   var points := waypoints.get_children()
-  
+
   if points.is_empty():
     _running = false
     return
@@ -37,7 +37,7 @@ func _idle_step(first := true):
   var current_point := points[_current_target]
 
   navigator.move_to_point(current_point.global_position)
-  
+
   _idle_awaiter = Awaiter.new([navigator.target_reached, vision_area.object_seen])
   await _idle_awaiter.done
 
@@ -108,6 +108,7 @@ func combat_behavior():
   var combat_action = await get_combat_action()
   if combat_action.is_empty():
     turn_agent.end_turn()
+    return
 
   # TODO: Act if can't find target
 
@@ -126,6 +127,7 @@ func combat_behavior():
       # TODO: Act if can't find target
       print("Did not find a suitable position")
       turn_agent.end_turn()
+      return
 
     # TODO: Check stuck condition
     var target_point = NavigationManager.get_closest_point(position, neighbors)
@@ -141,5 +143,5 @@ func combat_behavior():
     turn_agent.end_turn()
     return
   if ability_caster.can_cast(ability.id, target, target.origin):
-    ability_caster.cast_ability(ability.id, target, target.origin)
+    await ability_caster.cast_ability(ability.id, target, target.origin)
   turn_agent.end_turn()
