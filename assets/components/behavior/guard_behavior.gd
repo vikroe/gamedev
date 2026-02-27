@@ -6,6 +6,7 @@ var vision_area: VisionArea
 var waypoints: Node3D
 var _current_target: int = 0
 var _running = false
+var _idle_awaiter: Awaiter = null
 
 
 func start_idle():
@@ -24,19 +25,21 @@ func _start_idle_async():
 
 func _idle_step(first := true):
   var points := waypoints.get_children()
+  
   if points.is_empty():
     _running = false
     return
+
   if not first:
     _current_target += 1
     if _current_target >= len(points):
       _current_target = 0
   var current_point := points[_current_target]
-  print("guard moving to point {0}".format([current_point]))
+
   navigator.move_to_point(current_point.global_position)
-  var result = await navigator.target_reached
-  if Signals.was_interrupted(result):
-    _running = false
+  
+  _idle_awaiter = Awaiter.new([navigator.target_reached, vision_area.object_seen])
+  await _idle_awaiter.done
 
 
 # Run the idle behavior in an interruptible loop in process
@@ -54,6 +57,8 @@ func idle_behavior():
 
 func _initiate_combat(target: GameObject):
   vision_area.end_tracking()
+  navigator.unregister_interrupt(vision_area.object_seen)
+  _running = false
 
   if target.turn_agent and target.turn_agent.encounter:
     turn_agent.join_encounter(target.turn_agent.encounter)

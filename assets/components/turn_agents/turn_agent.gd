@@ -4,6 +4,7 @@ extends Node3D
 signal turn_started
 signal action_finished
 signal distance_travelled(new_distance)
+signal max_distance_reached
 
 @export var base_initiative := 0
 @export var max_distance := 10.0
@@ -22,6 +23,8 @@ func _ready():
 func _set_current_distance(new_distance):
   distance_travelled.emit(new_distance)
   current_distance = new_distance
+  if current_distance >= max_distance:
+    max_distance_reached.emit()
 
 
 func act():
@@ -39,6 +42,9 @@ func get_distance() -> float:
 
 
 func _parent_moved(from: Vector3, to: Vector3):
+  if not encounter:
+    return
+
   current_distance += Math.horizontal(to - from).length()
 
 
@@ -47,6 +53,8 @@ func calculate_initiative(offset: int):
 
 
 func join_encounter(turn_manager: TurnManager):
+  current_distance = 0
+
   encounter = turn_manager
   action_finished.connect(encounter.current_actor_did_action)
   if obstacle:
@@ -54,6 +62,8 @@ func join_encounter(turn_manager: TurnManager):
 
 
 func leave_encounter():
+  acting = 0
+
   action_finished.disconnect(encounter.current_actor_did_action)
   if obstacle:
     obstacle.affect_navigation_mesh = false

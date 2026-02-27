@@ -26,11 +26,11 @@ func _generate_cone() -> void:
   var points = PackedVector3Array()
   points.push_back(Vector3.ZERO)
 
-  var point = Vector3.BACK.rotated(Vector3.RIGHT, deg_to_rad(angle))
+  var point = Vector3.FORWARD.rotated(Vector3.RIGHT, deg_to_rad(angle))
   point *= distance
   for p in num_points:
     if p != 0:
-      point = point.rotated(Vector3.BACK, 2 * PI / float(num_points))
+      point = point.rotated(Vector3.FORWARD, 2 * PI / float(num_points))
     points.push_back(point)
   shape.points = points
 

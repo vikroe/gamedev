@@ -25,6 +25,11 @@ func register_interrupt(interrupt: Signal, flag = 0):
     interrupt.connect(_on_interrupt, flag)
 
 
+func unregister_interrupt(interrupt: Signal):
+  if interrupt.is_connected(_on_interrupt):
+    interrupt.disconnect(_on_interrupt)
+
+
 func _on_interrupt(..._a):
   _interrupted = true
 
@@ -154,9 +159,10 @@ func _ready():
 
 
 func _physics_process(delta: float) -> void:
-  if (_rotating or _moving) and _interrupted:
+  if _interrupted:
     reset()
-    target_reached.emit({"interrupted": true, "reason": "external"})
+    if _rotating or _moving:
+      target_reached.emit({"interrupted": true, "reason": "external"})
     return
   if _rotating:
     rotate_to(delta)

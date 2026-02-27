@@ -37,5 +37,6 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> 
     var distance_offset = turn_agent.get_distance()
     if distance_offset <= 0.10 or not turn_agent.acting:
       return
+    navigator.move_to_point(pos)
   else:
     navigator.move_to_point(pos)
