@@ -1,7 +1,0 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://d2y2aa3jrmx5v"]
-
-[ext_resource type="Shader" uid="uid://bbyxmdbvuddfn" path="res://assets/materials/stencil_masker.gdshader" id="1_cxpeu"]
-
-[resource]
-render_priority = 3
-shader = ExtResource("1_cxpeu")

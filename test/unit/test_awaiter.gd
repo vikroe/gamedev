@@ -1,6 +1,6 @@
 extends GutTest
 
-const AwaiterScript = preload("res://scripts/awaiter.gd")
+const AwaiterScript = preload("res://game/shared/awaiter.gd")
 
 
 class TestEmitter:

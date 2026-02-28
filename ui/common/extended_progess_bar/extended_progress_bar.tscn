@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dq8f4saprynwt"]
+
+[ext_resource type="Script" uid="uid://b560px25ql4ja" path="res://ui/common/extended_progess_bar/extended_progress_bar.gd" id="1_ijrhg"]
+[ext_resource type="Script" uid="uid://koiu5bcuww17" path="res://ui/common/extended_progess_bar/progress.gd" id="2_ij2dm"]
+
+[node name="ExtendedProgressBar" type="ProgressBar"]
+custom_minimum_size = Vector2(0, 32)
+show_percentage = false
+script = ExtResource("1_ijrhg")
+
+[node name="ProgressLabel" type="Label" parent="."]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_ij2dm")

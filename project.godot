@@ -21,12 +21,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-NavigationManager="*res://scripts/autoloads/navigation_manager.gd"
-Math="*res://scripts/autoloads/math.gd"
-Highlighter="*res://scripts/autoloads/highlighter.gd"
-SaveManager="*res://scripts/autoloads/save_manager.gd"
-Globals="*res://scripts/autoloads/globals.gd"
 Signals="*uid://wmo7afguyfr"
+Highlighter="*uid://dwarg3ss2k0k4"
+NavigationManager="*uid://b7umhjj6v3iok"
+SaveManager="*uid://c7xpxghxgqjt4"
+Math="*uid://dkr1rdn2vndju"
+Globals="*uid://e38diyp377ux"
 
 [display]
 
