@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://beudo61go50cs" path="res://game/world/levels/world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://1rcrh0dd71ux" path="res://game/world/player_controller/player.tscn" id="2_4wyf3"]
-[ext_resource type="PackedScene" uid="uid://cj4p5imnviiq8" path="res://game/actors/player/player_character.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" path="res://game/actors/player/player_character.tscn" id="3_4wyf3"]
 [ext_resource type="Script" uid="uid://b66hadr1yf086" path="res://game/combat/managers/turn_manager.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://cjhxbeba5daug" path="res://ui/combat/combat_gui.tscn" id="5_71j4m"]
 [ext_resource type="Script" uid="uid://c4cb65hmtscu6" path="res://game/combat/abilities/effects/action_effect.gd" id="5_xo05s"]
