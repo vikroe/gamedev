@@ -48,3 +48,9 @@ func _finish(result_type: String) -> void:
   _finished = true
   _counter = _threshold
   done.emit({"type": result_type})
+
+
+func cancel() -> void:
+  if _finished:
+    return
+  _finish("CANCELLED")

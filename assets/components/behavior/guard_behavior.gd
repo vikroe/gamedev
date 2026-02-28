@@ -16,6 +16,22 @@ func start_idle():
   _start_idle_async()
 
 
+func stop_idle():
+  _running = false
+
+  if vision_area:
+    vision_area.end_tracking()
+    if vision_area.object_seen.is_connected(_initiate_combat):
+      vision_area.object_seen.disconnect(_initiate_combat)
+
+  if navigator and vision_area:
+    navigator.unregister_interrupt(vision_area.object_seen)
+
+  if _idle_awaiter:
+    _idle_awaiter.cancel()
+    _idle_awaiter = null
+
+
 func _start_idle_async():
   await NavigationManager.wait_for_map_sync()
   if not _running:
@@ -47,23 +63,28 @@ func idle_behavior():
   vision_area.start_tracking()
 
   navigator.register_interrupt(vision_area.object_seen)
-  vision_area.object_seen.connect(_initiate_combat)
+  if not vision_area.object_seen.is_connected(_initiate_combat):
+    vision_area.object_seen.connect(_initiate_combat)
 
   var first_step := true
   while _running:
     await _idle_step(first_step)
     first_step = false
 
+  stop_idle()
+
 
 func _initiate_combat(target: GameObject):
-  vision_area.end_tracking()
-  navigator.unregister_interrupt(vision_area.object_seen)
-  _running = false
+  stop_idle()
 
   if target.turn_agent and target.turn_agent.encounter:
     turn_agent.join_encounter(target.turn_agent.encounter)
   else:
     combat_initiated.emit()
+
+
+func _exit_tree():
+  stop_idle()
 
 
 func _find_combat_ability(ability: AbilityEntry):
