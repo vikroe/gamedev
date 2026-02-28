@@ -5,10 +5,13 @@ var clean_map: RID = RID()
 var source_data_map: Dictionary[RID, NavigationMeshSourceGeometryData3D] = {}
 var source_mesh_map: Dictionary[RID, NavigationMesh] = {}
 var source_region_map: Dictionary[RID, NavigationRegion3D] = {}
+var clean_regions: Array[RID] = []
 var sampler: MeshSampler
 
 
 func setup_navigation_manager(regions: Array[NavigationRegion3D]):
+  clear_navigation_manager()
+
   # Create and setup a map
   current_map = NavigationServer3D.map_create()
   NavigationServer3D.map_set_cell_size(current_map, 0.1)
@@ -35,12 +38,48 @@ func setup_navigation_manager(regions: Array[NavigationRegion3D]):
     var clean_region = NavigationServer3D.region_create()
     NavigationServer3D.region_set_navigation_mesh(clean_region, navigation_mesh.duplicate(true))
     NavigationServer3D.region_set_map(clean_region, clean_map)
+    clean_regions.append(clean_region)
 
   # Assign navigators to the new map
   var navigators = get_tree().get_nodes_in_group("Navigator")
   for navigator in navigators:
     if navigator is Navigator:
       navigator.navigation_agent.set_navigation_map(current_map)
+
+
+func clear_navigation_manager():
+  var tree := get_tree()
+  if tree:
+    var navigators = tree.get_nodes_in_group("Navigator")
+    for navigator in navigators:
+      if navigator is Navigator and navigator.navigation_agent:
+        navigator.navigation_agent.set_navigation_map(RID())
+
+  for region_rid in source_region_map.keys():
+    if region_rid.is_valid():
+      NavigationServer3D.region_set_map(region_rid, RID())
+
+  for clean_region in clean_regions:
+    if clean_region.is_valid():
+      NavigationServer3D.region_set_map(clean_region, RID())
+      NavigationServer3D.free_rid(clean_region)
+
+  if clean_map.is_valid():
+    NavigationServer3D.free_rid(clean_map)
+  if current_map.is_valid():
+    NavigationServer3D.free_rid(current_map)
+
+  current_map = RID()
+  clean_map = RID()
+  source_data_map.clear()
+  source_mesh_map.clear()
+  source_region_map.clear()
+  clean_regions.clear()
+  sampler = null
+
+
+func _exit_tree():
+  clear_navigation_manager()
 
 
 func setup_sampler():
