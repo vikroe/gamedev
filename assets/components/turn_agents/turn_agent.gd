@@ -13,6 +13,7 @@ signal max_distance_reached
 var current_distance := 0.0:
   set = _set_current_distance
 var encounter: TurnManager
+var behavior: Behavior
 var acting := false
 
 
@@ -64,10 +65,13 @@ func join_encounter(turn_manager: TurnManager):
 func leave_encounter():
   acting = 0
 
-  action_finished.disconnect(encounter.current_actor_did_action)
+  if action_finished.is_connected(encounter.current_actor_did_action):
+    action_finished.disconnect(encounter.current_actor_did_action)
   if obstacle:
     obstacle.affect_navigation_mesh = false
   encounter = null
+  if behavior and is_instance_valid(behavior):
+    behavior.start_idle()
 
 
 func end_turn():

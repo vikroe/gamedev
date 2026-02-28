@@ -20,17 +20,17 @@ var _rotating := false
 var _interrupted = false
 
 
-func register_interrupt(interrupt: Signal, flag = 0):
-  if not interrupt.is_connected(_on_interrupt):
-    interrupt.connect(_on_interrupt, flag)
+func register_interrupt(sig: Signal, flag = 0):
+  if not sig.is_connected(interrupt):
+    sig.connect(interrupt, flag)
 
 
-func unregister_interrupt(interrupt: Signal):
-  if interrupt.is_connected(_on_interrupt):
-    interrupt.disconnect(_on_interrupt)
+func unregister_interrupt(sig: Signal):
+  if sig.is_connected(interrupt):
+    sig.disconnect(interrupt)
 
 
-func _on_interrupt(..._a):
+func interrupt(..._a):
   _interrupted = true
 
 

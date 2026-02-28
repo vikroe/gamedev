@@ -29,7 +29,7 @@ func add_actor(actor: TurnAgent):
   actor.join_encounter(self)
 
 
-func remove_actor(actor: TurnAgent):
+func remove_actor(actor: TurnAgent, check_end := true):
   for i in range(len(actors)):
     if actor == actors[i]:
       initiatives.remove_at(i)
@@ -38,6 +38,20 @@ func remove_actor(actor: TurnAgent):
       if current_index > i or current_index == len(actors):
         current_index -= 1
       break
+  
+  if check_end:
+    _check_end_conditions()
+
+
+func _check_end_conditions():
+  var faction_dict: Dictionary[Globals.Faction, bool] = {}
+  for a in actors:
+    if not a.owner.faction:
+      printerr(a.owner.name, " does not have an assigned faction.")
+    faction_dict.set(a.owner.faction, true)
+  if faction_dict.keys().size() <= 1:
+    print("[TURN_MANAGER]: Encounter ended.")
+    end_encounter()
 
 
 # In the future we might have multiple encounters at once on one map
@@ -61,14 +75,10 @@ func start_encounter(rebake := true):
 
 
 func end_encounter(rebake := true):
-  if rebake:
-    var obstacles: Array[NavigationObstacle3D] = []
-    for i in range(1, len(actors)):
-      if actors[i].obstacle:
-        obstacles.append(actors[i].obstacle)
-    await NavigationManager.rebake_with_obstacles(obstacles)
   for actor in actors:
-    actor.leave_encounter()
+    remove_actor(actor, false)
+  if rebake:
+    await NavigationManager.rebake_with_obstacles([])
 
 
 func trigger_current_actor():

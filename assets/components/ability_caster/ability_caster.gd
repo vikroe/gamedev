@@ -15,6 +15,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     return
 
   # Preparation before casting
+  owner.navigator.interrupt()
 
   # Play the casting animation
   var rotating = owner.navigator.look_at_point(target_position)

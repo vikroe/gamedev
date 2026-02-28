@@ -5,19 +5,11 @@ class_name GuardBehavior extends Behavior
 var vision_area: VisionArea
 var waypoints: Node3D
 var _current_target: int = 0
-var _running = false
 var _idle_awaiter: Awaiter = null
 
 
-func start_idle():
-  if _running:
-    return
-  _running = true
-  _start_idle_async()
-
-
 func stop_idle():
-  _running = false
+  _idle_loop = false
 
   if vision_area:
     vision_area.end_tracking()
@@ -32,18 +24,11 @@ func stop_idle():
     _idle_awaiter = null
 
 
-func _start_idle_async():
-  await NavigationManager.wait_for_map_sync()
-  if not _running:
-    return
-  await idle_behavior()
-
-
 func _idle_step(first := true):
   var points := waypoints.get_children()
 
   if points.is_empty():
-    _running = false
+    _idle_loop = false
     return
 
   if not first:
@@ -67,7 +52,7 @@ func idle_behavior():
     vision_area.object_seen.connect(_initiate_combat)
 
   var first_step := true
-  while _running:
+  while _idle_loop:
     await _idle_step(first_step)
     first_step = false
 

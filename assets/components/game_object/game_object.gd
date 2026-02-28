@@ -33,7 +33,7 @@ func _get_global_position():
 
 func _ready():
   tree_exiting.connect(_deinitialize)
-  
+
   if navigator and is_instance_valid(navigator):
     navigator.reset()
     navigator.navigation_agent = navigation_agent
@@ -42,10 +42,9 @@ func _ready():
   if turn_agent and is_instance_valid(turn_agent):
     turn_agent.obstacle = obstacle
     turn_agent.action_finished.connect(navigator.reset)
-    
+
     if navigator and is_instance_valid(navigator):
       navigator.register_interrupt(turn_agent.max_distance_reached)
-
 
 
 func check_in(world: World):
