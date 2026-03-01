@@ -24,10 +24,10 @@ func setup(context: GameObjectContext):
   if _context and _context.navigator:
     if _context.navigator.character_moved.is_connected(_parent_moved):
       _context.navigator.character_moved.disconnect(_parent_moved)
+    _context.navigator.unregister_interrupt(max_distance_reached)
 
   assert(context)
   assert(context.navigator)
-  assert(context.obstacle)
   _context = context
 
   _context.navigator.character_moved.connect(_parent_moved)
@@ -82,8 +82,9 @@ func leave_encounter():
     action_finished.disconnect(encounter.current_actor_did_action)
 
   encounter = null
-  _context.obstacle.affect_navigation_mesh = false
-  if _context.behavior:
+  if _context and _context.obstacle:
+    _context.obstacle.affect_navigation_mesh = false
+  if _context and _context.behavior:
     _context.behavior.start_idle()
 
 

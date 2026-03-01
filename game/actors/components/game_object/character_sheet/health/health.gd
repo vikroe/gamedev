@@ -32,7 +32,10 @@ func update_health(change: int):
 
 func _die():
   dies.emit()
-  owner.queue_free()
+  if _context and _context.host:
+    _context.host.queue_free()
+  else:
+    owner.queue_free()
 
 
 func get_save_data():

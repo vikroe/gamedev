@@ -74,6 +74,7 @@ func _populate_context(context: GameObjectContext):
   context.inventory = inventory
   context.equipment_manager = equipment_manager
   context.ability_caster = ability_caster
+  context.behavior = behavior
   context.attack_ability = attack_ability
 
 

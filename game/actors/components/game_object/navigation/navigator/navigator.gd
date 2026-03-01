@@ -35,11 +35,14 @@ func interrupt(..._a):
 
 
 func reset():
-  _navigation_target = owner.position
-  _next_target = owner.position
+  if not _context or not _context.host:
+    return
+  var host = _context.host
+  _navigation_target = host.position
+  _next_target = host.position
   _moving = false
-  owner.velocity = Vector3.ZERO
-  owner.angular_speed = 0.0
+  host.velocity = Vector3.ZERO
+  host.angular_speed = 0.0
   _rotation_offset = 0.0
   _rotating = false
   _interrupted = false
@@ -70,9 +73,12 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
 
 
 func look_at_point(target: Vector3) -> bool:
+  if not _context or not _context.host:
+    return false
   _interrupted = false
-  var pos = owner.position
-  var rot = owner.rotation
+  var host = _context.host
+  var pos = host.position
+  var rot = host.rotation
 
   var target_pos = Vector3(target.x, pos.y, target.z)
   var to_target = -(target_pos - pos).normalized()
@@ -87,31 +93,37 @@ func look_at_point(target: Vector3) -> bool:
 
 
 func rotate_to(delta: float):
+  if not _context or not _context.host:
+    return
+  var host = _context.host
   if abs(_rotation_offset) < 0.1:
     _rotating = false
     _rotation_offset = 0.0
-    owner.angular_speed = 0.0
+    host.angular_speed = 0.0
     _interrupted = false
     target_reached.emit({"interrupted": false})
     return
-  owner.angular_speed = clamp(
+  host.angular_speed = clamp(
     _rotation_offset,
     -angular_speed * delta,
     angular_speed * delta,
   )
-  _rotation_offset -= owner.angular_speed
-  owner.rotation.y += owner.angular_speed
+  _rotation_offset -= host.angular_speed
+  host.rotation.y += host.angular_speed
 
 
 func move(delta: float):
-  var pos = owner.position
-  var rot = owner.rotation
+  if not _context or not _context.host:
+    return
+  var host = _context.host
+  var pos = host.position
+  var rot = host.rotation
 
   # Check if we reached final target and finalize
   if Math.horizontal_distance(pos, _navigation_target) < 0.05:
     # Reset owner properties
-    owner.velocity = Vector3.ZERO
-    owner.angular_speed = 0
+    host.velocity = Vector3.ZERO
+    host.angular_speed = 0
 
     _moving = false
     _interrupted = false
@@ -130,12 +142,12 @@ func move(delta: float):
 
   # Update rotation if it is needed
   if abs(angle_diff) > 0.01:
-    owner.angular_speed = clamp(
+    host.angular_speed = clamp(
       angle_diff,
       -angular_speed * delta,
       angular_speed * delta,
     )
-    rot.y += owner.angular_speed
+    rot.y += host.angular_speed
 
   # Update horizontal velocity
   var velocity = Vector3.ZERO
@@ -144,16 +156,16 @@ func move(delta: float):
     velocity = direction * speed
 
   # Update vertical velocity (GRAVITY)
-  if not owner.is_on_floor():
+  if not host.is_on_floor():
     velocity.y -= 10.0 * delta
 
   # Move parent
-  owner.rotation = rot
-  owner.velocity = velocity
-  owner.move_and_slide()
+  host.rotation = rot
+  host.velocity = velocity
+  host.move_and_slide()
 
-  if owner.position != pos:
-    character_moved.emit(pos, owner.position)
+  if host.position != pos:
+    character_moved.emit(pos, host.position)
 
 
 func _ready():
