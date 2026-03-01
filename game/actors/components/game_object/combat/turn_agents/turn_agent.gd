@@ -24,12 +24,12 @@ func setup(context: GameObjectContext):
   if _context and _context.navigator:
     if _context.navigator.character_moved.is_connected(_parent_moved):
       _context.navigator.character_moved.disconnect(_parent_moved)
-  
+
   assert(context)
   assert(context.navigator)
   assert(context.obstacle)
   _context = context
-  
+
   _context.navigator.character_moved.connect(_parent_moved)
   _context.navigator.register_interrupt(max_distance_reached)
 

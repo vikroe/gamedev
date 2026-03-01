@@ -164,7 +164,7 @@ func setup(context: GameObjectContext):
   if _context and _context.turn_agent:
     if _context.turn_agent.action_finished.is_connected(reset):
       _context.turn_agent.action_finished.disconnect(reset)
-  
+
   _context = context
   assert(_context)
   assert(_context.turn_agent)
@@ -172,7 +172,6 @@ func setup(context: GameObjectContext):
 
   reset()
   _context.turn_agent.action_finished.connect(reset)
-  
 
 
 func _physics_process(delta: float) -> void:

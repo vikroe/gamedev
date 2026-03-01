@@ -3,7 +3,8 @@ extends Node
 var outlined_object: GameObject = null:
   set = _set_outlined_object
 
-@onready var outline_material: StandardMaterial3D = preload("res://assets/materials/outline/outline.tres")
+@onready
+var outline_material: StandardMaterial3D = preload("res://assets/materials/outline/outline.tres")
 
 
 func _set_outlined_object(_object: GameObject) -> void:
