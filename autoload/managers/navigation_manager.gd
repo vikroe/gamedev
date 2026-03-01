@@ -40,20 +40,18 @@ func setup_navigation_manager(regions: Array[NavigationRegion3D]):
     NavigationServer3D.region_set_map(clean_region, clean_map)
     clean_regions.append(clean_region)
 
-  # Assign navigators to the new map
-  var navigators = get_tree().get_nodes_in_group("Navigator")
-  for navigator in navigators:
-    if navigator is Navigator:
-      navigator.navigation_agent.set_navigation_map(current_map)
+  # Assign game_objects to the new map
+  var game_objects = get_tree().get_nodes_in_group("game_objects")
+  for go in game_objects:
+    if go.navigation_agent:
+      go.navigation_agent.set_navigation_map(current_map)
 
 
 func clear_navigation_manager():
-  var tree := get_tree()
-  if tree:
-    var navigators = tree.get_nodes_in_group("Navigator")
-    for navigator in navigators:
-      if navigator is Navigator and navigator.navigation_agent:
-        navigator.navigation_agent.set_navigation_map(RID())
+  var game_objects = get_tree().get_nodes_in_group("game_objects")
+  for go in game_objects:
+    if go.navigation_agent:
+      go.navigation_agent.set_navigation_map(RID())
 
   for region_rid in source_region_map.keys():
     if region_rid.is_valid():

@@ -40,23 +40,15 @@ func _ready():
   _context = _build_context()
 
   if navigator and is_instance_valid(navigator):
-    navigator.reset()
-    navigator.navigation_agent = navigation_agent
-    if turn_agent and is_instance_valid(turn_agent):
-      navigator.character_moved.connect(turn_agent._parent_moved)
+    navigator.setup(_context)
 
   if turn_agent and is_instance_valid(turn_agent):
-    turn_agent.obstacle = obstacle
-    turn_agent.behavior = behavior
-
-    if navigator and is_instance_valid(navigator):
-      turn_agent.action_finished.connect(navigator.reset)
-      navigator.register_interrupt(turn_agent.max_distance_reached)
+    turn_agent.setup(_context)
 
   if behavior and is_instance_valid(behavior):
     behavior.setup(_context)
 
-  if health:
+  if health and is_instance_valid(health):
     health.setup(_context)
 
   if ability_caster:
@@ -127,7 +119,7 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> 
     navigator.move_to_point(pos)
 
 
-#region save utils
+#region save_utils
 func get_save_data():
   var save_data = {
     "lifecycle": SaveManager.LifeCycle.PRESENT,

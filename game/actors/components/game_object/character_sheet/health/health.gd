@@ -16,7 +16,8 @@ func setup(context: GameObjectContext):
       health_changed.disconnect(animation_handler)
 
   _context = context
-  health_changed.connect(_context.animator.health_animation_handler)
+  if _context.animator:
+    health_changed.connect(_context.animator.health_animation_handler)
 
 
 func update_health(change: int):

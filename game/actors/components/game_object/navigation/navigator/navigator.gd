@@ -9,7 +9,7 @@ const GRAVITY := 10.0
 @export var angular_speed := 8.0
 @export var speed := 2.0
 
-var navigation_agent: NavigationAgent3D = null
+var _context: GameObjectContext
 var _navigation_target: Vector3
 var _next_target: Vector3
 var _moving := false
@@ -54,16 +54,16 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   _interrupted = false
   target = NavigationManager.find_point_on_map(target)
 
-  navigation_agent.target_position = target
-  _next_target = navigation_agent.get_next_path_position()
+  _context.navigation_agent.target_position = target
+  _next_target = _context.navigation_agent.get_next_path_position()
 
-  var path = navigation_agent.get_current_navigation_path()
+  var path = _context.navigation_agent.get_current_navigation_path()
   var trimmed_path = Math.trim_path(path, max_distance)
   if trimmed_path.is_empty():
     target_reached.emit({"interrupted": true, "reason": "no_path"})
     return
-  navigation_agent.target_position = trimmed_path[-1]
-  _next_target = navigation_agent.get_next_path_position()
+  _context.navigation_agent.target_position = trimmed_path[-1]
+  _next_target = _context.navigation_agent.get_next_path_position()
 
   _navigation_target = trimmed_path[-1]
   _moving = true
@@ -120,7 +120,7 @@ func move(delta: float):
 
   # Check if we reached waypoint and advance if so
   if Math.horizontal_distance(pos, _next_target) < 0.05:
-    _next_target = navigation_agent.get_next_path_position()
+    _next_target = _context.navigation_agent.get_next_path_position()
 
   # Calculate angle to target position
   var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
@@ -158,6 +158,21 @@ func move(delta: float):
 
 func _ready():
   target_reached.connect(Signals.log_emission.bind(owner, "target_reached"))
+
+
+func setup(context: GameObjectContext):
+  if _context and _context.turn_agent:
+    if _context.turn_agent.action_finished.is_connected(reset):
+      _context.turn_agent.action_finished.disconnect(reset)
+  
+  _context = context
+  assert(_context)
+  assert(_context.turn_agent)
+  assert(_context.navigation_agent)
+
+  reset()
+  _context.turn_agent.action_finished.connect(reset)
+  
 
 
 func _physics_process(delta: float) -> void:
