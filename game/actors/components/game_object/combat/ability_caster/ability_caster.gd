@@ -146,7 +146,7 @@ func _apply_effects(
     effect.apply(origin, target, target_position)
 
 
-func find_casting_position(ability_id: StringName, target: Character, filter: Callable):
+func find_casting_position(ability_id: StringName, target: GameObject, filter: Callable):
   var position = owner.position
 
   var max_distance := 10.0

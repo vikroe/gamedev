@@ -3,29 +3,36 @@ class_name Behavior extends Node
 
 signal combat_initiated
 
-var ability_caster: AbilityCaster
-var turn_agent: TurnAgent
-var navigation_agent: NavigationAgent3D
-var navigator: Navigator
+var _context: GameObjectContext
+var _turn_manager: TurnManager
 var _idle_loop: bool
 
 
+func setup(context: GameObjectContext):
+  _context = context
+
+
+func bind_turn_manager(turn_manager: TurnManager):
+  if _turn_manager and is_instance_valid(_turn_manager):
+    if combat_initiated.is_connected(_turn_manager.start_encounter):
+      combat_initiated.disconnect(_turn_manager.start_encounter)
+  _turn_manager = turn_manager
+  if _turn_manager and is_instance_valid(_turn_manager):
+    if not combat_initiated.is_connected(_turn_manager.start_encounter):
+      combat_initiated.connect(_turn_manager.start_encounter)
+
+
 # If you are not with me you are against me!
-func _get_enemies() -> Array[Character]:
-  if not turn_agent.encounter:
+func _get_enemies() -> Array[GameObject]:
+  if not _context or not _context.turn_agent or not _context.turn_agent.encounter:
     return []
-  var enemies: Array[Character] = []
-  var actors = turn_agent.encounter.actors
+  var enemies: Array[GameObject] = []
+  var actors = _context.turn_agent.encounter.actors
   for a in actors:
-    if a.owner.faction != owner.faction:
-      enemies.push_back(a.owner)
+    var enemy := a.owner as GameObject
+    if enemy and enemy.faction != _context.faction:
+      enemies.push_back(enemy)
   return enemies
-
-
-func check_in(world: World):
-  if world.turn_manager and is_instance_valid(world.turn_manager):
-    if not combat_initiated.is_connected(world.turn_manager.start_encounter):
-      combat_initiated.connect(world.turn_manager.start_encounter)
 
 
 func start_idle():

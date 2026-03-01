@@ -2,7 +2,7 @@ class_name ActionBar extends HBoxContainer
 
 var action_callback: Callable:
   set = _set_action_callback
-var _character: Character = null
+var _character: GameObject = null
 
 
 ## Handle reconnecting the signals of child buttons
@@ -34,7 +34,7 @@ func _update_actions():
       child.action = null
 
 
-func update_character(character: Character):
+func update_character(character: GameObject):
   if _character and _character.ability_caster:
     _character.ability_caster.cache_updated.disconnect(_update_actions)
   _character = character

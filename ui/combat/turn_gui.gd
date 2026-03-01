@@ -2,13 +2,13 @@ extends VBoxContainer
 
 var turn_manager: TurnManager = null:
   set = _set_turn_manager
-var current_character: Character = null
+var current_character: GameObject = null
 
 @onready var health_bar: ExtendedProgressBar = $HealthBar
 @onready var distance_bar: ExtendedProgressBar = $DistanceBar
 
 
-func set_up(character: Character):
+func set_up(character: GameObject):
   if character == null or character == current_character:
     return
 

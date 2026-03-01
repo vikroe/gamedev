@@ -2,11 +2,11 @@ class_name PlayerController extends CharacterBody3D
 
 signal world_click(position: Vector3, collider: Node3D, action: AbilityEntry)
 signal new_hover(object: GameObject)
-signal changed_character(character: Character)
+signal changed_character(character: GameObject)
 
 @export var move_speed = 10
 
-var current_character: Character = null:
+var current_character: GameObject = null:
   set = _set_current_character
 var selected_action: AbilityEntry = null:
   set = set_action
@@ -17,7 +17,7 @@ var cached_ray_cast: Variant = [null, null]
 @onready var action_curve: CurveRenderer = $ActionCurve
 
 
-func _set_current_character(new_character: Character):
+func _set_current_character(new_character: GameObject):
   if current_character and current_character.navigator:
     current_character.navigator.character_moved.disconnect(_on_current_character_moved)
   current_character = new_character

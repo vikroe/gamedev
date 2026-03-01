@@ -1,6 +1,6 @@
 class_name InventoryCard extends Draggable
 
-var character: Character = null:
+var character: GameObject = null:
   set = set_character
 
 @onready var close_button: Button = $Background/Margins/OuterContainer/NavBar/CloseButton
@@ -8,7 +8,7 @@ var character: Character = null:
 @onready var _equipment_canvas = $Background/Margins/OuterContainer/Content/EquipmentCanvas
 
 
-func set_character(new_character: Character):
+func set_character(new_character: GameObject):
   character = new_character
 
   _inventory_canvas.inventory = character.inventory

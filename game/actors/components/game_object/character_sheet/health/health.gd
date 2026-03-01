@@ -6,6 +6,18 @@ signal health_changed
 @export var max_health := 12
 @export var current_health := 12
 
+var _context: GameObjectContext
+
+
+func setup(context: GameObjectContext):
+  if _context and _context.animator:
+    var animation_handler = _context.animator.health_animation_handler
+    if health_changed.is_connected(animation_handler):
+      health_changed.disconnect(animation_handler)
+
+  _context = context
+  health_changed.connect(_context.animator.health_animation_handler)
+
 
 func update_health(change: int):
   var new_health := current_health + change

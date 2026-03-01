@@ -12,12 +12,16 @@ class_name GameObject extends CharacterBody3D
 @export var ability_caster: AbilityCaster
 @export var behavior: Behavior
 
+@export var attack_ability: Ability = load("res://game/combat/abilities/data/attack.tres")
+@export var faction: Globals.Faction
+
 @export var guid: StringName = &""
 @export var origin_offset: Vector3 = Vector3.UP * 0.5
 
 var origin: Vector3:
   get = _get_global_position
 var angular_speed: float = 0.0
+var _context: GameObjectContext
 
 
 func _enter_tree():
@@ -33,31 +37,94 @@ func _get_global_position():
 
 func _ready():
   tree_exiting.connect(_deinitialize)
+  _context = _build_context()
 
   if navigator and is_instance_valid(navigator):
     navigator.reset()
     navigator.navigation_agent = navigation_agent
-    navigator.character_moved.connect(turn_agent._parent_moved)
+    if turn_agent and is_instance_valid(turn_agent):
+      navigator.character_moved.connect(turn_agent._parent_moved)
 
   if turn_agent and is_instance_valid(turn_agent):
     turn_agent.obstacle = obstacle
-    turn_agent.action_finished.connect(navigator.reset)
+    turn_agent.behavior = behavior
 
     if navigator and is_instance_valid(navigator):
+      turn_agent.action_finished.connect(navigator.reset)
       navigator.register_interrupt(turn_agent.max_distance_reached)
+
+  if behavior and is_instance_valid(behavior):
+    behavior.setup(_context)
+
+  if health:
+    health.setup(_context)
+
+  if ability_caster:
+    ability_caster.turn_agent = turn_agent
+    if equipment_manager:
+      ability_caster.register_equipment_manager(equipment_manager)
+    else:
+      var unarmed_action = func unarmed_action():
+        var entry = AbilityEntry.new()
+        entry.id = attack_ability.id + "_unarmed"
+        entry.source = self
+        entry.action = attack_ability
+        entry.source_type = Globals.AbilitySourceType.CHARACTER
+        return entry
+
+      ability_caster.sources = [unarmed_action]
+    ability_caster.update_cache()
+
+
+func _build_context() -> GameObjectContext:
+  var context := GameObjectContext.new()
+  _populate_context(context)
+  return context
+
+
+func _populate_context(context: GameObjectContext):
+  context.host = self
+  context.navigation_agent = navigation_agent
+  context.turn_agent = turn_agent
+  context.navigator = navigator
+  context.obstacle = obstacle
+  context.collider = collider
+  context.health = health
+  context.animator = animator
+  context.faction = faction
+  context.inventory = inventory
+  context.equipment_manager = equipment_manager
+  context.ability_caster = ability_caster
+  context.attack_ability = attack_ability
 
 
 func check_in(world: World):
   if not world or not is_instance_valid(world):
     return
   if behavior and is_instance_valid(behavior):
-    behavior.check_in(world)
-  print("checked in!")
+    behavior.bind_turn_manager(world.turn_manager)
 
 
 func _deinitialize():
   if turn_agent:
     turn_agent.deinitialize()
+
+
+func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
+  if action and ability_caster.cached_abilities.has(action.id):
+    var target = col if col is GameObject else null
+    if ability_caster.can_cast(action.id, target, pos):
+      ability_caster.cast_ability(action.id, target, pos)
+    return
+  if col is Item and equipment_manager:
+    inventory.insert_item_node(col)
+  if turn_agent.encounter:
+    var distance_offset = turn_agent.get_distance()
+    if distance_offset <= 0.10 or not turn_agent.acting:
+      return
+    navigator.move_to_point(pos)
+  else:
+    navigator.move_to_point(pos)
 
 
 #region save utils
