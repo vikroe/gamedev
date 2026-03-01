@@ -10,14 +10,23 @@ var _context: GameObjectContext
 
 
 func setup(context: GameObjectContext):
+  if _context.equipment_manager:
+    if _context.equipment_manager.equipment_updated.is_connected(update_cache):
+      _context.equipment_manager.equipment_updated.disconnect(update_cache)
+
   _context = context
   if _context.equipment_manager:
-    _register_equipment_manager(_context.equipment_manager)
+    sources = [
+      _context.equipment_manager.get_attack_ability,
+      _context.equipment_manager.get_equipment_abilities,
+    ]
+    if not _context.equipment_manager.equipment_updated.is_connected(update_cache):
+      _context.equipment_manager.equipment_updated.connect(update_cache)
   else:
     var unarmed_action = func unarmed_action():
       var entry = AbilityEntry.new()
       entry.id = _context.attack_ability.id + "_unarmed"
-      entry.source = self
+      entry.source = _context.host
       entry.action = _context.attack_ability
       entry.source_type = Globals.AbilitySourceType.CHARACTER
       return entry
@@ -26,40 +35,33 @@ func setup(context: GameObjectContext):
   update_cache()
 
 
-func _register_equipment_manager(manager: EquipmentManager):
-  sources = [
-    manager.get_attack_ability,
-    manager.get_equipment_abilities,
-  ]
-  manager.equipment_updated.connect(update_cache)
-
-
 func cast_ability(ability_id: String, target: GameObject, target_position: Vector3):
   var ability := get_ability_by_id(ability_id)
-  if not ability:
+  if not ability or not _context or not _context.host or not _context.navigator:
     return
+  var host = _context.host
 
   # Preparation before casting
-  owner.navigator.interrupt()
+  _context.navigator.interrupt()
 
   # Play the casting animation
-  var rotating = owner.navigator.look_at_point(target_position)
+  var rotating = _context.navigator.look_at_point(target_position)
   if rotating:
-    var result = await owner.navigator.target_reached
+    var result = await _context.navigator.target_reached
     if Signals.was_interrupted(result):
       return
 
   # Play the casting animation
-  if owner.animator:
-    await owner.animator.one_shot_await("ThrowOneShot")
-  var curve := get_guide(owner.origin, target_position)
+  if _context.animator:
+    await _context.animator.one_shot_await("ThrowOneShot")
+  var curve := get_guide(host.origin, target_position)
   if ability.projectile:
     var instance = ability.projectile.instantiate(
-      curve, _apply_effects.bind(ability, owner, target, target_position)
+      curve, _apply_effects.bind(ability, host, target, target_position)
     )
-    owner.add_child(instance)
+    host.add_child(instance)
   else:
-    _apply_effects(ability, owner, target, target_position)
+    _apply_effects(ability, host, target, target_position)
 
 
 # Triggered by signal when any sources is updated
@@ -89,7 +91,7 @@ func get_abilities() -> Array[AbilityEntry]:
 
 func get_ability_by_id(id: String) -> Ability:
   if not cached_abilities.has(id):
-    push_warning(owner.name, " does not have ability ", id)
+    push_warning(_context.host.name, " does not have ability ", id)
     return null
   return cached_abilities[id].action
 
@@ -132,7 +134,7 @@ func can_cast(ability_id: String, target: GameObject, target_position: Vector3) 
   var ability := get_ability_by_id(ability_id)
   if not ability:
     return false
-  return can_cast_from_position(ability, owner.origin, target, target_position)
+  return can_cast_from_position(ability, _context.host.origin, target, target_position)
 
 
 func can_cast_from_position(
@@ -143,7 +145,7 @@ func can_cast_from_position(
   if position.distance_to(ray_position) > ability.max_distance:
     return false
   var query = PhysicsRayQueryParameters3D.create(position, ray_position)
-  var result := (owner as Node3D).get_world_3d().direct_space_state.intersect_ray(query)
+  var result := _context.host.get_world_3d().direct_space_state.intersect_ray(query)
 
   if not result:
     return true
@@ -164,7 +166,7 @@ func _apply_effects(
 
 
 func find_casting_position(ability_id: StringName, target: GameObject, filter: Callable):
-  var position = owner.position
+  var position = _context.host.position
 
   var max_distance := 10.0
   if _context.turn_agent:
