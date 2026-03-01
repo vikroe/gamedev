@@ -97,6 +97,7 @@ func deinitialize():
   if encounter:
     encounter.remove_actor(self)
 
+
 #region save_utils
 func get_save_data():
   return {"acting": acting, "current_distance": current_distance}

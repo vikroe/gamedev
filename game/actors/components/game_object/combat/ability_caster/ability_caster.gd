@@ -2,11 +2,36 @@ class_name AbilityCaster extends Node
 
 signal cache_updated
 
-@export var turn_agent: TurnAgent
-
 var sources: Array[Callable] = []
 
+var _context: GameObjectContext
+
 @onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
+
+
+func setup(context: GameObjectContext):
+  _context = context
+  if _context.equipment_manager:
+    _register_equipment_manager(_context.equipment_manager)
+  else:
+    var unarmed_action = func unarmed_action():
+      var entry = AbilityEntry.new()
+      entry.id = _context.attack_ability.id + "_unarmed"
+      entry.source = self
+      entry.action = _context.attack_ability
+      entry.source_type = Globals.AbilitySourceType.CHARACTER
+      return entry
+
+    sources = [unarmed_action]
+  update_cache()
+
+
+func _register_equipment_manager(manager: EquipmentManager):
+  sources = [
+    manager.get_attack_ability,
+    manager.get_equipment_abilities,
+  ]
+  manager.equipment_updated.connect(update_cache)
 
 
 func cast_ability(ability_id: String, target: GameObject, target_position: Vector3):
@@ -35,14 +60,6 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     owner.add_child(instance)
   else:
     _apply_effects(ability, owner, target, target_position)
-
-
-func register_equipment_manager(manager: EquipmentManager):
-  sources = [
-    manager.get_attack_ability,
-    manager.get_equipment_abilities,
-  ]
-  manager.equipment_updated.connect(update_cache)
 
 
 # Triggered by signal when any sources is updated
@@ -150,8 +167,8 @@ func find_casting_position(ability_id: StringName, target: GameObject, filter: C
   var position = owner.position
 
   var max_distance := 10.0
-  if turn_agent:
-    max_distance = turn_agent.max_distance
+  if _context.turn_agent:
+    max_distance = _context.turn_agent.max_distance
   var ability := get_ability_by_id(ability_id)
   if not ability:
     return

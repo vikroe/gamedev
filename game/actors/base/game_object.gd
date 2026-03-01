@@ -51,21 +51,8 @@ func _ready():
   if health and is_instance_valid(health):
     health.setup(_context)
 
-  if ability_caster:
-    ability_caster.turn_agent = turn_agent
-    if equipment_manager:
-      ability_caster.register_equipment_manager(equipment_manager)
-    else:
-      var unarmed_action = func unarmed_action():
-        var entry = AbilityEntry.new()
-        entry.id = attack_ability.id + "_unarmed"
-        entry.source = self
-        entry.action = attack_ability
-        entry.source_type = Globals.AbilitySourceType.CHARACTER
-        return entry
-
-      ability_caster.sources = [unarmed_action]
-    ability_caster.update_cache()
+  if ability_caster and is_instance_valid(ability_caster):
+    ability_caster.setup(_context)
 
 
 func _build_context() -> GameObjectContext:
