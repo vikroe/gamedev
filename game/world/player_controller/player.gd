@@ -6,25 +6,39 @@ signal changed_character(character: GameObject)
 
 @export var move_speed = 10
 
-var current_character: GameObject = null:
+var current_character: GameObject:
   set = _set_current_character
-var selected_action: AbilityEntry = null:
+var selected_action: AbilityEntry:
   set = set_action
-var hovered_object: GameObject = null
+var hovered_object: GameObject
 var cached_ray_cast: Variant = [null, null]
 
 @onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
 @onready var action_curve: CurveRenderer = $ActionCurve
 
 
+func _enter_tree():
+  SaveManager.player = self
+
+
+func _ready():
+  $CameraController.camera_zoomed.connect(_on_camera_zoom)
+  world_click.connect(_on_world_click)
+
+
 func _set_current_character(new_character: GameObject):
   if current_character and current_character.navigator:
     current_character.navigator.character_moved.disconnect(_on_current_character_moved)
+
   current_character = new_character
   if new_character != null:
     new_character.tree_exited.connect(_unset_current_character)
     new_character.navigator.character_moved.connect(_on_current_character_moved)
     changed_character.emit(new_character)
+
+
+func _on_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
+  current_character._on_player_world_click(pos, col, action)
 
 
 func _on_current_character_moved(_from, _to):
@@ -129,18 +143,10 @@ func update_outline(ray_collider: Node3D) -> void:
     hovered_object = object
 
 
-func _enter_tree():
-  SaveManager.player = self
-
-
 func _on_camera_zoom():
   var ray_hit = _get_ray_hit()
   if ray_hit[0]:
     handle_guides(ray_hit[0], ray_hit[1])
-
-
-func _ready():
-  $CameraController.camera_zoomed.connect(_on_camera_zoom)
 
 
 # TODO: FIX ME!
@@ -173,6 +179,7 @@ func _get_ray_hit() -> Array:
   return cached_ray_cast
 
 
+#region save_utils
 func get_save_data() -> Dictionary:
   return {"transform": transform, "current_character": current_character.guid}
 
@@ -182,3 +189,4 @@ func load_save_data(data: Dictionary):
   var character_guid = data.get("current_character", "")
   if SaveManager.saveable_db.has(character_guid):
     current_character = SaveManager.saveable_db[character_guid]
+#endregion

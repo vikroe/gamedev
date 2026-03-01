@@ -19,15 +19,13 @@ func _ready() -> void:
   $DebugPoint.csr = NavigationManager.sampler
 
   # Player character and turn manager
-  player_controller.world_click.connect(current_character._on_player_world_click)
   player_controller.current_character = current_character
   turn_manager.player_controller = player_controller
 
   # Check in game_objects already in scene
   var game_objects = get_tree().get_nodes_in_group("game_objects") as Array[GameObject]
   for character in game_objects:
-    if character is GameObject:
-      character.check_in(self)
+    _check_in_game_object(character)
 
   # Check in new game_objects
   get_tree().node_added.connect(_check_in_game_object)
