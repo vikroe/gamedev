@@ -54,6 +54,12 @@ func _ready():
   if ability_caster and is_instance_valid(ability_caster):
     ability_caster.setup(_context)
 
+  if equipment_manager and is_instance_valid(equipment_manager):
+    equipment_manager.setup(_context)
+
+  if animator and is_instance_valid(animator):
+    animator.setup(_context)
+
 
 func _build_context() -> GameObjectContext:
   var context := GameObjectContext.new()

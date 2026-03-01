@@ -5,12 +5,21 @@ signal reached_marker(animation_id: String)
 # keys: animation names ; values: one_shot_nodes
 @export var one_shot_library: Dictionary[String, String] = {}
 
+var _context: GameObjectContext
+
 @onready var animation_tree: AnimationTree = $AnimationTree
 
 
+func setup(context: GameObjectContext):
+  _context = context
+
+
 func _physics_process(_delta: float) -> void:
-  var speed = Math.horizontal(owner.velocity).length()
-  var angular_speed = owner.angular_speed
+  if not _context:
+    return
+
+  var speed = Math.horizontal(_context.host.velocity).length()
+  var angular_speed = _context.host.angular_speed
   if not speed and not angular_speed:
     animation_tree["parameters/movement_state/transition_request"] = "idle"
   else:

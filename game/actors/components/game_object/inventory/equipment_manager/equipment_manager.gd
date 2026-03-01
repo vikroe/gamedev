@@ -2,21 +2,25 @@ class_name EquipmentManager extends Node
 
 signal equipment_updated
 
-@export var character_rig: CharacterRig = null
+var _context: GameObjectContext
 @onready var equipment_data: Dictionary[Globals.EquipmentSlotType, EquipableData] = {}
 @onready var equipment_nodes: Dictionary[Globals.EquipmentSlotType, Node] = {}
 
 
+func setup(context: GameObjectContext):
+  _context = context
+
+
 func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotType) -> bool:
-  if character_rig and not character_rig.equipment_slots.has(slot):
+  if _context.character_rig and not _context.character_rig.equipment_slots.has(slot):
     return false
   return true
 
 
 func get_allowed_slots() -> Array[Globals.EquipmentSlotType]:
-  if not character_rig:
+  if not _context.character_rig:
     return []
-  return character_rig.equipment_slots.keys()
+  return _context.character_rig.equipment_slots.keys()
 
 
 func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item = null):
@@ -33,8 +37,8 @@ func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item
   equipment_data.set(slot, equipable)
 
   # TODO: Update animation on different equip
-  if character_rig:
-    var attachment := character_rig.equipment_slots.get(slot) as BoneAttachment3D
+  if _context.character_rig:
+    var attachment := _context.character_rig.equipment_slots.get(slot) as BoneAttachment3D
     if not item:
       var equipment_scene = equipable.scene.instantiate() as Item
       attachment.add_child(equipment_scene)
@@ -53,11 +57,10 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
     return
   # TODO: Remove node from animation
 
-  # Reparent to
   var scene := equipment_nodes.get(slot) as Item
   if dropped and scene:
-    # Reparent to
-    scene.reparent(owner.owner)
+    # TODO: Refactor connection to world
+    scene.reparent(_context.host.owner)
     scene.freeze = false
     equipment_nodes.erase(slot)
   elif scene:
@@ -93,9 +96,9 @@ func get_attack_ability() -> AbilityEntry:
     ability.source_type = Globals.AbilitySourceType.EQUIPABLE
     ability.source = equipment_data[slot]
   else:
-    ability.id = owner.attack_ability.id + " unarmed"
-    ability.action = owner.attack_ability
+    ability.id = _context.attack_ability.id + " unarmed"
+    ability.action = _context.attack_ability
     ability.source_slot = slot
     ability.source_type = Globals.AbilitySourceType.EQUIPABLE
-    ability.source = owner
+    ability.source = _context.host
   return ability
