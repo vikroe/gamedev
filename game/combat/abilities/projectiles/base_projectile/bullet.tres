@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ProjectileData" load_steps=3 format=3 uid="uid://dwb3dexxw57re"]
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://dwb3dexxw57re"]
 
 [ext_resource type="Script" uid="uid://uf38lupuofpg" path="res://game/combat/abilities/projectiles/projectile_data.gd" id="1_gm08i"]
 [ext_resource type="PackedScene" uid="uid://bybv6rch25vnd" path="res://game/combat/abilities/projectiles/base_projectile/projectile.tscn" id="1_x8x3d"]
