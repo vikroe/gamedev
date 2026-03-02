@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://dwb3dexxw57re"]
+
+[ext_resource type="Script" uid="uid://uf38lupuofpg" path="res://game/combat/abilities/projectiles/projectile_data.gd" id="1_gm08i"]
+[ext_resource type="PackedScene" uid="uid://bybv6rch25vnd" path="res://game/combat/abilities/projectiles/base_projectile/projectile.tscn" id="1_x8x3d"]
+
+[resource]
+script = ExtResource("1_gm08i")
+scene = ExtResource("1_x8x3d")
+id = "26531b0b-9469-4c86-a012-59ddc89188b4"
+metadata/_custom_type_script = "uid://uf38lupuofpg"

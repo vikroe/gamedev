@@ -1,0 +1,5 @@
+[gd_resource type="Resource" format=3 uid="uid://cgnkjaogh4uqb"]
+
+[resource]
+resource_local_to_scene = true
+metadata/_custom_type_script = "uid://c4cb65hmtscu6"

@@ -1,0 +1,54 @@
+@abstract
+class_name Behavior extends Node
+
+signal combat_initiated
+
+var _context: GameObjectContext
+var _turn_manager: TurnManager
+var _idle_loop: bool
+
+
+func setup(context: GameObjectContext):
+  _context = context
+
+
+func bind_turn_manager(turn_manager: TurnManager):
+  if _turn_manager and is_instance_valid(_turn_manager):
+    if combat_initiated.is_connected(_turn_manager.start_encounter):
+      combat_initiated.disconnect(_turn_manager.start_encounter)
+  _turn_manager = turn_manager
+  if _turn_manager and is_instance_valid(_turn_manager):
+    if not combat_initiated.is_connected(_turn_manager.start_encounter):
+      combat_initiated.connect(_turn_manager.start_encounter)
+
+
+# If you are not with me you are against me!
+func _get_enemies() -> Array[GameObject]:
+  if not _context or not _context.turn_agent or not _context.turn_agent.encounter:
+    return []
+  var enemies: Array[GameObject] = []
+  var actors = _context.turn_agent.encounter.actors
+  for a in actors:
+    var enemy := a.owner as GameObject
+    if enemy and enemy.faction != _context.faction:
+      enemies.push_back(enemy)
+  return enemies
+
+
+func start_idle():
+  if _idle_loop:
+    return
+  _idle_loop = true
+  _start_idle_async()
+
+
+func _start_idle_async():
+  await NavigationManager.wait_for_map_sync()
+  if not _idle_loop:
+    return
+  await idle_behavior()
+
+
+@abstract func idle_behavior()
+
+@abstract func combat_behavior()

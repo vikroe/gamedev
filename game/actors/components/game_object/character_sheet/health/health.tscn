@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqlg0a2x66y16"]
+
+[ext_resource type="Script" uid="uid://d2gby81owat04" path="res://game/actors/components/game_object/character_sheet/health/health.gd" id="1_ctk6y"]
+
+[node name="Health" type="Node"]
+script = ExtResource("1_ctk6y")

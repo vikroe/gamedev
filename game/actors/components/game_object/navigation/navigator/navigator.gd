@@ -1,0 +1,199 @@
+class_name Navigator extends Node3D
+
+signal character_moved(from: Vector3, to: Vector3)
+signal target_reached(args: Dictionary[String, Variant])
+
+const Y_OFFSET := Vector3(0, 0.5, 0)
+const GRAVITY := 10.0
+
+@export var angular_speed := 8.0
+@export var speed := 2.0
+
+var _context: GameObjectContext
+var _navigation_target: Vector3
+var _next_target: Vector3
+var _moving := false
+
+var _rotation_offset := 0.0
+var _rotating := false
+
+var _interrupted = false
+
+
+func register_interrupt(sig: Signal, flag = 0):
+  if not sig.is_connected(interrupt):
+    sig.connect(interrupt, flag)
+
+
+func unregister_interrupt(sig: Signal):
+  if sig.is_connected(interrupt):
+    sig.disconnect(interrupt)
+
+
+func interrupt(..._a):
+  _interrupted = true
+
+
+func reset():
+  if not _context or not _context.host:
+    return
+  var host = _context.host
+  _navigation_target = host.position
+  _next_target = host.position
+  _moving = false
+  host.velocity = Vector3.ZERO
+  host.angular_speed = 0.0
+  _rotation_offset = 0.0
+  _rotating = false
+  _interrupted = false
+
+
+func move_to_point(target: Vector3, max_distance: float = INF, check_traversable := true):
+  await NavigationManager.wait_for_map_sync()
+
+  if check_traversable and not await NavigationManager.is_traversable_point(target):
+    target_reached.emit({"interrupted": true, "reason": "not_traversable"})
+    return
+  _interrupted = false
+  target = NavigationManager.find_point_on_map(target)
+
+  _context.navigation_agent.target_position = target
+  _next_target = _context.navigation_agent.get_next_path_position()
+
+  var path = _context.navigation_agent.get_current_navigation_path()
+  var trimmed_path = Math.trim_path(path, max_distance)
+  if trimmed_path.is_empty():
+    target_reached.emit({"interrupted": true, "reason": "no_path"})
+    return
+  _context.navigation_agent.target_position = trimmed_path[-1]
+  _next_target = _context.navigation_agent.get_next_path_position()
+
+  _navigation_target = trimmed_path[-1]
+  _moving = true
+
+
+func look_at_point(target: Vector3) -> bool:
+  if not _context or not _context.host:
+    return false
+  _interrupted = false
+  var host = _context.host
+  var pos = host.position
+  var rot = host.rotation
+
+  var target_pos = Vector3(target.x, pos.y, target.z)
+  var to_target = -(target_pos - pos).normalized()
+  var target_angle = atan2(to_target.x, to_target.z)
+  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+
+  if abs(angle_diff) > 0.01:
+    _rotation_offset = angle_diff
+    _rotating = true
+    return true
+  return false
+
+
+func rotate_to(delta: float):
+  if not _context or not _context.host:
+    return
+  var host = _context.host
+  if abs(_rotation_offset) < 0.1:
+    _rotating = false
+    _rotation_offset = 0.0
+    host.angular_speed = 0.0
+    _interrupted = false
+    target_reached.emit({"interrupted": false})
+    return
+  host.angular_speed = clamp(
+    _rotation_offset,
+    -angular_speed * delta,
+    angular_speed * delta,
+  )
+  _rotation_offset -= host.angular_speed
+  host.rotation.y += host.angular_speed
+
+
+func move(delta: float):
+  if not _context or not _context.host:
+    return
+  var host = _context.host
+  var pos = host.position
+  var rot = host.rotation
+
+  # Check if we reached final target and finalize
+  if Math.horizontal_distance(pos, _navigation_target) < 0.05:
+    # Reset owner properties
+    host.velocity = Vector3.ZERO
+    host.angular_speed = 0
+
+    _moving = false
+    _interrupted = false
+    target_reached.emit({"interrupted": false})
+    return
+
+  # Check if we reached waypoint and advance if so
+  if Math.horizontal_distance(pos, _next_target) < 0.05:
+    _next_target = _context.navigation_agent.get_next_path_position()
+
+  # Calculate angle to target position
+  var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
+  var to_target = -(target_pos - pos).normalized()
+  var target_angle = atan2(to_target.x, to_target.z)
+  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+
+  # Update rotation if it is needed
+  if abs(angle_diff) > 0.01:
+    host.angular_speed = clamp(
+      angle_diff,
+      -angular_speed * delta,
+      angular_speed * delta,
+    )
+    rot.y += host.angular_speed
+
+  # Update horizontal velocity
+  var velocity = Vector3.ZERO
+  if abs(angle_diff) < 0.5:
+    var direction := Vector3.FORWARD.rotated(Vector3.UP, rot.y)
+    velocity = direction * speed
+
+  # Update vertical velocity (GRAVITY)
+  if not host.is_on_floor():
+    velocity.y -= 10.0 * delta
+
+  # Move parent
+  host.rotation = rot
+  host.velocity = velocity
+  host.move_and_slide()
+
+  if host.position != pos:
+    character_moved.emit(pos, host.position)
+
+
+func _ready():
+  target_reached.connect(Signals.log_emission.bind(owner, "target_reached"))
+
+
+func setup(context: GameObjectContext):
+  if _context and _context.turn_agent:
+    if _context.turn_agent.action_finished.is_connected(reset):
+      _context.turn_agent.action_finished.disconnect(reset)
+
+  _context = context
+  assert(_context)
+  assert(_context.turn_agent)
+  assert(_context.navigation_agent)
+
+  reset()
+  _context.turn_agent.action_finished.connect(reset)
+
+
+func _physics_process(delta: float) -> void:
+  if _interrupted:
+    if _rotating or _moving:
+      target_reached.emit({"interrupted": true, "reason": "external"})
+    reset()
+    return
+  if _rotating:
+    rotate_to(delta)
+    return
+  if _moving:
+    move(delta)

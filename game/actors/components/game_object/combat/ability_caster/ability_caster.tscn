@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://rur4oyiera88"]
+
+[ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://game/actors/components/game_object/combat/ability_caster/ability_caster.gd" id="1_swnyc"]
+
+[node name="AbilityCaster" type="Node"]
+script = ExtResource("1_swnyc")

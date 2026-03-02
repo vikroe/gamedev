@@ -1,0 +1,73 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://canmpqt40tsle"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d7gsd"]
+animation = &"Death_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i76kc"]
+animation = &"Hit_A"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ub7gv"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mn8pj"]
+animation = &"Idle_Combat"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mwecl"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l3ovs"]
+animation = &"Running_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3iiwq"]
+animation = &"Throw"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ywdx4"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_t3bi2"]
+xfade_time = 0.15
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "run"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_d7gsd"]
+xfade_time = 0.1
+input_0/name = "alive"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "dead"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[resource]
+graph_offset = Vector2(38.264435, 6.2727203)
+nodes/output/position = Vector2(1660, 60)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_mn8pj")
+nodes/Idle/position = Vector2(140, 80)
+nodes/Running/node = SubResource("AnimationNodeAnimation_l3ovs")
+nodes/Running/position = Vector2(140, 360)
+nodes/movement_state/node = SubResource("AnimationNodeTransition_t3bi2")
+nodes/movement_state/position = Vector2(580, 60)
+nodes/RunTimeScale/node = SubResource("AnimationNodeTimeScale_mwecl")
+nodes/RunTimeScale/position = Vector2(320, 360)
+nodes/ThrowOneShot/node = SubResource("AnimationNodeOneShot_ywdx4")
+nodes/ThrowOneShot/position = Vector2(880, 60)
+nodes/Throw/node = SubResource("AnimationNodeAnimation_3iiwq")
+nodes/Throw/position = Vector2(620, 400)
+nodes/HitOneShot/node = SubResource("AnimationNodeOneShot_ub7gv")
+nodes/HitOneShot/position = Vector2(1160, 60)
+nodes/Hit/node = SubResource("AnimationNodeAnimation_i76kc")
+nodes/Hit/position = Vector2(920, 400)
+nodes/Death/node = SubResource("AnimationNodeAnimation_d7gsd")
+nodes/Death/position = Vector2(1200, 400)
+nodes/state/node = SubResource("AnimationNodeTransition_d7gsd")
+nodes/state/position = Vector2(1440, 60)
+node_connections = [&"output", 0, &"state", &"movement_state", 0, &"Idle", &"movement_state", 1, &"RunTimeScale", &"RunTimeScale", 0, &"Running", &"ThrowOneShot", 0, &"movement_state", &"ThrowOneShot", 1, &"Throw", &"HitOneShot", 0, &"ThrowOneShot", &"HitOneShot", 1, &"Hit", &"state", 0, &"HitOneShot", &"state", 1, &"Death"]

@@ -1,0 +1,185 @@
+class_name AbilityCaster extends Node
+
+signal cache_updated
+
+var sources: Array[Callable] = []
+
+var _context: GameObjectContext
+
+@onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
+
+
+func setup(context: GameObjectContext):
+  if _context.equipment_manager:
+    if _context.equipment_manager.equipment_updated.is_connected(update_cache):
+      _context.equipment_manager.equipment_updated.disconnect(update_cache)
+
+  _context = context
+  if _context.equipment_manager:
+    sources = [
+      _context.equipment_manager.get_attack_ability,
+      _context.equipment_manager.get_equipment_abilities,
+    ]
+    if not _context.equipment_manager.equipment_updated.is_connected(update_cache):
+      _context.equipment_manager.equipment_updated.connect(update_cache)
+  else:
+    var unarmed_action = func unarmed_action():
+      var entry = AbilityEntry.new()
+      entry.id = _context.attack_ability.id + "_unarmed"
+      entry.source = _context.host
+      entry.action = _context.attack_ability
+      entry.source_type = Globals.AbilitySourceType.CHARACTER
+      return entry
+
+    sources = [unarmed_action]
+  update_cache()
+
+
+func cast_ability(ability_id: String, target: GameObject, target_position: Vector3):
+  var ability := get_ability_by_id(ability_id)
+  if not ability or not _context or not _context.host or not _context.navigator:
+    return
+  var host = _context.host
+
+  # Preparation before casting
+  _context.navigator.interrupt()
+
+  # Play the casting animation
+  var rotating = _context.navigator.look_at_point(target_position)
+  if rotating:
+    var result = await _context.navigator.target_reached
+    if Signals.was_interrupted(result):
+      return
+
+  # Play the casting animation
+  if _context.animator:
+    await _context.animator.one_shot_await("ThrowOneShot")
+  var curve := get_guide(host.origin, target_position)
+  if ability.projectile:
+    var instance = ability.projectile.instantiate(
+      curve, _apply_effects.bind(ability, host, target, target_position)
+    )
+    host.add_child(instance)
+  else:
+    _apply_effects(ability, host, target, target_position)
+
+
+# Triggered by signal when any sources is updated
+func update_cache():
+  var next: Dictionary[String, AbilityEntry] = {}
+
+  for source in sources:
+    var s = source.call()
+    if s is Array:
+      for a in s:
+        if a:
+          next[a.id] = a
+    else:
+      if s:
+        next[s.id] = s
+  cached_abilities = next
+  cache_updated.emit()
+
+
+## Collects abilities from different sources on the player character:
+##  - equipments
+##  - base actions
+##  - learned actions
+func get_abilities() -> Array[AbilityEntry]:
+  return cached_abilities.values()
+
+
+func get_ability_by_id(id: String) -> Ability:
+  if not cached_abilities.has(id):
+    push_warning(_context.host.name, " does not have ability ", id)
+    return null
+  return cached_abilities[id].action
+
+
+func _default_filter(x: AbilityEntry):
+  if x:
+    return true
+  return false
+
+
+func find_abilities(filter: Callable = _default_filter) -> Array[AbilityEntry]:
+  var out: Array[AbilityEntry] = []
+  var entries = get_abilities()
+  print(entries)
+  for entry in entries:
+    if filter.call(entry):
+      out.push_back(entry)
+  return out
+
+
+func get_guide(start: Vector3, end: Vector3) -> Curve3D:
+  var curve := Curve3D.new()
+  curve.bake_interval = 0.05
+
+  var mid := start.lerp(end, 0.5) + Vector3.UP * 0.3
+  var dir := (end - start).normalized()
+  var distance := start.distance_to(end)
+
+  curve.add_point(start)
+
+  curve.add_point(mid)
+  curve.set_point_in(1, -dir * (distance * 0.25))
+  curve.set_point_out(1, dir * (distance * 0.25))
+
+  curve.add_point(end)
+  return curve
+
+
+func can_cast(ability_id: String, target: GameObject, target_position: Vector3) -> bool:
+  var ability := get_ability_by_id(ability_id)
+  if not ability:
+    return false
+  return can_cast_from_position(ability, _context.host.origin, target, target_position)
+
+
+func can_cast_from_position(
+  ability: Ability, position: Vector3, target: GameObject, ray_position: Vector3
+):
+  if ability.target_type == Globals.AbilityTargetType.ENTITY and not target:
+    return false
+  if position.distance_to(ray_position) > ability.max_distance:
+    return false
+  var query = PhysicsRayQueryParameters3D.create(position, ray_position)
+  var result := _context.host.get_world_3d().direct_space_state.intersect_ray(query)
+
+  if not result:
+    return true
+  var hit_collider = result.get("collider")
+  var hit_position = result.get("position")
+  if target and hit_collider != target:
+    return false
+  elif not target and hit_collider and hit_position.distance_to(ray_position) > 0.05:
+    return false
+  return true
+
+
+func _apply_effects(
+  ability: Ability, origin: GameObject, target: GameObject, target_position: Vector3
+):
+  for effect in ability.effects:
+    effect.apply(origin, target, target_position)
+
+
+func find_casting_position(ability_id: StringName, target: GameObject, filter: Callable):
+  var position = _context.host.position
+
+  var max_distance := 10.0
+  if _context.turn_agent:
+    max_distance = _context.turn_agent.max_distance
+  var ability := get_ability_by_id(ability_id)
+  if not ability:
+    return
+  var check_firing_pos_score = func(posi: Vector3, dist: float, max_dist: float) -> float:
+    if not can_cast_from_position(ability, posi, target, target.origin):
+      return -INF
+    return filter.call(posi, dist, max_dist)
+
+  var sampler = NavigationManager.sampler
+  var region := await NavigationManager.get_navigation_region(position)
+  var node = sampler.closest_node_in_region(region, position)
+  return sampler.bfs(node, max_distance, check_firing_pos_score)
