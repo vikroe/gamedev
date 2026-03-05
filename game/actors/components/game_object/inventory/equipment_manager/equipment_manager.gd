@@ -11,6 +11,12 @@ func setup(context: GameObjectContext):
   _context = context
 
 
+func check_in(world: World):
+  if world and _context and is_instance_valid(_context):
+    _context.world = world
+
+
+
 func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotType) -> bool:
   if _context.character_rig and not _context.character_rig.equipment_slots.has(slot):
     return false
@@ -59,8 +65,7 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
 
   var scene := equipment_nodes.get(slot) as Item
   if dropped and scene:
-    # TODO: Refactor connection to world
-    scene.reparent(_context.host.owner)
+    scene.reparent(_context.world)
     scene.freeze = false
     equipment_nodes.erase(slot)
   elif scene:
