@@ -2,6 +2,9 @@ class_name EquipmentManager extends Node
 
 signal equipment_updated
 
+const ABILITIES: Registry = preload('res://game/combat/abilities/ability_registry.tres')
+const EQUIPABLES: Registry = preload('res://game/inventory/items/item_registry.tres')
+
 var _context: GameObjectContext
 @onready var equipment_data: Dictionary[Globals.EquipmentSlotType, EquipableData] = {}
 @onready var equipment_nodes: Dictionary[Globals.EquipmentSlotType, Node] = {}
@@ -76,10 +79,10 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
 func get_equipment_abilities() -> Array[AbilityEntry]:
   var abilities: Array[AbilityEntry] = []
   for slot in equipment_data.keys():
-    for ability in equipment_data[slot].abilities:
+    for ability in equipment_data[slot].ability_string_ids:
       var entry := AbilityEntry.new()
-      entry.id = ability.id + equipment_data[slot].id
-      entry.action = ability
+      entry.id = ABILITIES.get_uid(ability)
+      entry.action = ABILITIES.load_entry(entry.id)
       entry.source_slot = slot
       entry.source_type = Globals.AbilitySourceType.EQUIPABLE
       entry.source = equipment_data[slot]
@@ -92,17 +95,17 @@ func get_attack_ability() -> AbilityEntry:
   var ability: AbilityEntry = AbilityEntry.new()
   var slot = Globals.EquipmentSlotType.WEAPON
   if equipment_data.has(slot):
-    var attack := equipment_data[slot].attack_ability
+    var attack := equipment_data[slot].attack_ability_string_id
 
-    ability.id = attack.id + " " + equipment_data[slot].id
-    ability.action = attack
+    ability.id = ABILITIES.get_uid(attack)
+    ability.action = ABILITIES.load_entry(attack)
     ability.source_slot = slot
     ability.source_type = Globals.AbilitySourceType.EQUIPABLE
     ability.source = equipment_data[slot]
   else:
-    ability.id = _context.attack_ability.id + " unarmed"
-    ability.action = _context.attack_ability
+    ability.id = ABILITIES.get_uid(_context.attack_string_id)
+    ability.action = ABILITIES.load_entry(_context.attack_string_id)
     ability.source_slot = slot
-    ability.source_type = Globals.AbilitySourceType.EQUIPABLE
+    ability.source_type = Globals.AbilitySourceType.CHARACTER
     ability.source = _context.host
   return ability

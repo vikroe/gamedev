@@ -2,6 +2,8 @@ class_name AbilityCaster extends Node
 
 signal cache_updated
 
+const ABILITIES: Registry = preload('res://game/combat/abilities/ability_registry.tres')
+
 var sources: Array[Callable] = []
 
 var _context: GameObjectContext
@@ -23,9 +25,9 @@ func setup(context: GameObjectContext):
   else:
     var unarmed_action = func unarmed_action():
       var entry = AbilityEntry.new()
-      entry.id = _context.attack_ability.id + "_unarmed"
+      entry.id = ABILITIES.get_uid(_context.attack_string_id)
+      entry.action = ABILITIES.load_entry(_context.attack_string_id)
       entry.source = _context.host
-      entry.action = _context.attack_ability
       entry.source_type = Globals.AbilitySourceType.CHARACTER
       return entry
 

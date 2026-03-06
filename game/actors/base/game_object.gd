@@ -12,7 +12,7 @@ class_name GameObject extends CharacterBody3D
 @export var ability_caster: AbilityCaster
 @export var behavior: Behavior
 
-@export var attack_ability: Ability = load("res://game/combat/abilities/data/attack.tres")
+@export var attack_string_id: StringName = &"attack"
 @export var faction: Globals.Faction
 
 @export var guid: StringName = &""
@@ -81,7 +81,7 @@ func _populate_context(context: GameObjectContext):
   context.equipment_manager = equipment_manager
   context.ability_caster = ability_caster
   context.behavior = behavior
-  context.attack_ability = attack_ability
+  context.attack_string_id = attack_string_id
 
 
 func check_in(world: World):
