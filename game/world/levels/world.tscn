@@ -66,14 +66,14 @@ dice = Array[int]([6, 6])
 modifier = 4
 metadata/_custom_type_script = "uid://dtte5xle2rna7"
 
-[sub_resource type="Resource" id="Resource_7byvb"]
+[sub_resource type="Resource" id="Resource_6bf4g"]
 resource_local_to_scene = true
 script = ExtResource("11_7t5mc")
 icon = ExtResource("7_7t5mc")
+name = "Attack"
 projectile = ExtResource("8_lakw3")
 effects = Array[ExtResource("5_xo05s")]([SubResource("Resource_lakw3")])
 id = "df879a88-395a-416b-9e70-51c22ae13d1b"
-name = "Attack"
 metadata/_custom_type_script = "uid://v5qi505nhm5i"
 
 [sub_resource type="Resource" id="Resource_qykpl"]
@@ -81,7 +81,7 @@ script = ExtResource("6_dss4m")
 modifier = 15
 metadata/_custom_type_script = "uid://dtte5xle2rna7"
 
-[sub_resource type="Resource" id="Resource_d8vnd"]
+[sub_resource type="Resource" id="Resource_7byvb"]
 resource_local_to_scene = true
 script = ExtResource("11_7t5mc")
 icon = ExtResource("10_6bf4g")
@@ -163,12 +163,12 @@ shadow_bias = 0.02
 [node name="PlayerCharacter" parent="." unique_id=1031102388 instance=ExtResource("3_4wyf3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
 wall_min_slide_angle = 0.879646
-attack_ability = SubResource("Resource_7byvb")
+attack_ability = SubResource("Resource_6bf4g")
 
 [node name="Guard" parent="." unique_id=1646717677 node_paths=PackedStringArray("patrol_waypoints") instance=ExtResource("6_qfnet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28722, 0, -24.3084)
 patrol_waypoints = NodePath("../PatrolWaypoints")
-attack_ability = SubResource("Resource_d8vnd")
+attack_ability = SubResource("Resource_7byvb")
 
 [node name="TurnManager" type="Node" parent="." unique_id=2078656557]
 script = ExtResource("4_k0juu")
