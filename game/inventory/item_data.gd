@@ -1,5 +1,4 @@
-@tool
-class_name ItemData extends ResourceWithUUID
+class_name ItemData extends Resource
 
 # Static data - will not change
 @export var name: StringName

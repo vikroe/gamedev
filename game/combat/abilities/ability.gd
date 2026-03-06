@@ -1,5 +1,4 @@
-@tool
-class_name Ability extends ResourceWithUUID
+class_name Ability extends Resource
 
 @export var role: Globals.AbilityRole
 @export var target_type := Globals.AbilityTargetType.SINGLE
