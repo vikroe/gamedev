@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://game/actors/guard/guard.tscn" id="6_qfnet"]
 [ext_resource type="Texture2D" uid="uid://cw2hvxvm14vq3" path="res://icon.svg" id="7_7t5mc"]
 [ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://game/actors/components/game_object/visual/debug_point/debug_point.gd" id="7_i7141"]
-[ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="8_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="8_4mrxx"]
 [ext_resource type="Resource" uid="uid://dwb3dexxw57re" path="res://game/combat/abilities/projectiles/base_projectile/bullet.tres" id="8_lakw3"]
 [ext_resource type="Texture2D" uid="uid://dlh3m7jma8tm0" path="res://assets/icons/free_guns_pack/Icon29_13.png" id="10_6bf4g"]
 [ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://game/combat/abilities/ability.gd" id="11_7t5mc"]
@@ -73,7 +73,6 @@ icon = ExtResource("7_7t5mc")
 name = "Attack"
 projectile = ExtResource("8_lakw3")
 effects = Array[ExtResource("5_xo05s")]([SubResource("Resource_lakw3")])
-id = "df879a88-395a-416b-9e70-51c22ae13d1b"
 metadata/_custom_type_script = "uid://v5qi505nhm5i"
 
 [sub_resource type="Resource" id="Resource_qykpl"]
@@ -87,7 +86,6 @@ script = ExtResource("11_7t5mc")
 icon = ExtResource("10_6bf4g")
 projectile = ExtResource("8_lakw3")
 effects = Array[ExtResource("5_xo05s")]([SubResource("Resource_qykpl")])
-id = "65a55039-e60e-4eb3-9914-5db6f379ebba"
 metadata/_custom_type_script = "uid://v5qi505nhm5i"
 
 [node name="World" type="Node3D" unique_id=1301664980]

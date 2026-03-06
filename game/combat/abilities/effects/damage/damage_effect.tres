@@ -1,5 +1,9 @@
-[gd_resource type="Resource" format=3 uid="uid://cgnkjaogh4uqb"]
+[gd_resource type="Resource" script_class="DamageEffect" format=3 uid="uid://cgnkjaogh4uqb"]
+
+[ext_resource type="Script" uid="uid://dtte5xle2rna7" path="res://game/combat/abilities/effects/damage/damage_effect.gd" id="1_c4k5q"]
 
 [resource]
 resource_local_to_scene = true
+script = ExtResource("1_c4k5q")
+modifier = 2
 metadata/_custom_type_script = "uid://c4cb65hmtscu6"

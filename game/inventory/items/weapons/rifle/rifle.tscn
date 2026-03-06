@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bmu6d1i1rb1n6"]
+[gd_scene format=3 uid="uid://dfbgmndx7683d"]
 
 [ext_resource type="Script" uid="uid://cixdrj5t3ov4v" path="res://game/inventory/item.gd" id="1_kx4x3"]
 
@@ -8,16 +8,16 @@ size = Vector3(0.1, 0.6, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_l641p"]
 size = Vector3(0.1, 0.6, 0.1)
 
-[node name="Rifle" type="RigidBody3D"]
+[node name="Rifle" type="RigidBody3D" unique_id=1015994632]
 collision_layer = 4
 script = ExtResource("1_kx4x3")
 _data_path = &"res://game/inventory/items/weapons/rifle/rifle_data.tres"
 metadata/_custom_type_script = "uid://cixdrj5t3ov4v"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=122597190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.206, 0)
 mesh = SubResource("BoxMesh_l641p")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2138684913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20589429, 0)
 shape = SubResource("BoxShape3D_l641p")

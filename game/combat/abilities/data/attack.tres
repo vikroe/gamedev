@@ -17,5 +17,4 @@ script = ExtResource("5_x8hhi")
 icon = ExtResource("3_6ydtu")
 projectile = ExtResource("4_x8hhi")
 effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_qykpl")])
-id = "65a55039-e60e-4eb3-9914-5db6f379ebba"
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

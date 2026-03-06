@@ -5,6 +5,12 @@ enum Faction {
   GUARDS,
 }
 
+enum ItemType {
+  MISC,
+  WEAPON,
+  CONSUMABLE,
+}
+
 enum EquipmentSlotType {
   HELMET,
   WEAPON,
