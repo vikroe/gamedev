@@ -18,17 +18,23 @@ func _ready():
 
 func _setup(new_equipment_manager: EquipmentManager):
   if equipment_manager:
-    if slot_updated.is_connected(equipment_manager.equip):
-      slot_updated.disconnect(equipment_manager.equip)
-    equipment_manager.equipment_updated.disconnect(update_slots)
+    Signals.safe_disconnect(slot_updated, equipment_manager.equip)
+    Signals.safe_disconnect(equipment_manager.equipment_updated, update_slots)
   equipment_manager = new_equipment_manager
-  slot_updated.connect(equipment_manager.equip)
-  equipment_manager.equipment_updated.connect(update_slots)
+  if not equipment_manager:
+    update_slots()
+    return
+  Signals.safe_connect(slot_updated, equipment_manager.equip)
+  Signals.safe_connect(equipment_manager.equipment_updated, update_slots)
 
   update_slots()
 
 
 func update_slots():
+  if not equipment_manager:
+    for slot in _current_slots:
+      slot.equipable_data = null
+    return
   for slot in _current_slots:
     slot.equipable_data = equipment_manager.equipment_data.get(slot.slot_type)
 

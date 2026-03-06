@@ -12,12 +12,11 @@ var _context: GameObjectContext
 func setup(context: GameObjectContext):
   if _context and _context.animator:
     var animation_handler = _context.animator.health_animation_handler
-    if health_changed.is_connected(animation_handler):
-      health_changed.disconnect(animation_handler)
+    Signals.safe_disconnect(health_changed, animation_handler)
 
   _context = context
   if _context.animator:
-    health_changed.connect(_context.animator.health_animation_handler)
+    Signals.safe_connect(health_changed, _context.animator.health_animation_handler)
 
 
 func update_health(change: int):

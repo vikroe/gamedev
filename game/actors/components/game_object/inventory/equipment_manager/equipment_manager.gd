@@ -16,7 +16,6 @@ func check_in(world: World):
     _context.world = world
 
 
-
 func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotType) -> bool:
   if _context.character_rig and not _context.character_rig.equipment_slots.has(slot):
     return false

@@ -21,13 +21,11 @@ var _interrupted = false
 
 
 func register_interrupt(sig: Signal, flag = 0):
-  if not sig.is_connected(interrupt):
-    sig.connect(interrupt, flag)
+  Signals.safe_connect(sig, interrupt, flag)
 
 
 func unregister_interrupt(sig: Signal):
-  if sig.is_connected(interrupt):
-    sig.disconnect(interrupt)
+  Signals.safe_disconnect(sig, interrupt)
 
 
 func interrupt(..._a):
@@ -174,8 +172,7 @@ func _ready():
 
 func setup(context: GameObjectContext):
   if _context and _context.turn_agent:
-    if _context.turn_agent.action_finished.is_connected(reset):
-      _context.turn_agent.action_finished.disconnect(reset)
+    Signals.safe_disconnect(_context.turn_agent.action_finished, reset)
 
   _context = context
   assert(_context)
@@ -183,7 +180,7 @@ func setup(context: GameObjectContext):
   assert(_context.navigation_agent)
 
   reset()
-  _context.turn_agent.action_finished.connect(reset)
+  Signals.safe_connect(_context.turn_agent.action_finished, reset)
 
 
 func _physics_process(delta: float) -> void:

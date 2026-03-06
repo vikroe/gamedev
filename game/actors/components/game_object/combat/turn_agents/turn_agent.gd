@@ -22,15 +22,14 @@ func _ready():
 
 func setup(context: GameObjectContext):
   if _context and _context.navigator:
-    if _context.navigator.character_moved.is_connected(_parent_moved):
-      _context.navigator.character_moved.disconnect(_parent_moved)
+    Signals.safe_disconnect(_context.navigator.character_moved, _parent_moved)
     _context.navigator.unregister_interrupt(max_distance_reached)
 
   assert(context)
   assert(context.navigator)
   _context = context
 
-  _context.navigator.character_moved.connect(_parent_moved)
+  Signals.safe_connect(_context.navigator.character_moved, _parent_moved)
   _context.navigator.register_interrupt(max_distance_reached)
 
 
@@ -70,7 +69,7 @@ func join_encounter(turn_manager: TurnManager):
   current_distance = 0
 
   encounter = turn_manager
-  action_finished.connect(encounter.current_actor_did_action)
+  Signals.safe_connect(action_finished, encounter.current_actor_did_action)
   if _context.obstacle:
     _context.obstacle.affect_navigation_mesh = true
 
@@ -78,8 +77,8 @@ func join_encounter(turn_manager: TurnManager):
 func leave_encounter():
   acting = 0
 
-  if action_finished.is_connected(encounter.current_actor_did_action):
-    action_finished.disconnect(encounter.current_actor_did_action)
+  if encounter:
+    Signals.safe_disconnect(action_finished, encounter.current_actor_did_action)
 
   encounter = null
   if _context and _context.obstacle:

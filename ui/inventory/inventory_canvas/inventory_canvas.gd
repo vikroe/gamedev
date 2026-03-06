@@ -59,17 +59,22 @@ func _adjust_slot_count():
 
 func _set_inventory(new_inventory: Inventory):
   if inventory and is_instance_valid(inventory):
-    inventory.updated_inventory.disconnect(_update_slots)
-    slot_updated.disconnect(inventory.insert_item)
+    Signals.safe_disconnect(inventory.updated_inventory, _update_slots)
+    Signals.safe_disconnect(slot_updated, inventory.insert_item)
   inventory = new_inventory
-  inventory.updated_inventory.connect(_update_slots)
-  slot_updated.connect(inventory.insert_item)
+  if not inventory:
+    _update_slots()
+    return
+  Signals.safe_connect(inventory.updated_inventory, _update_slots)
+  Signals.safe_connect(slot_updated, inventory.insert_item)
 
   _update_slots()
 
 
 func _update_slots():
   if not inventory:
+    for slot in _slots:
+      slot.set_slot(null, 0)
     return
 
   # TODO: This needs to be updated to do incremental updates

@@ -15,8 +15,8 @@ func _ready():
   if guard_behavior:
     guard_behavior.setup_guard(vision_area, patrol_waypoints)
 
-    if turn_agent and not turn_agent.turn_started.is_connected(guard_behavior.combat_behavior):
-      turn_agent.turn_started.connect(guard_behavior.combat_behavior)
+    if turn_agent:
+      Signals.safe_connect(turn_agent.turn_started, guard_behavior.combat_behavior)
 
 
 func check_in(world: World):

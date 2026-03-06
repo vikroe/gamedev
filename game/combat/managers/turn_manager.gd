@@ -106,6 +106,12 @@ func current_actor_did_action():
 
 
 func end_turn_button_pressed():
+  if not player_controller or not player_controller.current_character:
+    return
+  if not len(actors) or current_index < 0 or current_index >= len(actors):
+    return
+  if not player_controller.current_character.turn_agent:
+    return
   if player_controller.current_character.turn_agent == actors[current_index]:
     actors[current_index].end_turn()
 

@@ -14,12 +14,10 @@ func setup(context: GameObjectContext):
 
 func bind_turn_manager(turn_manager: TurnManager):
   if _turn_manager and is_instance_valid(_turn_manager):
-    if combat_initiated.is_connected(_turn_manager.start_encounter):
-      combat_initiated.disconnect(_turn_manager.start_encounter)
+    Signals.safe_disconnect(combat_initiated, _turn_manager.start_encounter)
   _turn_manager = turn_manager
   if _turn_manager and is_instance_valid(_turn_manager):
-    if not combat_initiated.is_connected(_turn_manager.start_encounter):
-      combat_initiated.connect(_turn_manager.start_encounter)
+    Signals.safe_connect(combat_initiated, _turn_manager.start_encounter)
 
 
 # If you are not with me you are against me!

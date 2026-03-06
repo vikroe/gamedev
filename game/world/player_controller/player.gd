@@ -27,17 +27,29 @@ func _ready():
 
 
 func _set_current_character(new_character: GameObject):
-  if current_character and current_character.navigator:
-    current_character.navigator.character_moved.disconnect(_on_current_character_moved)
+  if current_character:
+    if current_character.navigator:
+      Signals.safe_disconnect(
+        current_character.navigator.character_moved, _on_current_character_moved
+      )
+    Signals.safe_disconnect(current_character.tree_exited, _unset_current_character)
 
   current_character = new_character
   if new_character != null:
-    new_character.tree_exited.connect(_unset_current_character)
-    new_character.navigator.character_moved.connect(_on_current_character_moved)
-    changed_character.emit(new_character)
+    Signals.safe_connect(new_character.tree_exited, _unset_current_character)
+    if new_character.navigator:
+      Signals.safe_connect(
+        new_character.navigator.character_moved, _on_current_character_moved
+      )
+  else:
+    set_action(null)
+    handle_guides(null, null)
+  changed_character.emit(new_character)
 
 
 func _on_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
+  if not current_character:
+    return
   current_character._on_player_world_click(pos, col, action)
 
 
@@ -47,14 +59,13 @@ func _on_current_character_moved(_from, _to):
 
 func _unset_current_character():
   current_character = null
-  changed_character.emit(null)
 
 
 func set_action(action: AbilityEntry) -> void:
-  if not current_character:
-    return
   if action == null:
     selected_action = action
+    return
+  if not current_character:
     return
   var turn_agent = current_character.turn_agent
   if not current_character.ability_caster.cached_abilities.has(action.id):
@@ -181,7 +192,10 @@ func _get_ray_hit() -> Array:
 
 #region save_utils
 func get_save_data() -> Dictionary:
-  return {"transform": transform, "current_character": current_character.guid}
+  var character_guid = ""
+  if current_character:
+    character_guid = current_character.guid
+  return {"transform": transform, "current_character": character_guid}
 
 
 func load_save_data(data: Dictionary):
@@ -189,4 +203,6 @@ func load_save_data(data: Dictionary):
   var character_guid = data.get("current_character", "")
   if SaveManager.saveable_db.has(character_guid):
     current_character = SaveManager.saveable_db[character_guid]
+  else:
+    current_character = null
 #endregion

@@ -18,8 +18,7 @@ func stop_idle():
 
   if _vision_area:
     _vision_area.end_tracking()
-    if _vision_area.object_seen.is_connected(_initiate_combat):
-      _vision_area.object_seen.disconnect(_initiate_combat)
+    Signals.safe_disconnect(_vision_area.object_seen, _initiate_combat)
 
   if _context and _context.navigator and _vision_area:
     _context.navigator.unregister_interrupt(_vision_area.object_seen)
@@ -59,8 +58,7 @@ func idle_behavior():
   _vision_area.start_tracking()
 
   _context.navigator.register_interrupt(_vision_area.object_seen)
-  if not _vision_area.object_seen.is_connected(_initiate_combat):
-    _vision_area.object_seen.connect(_initiate_combat)
+  Signals.safe_connect(_vision_area.object_seen, _initiate_combat)
 
   var first_step := true
   while _idle_loop:

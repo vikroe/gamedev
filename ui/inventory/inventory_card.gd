@@ -10,6 +10,12 @@ var character: GameObject = null:
 
 func set_character(new_character: GameObject):
   character = new_character
+  if not character:
+    _inventory_canvas.inventory = null
+    _equipment_canvas.equipment_manager = null
+    hide()
+    return
+  show()
 
   _inventory_canvas.inventory = character.inventory
   _equipment_canvas.equipment_manager = character.equipment_manager

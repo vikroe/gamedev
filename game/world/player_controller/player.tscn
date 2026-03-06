@@ -10,7 +10,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
 radius = 0.05
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_g2els"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_boyw3"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
@@ -22,7 +22,7 @@ shader_parameter/cutoff = 0.2
 shader_parameter/dash_frequency = 2.5
 shader_parameter/dash_speed = -0.33
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_qhqgy"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ly7ni"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tuyoq"]
@@ -56,33 +56,33 @@ _data = {
 }
 point_count = 2
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=1241491980]
 transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, 0, 0)
 script = ExtResource("1_3vyb7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127701234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 3.5)
 shape = SubResource("SphereShape3D_tlwt5")
 
-[node name="InaccessiblePath" parent="." instance=ExtResource("3_qhqgy")]
+[node name="InaccessiblePath" parent="." unique_id=1027564357 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_g2els")
+mesh = SubResource("ImmediateMesh_boyw3")
 skeleton = NodePath("../PathGuide")
 material = SubResource("ShaderMaterial_dqkch")
 
-[node name="PathGuide" parent="." instance=ExtResource("3_qhqgy")]
+[node name="PathGuide" parent="." unique_id=234196440 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_qhqgy")
+mesh = SubResource("ImmediateMesh_ly7ni")
 material = SubResource("ShaderMaterial_tuyoq")
 
-[node name="StencilMasker" type="Node3D" parent="."]
+[node name="StencilMasker" type="Node3D" parent="." unique_id=230670984]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StencilMasker"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StencilMasker" unique_id=114521931]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 material_override = ExtResource("3_dqkch")
 mesh = SubResource("PlaneMesh_qlg0r")
 
-[node name="ActionCurve" type="MeshInstance3D" parent="."]
+[node name="ActionCurve" type="MeshInstance3D" parent="." unique_id=1754195440]
 mesh = SubResource("ImmediateMesh_tuyoq")
 script = ExtResource("5_qlg0r")
 thickness = 0.03
@@ -90,19 +90,19 @@ type = 1
 material = SubResource("ShaderMaterial_fjrip")
 metadata/_custom_type_script = "uid://0jj4rg3ex2no"
 
-[node name="CameraController" type="Node3D" parent="."]
+[node name="CameraController" type="Node3D" parent="." unique_id=164471933]
 script = ExtResource("6_tuyoq")
 
-[node name="FocalPoint" type="Node3D" parent="CameraController"]
+[node name="FocalPoint" type="Node3D" parent="CameraController" unique_id=766360835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Path3D" type="Path3D" parent="CameraController"]
+[node name="Path3D" type="Path3D" parent="CameraController" unique_id=1995153546]
 transform = Transform3D(1, 0, -7.1054257e-15, 0, 1, 2.9802322e-08, 0, 0, 1, -1.4210851e-14, -1.9073486e-06, -9.536741e-07)
 curve = SubResource("Curve3D_qlg0r")
 
-[node name="PathFollow3D" type="PathFollow3D" parent="CameraController/Path3D"]
+[node name="PathFollow3D" type="PathFollow3D" parent="CameraController/Path3D" unique_id=532193485]
 transform = Transform3D(0.9999998, 1.1661162e-08, -8.6635254e-08, 2.117582e-22, 0.9909918, 0.13338813, 8.742276e-08, -0.13338813, 0.9909918, 0, 2, 3.502)
 use_model_front = true
 
-[node name="Camera3D" type="Camera3D" parent="CameraController/Path3D/PathFollow3D"]
+[node name="Camera3D" type="Camera3D" parent="CameraController/Path3D/PathFollow3D" unique_id=1220149812]
 transform = Transform3D(1, 0, 0, 0, 1.0000284, 0, 0, 0, 1.0000285, 0, 0, 0)

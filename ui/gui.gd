@@ -9,18 +9,23 @@ var registry: Dictionary[String, Node] = {}
 func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed("inventory"):
     if not _close_menu("inventory"):
+      if not player or not player.current_character:
+        return
       var inventory := inventory_scene.instantiate() as InventoryCard
       add_child(inventory)
       inventory.close_button.button_up.connect(_close_menu.bind("inventory"))
       inventory.character = player.current_character
-      player.changed_character.connect(inventory.set_character)
+      Signals.safe_connect(player.changed_character, inventory.set_character)
       registry.set("inventory", inventory)
 
 
 func _close_menu(identifier: String):
   if registry.has(identifier):
-    if is_instance_valid(registry[identifier]):
-      registry[identifier].queue_free()
+    var menu = registry[identifier]
+    if menu is InventoryCard and is_instance_valid(menu) and player:
+      Signals.safe_disconnect(player.changed_character, menu.set_character)
+    if is_instance_valid(menu):
+      menu.queue_free()
     registry.erase(identifier)
     return true
   return false

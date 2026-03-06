@@ -10,9 +10,8 @@ var _context: GameObjectContext
 
 
 func setup(context: GameObjectContext):
-  if _context.equipment_manager:
-    if _context.equipment_manager.equipment_updated.is_connected(update_cache):
-      _context.equipment_manager.equipment_updated.disconnect(update_cache)
+  if _context and _context.equipment_manager:
+    Signals.safe_disconnect(_context.equipment_manager.equipment_updated, update_cache)
 
   _context = context
   if _context.equipment_manager:
@@ -20,8 +19,7 @@ func setup(context: GameObjectContext):
       _context.equipment_manager.get_attack_ability,
       _context.equipment_manager.get_equipment_abilities,
     ]
-    if not _context.equipment_manager.equipment_updated.is_connected(update_cache):
-      _context.equipment_manager.equipment_updated.connect(update_cache)
+    Signals.safe_connect(_context.equipment_manager.equipment_updated, update_cache)
   else:
     var unarmed_action = func unarmed_action():
       var entry = AbilityEntry.new()
