@@ -1,14 +1,12 @@
 [gd_resource type="Resource" script_class="EquipableData" format=3 uid="uid://130oipayylru"]
 
-[ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://game/combat/abilities/ability.gd" id="1_ff0ys"]
 [ext_resource type="Script" uid="uid://drn8a4qqk1p3w" path="res://game/inventory/equipable_data.gd" id="2_7c4r5"]
-[ext_resource type="Resource" uid="uid://cfui1qtlcqwx1" path="res://game/combat/abilities/data/attack.tres" id="2_fhswg"]
 [ext_resource type="Texture2D" uid="uid://bou8u7hd705h1" path="res://assets/icons/free_guns_pack/Icon29_22.png" id="3_0rw6j"]
 [ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="4_er4qr"]
 
 [resource]
 script = ExtResource("2_7c4r5")
-attack_ability = ExtResource("2_fhswg")
+attack_ability_string_id = &"attack"
 accepted_slots = Array[int]([1])
 type = 1
 name = &"Rifle"

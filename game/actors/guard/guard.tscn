@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://game/actors/guard/guard.gd" id="1_og15d"]
 [ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://assets/models/actors/guard/walle.obj" id="2_5aika"]
-[ext_resource type="Resource" uid="uid://cfui1qtlcqwx1" path="res://game/combat/abilities/data/attack.tres" id="2_jlmoh"]
 [ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://game/actors/components/game_object/navigation/navigator/navigator.gd" id="3_5nbw2"]
 [ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://game/actors/components/game_object/combat/turn_agents/turn_agent.gd" id="4_kitoj"]
 [ext_resource type="PackedScene" uid="uid://m23a0spjf87v" path="res://game/actors/components/game_object/visual/debug_point/debug_point.tscn" id="5_5aika"]
@@ -26,7 +25,6 @@ collider = NodePath("CollisionShape3D")
 health = NodePath("Health")
 ability_caster = NodePath("AbilityCaster")
 behavior = NodePath("GuardBehavior")
-attack_ability = ExtResource("2_jlmoh")
 faction = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1241383663]

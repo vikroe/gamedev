@@ -2,8 +2,8 @@ class_name EquipmentManager extends Node
 
 signal equipment_updated
 
-const ABILITIES: Registry = preload('res://game/combat/abilities/ability_registry.tres')
-const EQUIPABLES: Registry = preload('res://game/inventory/items/item_registry.tres')
+const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
+const EQUIPABLES: Registry = preload("res://game/inventory/items/item_registry.tres")
 
 var _context: GameObjectContext
 @onready var equipment_data: Dictionary[Globals.EquipmentSlotType, EquipableData] = {}

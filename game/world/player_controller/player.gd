@@ -38,9 +38,7 @@ func _set_current_character(new_character: GameObject):
   if new_character != null:
     Signals.safe_connect(new_character.tree_exited, _unset_current_character)
     if new_character.navigator:
-      Signals.safe_connect(
-        new_character.navigator.character_moved, _on_current_character_moved
-      )
+      Signals.safe_connect(new_character.navigator.character_moved, _on_current_character_moved)
   else:
     set_action(null)
     handle_guides(null, null)

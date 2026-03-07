@@ -54,6 +54,16 @@ func get_distance() -> float:
     return INF
 
 
+func get_navigation_obstacle() -> NavigationObstacle3D:
+  if not _context:
+    return null
+  if not _context.obstacle:
+    return null
+  if not is_instance_valid(_context.obstacle):
+    return null
+  return _context.obstacle
+
+
 func _parent_moved(from: Vector3, to: Vector3):
   if not encounter:
     return

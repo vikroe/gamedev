@@ -54,6 +54,17 @@ func _check_end_conditions():
     end_encounter()
 
 
+func _collect_navigation_obstacles(excluded_actor: TurnAgent = null) -> Array[NavigationObstacle3D]:
+  var obstacles: Array[NavigationObstacle3D] = []
+  for actor in actors:
+    if actor == excluded_actor:
+      continue
+    var obstacle := actor.get_navigation_obstacle()
+    if obstacle:
+      obstacles.append(obstacle)
+  return obstacles
+
+
 # In the future we might have multiple encounters at once on one map
 func start_encounter(rebake := true):
   if len(actors):
@@ -66,10 +77,10 @@ func start_encounter(rebake := true):
   waiting = true
 
   if rebake:
-    var obstacles: Array[NavigationObstacle3D] = []
-    for i in range(1, len(actors)):
-      if actors[i].obstacle:
-        obstacles.append(actors[i].obstacle)
+    var current_actor: TurnAgent = null
+    if len(actors):
+      current_actor = actors[0]
+    var obstacles := _collect_navigation_obstacles(current_actor)
     await NavigationManager.rebake_with_obstacles(obstacles)
   trigger_current_actor()
 
@@ -96,10 +107,8 @@ func current_actor_did_action():
   current_index = (current_index + 1) % len(actors)
 
   # Rebake navigation region
-  var obstacles: Array[NavigationObstacle3D] = []
-  for i in range(len(actors)):
-    if i != current_index and actors[i].obstacle:
-      obstacles.append(actors[i].obstacle)
+  var current_actor := actors[current_index]
+  var obstacles := _collect_navigation_obstacles(current_actor)
   await NavigationManager.rebake_with_obstacles(obstacles)
 
   waiting = false

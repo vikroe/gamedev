@@ -2,7 +2,7 @@ class_name AbilityCaster extends Node
 
 signal cache_updated
 
-const ABILITIES: Registry = preload('res://game/combat/abilities/ability_registry.tres')
+const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
 
 var sources: Array[Callable] = []
 
