@@ -15,7 +15,7 @@ size = Vector3(0.2, 0.2, 0.2)
 [node name="HealthKit" type="RigidBody3D" unique_id=1015994632]
 collision_layer = 4
 script = ExtResource("1_ehbtl")
-_data_path = &"res://game/inventory/items/weapons/rifle/rifle_data.tres"
+_data_path = &"res://game/inventory/items/consumables/health_kit/health_kit.tres"
 metadata/_custom_type_script = "uid://cixdrj5t3ov4v"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=122597190]

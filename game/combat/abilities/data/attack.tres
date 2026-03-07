@@ -14,7 +14,9 @@ metadata/_custom_type_script = "uid://dtte5xle2rna7"
 [resource]
 resource_local_to_scene = true
 script = ExtResource("5_x8hhi")
+target_type = 1
 icon = ExtResource("3_6ydtu")
+name = "Ranged Attack"
 projectile = ExtResource("4_x8hhi")
 effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_qykpl")])
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

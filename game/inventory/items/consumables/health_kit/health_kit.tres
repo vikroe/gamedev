@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://8qkbnr0gev36"]
 
-[ext_resource type="PackedScene" uid="uid://dfbgmndx7683d" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="1_boma1"]
+[ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="1_boma1"]
 [ext_resource type="Script" uid="uid://bj8krj7ttmead" path="res://game/inventory/item_data.gd" id="1_ixfly"]
 
 [resource]

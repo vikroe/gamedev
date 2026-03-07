@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://xcm5hpfhm4iq"]
+
+[ext_resource type="Script" uid="uid://c4cb65hmtscu6" path="res://game/combat/abilities/effects/action_effect.gd" id="1_ec4hj"]
+[ext_resource type="Texture2D" uid="uid://cw2hvxvm14vq3" path="res://icon.svg" id="2_n8yml"]
+[ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://game/combat/abilities/ability.gd" id="3_hv4h8"]
+
+[resource]
+script = ExtResource("3_hv4h8")
+role = 1
+icon = ExtResource("2_n8yml")
+name = "Drink Healing Potion"
+max_distance = 0.0
+metadata/_custom_type_script = "uid://v5qi505nhm5i"
