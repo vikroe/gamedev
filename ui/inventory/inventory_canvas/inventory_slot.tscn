@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://dusfxdqhbha3f"]
+[gd_scene format=3 uid="uid://dusfxdqhbha3f"]
 
-[ext_resource type="Script" path="res://ui/inventory/inventory_canvas/inventory_slot.gd" id="1_gr1u4"]
+[ext_resource type="Script" uid="uid://caeo558f3s1ks" path="res://ui/inventory/inventory_canvas/inventory_slot.gd" id="1_gr1u4"]
 
-[node name="InventorySlot" type="Control"]
+[node name="InventorySlot" type="Control" unique_id=1238609516]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 3
 anchor_right = 0.033333335
@@ -12,7 +12,7 @@ mouse_default_cursor_shape = 2
 script = ExtResource("1_gr1u4")
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=451069010]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -20,9 +20,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="Icon" type="TextureRect" parent="PanelContainer"]
+[node name="Icon" type="TextureRect" parent="PanelContainer" unique_id=978111001]
 layout_mode = 2
+expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer"]
+[node name="Name" type="Label" parent="PanelContainer" unique_id=2046650432]
 layout_mode = 2
 mouse_filter = 1
