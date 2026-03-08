@@ -1,6 +1,7 @@
 class_name InventoryCanvas extends Control
 
 signal slot_updated(data: ItemData, stack: int, slot_id: int)
+signal consume_requested(data: ItemData, slot_id: int)
 
 @export var columns := 5
 
@@ -59,14 +60,16 @@ func _adjust_slot_count():
 
 func _set_inventory(new_inventory: Inventory):
   if inventory and is_instance_valid(inventory):
-    Signals.safe_disconnect(inventory.updated_inventory, _update_slots)
+    Signals.safe_disconnect(inventory.inventory_updated, _update_slots)
     Signals.safe_disconnect(slot_updated, inventory.insert_item)
+    Signals.safe_disconnect(consume_requested, inventory.on_consume_requested)
   inventory = new_inventory
   if not inventory:
     _update_slots()
     return
-  Signals.safe_connect(inventory.updated_inventory, _update_slots)
+  Signals.safe_connect(inventory.inventory_updated, _update_slots)
   Signals.safe_connect(slot_updated, inventory.insert_item)
+  Signals.safe_connect(consume_requested, inventory.on_consume_requested)
 
   _update_slots()
 
@@ -97,6 +100,7 @@ func _add_slot(item: ItemData, stack: int, scene: InventorySlot = null):
   _inner_container.add_child(slot_scene)
   _slots.push_back(slot_scene)
   slot_scene.slot_set.connect(_on_slot_set.bindv([len(_slots) - 1]))
+  slot_scene.consume_requested.connect(consume_requested.emit.bindv([len(_slots) - 1]))
   slot_scene.set_slot(item, stack)
 
 

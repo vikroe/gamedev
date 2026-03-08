@@ -1,12 +1,13 @@
 @abstract
 class_name ActionEffect extends Resource
 
-var id: StringName:
-  get: return _get_id()
-
 @export var die: int
 @export var rolls: int
 @export var offset: int
+
+var id: StringName:
+  get:
+    return _get_id()
 
 @abstract func _get_id() -> StringName
 
@@ -14,7 +15,8 @@ var id: StringName:
   origin: GameObject,
   target: GameObject,
   target_position: Vector3,
-  modifiers: Array[AbilityModifier] = []) -> void
+  modifiers: Array[AbilityModifier] = []
+) -> void
 
 
 func modified_die_roll(modifiers: Array[AbilityModifier]) -> int:

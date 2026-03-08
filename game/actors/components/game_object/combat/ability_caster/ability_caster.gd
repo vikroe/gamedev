@@ -1,6 +1,7 @@
 class_name AbilityCaster extends Node
 
 signal cache_updated
+signal ability_cast(entry: AbilityEntry)
 
 const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
 
@@ -12,16 +13,28 @@ var _context: GameObjectContext
 
 
 func setup(context: GameObjectContext):
-  if _context and _context.equipment_manager:
-    Signals.safe_disconnect(_context.equipment_manager.equipment_updated, update_cache)
+  sources = []
+  if _context:
+    if _context.equipment_manager:
+      Signals.safe_disconnect(_context.equipment_manager.equipment_updated, update_cache)
+    if _context.inventory:
+      Signals.safe_disconnect(_context.inventory.inventory_updated, update_cache)
 
   _context = context
   if _context.equipment_manager:
-    sources = [
-      _context.equipment_manager.get_attack_ability,
-      _context.equipment_manager.get_equipment_abilities,
-    ]
+    (
+      sources
+      . append_array(
+        [
+          _context.equipment_manager.get_attack_ability,
+          _context.equipment_manager.get_equipment_abilities,
+        ]
+      )
+    )
     Signals.safe_connect(_context.equipment_manager.equipment_updated, update_cache)
+  if _context.inventory:
+    sources.append_array([_context.inventory.get_consumable_abilities])
+    Signals.safe_connect(_context.inventory.inventory_updated, update_cache)
   else:
     var unarmed_action = func unarmed_action():
       var entry = AbilityEntry.new()
@@ -66,6 +79,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     host.add_child(instance)
   else:
     _apply_effects(ability, host, target, target_position, modifiers)
+  ability_cast.emit(entry)
 
 
 func _collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
@@ -75,7 +89,7 @@ func _collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
     Globals.AbilitySourceType.CONSUMABLE:
       if is_instance_valid(entry.source) and entry.source is ItemData:
         source_modifiers.append_array(entry.source.modifiers)
-  
+
   return source_modifiers
 
 
@@ -174,7 +188,10 @@ func can_cast_from_position(
 
 
 func _apply_effects(
-  ability: Ability, origin: GameObject, target: GameObject, target_position: Vector3,
+  ability: Ability,
+  origin: GameObject,
+  target: GameObject,
+  target_position: Vector3,
   modifiers: Array[AbilityModifier] = []
 ):
   for effect in ability.effects:

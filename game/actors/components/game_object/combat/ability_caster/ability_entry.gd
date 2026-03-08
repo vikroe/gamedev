@@ -4,4 +4,4 @@ var id: String
 var action: Ability
 var source_type: Globals.AbilitySourceType
 var source: Variant
-var source_slot: Globals.EquipmentSlotType
+var source_slot: int

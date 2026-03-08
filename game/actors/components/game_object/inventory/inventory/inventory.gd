@@ -1,6 +1,8 @@
 class_name Inventory extends Node
 
-signal updated_inventory
+signal inventory_updated
+
+const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
 
 @export var carry_capacity := 50
 
@@ -8,9 +10,19 @@ var items: Dictionary[int, ItemData] = {}
 var item_stacks: Dictionary[int, int] = {}
 var current_weight: float = 0  # Do not consider in evaluation
 
-# func _ready():
-#   current_weight = items.values()  \
-#       .reduce(func (acc, x: ItemData): return acc + x.stack_size * x.weight, 0.0)
+var _context: GameObjectContext
+
+
+func setup(context: GameObjectContext):
+  if _context:
+    if _context.ability_caster:
+      Signals.safe_disconnect(_context.ability_caster.ability_cast, _on_consumable_cast)
+
+  _context = context
+  if not _context:
+    return
+  if _context.ability_caster:
+    Signals.safe_connect(_context.ability_caster.ability_cast, _on_consumable_cast)
 
 
 func _find_first_empty_slot() -> int:
@@ -64,7 +76,7 @@ func _remove_item(item: ItemData, count: int, picked_slot: int):
     item_stacks.erase(picked_slot)
   else:
     item_stacks.set(picked_slot, new_stack_size)
-  updated_inventory.emit()
+  inventory_updated.emit()
 
 
 func _fill_stack(item: ItemData, count: int, slot: int):
@@ -100,7 +112,7 @@ func insert_item(item: ItemData, count := 1, picked_slot := -1, emit := true):
       slot = _find_first_empty_slot()
   _fill_stack(item, count, slot)
   if emit:
-    updated_inventory.emit()
+    inventory_updated.emit()
 
 
 func insert_item_node(item: Item, picked_slot := -1):
@@ -117,4 +129,34 @@ func drop_item(picked_slot: int):
     get_tree().current_scene.add_child(item_node)
     items.erase(picked_slot)
     item_stacks.erase(picked_slot)
-    updated_inventory.emit()
+    inventory_updated.emit()
+
+
+func get_consumable_abilities() -> Array[AbilityEntry]:
+  var entries: Array[AbilityEntry] = []
+  var slots := items.keys()
+  for slot in slots:
+    var item := items[slot]
+    if item.consume_ability:
+      var new_entry = AbilityEntry.new()
+      new_entry.id = String(item.consume_ability) + ":" + str(slot)
+      new_entry.action = ABILITIES.load_entry(item.consume_ability)
+      new_entry.source = item
+      new_entry.source_type = Globals.AbilitySourceType.CONSUMABLE
+      new_entry.source_slot = slot
+      entries.push_back(new_entry)
+  return entries
+
+
+func _on_consumable_cast(entry: AbilityEntry) -> void:
+  if entry.source_type != Globals.AbilitySourceType.CONSUMABLE:
+    return
+  _remove_item(entry.source as ItemData, 1, entry.source_slot)
+
+
+func on_consume_requested(data: ItemData, slot: int) -> void:
+  if not _context or not _context.ability_caster:
+    return
+  var key := String(data.consume_ability) + ":" + str(slot)
+  var host := _context.host
+  _context.ability_caster.cast_ability(key, host, host.origin)

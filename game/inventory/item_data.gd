@@ -9,5 +9,5 @@ class_name ItemData extends Resource
 @export var max_stack_size := 1
 @export var icon: Texture2D = null
 
-@export var consume_ability: StringName = &''
+@export var consume_ability: StringName = &""
 @export var modifiers: Array[AbilityModifier] = []

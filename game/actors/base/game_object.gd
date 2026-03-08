@@ -59,6 +59,9 @@ func _ready():
 
   if animator and is_instance_valid(animator):
     animator.setup(_context)
+  
+  if inventory and is_instance_valid(inventory):
+    inventory.setup(_context)
 
 
 func _build_context() -> GameObjectContext:

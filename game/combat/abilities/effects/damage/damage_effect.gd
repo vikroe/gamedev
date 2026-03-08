@@ -6,10 +6,7 @@ func _get_id() -> StringName:
 
 
 func apply(
-  _origin: GameObject,
-  target: GameObject,
-  _pos: Vector3,
-  modifiers: Array[AbilityModifier] = []
+  _origin: GameObject, target: GameObject, _pos: Vector3, modifiers: Array[AbilityModifier] = []
 ) -> void:
   if not target or not target.health:
     return
