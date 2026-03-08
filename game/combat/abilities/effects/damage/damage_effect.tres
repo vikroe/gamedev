@@ -5,5 +5,7 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_c4k5q")
-modifier = 2
+die = 6
+rolls = 1
+offset = 1
 metadata/_custom_type_script = "uid://c4cb65hmtscu6"

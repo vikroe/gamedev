@@ -6,17 +6,18 @@
 [ext_resource type="Resource" uid="uid://dwb3dexxw57re" path="res://game/combat/abilities/projectiles/base_projectile/bullet.tres" id="4_x8hhi"]
 [ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://game/combat/abilities/ability.gd" id="5_x8hhi"]
 
-[sub_resource type="Resource" id="Resource_qykpl"]
+[sub_resource type="Resource" id="Resource_6ydtu"]
 script = ExtResource("2_kbaes")
-modifier = 15
+die = 6
+rolls = 1
+offset = 2
 metadata/_custom_type_script = "uid://dtte5xle2rna7"
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("5_x8hhi")
-target_type = 1
 icon = ExtResource("3_6ydtu")
 name = "Ranged Attack"
 projectile = ExtResource("4_x8hhi")
-effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_qykpl")])
+effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_6ydtu")])
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

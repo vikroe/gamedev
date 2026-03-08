@@ -68,7 +68,7 @@ func split_path_by_distance(
   return [actual_path, remainder]
 
 
-func die_roll(dice: Array[int], coefficient: int = 0):
+func die_roll(dice: Array[int], coefficient: int = 0) -> int:
   var result = coefficient
   for die in dice:
     result += randi_range(1, die)
