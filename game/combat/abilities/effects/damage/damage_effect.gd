@@ -1,6 +1,10 @@
 class_name DamageEffect extends ActionEffect
 
 
+func _get_id() -> StringName:
+  return &"damage"
+
+
 func apply(
   _origin: GameObject,
   target: GameObject,

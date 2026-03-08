@@ -36,8 +36,8 @@ func setup(context: GameObjectContext):
 
 
 func cast_ability(ability_id: String, target: GameObject, target_position: Vector3):
-  var ability := get_ability_by_id(ability_id)
-  if not ability or not _context or not _context.host or not _context.navigator:
+  var entry := cached_abilities.get(ability_id) as AbilityEntry
+  if not entry or not _context or not _context.host or not _context.navigator:
     return
   var host = _context.host
 
@@ -51,17 +51,32 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     if Signals.was_interrupted(result):
       return
 
+  var modifiers := _collect_modifiers(entry)
+
   # Play the casting animation
   if _context.animator:
     await _context.animator.one_shot_await("ThrowOneShot")
+
+  var ability := entry.action
   var curve := get_guide(host.origin, target_position)
   if ability.projectile:
     var instance = ability.projectile.instantiate(
-      curve, _apply_effects.bind(ability, host, target, target_position)
+      curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
     )
     host.add_child(instance)
   else:
-    _apply_effects(ability, host, target, target_position)
+    _apply_effects(ability, host, target, target_position, modifiers)
+
+
+func _collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
+  # Collect from source
+  var source_modifiers: Array[AbilityModifier] = []
+  match entry.source_type:
+    Globals.AbilitySourceType.CONSUMABLE:
+      if is_instance_valid(entry.source) and entry.source is ItemData:
+        source_modifiers.append_array(entry.source.modifiers)
+  
+  return source_modifiers
 
 
 # Triggered by signal when any sources is updated
@@ -159,10 +174,26 @@ func can_cast_from_position(
 
 
 func _apply_effects(
-  ability: Ability, origin: GameObject, target: GameObject, target_position: Vector3
+  ability: Ability, origin: GameObject, target: GameObject, target_position: Vector3,
+  modifiers: Array[AbilityModifier] = []
 ):
   for effect in ability.effects:
-    effect.apply(origin, target, target_position)
+    var filtered := _filter_modifiers(effect, modifiers)
+    effect.apply(origin, target, target_position, filtered)
+
+
+func _filter_modifiers(
+  effect: ActionEffect, modifiers: Array[AbilityModifier]
+) -> Array[AbilityModifier]:
+  var result: Array[AbilityModifier] = []
+  for mod in modifiers:
+    match mod.target_type:
+      Globals.ModifierTargetType.ALL:
+        result.append(mod)
+      Globals.ModifierTargetType.ID:
+        if mod.target == effect.id:
+          result.append(mod)
+  return result
 
 
 func find_casting_position(ability_id: StringName, target: GameObject, filter: Callable):

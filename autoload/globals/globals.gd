@@ -34,7 +34,7 @@ enum AbilitySourceType {
 
 enum AbilityRole {
   WEAPON_ATTACK,
-  CONSUMABLE,
+  KIT,
 }
 
 enum ModifierTargetType {
