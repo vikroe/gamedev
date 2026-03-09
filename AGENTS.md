@@ -26,6 +26,7 @@ gdformat .
 ## General Notes
 - Never hallucinate. Use Godot stable documentation to verify API usage.
 - If asked to look at files from `addons/`, ask for confirmation first.
+- When working on a task, create a checklist of tasks and follow it.
 
 ## Architecture
 

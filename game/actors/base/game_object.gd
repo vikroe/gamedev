@@ -102,8 +102,12 @@ func _deinitialize():
 func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
   if action and ability_caster.cached_abilities.has(action.id):
     var target = col if col is GameObject else null
-    if ability_caster.can_cast(action.id, target, pos):
-      ability_caster.cast_ability(action.id, target, pos)
+    var target_pos := pos
+    if action.action.target_type == Globals.AbilityTargetType.SELF:
+      target = self
+      target_pos = origin
+    if ability_caster.can_cast(action.id, target, target_pos):
+      ability_caster.cast_ability(action.id, target, target_pos)
     return
   if col is Item and equipment_manager:
     inventory.insert_item_node(col)

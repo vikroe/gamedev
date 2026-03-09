@@ -2,14 +2,14 @@ class_name PlayerController extends CharacterBody3D
 
 signal world_click(position: Vector3, collider: Node3D, action: AbilityEntry)
 signal new_hover(object: GameObject)
-signal changed_character(character: GameObject)
+signal character_changed(character: GameObject)
 
 @export var move_speed = 10
 
 var current_character: GameObject:
   set = _set_current_character
 var selected_action: AbilityEntry:
-  set = set_action
+  set = set_hotbar_action
 var hovered_object: GameObject
 var cached_ray_cast: Variant = [null, null]
 
@@ -40,9 +40,9 @@ func _set_current_character(new_character: GameObject):
     if new_character.navigator:
       Signals.safe_connect(new_character.navigator.character_moved, _on_current_character_moved)
   else:
-    set_action(null)
+    set_hotbar_action(null)
     handle_guides(null, null)
-  changed_character.emit(new_character)
+  character_changed.emit(new_character)
 
 
 func _on_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
@@ -59,18 +59,27 @@ func _unset_current_character():
   current_character = null
 
 
-func set_action(action: AbilityEntry) -> void:
-  if action == null:
-    selected_action = action
+func set_hotbar_action(entry: AbilityEntry) -> void:
+  if entry == null:
+    selected_action = entry
     return
   if not current_character:
     return
   var turn_agent = current_character.turn_agent
-  if not current_character.ability_caster.cached_abilities.has(action.id):
+  if not current_character.ability_caster.cached_abilities.has(entry.id):
     return
+
+  if entry.action.target_type == Globals.AbilityTargetType.SELF:
+    current_character.ability_caster.cast_ability(
+      entry.id,
+      current_character,
+      current_character.origin
+    )
+    return
+
   if turn_agent.acting or not turn_agent.encounter:
-    if selected_action != action:
-      selected_action = action
+    if selected_action != entry:
+      selected_action = entry
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -84,7 +93,7 @@ func _unhandled_input(event: InputEvent) -> void:
   elif Input.is_action_just_pressed("LMB"):
     if ray_hit[0]:
       world_click.emit(ray_hit[0], ray_hit[1], selected_action)
-      set_action(null)
+      set_hotbar_action(null)
   elif Input.is_action_just_pressed("ui_cancel"):
     if selected_action:
       get_viewport().set_input_as_handled()

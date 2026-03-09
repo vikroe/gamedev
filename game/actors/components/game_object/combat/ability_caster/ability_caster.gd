@@ -58,11 +58,12 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   _context.navigator.interrupt()
 
   # Play the casting animation
-  var rotating = _context.navigator.look_at_point(target_position)
-  if rotating:
-    var result = await _context.navigator.target_reached
-    if Signals.was_interrupted(result):
-      return
+  if entry.action.target_type != Globals.AbilityTargetType.SELF:
+    var rotating = _context.navigator.look_at_point(target_position)
+    if rotating:
+      var result = await _context.navigator.target_reached
+      if Signals.was_interrupted(result):
+        return
 
   var modifiers := _collect_modifiers(entry)
 
@@ -169,6 +170,8 @@ func can_cast(ability_id: String, target: GameObject, target_position: Vector3) 
 func can_cast_from_position(
   ability: Ability, position: Vector3, target: GameObject, ray_position: Vector3
 ):
+  if ability.target_type == Globals.AbilityTargetType.SELF:
+    return true
   if ability.target_type == Globals.AbilityTargetType.ENTITY and not target:
     return false
   if position.distance_to(ray_position) > ability.max_distance:
