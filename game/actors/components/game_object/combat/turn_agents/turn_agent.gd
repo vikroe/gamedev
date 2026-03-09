@@ -82,10 +82,13 @@ func join_encounter(turn_manager: TurnManager):
   Signals.safe_connect(action_finished, encounter.current_actor_did_action)
   if _context.obstacle:
     _context.obstacle.affect_navigation_mesh = true
+  if is_instance_valid(_context.navigator):
+    _context.navigator.interrupt()
 
 
 func leave_encounter():
   acting = 0
+  current_distance = 0
 
   if encounter:
     Signals.safe_disconnect(action_finished, encounter.current_actor_did_action)
