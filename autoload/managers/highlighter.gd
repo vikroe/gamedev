@@ -1,16 +1,58 @@
 extends Node
 
+const OUTLINE_MASK_LAYER := 20
+
 var outlined_object: GameObject = null:
   set = _set_outlined_object
 
-@onready
-var outline_material: StandardMaterial3D = preload("res://assets/materials/outline/outline.tres")
+var _masked_visuals: Array[VisualInstance3D] = []
+var _previous_mask_values: Dictionary = {}
 
 
-func _set_outlined_object(_object: GameObject) -> void:
-  pass
-#if outlined_object and outlined_object.mesh and is_instance_valid(outlined_object):
-#outlined_object.mesh.material_overlay = null
-#outlined_object = object
-#if object and object.mesh:
-#object.mesh.material_overlay = outline_material
+func _set_outlined_object(new_object: GameObject) -> void:
+  if outlined_object == new_object:
+    return
+
+  _clear_mask()
+  outlined_object = new_object
+  if not outlined_object or not is_instance_valid(outlined_object):
+    return
+
+  Signals.safe_connect(outlined_object.tree_exited, _on_outlined_object_tree_exited)
+
+  _masked_visuals = _collect_visual_instances(outlined_object)
+  for visual in _masked_visuals:
+    _previous_mask_values[visual] = visual.get_layer_mask_value(OUTLINE_MASK_LAYER)
+    visual.set_layer_mask_value(OUTLINE_MASK_LAYER, true)
+
+
+func _on_outlined_object_tree_exited() -> void:
+  _clear_mask()
+  outlined_object = null
+
+
+func _clear_mask() -> void:
+  if outlined_object and is_instance_valid(outlined_object):
+    Signals.safe_disconnect(outlined_object.tree_exited, _on_outlined_object_tree_exited)
+
+  for visual in _masked_visuals:
+    if not is_instance_valid(visual):
+      continue
+    var previous_enabled = _previous_mask_values.get(visual, false)
+    visual.set_layer_mask_value(OUTLINE_MASK_LAYER, previous_enabled)
+
+  _masked_visuals.clear()
+  _previous_mask_values.clear()
+
+
+func _collect_visual_instances(root: Node) -> Array[VisualInstance3D]:
+  var visuals: Array[VisualInstance3D] = []
+  _collect_visual_instances_recursive(root, visuals)
+  return visuals
+
+
+func _collect_visual_instances_recursive(node: Node, result: Array[VisualInstance3D]) -> void:
+  for child in node.get_children():
+    if child is VisualInstance3D:
+      result.append(child)
+    _collect_visual_instances_recursive(child, result)

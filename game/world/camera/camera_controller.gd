@@ -1,7 +1,5 @@
 extends Node3D
 
-signal camera_zoomed
-
 @export var change_speed := 1.0
 @export var change_amount := 0.08
 
@@ -31,4 +29,3 @@ func _physics_process(delta: float) -> void:
       current_progress = target_progress
     progress.progress_ratio = current_progress
     camera.look_at(focus.global_position)
-    camera_zoomed.emit()

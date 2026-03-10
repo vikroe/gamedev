@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://beudo61go50cs" path="res://game/world/levels/world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://1rcrh0dd71ux" path="res://game/world/player_controller/player.tscn" id="2_4wyf3"]
+[ext_resource type="Script" uid="uid://yoeg3ch8d738" path="res://game/world/camera/outline_mask_camera.gd" id="2_7gkdn"]
 [ext_resource type="PackedScene" uid="uid://cocvrdc8q7743" path="res://game/actors/player/player_character.tscn" id="3_4wyf3"]
 [ext_resource type="Script" uid="uid://b66hadr1yf086" path="res://game/combat/managers/turn_manager.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://cjhxbeba5daug" path="res://ui/combat/combat_gui.tscn" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://game/actors/guard/guard.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://game/actors/components/game_object/visual/debug_point/debug_point.gd" id="7_i7141"]
 [ext_resource type="PackedScene" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="8_4mrxx"]
+[ext_resource type="Shader" uid="uid://bgpu7acdpqyq5" path="res://assets/shaders/outline_mask_composite.gdshader" id="9_2cv0b"]
 [ext_resource type="PackedScene" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="9_sga15"]
 [ext_resource type="Script" uid="uid://ctnmdbnyqtqdm" path="res://ui/gui.gd" id="13_2lf6f"]
 
@@ -54,8 +56,26 @@ ambient_light_source = 3
 ambient_light_color = Color(0.844235, 0.884418, 0.91749, 1)
 ambient_light_energy = 1.3
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hv4ry"]
+shader = ExtResource("9_2cv0b")
+shader_parameter/outline_color = Color(0.9607843, 0.4627451, 0.4627451, 0.9)
+shader_parameter/thickness_px = 3.0
+shader_parameter/alpha_threshold = 0.01
+
 [node name="World" type="Node3D" unique_id=1301664980]
 script = ExtResource("1_tlwt5")
+
+[node name="OutlineMaskViewport" type="SubViewport" parent="." unique_id=2121663824]
+transparent_bg = true
+canvas_cull_mask = 4294443008
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="OutlineMaskCamera" type="Camera3D" parent="OutlineMaskViewport" unique_id=1257496826]
+transform = Transform3D(1, 1.1661996e-08, -8.664144e-08, 2.1175824e-22, 0.9910626, 0.13339768, 8.742278e-08, -0.13339768, 0.9910626, 0, 2, 3.502)
+cull_mask = 524288
+current = true
+script = ExtResource("2_7gkdn")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=780564783]
 visible = false
@@ -148,6 +168,14 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("13_2lf6f")
+
+[node name="OutlineOverlay" type="ColorRect" parent="Gui" unique_id=1179651018]
+material = SubResource("ShaderMaterial_hv4ry")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="DebugPoint" type="MeshInstance3D" parent="." unique_id=559176146]
 visible = false

@@ -102,6 +102,10 @@ inventory={
 ]
 }
 
+[layer_names]
+
+3d_render/layer_20="OUTLINE_MASK"
+
 [navigation]
 
 3d/default_cell_size=0.1

@@ -22,23 +22,17 @@ func _enter_tree():
 
 
 func _ready():
-  $CameraController.camera_zoomed.connect(_on_camera_zoom)
   world_click.connect(_on_world_click)
+  Signals.safe_connect(new_hover, Highlighter._set_outlined_object)
 
 
 func _set_current_character(new_character: GameObject):
   if current_character:
-    if current_character.navigator:
-      Signals.safe_disconnect(
-        current_character.navigator.character_moved, _on_current_character_moved
-      )
     Signals.safe_disconnect(current_character.tree_exited, _unset_current_character)
 
   current_character = new_character
   if new_character != null:
     Signals.safe_connect(new_character.tree_exited, _unset_current_character)
-    if new_character.navigator:
-      Signals.safe_connect(new_character.navigator.character_moved, _on_current_character_moved)
   else:
     set_hotbar_action(null)
     handle_guides(null, null)
@@ -49,10 +43,6 @@ func _on_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
   if not current_character:
     return
   current_character._on_player_world_click(pos, col, action)
-
-
-func _on_current_character_moved(_from, _to):
-  handle_guides()
 
 
 func _unset_current_character():
@@ -81,14 +71,13 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-  var ray_hit = _get_ray_hit()
+  var ray_hit = cached_ray_cast
   if event is InputEventMouseMotion:
-    if ray_hit[0]:
-      handle_guides(ray_hit[0], ray_hit[1])
-      update_outline(ray_hit[1])
     if Input.is_action_pressed("MMB"):
       rotate_y(-event.relative.x * 0.005)
   elif Input.is_action_just_pressed("LMB"):
+    # Clicks need a fresh hit to avoid using stale cached data.
+    ray_hit = _get_ray_hit()
     if ray_hit[0]:
       world_click.emit(ray_hit[0], ray_hit[1], selected_action)
       set_hotbar_action(null)
@@ -96,8 +85,6 @@ func _unhandled_input(event: InputEvent) -> void:
     if selected_action:
       get_viewport().set_input_as_handled()
     selected_action = null
-    if ray_hit[0]:
-      handle_guides(ray_hit[0], ray_hit[1])
 
 
 ## Geological jokes? Limestone gets harder on contact with fire, weaker on water
@@ -159,24 +146,15 @@ func update_outline(ray_collider: Node3D) -> void:
     hovered_object = object
 
 
-func _on_camera_zoom():
-  var ray_hit = _get_ray_hit()
-  if ray_hit[0]:
-    handle_guides(ray_hit[0], ray_hit[1])
-
-
-# TODO: FIX ME!
-# new_hover.connect(Highlighter._set_outlined_object)
-
-
 func _physics_process(_delta: float) -> void:
+  var ray_hit = _get_ray_hit()
+  update_outline(ray_hit[1])
+
   var input_x = Input.get_axis("Left", "Right")
   var input_z = Input.get_axis("Up", "Down")
   var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
-  if direction != Vector3.ZERO:
-    var ray_hit = _get_ray_hit()
-    if ray_hit[0]:
-      handle_guides(ray_hit[0], ray_hit[1])
+  if ray_hit[0]:
+    handle_guides(ray_hit[0], ray_hit[1])
   velocity = direction * move_speed
   move_and_slide()
 

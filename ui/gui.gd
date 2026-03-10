@@ -4,6 +4,7 @@ var registry: Dictionary[String, Node] = {}
 
 @onready var inventory_scene := preload("res://ui/inventory/inventory_card.tscn")
 @onready var player: PlayerController = get_node("../Player")
+@onready var outline_overlay = $OutlineOverlay
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -17,6 +18,14 @@ func _unhandled_input(event: InputEvent) -> void:
       inventory.character = player.current_character
       Signals.safe_connect(player.character_changed, inventory.set_character)
       registry.set("inventory", inventory)
+
+
+func set_outline_mask_texture(mask_texture: Texture2D) -> void:
+  if not outline_overlay:
+    return
+  var shader_material = outline_overlay.material as ShaderMaterial
+  if shader_material:
+    shader_material.set_shader_parameter("mask_texture", mask_texture)
 
 
 func _close_menu(identifier: String):
