@@ -27,3 +27,12 @@ expand_mode = 2
 [node name="Name" type="Label" parent="PanelContainer" unique_id=2046650432]
 layout_mode = 2
 mouse_filter = 1
+
+[node name="Stack" type="Label" parent="PanelContainer" unique_id=1528981081]
+custom_minimum_size = Vector2(20, 24)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

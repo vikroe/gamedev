@@ -11,6 +11,7 @@ var _stack: int = 0
 
 @onready var _name: Label = $PanelContainer/Name
 @onready var _icon: TextureRect = $PanelContainer/Icon
+@onready var _stack_label: Label = $PanelContainer/Stack
 
 
 func set_slot(item: ItemData, stack: int):
@@ -20,10 +21,13 @@ func set_slot(item: ItemData, stack: int):
   if not item:
     _icon.texture = null
     _name.text = ""
+    _stack_label.text = ""
   else:
     _icon.texture = item.icon
     if not _icon.texture:
       _name.text = item.name
+    if _item_data.max_stack_size > 1:
+      _stack_label.text = str(_stack)
 
 
 # Emits the slot_set signal with negative stack to show that stuff was removed
