@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EquipableData" format=3 uid="uid://130oipayylru"]
+[gd_resource type="Resource" script_class="EquipableData" format=3]
 
 [ext_resource type="Script" uid="uid://drn8a4qqk1p3w" path="res://game/inventory/equipable_data.gd" id="2_7c4r5"]
 [ext_resource type="PackedScene" uid="uid://dfbgmndx7683d" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="2_41ibq"]

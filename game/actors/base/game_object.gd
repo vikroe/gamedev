@@ -59,7 +59,7 @@ func _ready():
 
   if animator and is_instance_valid(animator):
     animator.setup(_context)
-  
+
   if inventory and is_instance_valid(inventory):
     inventory.setup(_context)
 
@@ -109,8 +109,11 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> 
     if ability_caster.can_cast(action.id, target, target_pos):
       ability_caster.cast_ability(action.id, target, target_pos)
     return
-  if col is Item and equipment_manager:
+  if col is Item and inventory:
+    navigator.look_at_point(pos)
+
     inventory.insert_item_node(col)
+    return
   if turn_agent.encounter:
     var distance_offset = turn_agent.get_distance()
     if distance_offset <= 0.10 or not turn_agent.acting:

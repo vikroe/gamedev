@@ -46,8 +46,6 @@ func remove_actor(actor: TurnAgent, check_end := true):
 func _check_end_conditions():
   var faction_dict: Dictionary[Globals.Faction, bool] = {}
   for a in actors:
-    if not a.owner.faction:
-      printerr(a.owner.name, " does not have an assigned faction.")
     faction_dict.set(a.owner.faction, true)
   if faction_dict.keys().size() <= 1:
     print("[TURN_MANAGER]: Encounter ended.")

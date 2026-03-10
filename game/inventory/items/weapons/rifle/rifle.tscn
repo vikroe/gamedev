@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dfbgmndx7683d"]
+[gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://cixdrj5t3ov4v" path="res://game/inventory/item.gd" id="1_kx4x3"]
 

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://8qkbnr0gev36"]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cxsqic7jmi3ll"]
 
 [ext_resource type="Texture2D" uid="uid://ciqhxwsxcmhkt" path="res://assets/icons/health_kit.png" id="1_44w0w"]
-[ext_resource type="PackedScene" uid="uid://bmu6d1i1rb1n6" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="1_boma1"]
+[ext_resource type="PackedScene" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="1_boma1"]
 [ext_resource type="Script" uid="uid://bj8krj7ttmead" path="res://game/inventory/item_data.gd" id="1_ixfly"]
 [ext_resource type="Script" uid="uid://cgoaajw6ux7ko" path="res://game/combat/abilities/modifiers/ability_modifier.gd" id="1_p6q4w"]
 

@@ -71,9 +71,7 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
 
   if entry.action.target_type == Globals.AbilityTargetType.SELF:
     current_character.ability_caster.cast_ability(
-      entry.id,
-      current_character,
-      current_character.origin
+      entry.id, current_character, current_character.origin
     )
     return
 
