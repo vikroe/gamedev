@@ -11,3 +11,5 @@ class_name ItemData extends Resource
 
 @export var consume_ability: StringName = &""
 @export var modifiers: Array[AbilityModifier] = []
+
+@export var ability_string_ids: Array[StringName] = []
