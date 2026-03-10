@@ -1,15 +1,18 @@
 extends Node
 
+signal color_changed(color: Color)
+
 const OUTLINE_MASK_LAYER := 20
 
-var outlined_object: GameObject = null:
+var outlined_object: Node3D = null:
   set = _set_outlined_object
 
 var _masked_visuals: Array[VisualInstance3D] = []
 var _previous_mask_values: Dictionary = {}
+var _current_color: Color = Color.BLACK
 
 
-func _set_outlined_object(new_object: GameObject) -> void:
+func _set_outlined_object(new_object: Node3D) -> void:
   if outlined_object == new_object:
     return
 
@@ -18,7 +21,13 @@ func _set_outlined_object(new_object: GameObject) -> void:
   if not outlined_object or not is_instance_valid(outlined_object):
     return
 
-  Signals.safe_connect(outlined_object.tree_exited, _on_outlined_object_tree_exited)
+  if new_object is GameObject:
+    Signals.safe_connect(outlined_object.tree_exited, _on_outlined_object_tree_exited)
+
+  var new_color = _get_object_color(outlined_object)
+  if new_color != _current_color:
+    _current_color = new_color
+    color_changed.emit(_current_color)
 
   _masked_visuals = _collect_visual_instances(outlined_object)
   for visual in _masked_visuals:
@@ -56,3 +65,12 @@ func _collect_visual_instances_recursive(node: Node, result: Array[VisualInstanc
     if child is VisualInstance3D:
       result.append(child)
     _collect_visual_instances_recursive(child, result)
+
+
+func _get_object_color(object: Node3D) -> Color:
+  if object is Item:
+    return Color.BLUE
+  elif object is GameObject:
+    return Color(0.9607843, 0.4627451, 0.4627451, 0.9)
+
+  return Color.BLACK

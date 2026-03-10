@@ -1,7 +1,7 @@
 class_name PlayerController extends CharacterBody3D
 
 signal world_click(position: Vector3, collider: Node3D, action: AbilityEntry)
-signal new_hover(object: GameObject)
+signal new_hover(object: Node3D)
 signal character_changed(character: GameObject)
 
 @export var move_speed = 10
@@ -10,7 +10,7 @@ var current_character: GameObject:
   set = _set_current_character
 var selected_action: AbilityEntry:
   set = set_hotbar_action
-var hovered_object: GameObject
+var hovered_object: Node3D
 var cached_ray_cast: Variant = [null, null]
 
 @onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
@@ -140,7 +140,7 @@ func _update_navigation_guide(ray_position):
 
 
 func update_outline(ray_collider: Node3D) -> void:
-  var object = ray_collider if ray_collider is GameObject else null
+  var object = ray_collider if (ray_collider is GameObject or ray_collider is Item) else null
   if hovered_object != object:
     new_hover.emit(object)
     hovered_object = object

@@ -28,6 +28,7 @@ func _ready() -> void:
   # Outline mask viewport setup
   outline_viewport_camera.main_camera = player_controller.camera
   overlay_gui.set_outline_mask_texture(outline_mask_viewport.get_texture())
+  Signals.safe_connect(Highlighter.color_changed, overlay_gui.on_highlighter_color_change)
 
   # Check in game_objects already in scene
   var game_objects = get_tree().get_nodes_in_group("game_objects") as Array[GameObject]
