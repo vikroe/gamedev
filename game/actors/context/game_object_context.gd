@@ -12,6 +12,7 @@ var inventory: Inventory
 var equipment_manager: EquipmentManager
 var ability_caster: AbilityCaster
 var attack_string_id: StringName
+var rig: CharacterRig
 
 # Optional fields
 var behavior: Behavior

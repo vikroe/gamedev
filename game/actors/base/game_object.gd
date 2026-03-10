@@ -7,6 +7,7 @@ class_name GameObject extends CharacterBody3D
 @export var collider: CollisionShape3D
 @export var health: Health
 @export var animator: Animator
+@export var character_rig: CharacterRig
 @export var equipment_manager: EquipmentManager
 @export var inventory: Inventory
 @export var ability_caster: AbilityCaster
@@ -84,6 +85,7 @@ func _populate_context(context: GameObjectContext):
   context.equipment_manager = equipment_manager
   context.ability_caster = ability_caster
   context.behavior = behavior
+  context.rig = character_rig
   context.attack_string_id = attack_string_id
 
 

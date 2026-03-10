@@ -20,15 +20,9 @@ func check_in(world: World):
 
 
 func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotType) -> bool:
-  if _context.character_rig and not _context.character_rig.equipment_slots.has(slot):
+  if _context.rig and not _context.rig.equipment_slots.has(slot):
     return false
   return true
-
-
-func get_allowed_slots() -> Array[Globals.EquipmentSlotType]:
-  if not _context.character_rig:
-    return []
-  return _context.character_rig.equipment_slots.keys()
 
 
 func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item = null):
@@ -45,8 +39,8 @@ func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item
   equipment_data.set(slot, equipable)
 
   # TODO: Update animation on different equip
-  if _context.character_rig:
-    var attachment := _context.character_rig.equipment_slots.get(slot) as BoneAttachment3D
+  if _context.rig:
+    var attachment := _context.rig.equipment_slots.get(slot) as BoneAttachment3D
     if not item:
       var equipment_scene = equipable.scene.instantiate() as Item
       attachment.add_child(equipment_scene)
