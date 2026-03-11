@@ -69,8 +69,12 @@ func _collect_visual_instances_recursive(node: Node, result: Array[VisualInstanc
 
 func _get_object_color(object: Node3D) -> Color:
   if object is Item:
-    return Color.BLUE
+    return Globals.ITEM_OUTLINE
   elif object is GameObject:
-    return Color(0.9607843, 0.4627451, 0.4627451, 0.9)
+    match object.faction:
+      Globals.Faction.GUARDS:
+        return Globals.ENEMY_OUTLINE
+      Globals.Faction.PLAYERS:
+        return Globals.FRIEND_OUTLINE
 
   return Color.BLACK
