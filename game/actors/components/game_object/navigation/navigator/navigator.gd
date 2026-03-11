@@ -48,6 +48,19 @@ func reset():
 
 func move_to_point(target: Vector3, max_distance: float = INF, check_traversable := true):
   await NavigationManager.wait_for_map_sync()
+  if not _context:
+    target_reached.emit({"interrupted": true, "reason": "missing_context"})
+    return
+  if not _context.host or not is_instance_valid(_context.host):
+    target_reached.emit({"interrupted": true, "reason": "missing_host"})
+    return
+  var nav_agent := _context.navigation_agent
+  if not nav_agent or not is_instance_valid(nav_agent):
+    target_reached.emit({"interrupted": true, "reason": "missing_navigation_agent"})
+    return
+  if not nav_agent.get_parent() or not nav_agent.is_inside_tree():
+    target_reached.emit({"interrupted": true, "reason": "detached_navigation_agent"})
+    return
 
   if check_traversable and not await NavigationManager.is_traversable_point(target):
     target_reached.emit({"interrupted": true, "reason": "not_traversable"})
@@ -55,16 +68,16 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   _interrupted = false
   target = NavigationManager.find_point_on_map(target)
 
-  _context.navigation_agent.target_position = target
-  _next_target = _context.navigation_agent.get_next_path_position()
+  nav_agent.target_position = target
+  _next_target = nav_agent.get_next_path_position()
 
-  var path = _context.navigation_agent.get_current_navigation_path()
+  var path = nav_agent.get_current_navigation_path()
   var trimmed_path = Math.trim_path(path, max_distance)
   if trimmed_path.is_empty():
     target_reached.emit({"interrupted": true, "reason": "no_path"})
     return
-  _context.navigation_agent.target_position = trimmed_path[-1]
-  _next_target = _context.navigation_agent.get_next_path_position()
+  nav_agent.target_position = trimmed_path[-1]
+  _next_target = nav_agent.get_next_path_position()
 
   _navigation_target = trimmed_path[-1]
   _moving = true

@@ -96,7 +96,7 @@ func leave_encounter():
   encounter = null
   if _context and _context.obstacle:
     _context.obstacle.affect_navigation_mesh = false
-  if _context and _context.behavior:
+  if _can_start_idle_behavior():
     _context.behavior.start_idle()
 
 
@@ -109,6 +109,16 @@ func end_turn():
 func deinitialize():
   if encounter:
     encounter.remove_actor(self)
+
+
+func _can_start_idle_behavior() -> bool:
+  if not _context or not _context.behavior:
+    return false
+  if not _context.host or not is_instance_valid(_context.host):
+    return false
+  if _context.host.is_queued_for_deletion():
+    return false
+  return _context.host.is_inside_tree()
 
 
 #region save_utils
