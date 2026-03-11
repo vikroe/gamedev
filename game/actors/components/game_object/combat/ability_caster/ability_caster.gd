@@ -69,7 +69,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
 
   # Play the casting animation
   if _context.animator:
-    await _context.animator.one_shot_await("ThrowOneShot")
+    await _context.animator.one_shot_await("Throw")
 
   var ability := entry.action
   var curve := get_guide(host.origin, target_position)
