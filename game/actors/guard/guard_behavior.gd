@@ -73,16 +73,22 @@ func _initiate_combat(target: GameObject):
 
   if not _context or not _context.turn_agent:
     return
-  if target.turn_agent and target.turn_agent.encounter:
+  if target and target.turn_agent and target.turn_agent.encounter:
     _context.turn_agent.join_encounter(target.turn_agent.encounter)
   else:
     combat_initiated.emit()
+
+
+func _on_health_change(_current_health: int, change: int) -> void:
+  if _idle_loop and change < 0:
+    _initiate_combat(null)
 
 
 func _exit_tree():
   stop_idle()
 
 
+#region COMBAT
 func _find_combat_ability(ability: AbilityEntry):
   if ability.action.role == Globals.AbilityRole.WEAPON_ATTACK:
     return true
@@ -173,3 +179,4 @@ func combat_behavior():
   if _context.ability_caster.can_cast(ability.id, target, target.origin):
     await _context.ability_caster.cast_ability(ability.id, target, target.origin)
   _context.turn_agent.end_turn()
+#endregion

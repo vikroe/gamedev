@@ -9,7 +9,13 @@ var _idle_loop: bool
 
 
 func setup(context: GameObjectContext):
+  if _context and _context.health:
+    Signals.safe_disconnect(_context.health.health_changed, _on_health_change)
+
   _context = context
+
+  if _context and _context.health:
+    Signals.safe_connect(_context.health.health_changed, _on_health_change)
 
 
 func bind_turn_manager(turn_manager: TurnManager):
@@ -47,6 +53,8 @@ func _start_idle_async():
   await idle_behavior()
 
 
-@abstract func idle_behavior()
+@abstract func idle_behavior() -> void
 
-@abstract func combat_behavior()
+@abstract func combat_behavior() -> void
+
+@abstract func _on_health_change(current_health: int, change: int) -> void
