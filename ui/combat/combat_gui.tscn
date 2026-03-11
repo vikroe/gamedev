@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cjhxbeba5daug"]
+[gd_scene format=3 uid="uid://cjhxbeba5daug"]
 
 [ext_resource type="Script" uid="uid://cl0g5wonxapmr" path="res://ui/combat/combat_gui.gd" id="1_ieihl"]
 [ext_resource type="Script" uid="uid://drc1h2s1k0l0w" path="res://ui/combat/turn_gui.gd" id="2_ioosd"]
@@ -6,8 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://c8kg8rltqnf3s" path="res://ui/common/action_button/action_button.tscn" id="4_jvf1t"]
 [ext_resource type="Script" uid="uid://b3myp8un3htn" path="res://ui/combat/enemy_gui.gd" id="4_qqs64"]
 [ext_resource type="Script" uid="uid://bhxfd6ws6ncwm" path="res://ui/combat/action_bar.gd" id="4_ra8gh"]
+[ext_resource type="PackedScene" uid="uid://dy0tdsgaxct8a" path="res://ui/combat/turn_queue/turn_queue.tscn" id="7_shrs1"]
 
-[node name="CombatGui" type="Control"]
+[node name="CombatGui" type="Control" unique_id=1172863867]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +20,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("1_ieihl")
 
-[node name="TurnGUI" type="VBoxContainer" parent="."]
+[node name="TurnGUI" type="VBoxContainer" parent="." unique_id=908279773]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 0
 offset_right = 400.0
@@ -27,18 +28,18 @@ offset_bottom = 103.0
 mouse_behavior_recursive = 2
 script = ExtResource("2_ioosd")
 
-[node name="HealthBar" parent="TurnGUI" instance=ExtResource("3_ra8gh")]
+[node name="HealthBar" parent="TurnGUI" unique_id=1809447330 instance=ExtResource("3_ra8gh")]
 layout_mode = 2
 
-[node name="DistanceBar" parent="TurnGUI" instance=ExtResource("3_ra8gh")]
+[node name="DistanceBar" parent="TurnGUI" unique_id=8262131 instance=ExtResource("3_ra8gh")]
 layout_mode = 2
 precision = 1
 
-[node name="EndTurnButton" type="Button" parent="TurnGUI"]
+[node name="EndTurnButton" type="Button" parent="TurnGUI" unique_id=991355296]
 layout_mode = 2
 text = "End turn"
 
-[node name="EnemyGUI" type="VBoxContainer" parent="."]
+[node name="EnemyGUI" type="VBoxContainer" parent="." unique_id=1110302913]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 1
 anchors_preset = 1
@@ -49,15 +50,15 @@ offset_bottom = 59.0
 grow_horizontal = 0
 script = ExtResource("4_qqs64")
 
-[node name="Name" type="Label" parent="EnemyGUI"]
+[node name="Name" type="Label" parent="EnemyGUI" unique_id=663700321]
 layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EnemyHealthBar" parent="EnemyGUI" instance=ExtResource("3_ra8gh")]
+[node name="EnemyHealthBar" parent="EnemyGUI" unique_id=1659242526 instance=ExtResource("3_ra8gh")]
 layout_mode = 2
 
-[node name="ActionBar" type="HBoxContainer" parent="."]
+[node name="ActionBar" type="HBoxContainer" parent="." unique_id=1494052203]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -73,20 +74,27 @@ focus_mode = 2
 mouse_behavior_recursive = 2
 script = ExtResource("4_ra8gh")
 
-[node name="Action1" parent="ActionBar" instance=ExtResource("4_jvf1t")]
+[node name="Action1" parent="ActionBar" unique_id=273178385 instance=ExtResource("4_jvf1t")]
 layout_mode = 2
 
-[node name="Action2" parent="ActionBar" instance=ExtResource("4_jvf1t")]
+[node name="Action2" parent="ActionBar" unique_id=1080937689 instance=ExtResource("4_jvf1t")]
 layout_mode = 2
 
-[node name="Action3" parent="ActionBar" instance=ExtResource("4_jvf1t")]
+[node name="Action3" parent="ActionBar" unique_id=806903405 instance=ExtResource("4_jvf1t")]
 layout_mode = 2
 
-[node name="Action4" parent="ActionBar" instance=ExtResource("4_jvf1t")]
+[node name="Action4" parent="ActionBar" unique_id=1504029209 instance=ExtResource("4_jvf1t")]
 layout_mode = 2
 
-[node name="Action5" parent="ActionBar" instance=ExtResource("4_jvf1t")]
+[node name="Action5" parent="ActionBar" unique_id=107420319 instance=ExtResource("4_jvf1t")]
 layout_mode = 2
 
-[node name="Action6" parent="ActionBar" instance=ExtResource("4_jvf1t")]
+[node name="Action6" parent="ActionBar" unique_id=692833159 instance=ExtResource("4_jvf1t")]
 layout_mode = 2
+
+[node name="TurnQueue" parent="." unique_id=2139884199 instance=ExtResource("7_shrs1")]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.25
+anchor_right = 0.08
+anchor_bottom = 0.75

@@ -1,5 +1,7 @@
 class_name TurnManager extends Node
 
+signal queue_updated
+
 var actors: Array[TurnAgent] = []
 var initiatives = []
 var current_index = 0
@@ -27,6 +29,7 @@ func add_actor(actor: TurnAgent):
     initiatives.push_back(new_initiative)
     actors.push_back(actor)
   actor.join_encounter(self)
+  queue_updated.emit()
 
 
 func remove_actor(actor: TurnAgent, check_end := true):
@@ -39,6 +42,7 @@ func remove_actor(actor: TurnAgent, check_end := true):
         current_index -= 1
       break
 
+  queue_updated.emit()
   if check_end:
     _check_end_conditions()
 
@@ -80,6 +84,8 @@ func start_encounter(rebake := true):
       current_actor = actors[0]
     var obstacles := _collect_navigation_obstacles(current_actor)
     await NavigationManager.rebake_with_obstacles(obstacles)
+
+  queue_updated.emit()
   trigger_current_actor()
 
 
@@ -88,6 +94,7 @@ func end_encounter(rebake := true):
     remove_actor(actor, false)
   if rebake:
     await NavigationManager.rebake_with_obstacles([])
+  queue_updated.emit()
 
 
 func trigger_current_actor():
@@ -110,6 +117,7 @@ func current_actor_did_action():
   await NavigationManager.rebake_with_obstacles(obstacles)
 
   waiting = false
+  queue_updated.emit()
 
 
 func end_turn_button_pressed():

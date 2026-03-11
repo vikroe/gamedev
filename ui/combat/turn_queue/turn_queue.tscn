@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dy0tdsgaxct8a"]
+
+[ext_resource type="Script" uid="uid://dhyoyegcy51hp" path="res://ui/combat/turn_queue/turn_queue.gd" id="1_3vr7s"]
+
+[node name="TurnQueue" type="Control" unique_id=2139884199]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+size_flags_horizontal = 2
+script = ExtResource("1_3vr7s")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=170157395]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Queue" type="VBoxContainer" parent="Margin" unique_id=552945771]
+layout_mode = 2
+theme_override_constants/separation = 8

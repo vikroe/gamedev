@@ -50,7 +50,7 @@ func _start_idle_async():
   await NavigationManager.wait_for_map_sync()
   if not _idle_loop:
     return
-  await idle_behavior()
+  idle_behavior()
 
 
 @abstract func idle_behavior() -> void

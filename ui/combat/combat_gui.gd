@@ -18,6 +18,9 @@ func _set_turn_manager(manager: TurnManager):
   turn_manager = manager
   $TurnGUI.turn_manager = manager
 
+  var turn_queue: TurnQueue = $TurnQueue
+  turn_queue.setup(turn_manager)
+
 
 func _ready():
   mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
