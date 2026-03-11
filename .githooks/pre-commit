@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+echo "pre-commit: running gdlint ."
+gdlint .
+
+echo "pre-commit: running gdformat --check ."
+gdformat --check .
