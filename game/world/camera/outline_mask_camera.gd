@@ -2,6 +2,7 @@ extends Camera3D
 
 var main_camera: Camera3D
 
+
 func _process(_d: float) -> void:
   if not main_camera:
     return

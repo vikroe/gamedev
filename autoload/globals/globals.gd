@@ -1,9 +1,5 @@
 extends Node
 
-const ENEMY_OUTLINE := Color(0.9607843, 0.4627451, 0.4627451, 0.9)
-const FRIEND_OUTLINE := Color(0.4627451, 0.4627451, 0.9607843, 0.9)
-const ITEM_OUTLINE := Color(0.95, 0.95, 0.95, 0.95)
-
 enum Faction {
   PLAYERS,
   GUARDS,
@@ -45,3 +41,7 @@ enum ModifiedStat {
   ADDEND,  ## Adds/Subtracts flat value to the roll
   MULTIPLIER,  ## Multiplies the final value
 }
+
+const ENEMY_OUTLINE := Color(0.9607843, 0.4627451, 0.4627451, 0.9)
+const FRIEND_OUTLINE := Color(0.4627451, 0.4627451, 0.9607843, 0.9)
+const ITEM_OUTLINE := Color(0.95, 0.95, 0.95, 0.95)
