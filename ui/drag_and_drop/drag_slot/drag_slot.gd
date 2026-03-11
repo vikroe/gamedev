@@ -46,7 +46,8 @@ func _can_drop_data(_pos, data: Variant) -> bool:
 func _drop_data(_pos, data: Variant):
   var payload := data as DragData
   if payload.source != self:
-    _accept(payload)
+    # Clear first before updating
     data.source.clear(payload)
+    _accept(payload)
 
 #endregion

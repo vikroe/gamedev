@@ -99,13 +99,9 @@ func _add_slot(item: ItemData, stack: int, scene: InventorySlot = null):
   var slot_scene = scene if scene else _slot_scene.instantiate() as InventorySlot
   _inner_container.add_child(slot_scene)
   _slots.push_back(slot_scene)
-  slot_scene.slot_set.connect(_on_slot_set.bindv([len(_slots) - 1]))
+  slot_scene.slot_set.connect(slot_updated.emit.bindv([len(_slots) - 1]))
   slot_scene.consume_requested.connect(consume_requested.emit.bindv([len(_slots) - 1]))
   slot_scene.set_slot(item, stack)
-
-
-func _on_slot_set(item: ItemData, stack: int, slot_index: int):
-  slot_updated.emit(item, stack, slot_index)
 
 
 func _remove_slot(slot: int):
