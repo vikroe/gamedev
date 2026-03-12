@@ -17,4 +17,5 @@ icon = ExtResource("3_jgbsn")
 name = "Drink Healing Potion"
 max_distance = 0.0
 effects = Array[ExtResource("1_jgbsn")]([SubResource("Resource_img14")])
+animation = &"Use_Item"
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

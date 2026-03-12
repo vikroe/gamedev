@@ -9,6 +9,7 @@ class TestEmitter:
   signal fired
   signal fired_with_int(value: int)
   signal fired_with_many(a: int, b: String, c: Vector3)
+  signal fired_with_dict(args: Dictionary)
 
 
 var _done_count := 0
@@ -77,3 +78,73 @@ func test_threshold_zero_is_treated_as_one() -> void:
 
   emitter.fired.emit()
   assert_eq(_done_payload.get("type"), "THRESHOLD")
+
+
+func test_filter_dict_partial_match() -> void:
+  var emitter := TestEmitter.new()
+  var awaiter := AwaiterScript.new(
+    [emitter.fired_with_dict], 1, 1.0, {"fired_with_dict": {"interrupted": false}}
+  )
+  awaiter.done.connect(_on_done)
+
+  emitter.fired_with_dict.emit({"interrupted": true, "reason": "no_path"})
+  assert_eq(_done_count, 0, "Should not count when filter does not match.")
+
+  emitter.fired_with_dict.emit({"interrupted": false})
+  assert_eq(_done_count, 1)
+  assert_eq(_done_payload.get("type"), "THRESHOLD")
+
+
+func test_filter_survives_mismatch() -> void:
+  var emitter := TestEmitter.new()
+  var awaiter := AwaiterScript.new([emitter.fired_with_int], 1, 1.0, {"fired_with_int": 42})
+  awaiter.done.connect(_on_done)
+
+  emitter.fired_with_int.emit(1)
+  emitter.fired_with_int.emit(2)
+  emitter.fired_with_int.emit(3)
+  assert_eq(_done_count, 0, "Should ignore non-matching emissions.")
+
+  emitter.fired_with_int.emit(42)
+  assert_eq(_done_count, 1)
+  assert_eq(_done_payload.get("type"), "THRESHOLD")
+
+
+func test_filter_callable() -> void:
+  var emitter := TestEmitter.new()
+  var awaiter := AwaiterScript.new(
+    [emitter.fired_with_int], 1, 1.0, {"fired_with_int": func(v: int) -> bool: return v > 10}
+  )
+  awaiter.done.connect(_on_done)
+
+  emitter.fired_with_int.emit(5)
+  assert_eq(_done_count, 0, "Should not count when callable returns false.")
+
+  emitter.fired_with_int.emit(11)
+  assert_eq(_done_count, 1)
+  assert_eq(_done_payload.get("type"), "THRESHOLD")
+
+
+func test_filter_with_timeout() -> void:
+  var emitter := TestEmitter.new()
+  var awaiter := AwaiterScript.new([emitter.fired_with_int], 1, 0.05, {"fired_with_int": 99})
+  awaiter.done.connect(_on_done, ConnectFlags.CONNECT_ONE_SHOT)
+
+  emitter.fired_with_int.emit(1)
+
+  var emitted: bool = await wait_for_signal(awaiter.done, 0.5)
+  assert_true(emitted)
+  assert_eq(_done_payload.get("type"), "TIMEOUT")
+
+
+func test_cancel_cleans_up_filtered_connections() -> void:
+  var emitter := TestEmitter.new()
+  var awaiter := AwaiterScript.new([emitter.fired_with_int], 1, 1.0, {"fired_with_int": 42})
+  awaiter.done.connect(_on_done)
+
+  awaiter.cancel()
+  assert_eq(_done_payload.get("type"), "CANCELLED")
+
+  # Emitting after cancel should not cause errors
+  emitter.fired_with_int.emit(42)
+  assert_eq(_done_count, 1, "Should not fire again after cancel.")

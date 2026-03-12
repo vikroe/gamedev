@@ -1,10 +1,6 @@
 class_name Animator extends Node3D
 
-signal reached_marker(animation_id: String)
-signal one_shot_ended
-
-# keys: animation names ; values: one_shot_nodes
-@export var one_shot_library: Dictionary[String, String] = {}
+signal marker_reached(animation_id: StringName)
 
 var _context: GameObjectContext
 var _animator_awaiter: Awaiter
@@ -39,20 +35,16 @@ func one_shot_await(animation_name: StringName):
   one_shot(animation_name)
   animation_tree["parameters/ActionOneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
-  _animator_awaiter = Awaiter.new([])
-  while animation_tree["parameters/ActionOneShot/active"]:
-    await get_tree().process_frame
+  var await_filter := {"animation_finished": animation_name, "marker_reached": animation_name}
 
-  # if not one_shot_library.has(node_name):
-  #   return
-  # while true:
-  #   var signal_return = await reached_marker
-  #   if signal_return == one_shot_library[node_name]:
-  #     return
+  _animator_awaiter = Awaiter.new(
+    [animation_tree.animation_finished, marker_reached], 1, 2.0, await_filter
+  )
+  await _animator_awaiter.done
 
 
-func animation_callback(animation_id: String):
-  reached_marker.emit(animation_id)
+func animation_callback(animation_id: StringName):
+  marker_reached.emit(animation_id)
 
 
 func health_animation_handler(_new_health, change: int):

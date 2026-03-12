@@ -7,4 +7,4 @@ class_name Ability extends Resource
 @export var max_distance: float = 10.0
 @export var projectile: ProjectileData = null
 @export var effects: Array[ActionEffect] = []
-@export var animation: Array[Variant] = []
+@export var animation: StringName

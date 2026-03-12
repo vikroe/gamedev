@@ -57,8 +57,9 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   # Preparation before casting
   _context.navigator.interrupt()
 
+  var ability := entry.action
   # Play the casting animation
-  if entry.action.target_type != Globals.AbilityTargetType.SELF:
+  if ability.target_type != Globals.AbilityTargetType.SELF:
     var rotating = _context.navigator.look_at_point(target_position)
     if rotating:
       var result = await _context.navigator.target_reached
@@ -69,9 +70,11 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
 
   # Play the casting animation
   if _context.animator:
-    await _context.animator.one_shot_await("Throw")
+    if ability.animation != &"":
+      await _context.animator.one_shot_await(ability.animation)
+    else:
+      await _context.animator.one_shot_await("Throw")
 
-  var ability := entry.action
   var curve := get_guide(host.origin, target_position)
   if ability.projectile:
     var instance = ability.projectile.instantiate(
