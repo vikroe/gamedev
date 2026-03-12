@@ -41,7 +41,7 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [resource]
-graph_offset = Vector2(16.757181, -19)
+graph_offset = Vector2(16.757181, 0)
 nodes/output/position = Vector2(1440, 100)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_mn8pj")
 nodes/Idle/position = Vector2(120, 80)
