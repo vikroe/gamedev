@@ -1,48 +1,27 @@
 class_name GUI extends Control
 
-var registry: Dictionary[String, Node] = {}
-
-@onready var inventory_scene := preload("res://ui/inventory/inventory_card.tscn")
-@onready var player: PlayerController = get_node("../Player")
-@onready var outline_overlay = $OutlineOverlay
+@onready var _outline_layer := $OutlineLayer as OutlineLayer
+@onready var _hud_layer := $HUDLayer as HUDLayer
+@onready var _dialog_layer := $DialogLayer as DialogLayer
 
 
-func _unhandled_input(event: InputEvent) -> void:
-  if event.is_action_pressed("inventory"):
-    if not _close_menu("inventory"):
-      if not player or not player.current_character:
-        return
-      var inventory := inventory_scene.instantiate() as InventoryCard
-      add_child(inventory)
-      inventory.close_button.button_up.connect(_close_menu.bind("inventory"))
-      inventory.character = player.current_character
-      Signals.safe_connect(player.character_changed, inventory.set_character)
-      registry.set("inventory", inventory)
+func _ready() -> void:
+  # The root UI is full-screen; ignore mouse so world clicks still reach PlayerController.
+  mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func set_outline_mask_texture(mask_texture: Texture2D) -> void:
-  if not outline_overlay:
+func setup(player_controller: PlayerController, turn_manager: TurnManager, mask_texture: Texture2D):
+  if not turn_manager or not player_controller:
+    printerr("[GUI]: Failed to initialize due to missing dependencies.")
     return
-  var shader_material = outline_overlay.material as ShaderMaterial
-  if shader_material:
-    shader_material.set_shader_parameter("mask_texture", mask_texture)
 
+  # Setup HUD layer
+  _hud_layer.setup(player_controller, turn_manager)
 
-func on_highlighter_color_change(color: Color) -> void:
-  if not outline_overlay:
-    return
-  var shader_material = outline_overlay.material as ShaderMaterial
-  if shader_material:
-    shader_material.set_shader_parameter("outline_color", color)
+  # Setup dialog layer
+  _dialog_layer.player_controller = player_controller
 
-
-func _close_menu(identifier: String):
-  if registry.has(identifier):
-    var menu = registry[identifier]
-    if menu is InventoryCard and is_instance_valid(menu) and player:
-      Signals.safe_disconnect(player.character_changed, menu.set_character)
-    if is_instance_valid(menu):
-      menu.queue_free()
-    registry.erase(identifier)
-    return true
-  return false
+  # Setup outline layer
+  if mask_texture:
+    _outline_layer.set_outline_mask_texture(mask_texture)
+  Signals.safe_connect(Highlighter.color_changed, _outline_layer.on_highlighter_color_change)

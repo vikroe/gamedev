@@ -4,17 +4,12 @@ class_name World extends Node3D
 @onready var current_character = $PlayerCharacter
 @onready var player_controller = $Player
 @onready var turn_manager: TurnManager = $TurnManager
-@onready var combat_gui = $CombatGui
-@onready var overlay_gui: GUI = $Gui
+@onready var gui: GUI = $UI
 @onready var outline_mask_viewport: SubViewport = $OutlineMaskViewport
 @onready var outline_viewport_camera: Camera3D = $OutlineMaskViewport/OutlineMaskCamera
 
 
 func _ready() -> void:
-  # GUI setters
-  combat_gui.turn_manager = turn_manager
-  combat_gui.player_controller = player_controller
-
   # Preparing navigation server
   NavigationManager.setup_navigation_manager([region])
   turn_manager.region = region
@@ -27,8 +22,9 @@ func _ready() -> void:
 
   # Outline mask viewport setup
   outline_viewport_camera.main_camera = player_controller.camera
-  overlay_gui.set_outline_mask_texture(outline_mask_viewport.get_texture())
-  Signals.safe_connect(Highlighter.color_changed, overlay_gui.on_highlighter_color_change)
+
+  # GUI setters
+  gui.setup(player_controller, turn_manager, outline_mask_viewport.get_texture())
 
   # Check in game_objects already in scene
   var game_objects = get_tree().get_nodes_in_group("game_objects") as Array[GameObject]

@@ -1,20 +1,14 @@
 extends VBoxContainer
 
-var turn_manager: TurnManager = null:
-  set = _set_turn_manager
 var current_character: GameObject = null
 
 @onready var health_bar: ExtendedProgressBar = $HealthBar
 @onready var distance_bar: ExtendedProgressBar = $DistanceBar
 
 
-func set_up(character: GameObject):
+func setup(character: GameObject, turn_manager: TurnManager):
   if character == null or character == current_character:
     return
-
-  #HealthBar connection
-
-  # Distance bar is connected here
 
   # End turn button is connected here
   current_character = character
@@ -31,7 +25,3 @@ func set_up(character: GameObject):
 
   # End turn button is connected here
   $EndTurnButton.pressed.connect(turn_manager.end_turn_button_pressed)
-
-
-func _set_turn_manager(manager: TurnManager):
-  turn_manager = manager

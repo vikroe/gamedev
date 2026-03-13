@@ -5,13 +5,15 @@
 [ext_resource type="Script" uid="uid://yoeg3ch8d738" path="res://game/world/camera/outline_mask_camera.gd" id="2_7gkdn"]
 [ext_resource type="PackedScene" uid="uid://cocvrdc8q7743" path="res://game/actors/player/player_character.tscn" id="3_4wyf3"]
 [ext_resource type="Script" uid="uid://b66hadr1yf086" path="res://game/combat/managers/turn_manager.gd" id="4_k0juu"]
-[ext_resource type="PackedScene" uid="uid://cjhxbeba5daug" path="res://ui/combat/combat_gui.tscn" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://game/actors/guard/guard.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://game/actors/components/game_object/visual/debug_point/debug_point.gd" id="7_i7141"]
 [ext_resource type="PackedScene" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="8_4mrxx"]
 [ext_resource type="Shader" uid="uid://bgpu7acdpqyq5" path="res://assets/shaders/outline_mask_composite.gdshader" id="9_2cv0b"]
-[ext_resource type="PackedScene" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="9_sga15"]
+[ext_resource type="PackedScene" uid="uid://b24ow5istse4" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="9_sga15"]
+[ext_resource type="Script" uid="uid://c6f7igepp2aw8" path="res://ui/layers/outline_layer.gd" id="12_hv4ry"]
 [ext_resource type="Script" uid="uid://ctnmdbnyqtqdm" path="res://ui/gui.gd" id="13_2lf6f"]
+[ext_resource type="PackedScene" uid="uid://dhm5cgin21v14" path="res://ui/layers/hud_layer.tscn" id="13_35u8a"]
+[ext_resource type="Script" uid="uid://b888cscvwgd52" path="res://ui/layers/dialog_layer.gd" id="14_35u8a"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -155,28 +157,6 @@ patrol_waypoints = NodePath("../PatrolWaypoints")
 [node name="TurnManager" type="Node" parent="." unique_id=2078656557]
 script = ExtResource("4_k0juu")
 
-[node name="CombatGui" parent="." unique_id=289159331 instance=ExtResource("5_71j4m")]
-
-[node name="Gui" type="Control" parent="." unique_id=1277767799]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
-script = ExtResource("13_2lf6f")
-
-[node name="OutlineOverlay" type="ColorRect" parent="Gui" unique_id=1179651018]
-material = SubResource("ShaderMaterial_hv4ry")
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-
 [node name="DebugPoint" type="MeshInstance3D" parent="." unique_id=559176146]
 visible = false
 script = ExtResource("7_i7141")
@@ -207,3 +187,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.102956, 0.5, -15.8506)
 
 [node name="Waypoint4" type="Marker3D" parent="PatrolWaypoints" unique_id=1956842373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0521, 0.5, -15.8506)
+
+[node name="UI" type="Control" parent="." unique_id=1593125201]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("13_2lf6f")
+metadata/_edit_use_anchors_ = true
+
+[node name="OutlineLayer" type="CanvasLayer" parent="UI" unique_id=1442602578]
+follow_viewport_enabled = true
+script = ExtResource("12_hv4ry")
+
+[node name="OutlineOverlay" type="ColorRect" parent="UI/OutlineLayer" unique_id=1179651018]
+material = SubResource("ShaderMaterial_hv4ry")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="WorldTextLayer" type="CanvasLayer" parent="UI" unique_id=519286621]
+layer = 20
+follow_viewport_enabled = true
+
+[node name="HUDLayer" parent="UI" unique_id=1468031998 instance=ExtResource("13_35u8a")]
+
+[node name="DialogLayer" type="CanvasLayer" parent="UI" unique_id=1999871060]
+layer = 30
+follow_viewport_enabled = true
+script = ExtResource("14_35u8a")
