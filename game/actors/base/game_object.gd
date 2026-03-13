@@ -102,6 +102,7 @@ func _deinitialize():
 
 
 func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
+  # Ability handling
   if action and ability_caster.cached_abilities.has(action.id):
     var target = col if col is GameObject else null
     var target_pos := pos
@@ -111,11 +112,19 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> 
     if ability_caster.can_cast(action.id, target, target_pos):
       ability_caster.cast_ability(action.id, target, target_pos)
     return
+
+  # Wait until casting is done before handling other items
+  if animator:
+    await animator.wait_for_one_shot()
+
+  # Inventory handling
   if col is Item and inventory:
     navigator.look_at_point(pos)
 
     inventory.insert_item_node(col)
     return
+
+  # Movement handling
   if turn_agent.encounter:
     var distance_offset = turn_agent.get_distance()
     if distance_offset <= 0.10 or not turn_agent.acting:

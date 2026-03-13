@@ -3,7 +3,7 @@ class_name Animator extends Node3D
 signal marker_reached(animation_id: StringName)
 
 var _context: GameObjectContext
-var _animator_awaiter: Awaiter
+var _one_shot_awaiter: Awaiter
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready
@@ -30,17 +30,29 @@ func one_shot(animation_name: StringName):
   action_clip.animation = animation_name
   animation_tree["parameters/ActionOneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
+  var await_filter := {"animation_finished": animation_name, "marker_reached": animation_name}
+  _one_shot_awaiter = Awaiter.new(
+    [animation_tree.animation_finished, marker_reached], 1, 2.0, await_filter
+  )
+
 
 func one_shot_await(animation_name: StringName):
   one_shot(animation_name)
-  animation_tree["parameters/ActionOneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+  await _one_shot_awaiter.done
 
-  var await_filter := {"animation_finished": animation_name, "marker_reached": animation_name}
 
-  _animator_awaiter = Awaiter.new(
-    [animation_tree.animation_finished, marker_reached], 1, 2.0, await_filter
-  )
-  await _animator_awaiter.done
+func one_shot_playing() -> bool:
+  if _one_shot_awaiter and not _one_shot_awaiter._finished:
+    return true
+  return false
+
+
+func wait_for_one_shot() -> void:
+  if one_shot_playing():
+    await _one_shot_awaiter.done
+    animation_tree["parameters/ActionOneShot/request"] = (
+      AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT
+    )
 
 
 func animation_callback(animation_id: StringName):
