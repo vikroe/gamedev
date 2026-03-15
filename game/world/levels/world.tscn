@@ -12,8 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://b24ow5istse4" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="9_sga15"]
 [ext_resource type="Script" uid="uid://c6f7igepp2aw8" path="res://ui/layers/outline_layer.gd" id="12_hv4ry"]
 [ext_resource type="Script" uid="uid://ctnmdbnyqtqdm" path="res://ui/gui.gd" id="13_2lf6f"]
+[ext_resource type="Script" uid="uid://b1dawoq35wmdc" path="res://ui/layers/world_text_layer.gd" id="13_7byvb"]
 [ext_resource type="PackedScene" uid="uid://dhm5cgin21v14" path="res://ui/layers/hud_layer.tscn" id="13_35u8a"]
 [ext_resource type="Script" uid="uid://b888cscvwgd52" path="res://ui/layers/dialog_layer.gd" id="14_35u8a"]
+[ext_resource type="Script" uid="uid://d3qhlbck36ov2" path="res://ui/world_text/cursor_label.gd" id="14_d8vnd"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -215,6 +217,27 @@ mouse_filter = 2
 [node name="WorldTextLayer" type="CanvasLayer" parent="UI" unique_id=519286621]
 layer = 20
 follow_viewport_enabled = true
+script = ExtResource("13_7byvb")
+
+[node name="CursorLabel" type="PanelContainer" parent="UI/WorldTextLayer" unique_id=1415007857]
+offset_top = 2.0
+offset_right = 19.0
+offset_bottom = 33.0
+size_flags_horizontal = 2
+size_flags_vertical = 2
+script = ExtResource("14_d8vnd")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/WorldTextLayer/CursorLabel" unique_id=1903866504]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="UI/WorldTextLayer/CursorLabel/MarginContainer" unique_id=742550180]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "A"
 
 [node name="HUDLayer" parent="UI" unique_id=1468031998 instance=ExtResource("13_35u8a")]
 

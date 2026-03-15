@@ -3,6 +3,7 @@ class_name GUI extends Control
 @onready var _outline_layer := $OutlineLayer as OutlineLayer
 @onready var _hud_layer := $HUDLayer as HUDLayer
 @onready var _dialog_layer := $DialogLayer as DialogLayer
+@onready var _world_text_layer := $WorldTextLayer as WorldTextLayer
 
 
 func _ready() -> void:
@@ -20,6 +21,9 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager, mask_
 
   # Setup dialog layer
   _dialog_layer.player_controller = player_controller
+
+  # Setup world text layer
+  _world_text_layer.setup(player_controller)
 
   # Setup outline layer
   if mask_texture:
