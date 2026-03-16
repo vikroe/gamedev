@@ -33,7 +33,14 @@ func _close_menu(identifier: String):
 
 
 func on_action_button_hovered(ability: AbilityEntry, position: Vector2):
-  _ability_tooltip.show_tooltip(ability, position)
+  var modifiers: Array[AbilityModifier] = []
+  if (
+    player_controller
+    and player_controller.current_character
+    and player_controller.current_character.ability_caster
+  ):
+    modifiers = AbilityCaster.collect_modifiers(ability)
+  _ability_tooltip.show_tooltip(ability, position, modifiers)
 
 
 func on_action_button_unhovered(ability: AbilityEntry):

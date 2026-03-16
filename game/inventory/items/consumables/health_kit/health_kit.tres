@@ -8,12 +8,14 @@
 [sub_resource type="Resource" id="Resource_44w0w"]
 script = ExtResource("1_p6q4w")
 target = null
+ability_type = 1
 value = 4
 metadata/_custom_type_script = "uid://cgoaajw6ux7ko"
 
 [sub_resource type="Resource" id="Resource_p6q4w"]
 script = ExtResource("1_p6q4w")
 target = null
+ability_type = 1
 type = 1
 value = 2
 metadata/_custom_type_script = "uid://cgoaajw6ux7ko"

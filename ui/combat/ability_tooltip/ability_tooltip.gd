@@ -12,7 +12,7 @@ func _ready():
   mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 
 
-func show_tooltip(entry: AbilityEntry, pos: Vector2):
+func show_tooltip(entry: AbilityEntry, pos: Vector2, modifiers: Array[AbilityModifier] = []):
   if entry == _entry:
     return
   _entry = entry
@@ -22,7 +22,7 @@ func show_tooltip(entry: AbilityEntry, pos: Vector2):
     return
   _name_label.text = _entry.action.name
   _target_label.text = _target_type_to_string(_entry.action.target_type)
-  _populate_effects(_entry)
+  _populate_effects(_entry, modifiers)
 
   _anchor = pos
   visible = true
@@ -53,16 +53,15 @@ func _target_type_to_string(target_type: Globals.AbilityTargetType) -> String:
   return "Unknown target"
 
 
-func _populate_effects(entry: AbilityEntry):
+func _populate_effects(entry: AbilityEntry, modifiers: Array[AbilityModifier]):
   if _effects_list.get_child_count() > 0:
     var children := _effects_list.get_children()
     for child in children:
       child.queue_free()
 
-    # TODO: Include modifiers here
   var effects: Array[ActionEffect] = entry.action.effects
   for effect in effects:
     var effect_label := Label.new()
-    # TODO: Include modifiers here
-    effect_label.text = effect.modified_die_roll_string([])
+    var filtered := AbilityCaster.filter_modifiers(effect, modifiers)
+    effect_label.text = effect.modified_die_roll_string(filtered)
     _effects_list.add_child(effect_label)

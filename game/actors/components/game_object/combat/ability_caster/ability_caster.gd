@@ -66,7 +66,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
       if Signals.was_interrupted(result):
         return
 
-  var modifiers := _collect_modifiers(entry)
+  var modifiers := collect_modifiers(entry)
 
   # Play the casting animation
   if _context.animator:
@@ -86,7 +86,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   ability_cast.emit(entry)
 
 
-func _collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
+static func collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
   # Collect from source
   var source_modifiers: Array[AbilityModifier] = []
   match entry.source_type:
@@ -201,11 +201,11 @@ func _apply_effects(
   modifiers: Array[AbilityModifier] = []
 ):
   for effect in ability.effects:
-    var filtered := _filter_modifiers(effect, modifiers)
+    var filtered := filter_modifiers(effect, modifiers)
     effect.apply(origin, target, target_position, filtered)
 
 
-func _filter_modifiers(
+static func filter_modifiers(
   effect: ActionEffect, modifiers: Array[AbilityModifier]
 ) -> Array[AbilityModifier]:
   var result: Array[AbilityModifier] = []
