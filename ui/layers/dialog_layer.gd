@@ -4,6 +4,7 @@ var registry: Dictionary[String, Node] = {}
 var player_controller: PlayerController
 
 @onready var inventory_scene := preload("res://ui/inventory/inventory_card.tscn")
+@onready var _ability_tooltip := $AbilityTooltip as AbilityTooltip
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -29,3 +30,11 @@ func _close_menu(identifier: String):
     registry.erase(identifier)
     return true
   return false
+
+
+func on_action_button_hovered(ability: AbilityEntry, position: Vector2):
+  _ability_tooltip.show_tooltip(ability, position)
+
+
+func on_action_button_unhovered(ability: AbilityEntry):
+  _ability_tooltip.hide_tooltip(ability)

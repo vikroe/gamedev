@@ -29,6 +29,11 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager):
   player_controller.new_hover.connect(_enemy_gui.set_hovered_object)
 
 
+func connect_to_dialog_layer(dialog_layer: DialogLayer):
+  Signals.safe_connect(_action_bar.action_button_hovered, dialog_layer.on_action_button_hovered)
+  Signals.safe_connect(_action_bar.action_button_unhovered, dialog_layer.on_action_button_unhovered)
+
+
 func _ready():
   var children = get_children() as Array[Control]
   for child in children:

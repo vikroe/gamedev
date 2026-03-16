@@ -29,3 +29,6 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager, mask_
   if mask_texture:
     _outline_layer.set_outline_mask_texture(mask_texture)
   Signals.safe_connect(Highlighter.color_changed, _outline_layer.on_highlighter_color_change)
+
+  # As final step do interconnections between layers
+  _hud_layer.connect_to_dialog_layer(_dialog_layer)
