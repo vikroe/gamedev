@@ -120,6 +120,24 @@ func insert_item_node(item: Item, picked_slot := -1):
   item.queue_free()
 
 
+func swap_slots(from: int, to: int) -> void:
+  var from_item: ItemData = items.get(from)
+  var from_stack: int = item_stacks.get(from, 0)
+  var to_item: ItemData = items.get(to)
+  var to_stack: int = item_stacks.get(to, 0)
+  items.erase(from)
+  item_stacks.erase(from)
+  items.erase(to)
+  item_stacks.erase(to)
+  if from_item:
+    items[to] = from_item
+    item_stacks[to] = from_stack
+  if to_item:
+    items[from] = to_item
+    item_stacks[from] = to_stack
+  inventory_updated.emit()
+
+
 func drop_item(picked_slot: int):
   if items.has(picked_slot):
     var item = items.get(picked_slot)

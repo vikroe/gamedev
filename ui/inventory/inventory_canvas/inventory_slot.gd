@@ -3,6 +3,7 @@ class_name InventorySlot extends DragSlot
 # Signal that sends the data arriving to the row up to the parent Inventory class
 # First it is emitted to inventory_canvas that re-emits it to inventory
 signal slot_set(data: ItemData, stack: int)
+signal slot_swap(from_slot: int, to_slot: int)
 signal consume_requested(data: ItemData, stack: int)
 
 var square_side := 64
@@ -28,6 +29,8 @@ func set_slot(item: ItemData, stack: int):
       _name.text = item.name
     if _item_data.max_stack_size > 1:
       _stack_label.text = str(_stack)
+    else:
+      _stack_label.text = ""
 
 
 # Emits the slot_set signal with negative stack to show that stuff was removed
@@ -44,6 +47,17 @@ func _gui_input(event: InputEvent) -> void:
     and _item_data.consume_ability
   ):
     consume_requested.emit(_item_data)
+
+
+func _drop_data(_pos: Vector2, data: Variant) -> void:
+  var payload := data as DragData
+  if payload.source == self:
+    return
+  if payload.source is InventorySlot and payload.source.get_parent() == get_parent():
+    slot_swap.emit(payload.source.get_index(), get_index())
+  else:
+    payload.source.clear(payload)
+    _accept(payload)
 
 
 func _build_payload() -> DragData:
