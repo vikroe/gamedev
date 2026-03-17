@@ -8,3 +8,4 @@ class_name Ability extends Resource
 @export var projectile: ProjectileData = null
 @export var effects: Array[ActionEffect] = []
 @export var animation: StringName
+@export var action_point_cost: int = 1

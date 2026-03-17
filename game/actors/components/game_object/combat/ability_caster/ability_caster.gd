@@ -167,6 +167,10 @@ func can_cast(ability_id: String, target: GameObject, target_position: Vector3) 
   var ability := get_ability_by_id(ability_id)
   if not ability:
     return false
+
+  if _context.turn_agent:
+    if not _context.turn_agent.can_spend_action_points(ability.action_point_cost):
+      return false
   return can_cast_from_position(ability, _context.host.origin, target, target_position)
 
 

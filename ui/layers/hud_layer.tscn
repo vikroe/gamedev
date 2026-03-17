@@ -27,6 +27,9 @@ layout_mode = 2
 layout_mode = 2
 precision = 1
 
+[node name="APBar" parent="TurnGUI" unique_id=1099861842 instance=ExtResource("3_ra8gh")]
+layout_mode = 2
+
 [node name="EndTurnButton" type="Button" parent="TurnGUI" unique_id=991355296]
 layout_mode = 2
 text = "End turn"

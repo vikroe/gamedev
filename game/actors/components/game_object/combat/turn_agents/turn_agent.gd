@@ -2,15 +2,19 @@ class_name TurnAgent
 extends Node3D
 
 signal turn_started
-signal action_finished
-signal distance_travelled(new_distance)
+signal turn_finished
+signal distance_travelled(new_distance: float)
+signal action_point_update(new_ap: int)
 signal max_distance_reached
 
 @export var base_initiative := 0
 @export var max_distance := 10.0
+@export var max_action_points := 5
 
 var current_distance := 0.0:
   set = _set_current_distance
+var current_action_points := 5:
+  set = _set_current_action_points
 var acting := false
 var encounter: TurnManager
 var _context: GameObjectContext
@@ -24,24 +28,36 @@ func setup(context: GameObjectContext):
   if _context and _context.navigator:
     Signals.safe_disconnect(_context.navigator.character_moved, _parent_moved)
     _context.navigator.unregister_interrupt(max_distance_reached)
+  
+  if _context and _context.ability_caster:
+    Signals.safe_disconnect(_context.ability_caster.ability_cast, _spend_action_points)
 
   assert(context)
   assert(context.navigator)
+  assert(context.ability_caster)
   _context = context
 
   Signals.safe_connect(_context.navigator.character_moved, _parent_moved)
   _context.navigator.register_interrupt(max_distance_reached)
+  Signals.safe_connect(_context.ability_caster.ability_cast, _spend_action_points)
 
 
-func _set_current_distance(new_distance):
+func _set_current_distance(new_distance: int):
   distance_travelled.emit(new_distance)
   current_distance = new_distance
   if current_distance >= max_distance - 0.01:
     max_distance_reached.emit()
 
 
+func _set_current_action_points(new_ap: int):
+  action_point_update.emit(new_ap)
+  current_action_points = new_ap
+
+
 func act():
   acting = true
+  current_distance = 0
+  current_action_points = max_action_points
 
   turn_started.emit()
   print("{0} is currently acting".format([owner.name]))
@@ -71,15 +87,28 @@ func _parent_moved(from: Vector3, to: Vector3):
   current_distance += Math.horizontal(to - from).length()
 
 
+func can_spend_action_points(ap: int) -> bool:
+  if current_action_points - ap < 0:
+    return false
+  return true
+
+
+func _spend_action_points(entry: AbilityEntry) -> void:
+  var ap = entry.action.action_point_cost
+  if encounter and can_spend_action_points(ap):
+    current_action_points -= ap
+
+
 func calculate_initiative(offset: int):
   return randf_range(1, 21) + base_initiative + offset
 
 
 func join_encounter(turn_manager: TurnManager):
   current_distance = 0
+  current_action_points = max_action_points
 
   encounter = turn_manager
-  Signals.safe_connect(action_finished, encounter.current_actor_did_action)
+  Signals.safe_connect(turn_finished, encounter.on_actor_finished_turn)
   if _context.obstacle:
     _context.obstacle.affect_navigation_mesh = true
   if is_instance_valid(_context.navigator):
@@ -89,9 +118,10 @@ func join_encounter(turn_manager: TurnManager):
 func leave_encounter():
   acting = 0
   current_distance = 0
+  current_action_points = max_action_points
 
   if encounter:
-    Signals.safe_disconnect(action_finished, encounter.current_actor_did_action)
+    Signals.safe_disconnect(turn_finished, encounter.on_actor_finished_turn)
 
   encounter = null
   if _context and _context.obstacle:
@@ -102,8 +132,7 @@ func leave_encounter():
 
 func end_turn():
   acting = false
-  action_finished.emit()
-  current_distance = 0
+  turn_finished.emit()
 
 
 func deinitialize():

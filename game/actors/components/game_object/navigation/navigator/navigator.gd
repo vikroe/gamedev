@@ -185,7 +185,7 @@ func _ready():
 
 func setup(context: GameObjectContext):
   if _context and _context.turn_agent:
-    Signals.safe_disconnect(_context.turn_agent.action_finished, reset)
+    Signals.safe_disconnect(_context.turn_agent.turn_finished, reset)
 
   _context = context
   assert(_context)
@@ -193,7 +193,7 @@ func setup(context: GameObjectContext):
   assert(_context.navigation_agent)
 
   reset()
-  Signals.safe_connect(_context.turn_agent.action_finished, reset)
+  Signals.safe_connect(_context.turn_agent.turn_finished, reset)
 
 
 func _physics_process(delta: float) -> void:

@@ -103,7 +103,7 @@ func trigger_current_actor():
   current_actor.act()
 
 
-func current_actor_did_action():
+func on_actor_finished_turn():
   # For now wait indefinitely if encounter ends
   if len(actors) == 1:
     return
