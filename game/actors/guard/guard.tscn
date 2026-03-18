@@ -63,6 +63,7 @@ avoidance_enabled = false
 [node name="DebugPoint" parent="." unique_id=1912113689 instance=ExtResource("5_5aika")]
 
 [node name="Health" parent="." unique_id=1045733680 instance=ExtResource("6_5nbw2")]
+max_health = 20
 
 [node name="AbilityCaster" type="Node" parent="." unique_id=973894133]
 script = ExtResource("7_kitoj")

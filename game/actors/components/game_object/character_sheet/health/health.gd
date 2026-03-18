@@ -4,9 +4,13 @@ signal dies
 signal health_changed
 
 @export var max_health := 12
-@export var current_health := 12
 
+var current_health: int
 var _context: GameObjectContext
+
+
+func _ready():
+  current_health = max_health
 
 
 func setup(context: GameObjectContext):

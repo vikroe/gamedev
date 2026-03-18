@@ -4,6 +4,7 @@ var _entry: AbilityEntry
 var _anchor: Vector2
 
 @onready var _name_label: Label = $MarginContainer/VBoxContainer/NameLabel
+@onready var _ap_label: Label = $MarginContainer/VBoxContainer/APLabel
 @onready var _target_label: Label = $MarginContainer/VBoxContainer/TargetLabel
 @onready var _effects_list: VBoxContainer = $MarginContainer/VBoxContainer/EffectsList
 
@@ -21,6 +22,7 @@ func show_tooltip(entry: AbilityEntry, pos: Vector2, modifiers: Array[AbilityMod
     visible = false
     return
   _name_label.text = _entry.action.name
+  _ap_label.text = str(entry.action.action_point_cost) + " AP"
   _target_label.text = _target_type_to_string(_entry.action.target_type)
   _populate_effects(_entry, modifiers)
 

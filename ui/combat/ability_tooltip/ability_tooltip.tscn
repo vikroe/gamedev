@@ -14,6 +14,9 @@ layout_mode = 2
 [node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1209592790]
 layout_mode = 2
 
+[node name="APLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=188934333]
+layout_mode = 2
+
 [node name="TargetLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=876835286]
 layout_mode = 2
 

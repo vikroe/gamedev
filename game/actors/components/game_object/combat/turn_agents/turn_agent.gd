@@ -11,9 +11,9 @@ signal max_distance_reached
 @export var max_distance := 10.0
 @export var max_action_points := 5
 
-var current_distance := 0.0:
+var current_distance:
   set = _set_current_distance
-var current_action_points := 5:
+var current_action_points:
   set = _set_current_action_points
 var acting := false
 var encounter: TurnManager
@@ -21,6 +21,8 @@ var _context: GameObjectContext
 
 
 func _ready():
+  current_distance = 0.0
+  current_action_points = max_action_points
   add_to_group("turn_taker")
 
 
@@ -28,7 +30,7 @@ func setup(context: GameObjectContext):
   if _context and _context.navigator:
     Signals.safe_disconnect(_context.navigator.character_moved, _parent_moved)
     _context.navigator.unregister_interrupt(max_distance_reached)
-  
+
   if _context and _context.ability_caster:
     Signals.safe_disconnect(_context.ability_caster.ability_cast, _spend_action_points)
 
@@ -42,7 +44,7 @@ func setup(context: GameObjectContext):
   Signals.safe_connect(_context.ability_caster.ability_cast, _spend_action_points)
 
 
-func _set_current_distance(new_distance: int):
+func _set_current_distance(new_distance: float):
   distance_travelled.emit(new_distance)
   current_distance = new_distance
   if current_distance >= max_distance - 0.01:

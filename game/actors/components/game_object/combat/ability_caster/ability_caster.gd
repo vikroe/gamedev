@@ -81,6 +81,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
       curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
     )
     host.add_child(instance)
+    await instance.hit
   else:
     _apply_effects(ability, host, target, target_position, modifiers)
   ability_cast.emit(entry)

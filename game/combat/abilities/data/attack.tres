@@ -20,4 +20,5 @@ icon = ExtResource("3_6ydtu")
 name = "Ranged Attack"
 projectile = ExtResource("4_x8hhi")
 effects = Array[ExtResource("1_xgkw2")]([SubResource("Resource_6ydtu")])
+action_point_cost = 2
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

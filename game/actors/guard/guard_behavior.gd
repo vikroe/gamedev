@@ -91,6 +91,11 @@ func _exit_tree():
 #region COMBAT
 func _find_combat_ability(ability: AbilityEntry):
   if ability.action.role == Globals.AbilityRole.WEAPON_ATTACK:
+    if (
+      _context.turn_agent
+      and not _context.turn_agent.can_spend_action_points(ability.action.action_point_cost)
+    ):
+      return false
     return true
   return false
 
@@ -136,47 +141,46 @@ func combat_behavior():
     not _context or not _context.turn_agent or not _context.navigator or not _context.ability_caster
   ):
     return
-  var combat_action = await get_combat_action()
-  if combat_action.is_empty():
-    _context.turn_agent.end_turn()
-    return
 
-  # TODO: Act if can't find target
-
-  # TODO: Check stuck condition
-  var pos := combat_action.get("position", Vector3.INF) as Vector3
-  var ability := combat_action.get("action") as AbilityEntry
-  var target := combat_action.get("target") as GameObject
-
-  if pos == Vector3.INF:
-    if not _context.navigation_agent:
-      _context.turn_agent.end_turn()
-      return
-    var position = _context.host.position
-    var min_distance = target.navigation_agent.radius + _context.navigation_agent.radius
-    var neighbors = await NavigationManager.find_neighbors(
-      _context.host.position, target.global_position, min_distance
-    )
-    if neighbors.is_empty():
-      # TODO: Act if can't find target
-      print("Did not find a suitable position")
-      _context.turn_agent.end_turn()
-      return
+  while true:
+    var combat_action = await get_combat_action()
+    if combat_action.is_empty():
+      print("[GUARD]: No suitable combat action was found.")
+      break
 
     # TODO: Check stuck condition
-    var target_point = NavigationManager.get_closest_point(position, neighbors)
-    _context.navigator.move_to_point(target_point, _context.turn_agent.max_distance, false)
+    var pos := combat_action.get("position", Vector3.INF) as Vector3
+    var ability := combat_action.get("action") as AbilityEntry
+    var target := combat_action.get("target") as GameObject
 
-  # TODO: Check stuck condition
-  else:
-    _context.navigator.move_to_point(pos, _context.turn_agent.max_distance, false)
+    if pos == Vector3.INF:
+      if not _context.navigation_agent:
+        print("[GUARD]: Can't act due to missing turn_agent.")
+        break
+      var position = _context.host.position
+      var min_distance = target.navigation_agent.radius + _context.navigation_agent.radius
+      var neighbors = await NavigationManager.find_neighbors(
+        _context.host.position, target.global_position, min_distance
+      )
+      if neighbors.is_empty():
+        # TODO: Act if can't find target
+        print("[GUARD]: Did not find a suitable position.")
+        break
 
-  # TODO: Check stuck condition
-  var result = await _context.navigator.target_reached
-  if Signals.was_interrupted(result):
-    _context.turn_agent.end_turn()
-    return
-  if _context.ability_caster.can_cast(ability.id, target, target.origin):
-    await _context.ability_caster.cast_ability(ability.id, target, target.origin)
+      # TODO: Check stuck condition
+      var target_point = NavigationManager.get_closest_point(position, neighbors)
+      _context.navigator.move_to_point(target_point, _context.turn_agent.max_distance, false)
+
+    # TODO: Check stuck condition
+    else:
+      _context.navigator.move_to_point(pos, _context.turn_agent.max_distance, false)
+
+    # TODO: Check stuck condition
+    var result = await _context.navigator.target_reached
+    if Signals.was_interrupted(result):
+      print("[GUARD]: Combat action was interrupted by navigator. Ending turn.")
+      break
+    if _context.ability_caster.can_cast(ability.id, target, target.origin):
+      await _context.ability_caster.cast_ability(ability.id, target, target.origin)
   _context.turn_agent.end_turn()
 #endregion

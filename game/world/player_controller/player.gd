@@ -66,6 +66,11 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
     return
 
   if turn_agent.acting or not turn_agent.encounter:
+    if (
+      turn_agent.encounter
+      and not turn_agent.can_spend_action_points(entry.action.action_point_cost)
+    ):
+      return
     if selected_action != entry:
       selected_action = entry
 
