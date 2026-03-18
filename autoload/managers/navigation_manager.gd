@@ -114,6 +114,10 @@ func rebake_with_obstacles(obstacles: Array[NavigationObstacle3D]):
         regions_to_update.set(region, [obstacle])
       else:
         regions_to_update[region].append(obstacle)
+  if regions_to_update.is_empty():
+    for region in source_data_map.keys():
+      regions_to_update.set(region, [])
+
   for region in regions_to_update.keys():
     var source_data := source_data_map[region].duplicate() as NavigationMeshSourceGeometryData3D
     var navigation_mesh := source_mesh_map[region]
