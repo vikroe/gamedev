@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://waff6gfw20bn"]
+
+[ext_resource type="Script" uid="uid://blb7ddjbyrhmo" path="res://game/actors/base/bin.gd" id="1_yax4j"]
+[ext_resource type="Script" uid="uid://d2gby81owat04" path="res://game/actors/components/game_object/character_sheet/health/health.gd" id="2_yax4j"]
+[ext_resource type="Script" uid="uid://d3umy4binlg27" path="res://game/actors/components/game_object/inventory/inventory/inventory.gd" id="3_p3e6a"]
+[ext_resource type="Script" uid="uid://1hgtfvc75jwl" path="res://game/inventory/item_stack.gd" id="4_p3e6a"]
+[ext_resource type="Resource" uid="uid://cxsqic7jmi3ll" path="res://game/inventory/items/consumables/health_kit/health_kit.tres" id="5_2tkna"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7sb4r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xedwm"]
+size = Vector3(1, 0.5, 0.5)
+
+[sub_resource type="Resource" id="Resource_ysbo3"]
+script = ExtResource("4_p3e6a")
+item = ExtResource("5_2tkna")
+count = 2
+
+[node name="Container" type="StaticBody3D" unique_id=1685988617 node_paths=PackedStringArray("inventory", "health", "collider", "obstacle")]
+script = ExtResource("1_yax4j")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+collider = NodePath("CollisionShape3D")
+obstacle = NodePath("NavigationObstacle3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1015055085]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_7sb4r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=731438920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_xedwm")
+
+[node name="Health" type="Node" parent="." unique_id=1439523173]
+script = ExtResource("2_yax4j")
+metadata/_custom_type_script = "uid://d2gby81owat04"
+
+[node name="Inventory" type="Node" parent="." unique_id=401202517]
+script = ExtResource("3_p3e6a")
+carry_capacity = 24
+initial_items = Array[ExtResource("4_p3e6a")]([SubResource("Resource_ysbo3")])
+metadata/_custom_type_script = "uid://d3umy4binlg27"
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=853566113]
+vertices = PackedVector3Array(0.5, 0, 0.25, 0.5, 0, -0.25, -0.5, 0, -0.25, -0.5, 0, 0.25)
+affect_navigation_mesh = true

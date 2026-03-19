@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="8_4mrxx"]
 [ext_resource type="Shader" uid="uid://bgpu7acdpqyq5" path="res://assets/shaders/outline_mask_composite.gdshader" id="9_2cv0b"]
 [ext_resource type="PackedScene" uid="uid://b24ow5istse4" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="9_sga15"]
+[ext_resource type="PackedScene" uid="uid://waff6gfw20bn" path="res://game/actors/containers/container.tscn" id="10_0fl2i"]
 [ext_resource type="Script" uid="uid://c6f7igepp2aw8" path="res://ui/layers/outline_layer.gd" id="12_hv4ry"]
 [ext_resource type="Script" uid="uid://ctnmdbnyqtqdm" path="res://ui/gui.gd" id="13_2lf6f"]
 [ext_resource type="Script" uid="uid://b1dawoq35wmdc" path="res://ui/layers/world_text_layer.gd" id="13_7byvb"]
@@ -176,6 +177,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4530393, 0, 0)
 
 [node name="Rifle" parent="." unique_id=1425378954 instance=ExtResource("8_4mrxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60891986, -2.6394253)
+
+[node name="Container" parent="." unique_id=1685988617 instance=ExtResource("10_0fl2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -7.1525574e-07, -3)
 
 [node name="PatrolWaypoints" type="Node3D" parent="." unique_id=1175420712]
 

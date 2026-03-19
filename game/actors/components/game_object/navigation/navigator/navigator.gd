@@ -35,7 +35,7 @@ func interrupt(..._a):
 func reset():
   if not _context or not _context.host:
     return
-  var host = _context.host
+  var host := _context.host as GameObject
   _navigation_target = host.position
   _next_target = host.position
   _moving = false
@@ -87,7 +87,7 @@ func look_at_point(target: Vector3) -> bool:
   if not _context or not _context.host:
     return false
   _interrupted = false
-  var host = _context.host
+  var host := _context.host as GameObject
   var pos = host.position
   var rot = host.rotation
 
@@ -106,7 +106,7 @@ func look_at_point(target: Vector3) -> bool:
 func rotate_to(delta: float):
   if not _context or not _context.host:
     return
-  var host = _context.host
+  var host := _context.host as GameObject
   if abs(_rotation_offset) < 0.1:
     _rotating = false
     _rotation_offset = 0.0
@@ -126,7 +126,7 @@ func rotate_to(delta: float):
 func move(delta: float):
   if not _context or not _context.host:
     return
-  var host = _context.host
+  var host := _context.host as GameObject
   var pos = host.position
   var rot = host.rotation
 

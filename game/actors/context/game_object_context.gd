@@ -1,6 +1,6 @@
 class_name GameObjectContext extends RefCounted
 
-var host: GameObject
+var host: Node3D
 var navigation_agent: NavigationAgent3D
 var turn_agent: TurnAgent
 var navigator: Navigator

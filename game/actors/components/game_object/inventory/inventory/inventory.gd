@@ -5,12 +5,19 @@ signal inventory_updated
 const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
 
 @export var carry_capacity := 50
+@export var initial_items: Array[ItemStack] = []
 
 var items: Dictionary[int, ItemData] = {}
 var item_stacks: Dictionary[int, int] = {}
 var current_weight: float = 0  # Do not consider in evaluation
 
 var _context: GameObjectContext
+
+
+func _ready() -> void:
+  for stack in initial_items:
+    if stack and stack.item:
+      insert_item(stack.item, stack.count, -1, false)
 
 
 func setup(context: GameObjectContext):

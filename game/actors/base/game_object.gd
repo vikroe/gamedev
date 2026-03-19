@@ -124,6 +124,9 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> 
     inventory.insert_item_node(col)
     return
 
+  if col is Bin:
+    col.open()
+
   # Movement handling
   if turn_agent.encounter:
     var distance_offset = turn_agent.get_distance()

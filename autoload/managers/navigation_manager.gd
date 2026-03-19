@@ -7,6 +7,16 @@ var source_mesh_map: Dictionary[RID, NavigationMesh] = {}
 var source_region_map: Dictionary[RID, NavigationRegion3D] = {}
 var clean_regions: Array[RID] = []
 var sampler: MeshSampler
+var _permanent_obstacles: Array[NavigationObstacle3D] = []
+
+
+func register_permanent_obstacle(obstacle: NavigationObstacle3D) -> void:
+  if obstacle and not _permanent_obstacles.has(obstacle):
+    _permanent_obstacles.append(obstacle)
+
+
+func unregister_permanent_obstacle(obstacle: NavigationObstacle3D) -> void:
+  _permanent_obstacles.erase(obstacle)
 
 
 func setup_navigation_manager(regions: Array[NavigationRegion3D]):
@@ -45,6 +55,8 @@ func setup_navigation_manager(regions: Array[NavigationRegion3D]):
   for go in game_objects:
     if go.navigation_agent:
       go.navigation_agent.set_navigation_map(current_map)
+
+  rebake_with_obstacles([])
 
 
 func clear_navigation_manager():
@@ -117,6 +129,13 @@ func rebake_with_obstacles(obstacles: Array[NavigationObstacle3D]):
   if regions_to_update.is_empty():
     for region in source_data_map.keys():
       regions_to_update.set(region, [])
+
+  for obstacle in _permanent_obstacles:
+    if not is_instance_valid(obstacle) or not obstacle.affect_navigation_mesh:
+      continue
+    var region = await get_navigation_region(obstacle.global_position)
+    if regions_to_update.has(region):
+      regions_to_update[region].append(obstacle)
 
   for region in regions_to_update.keys():
     var source_data := source_data_map[region].duplicate() as NavigationMeshSourceGeometryData3D
