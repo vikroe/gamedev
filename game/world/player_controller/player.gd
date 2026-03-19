@@ -145,7 +145,9 @@ func _update_navigation_guide(ray_position):
 
 
 func update_outline(ray_collider: Node3D) -> void:
-  var object = ray_collider if (ray_collider is GameObject or ray_collider is Item) else null
+  var object = ray_collider
+  if not object is GameObject and not object is Item and not object is Bin:
+    object = null
   if hovered_object != object:
     new_hover.emit(object)
     hovered_object = object

@@ -19,6 +19,12 @@ func on_new_hover(object: Node3D):
     return
 
   if object is Item:
-    _label.text = object.data.name
-    size = Vector2.ZERO
-    visible = true
+    _show_label(object.data.name)
+  if object is Bin:
+    _show_label("Chest")
+
+
+func _show_label(text: String):
+  _label.text = text
+  visible = true
+  size = Vector2.ZERO

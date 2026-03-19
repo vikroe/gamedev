@@ -4,7 +4,7 @@ signal color_changed(color: Color)
 
 const OUTLINE_MASK_LAYER := 20
 
-var outlined_object: Node3D = null:
+var outlined_object: Node3D:
   set = _set_outlined_object
 
 var _masked_visuals: Array[VisualInstance3D] = []
@@ -68,7 +68,7 @@ func _collect_visual_instances_recursive(node: Node, result: Array[VisualInstanc
 
 
 func _get_object_color(object: Node3D) -> Color:
-  if object is Item:
+  if object is Item or object is Bin:
     return Globals.ITEM_OUTLINE
   elif object is GameObject:
     match object.faction:
