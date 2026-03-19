@@ -1,11 +1,17 @@
 class_name Bin extends StaticBody3D
 
+signal bin_opened
+
 @export var inventory: Inventory
 @export var health: Health
 @export var collider: CollisionShape3D
 @export var obstacle: NavigationObstacle3D
 
 var _context: GameObjectContext
+
+
+func _enter_tree():
+  add_to_group("bins")
 
 
 func _ready():
@@ -19,6 +25,13 @@ func _ready():
     tree_exiting.connect(NavigationManager.unregister_permanent_obstacle.bind(obstacle))
 
 
+func check_in(world: World):
+  if not world or not is_instance_valid(world):
+    return
+  if world.gui and is_instance_valid(world.gui):
+    world.gui.register_dialog_opener(bin_opened, self, DialogLayer.ContextType.INVENTORY)
+
+
 func _populate_context():
   _context = GameObjectContext.new()
   _context.health = health
@@ -29,3 +42,4 @@ func _populate_context():
 
 func open():
   print("[BIN]: Bin opened!")
+  bin_opened.emit()

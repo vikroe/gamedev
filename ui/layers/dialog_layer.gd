@@ -1,9 +1,12 @@
 class_name DialogLayer extends CanvasLayer
 
+enum ContextType { INVENTORY }
+
 var registry: Dictionary[String, Node] = {}
 var player_controller: PlayerController
 
 @onready var inventory_scene := preload("res://ui/inventory/inventory_card.tscn")
+@onready var bin_inventory_scene = null
 @onready var _ability_tooltip := $AbilityTooltip as AbilityTooltip
 
 
@@ -45,3 +48,12 @@ func on_action_button_hovered(ability: AbilityEntry, position: Vector2):
 
 func on_action_button_unhovered(ability: AbilityEntry):
   _ability_tooltip.hide_tooltip(ability)
+
+
+func on_dialog_trigger(source: Node3D, flag: ContextType):
+  match flag:
+    ContextType.INVENTORY:
+      if source is Bin:
+        var bin := source as Bin
+        if bin.inventory and is_instance_valid(bin.inventory):
+          print("[DIALOG]: ", bin.inventory.items)
