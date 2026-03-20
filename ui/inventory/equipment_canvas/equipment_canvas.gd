@@ -4,6 +4,11 @@ signal slot_updated(data: EquipableData, slot: Globals.EquipmentSlotType)
 
 var equipment_manager: EquipmentManager = null:
   set = _setup
+var drag_preview_layer: DragPreviewLayer:
+  set(value):
+    drag_preview_layer = value
+    for slot in _current_slots:
+      drag_preview_layer.register(slot)
 var _current_slots: Array[EquipmentSlot] = []
 
 @onready var _slot_container = $MarginContainer/EquipmentContainer

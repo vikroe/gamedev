@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://b888cscvwgd52" path="res://ui/layers/dialog_layer.gd" id="14_35u8a"]
 [ext_resource type="Script" uid="uid://d3qhlbck36ov2" path="res://ui/world_text/cursor_label.gd" id="14_d8vnd"]
 [ext_resource type="PackedScene" uid="uid://kjb8j5qugxl0" path="res://ui/combat/ability_tooltip/ability_tooltip.tscn" id="17_d8vnd"]
+[ext_resource type="Script" uid="uid://di53g7x08rb4i" path="res://ui/layers/drag_preview_layer.gd" id="19_6p6fs"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -262,3 +263,8 @@ offset_top = -54.0
 offset_right = 0.5
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="DragPreviewLayer" type="CanvasLayer" parent="UI" unique_id=380015887]
+layer = 128
+script = ExtResource("19_6p6fs")
+metadata/_custom_type_script = "uid://di53g7x08rb4i"

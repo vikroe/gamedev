@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://e436xv2v1jfb"]
+[gd_scene format=3 uid="uid://e436xv2v1jfb"]
 
 [ext_resource type="Script" uid="uid://87aixvlqhmx5" path="res://ui/inventory/inventory_canvas/inventory_canvas.gd" id="1_a0wv4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0wv4"]
 bg_color = Color(0.7079665, 0.7079665, 0.7079664, 1)
 
-[node name="InventoryCanvas" type="PanelContainer"]
+[node name="InventoryCanvas" type="PanelContainer" unique_id=2108719851]
 theme_override_styles/panel = SubResource("StyleBoxFlat_a0wv4")
 script = ExtResource("1_a0wv4")
 metadata/_edit_use_anchors_ = true
 
-[node name="InventoryBackground" type="MarginContainer" parent="."]
+[node name="InventoryBackground" type="MarginContainer" parent="." unique_id=779170711]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -20,7 +20,7 @@ theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="InnerContainer" type="GridContainer" parent="InventoryBackground"]
+[node name="InnerContainer" type="GridContainer" parent="InventoryBackground" unique_id=2014869788]
 layout_mode = 2
 theme_override_constants/v_separation = 4
 columns = 5

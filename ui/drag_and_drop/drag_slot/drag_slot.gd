@@ -1,5 +1,8 @@
 class_name DragSlot extends Control
 
+signal preview_requested(preview: Control)
+signal preview_cleared
+
 #region OVERRIDABLE
 
 
@@ -35,7 +38,7 @@ func _get_drag_data(_pos):
     return null
   var preview := _build_preview(payload.data)
   if preview:
-    set_drag_preview(preview)
+    preview_requested.emit(preview)
   return payload
 
 
@@ -49,5 +52,10 @@ func _drop_data(_pos, data: Variant):
     # Clear first before updating
     data.source.clear(payload)
     _accept(payload)
+
+
+func _notification(what: int) -> void:
+  if what == NOTIFICATION_DRAG_END:
+    preview_cleared.emit()
 
 #endregion

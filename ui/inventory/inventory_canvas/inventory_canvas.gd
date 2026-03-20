@@ -8,6 +8,7 @@ signal consume_requested(data: ItemData, slot_id: int)
 
 var inventory: Inventory = null:
   set = _set_inventory
+var drag_preview_layer: DragPreviewLayer
 var _slots: Array[InventorySlot] = []
 var _slot_scene = preload("res://ui/inventory/inventory_canvas/inventory_slot.tscn")
 
@@ -106,6 +107,8 @@ func _add_slot(item: ItemData, stack: int, scene: InventorySlot = null):
   slot_scene.slot_swap.connect(swap_requested.emit)
   slot_scene.consume_requested.connect(consume_requested.emit.bindv([len(_slots) - 1]))
   slot_scene.set_slot(item, stack)
+  if drag_preview_layer:
+    drag_preview_layer.register(slot_scene)
 
 
 func _remove_slot(slot: int):

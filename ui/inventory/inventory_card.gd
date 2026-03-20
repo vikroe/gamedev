@@ -8,6 +8,12 @@ var character: GameObject = null:
 @onready var _equipment_canvas = $Background/Margins/OuterContainer/Content/EquipmentCanvas
 
 
+func setup(new_character: GameObject, preview_layer: DragPreviewLayer) -> void:
+  _inventory_canvas.drag_preview_layer = preview_layer
+  _equipment_canvas.drag_preview_layer = preview_layer
+  set_character(new_character)
+
+
 func set_character(new_character: GameObject):
   character = new_character
   if not character:
@@ -19,11 +25,3 @@ func set_character(new_character: GameObject):
 
   _inventory_canvas.inventory = character.inventory
   _equipment_canvas.equipment_manager = character.equipment_manager
-
-
-func _notification(notification_type: int):
-  match notification_type:
-    NOTIFICATION_DRAG_BEGIN:
-      print("Drag started")
-    NOTIFICATION_DRAG_END:
-      print("Drag ended")

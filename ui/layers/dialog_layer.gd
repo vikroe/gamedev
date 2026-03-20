@@ -4,9 +4,10 @@ enum ContextType { INVENTORY }
 
 var registry: Dictionary[String, Node] = {}
 var player_controller: PlayerController
+var drag_preview_layer: DragPreviewLayer
 
 @onready var inventory_scene := preload("res://ui/inventory/inventory_card.tscn")
-@onready var bin_inventory_scene = null
+@onready var bin_inventory_scene := preload("res://ui/inventory/container_inventory_card.tscn")
 @onready var _ability_tooltip := $AbilityTooltip as AbilityTooltip
 
 
@@ -18,7 +19,7 @@ func _unhandled_input(event: InputEvent) -> void:
       var inventory := inventory_scene.instantiate() as InventoryCard
       add_child(inventory)
       inventory.close_button.button_up.connect(_close_menu.bind("inventory"))
-      inventory.character = player_controller.current_character
+      inventory.setup(player_controller.current_character, drag_preview_layer)
       Signals.safe_connect(player_controller.character_changed, inventory.set_character)
       registry.set("inventory", inventory)
 
@@ -56,4 +57,9 @@ func on_dialog_trigger(source: Node3D, flag: ContextType):
       if source is Bin:
         var bin := source as Bin
         if bin.inventory and is_instance_valid(bin.inventory):
-          print("[DIALOG]: ", bin.inventory.items)
+          var inventory := bin_inventory_scene.instantiate() as ContainerInventoryCard
+          add_child(inventory)
+          var id := "inventory_" + str(bin.get_rid())
+          inventory.close_button.button_up.connect(_close_menu.bind(id))
+          inventory.setup(bin, drag_preview_layer)
+          registry.set(id, inventory)
