@@ -46,7 +46,7 @@ func _idle_step(first := true):
 
   _context.navigator.move_to_point(current_point.global_position)
 
-  _idle_awaiter = Awaiter.new([_context.navigator.target_reached, _vision_area.object_seen])
+  _idle_awaiter = Awaiter.new([_context.navigator.target_reached])  #, _vision_area.object_seen])
   await _idle_awaiter.done
 
 
@@ -57,8 +57,8 @@ func idle_behavior():
 
   _vision_area.start_tracking()
 
-  _context.navigator.register_interrupt(_vision_area.object_seen)
-  Signals.safe_connect(_vision_area.object_seen, _initiate_combat)
+  # _context.navigator.register_interrupt(_vision_area.object_seen)
+  # Signals.safe_connect(_vision_area.object_seen, _initiate_combat)
 
   var first_step := true
   while _idle_loop:

@@ -18,6 +18,7 @@ var _rotation_offset := 0.0
 var _rotating := false
 
 var _interrupted = false
+var _safe_velocity := Vector3.ZERO
 
 
 func register_interrupt(sig: Signal, flag = 0):
@@ -30,6 +31,22 @@ func unregister_interrupt(sig: Signal):
 
 func interrupt(..._a):
   _interrupted = true
+
+
+func setup(context: GameObjectContext):
+  if _context and _context.turn_agent:
+    Signals.safe_disconnect(_context.turn_agent.turn_finished, reset)
+  if _context and _context.navigation_agent:
+    Signals.safe_disconnect(_context.navigation_agent.velocity_computed, _on_velocity_computed)
+
+  _context = context
+  assert(_context)
+  assert(_context.turn_agent)
+  assert(_context.navigation_agent)
+
+  reset()
+  Signals.safe_connect(_context.turn_agent.turn_finished, reset)
+  Signals.safe_connect(_context.navigation_agent.velocity_computed, _on_velocity_computed)
 
 
 func reset():
@@ -66,6 +83,7 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
     target_reached.emit({"interrupted": true, "reason": "not_traversable"})
     return
   _interrupted = false
+  nav_agent.avoidance_enabled = not _context.turn_agent.encounter
   target = NavigationManager.find_point_on_map(target)
 
   nav_agent.target_position = target
@@ -142,7 +160,7 @@ func move(delta: float):
     return
 
   # Check if we reached waypoint and advance if so
-  if Math.horizontal_distance(pos, _next_target) < 0.05:
+  if Math.horizontal_distance(pos, _next_target) < _context.navigation_agent.path_desired_distance:
     _next_target = _context.navigation_agent.get_next_path_position()
 
   # Calculate angle to target position
@@ -172,28 +190,23 @@ func move(delta: float):
 
   # Move parent
   host.rotation = rot
-  host.velocity = velocity
+  if _context.navigation_agent.avoidance_enabled:
+    _context.navigation_agent.velocity = velocity
+    host.velocity = _safe_velocity
+    _safe_velocity = velocity
+  else:
+    host.velocity = velocity
   host.move_and_slide()
-
   if host.position != pos:
     character_moved.emit(pos, host.position)
 
 
+func _on_velocity_computed(safe_velocity: Vector3) -> void:
+  _safe_velocity = safe_velocity
+
+
 func _ready():
   target_reached.connect(Signals.log_emission.bind(owner, "target_reached"))
-
-
-func setup(context: GameObjectContext):
-  if _context and _context.turn_agent:
-    Signals.safe_disconnect(_context.turn_agent.turn_finished, reset)
-
-  _context = context
-  assert(_context)
-  assert(_context.turn_agent)
-  assert(_context.navigation_agent)
-
-  reset()
-  Signals.safe_connect(_context.turn_agent.turn_finished, reset)
 
 
 func _physics_process(delta: float) -> void:
@@ -207,3 +220,5 @@ func _physics_process(delta: float) -> void:
     return
   if _moving:
     move(delta)
+  elif _context and _context.navigation_agent and _context.navigation_agent.avoidance_enabled:
+    _context.navigation_agent.velocity = Vector3.ZERO
