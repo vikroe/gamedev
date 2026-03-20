@@ -98,6 +98,10 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   _next_target = nav_agent.get_next_path_position()
 
   _navigation_target = trimmed_path[-1]
+  var host := _context.host as GameObject
+
+  if Math.horizontal_distance(host.position, _navigation_target) < nav_agent.path_desired_distance:
+    _next_target = _navigation_target
   _moving = true
 
 
@@ -161,7 +165,13 @@ func move(delta: float):
 
   # Check if we reached waypoint and advance if so
   if Math.horizontal_distance(pos, _next_target) < _context.navigation_agent.path_desired_distance:
-    _next_target = _context.navigation_agent.get_next_path_position()
+    if (
+      Math.horizontal_distance(_next_target, _navigation_target)
+      > _context.navigation_agent.path_desired_distance
+    ):
+      _next_target = _context.navigation_agent.get_next_path_position()
+    else:
+      _next_target = _navigation_target
 
   # Calculate angle to target position
   var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
@@ -190,7 +200,14 @@ func move(delta: float):
 
   # Move parent
   host.rotation = rot
-  if _context.navigation_agent.avoidance_enabled:
+  # Bypass avoidance for the final approach: when within path_desired_distance
+  # the NavigationAgent considers navigation finished and returns zero safe
+  # velocity regardless of input, so the actor would never move.
+  var near_target = (
+    Math.horizontal_distance(pos, _navigation_target)
+    < _context.navigation_agent.path_desired_distance
+  )
+  if _context.navigation_agent.avoidance_enabled and not near_target:
     _context.navigation_agent.velocity = velocity
     host.velocity = _safe_velocity
     _safe_velocity = velocity
