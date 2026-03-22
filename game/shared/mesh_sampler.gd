@@ -10,6 +10,8 @@ var degree: PackedInt32Array = []  # Number of edges for each node
 var bins: Dictionary[Vector3i, int] = {}
 var owner_range: Dictionary[RID, PackedInt32Array] = {}
 
+var _log := GameLogger.new("MeshSampler")
+
 
 func add_node(p: Vector3) -> int:
   var node_key = Vector3i(p / cell_size)
@@ -39,7 +41,7 @@ func get_neighbors(key: Vector3i) -> Array[Vector3i]:
 
 func get_bin_neighbors(node: int) -> PackedInt32Array:
   if node >= len(nodes):
-    printerr("Out of bounds check")
+    _log.err("Out of bounds check")
     return []
   var start := first_edge[node]
   if start < 0:
