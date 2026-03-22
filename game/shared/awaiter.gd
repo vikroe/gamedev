@@ -7,6 +7,7 @@ var _counter: int
 var _finished := false
 var _filters: Dictionary = {}
 var _persistent_connections: Array = []
+var _log := GameLogger.new("Awaiter")
 
 
 func _init(
@@ -44,10 +45,10 @@ func _on_signal(...args):
       return
 
   _counter += 1
-  print("[AWAITER]: Signal {0} fired.".format([signal_name]))
+  _log.info("Signal %s fired." % signal_name)
 
   if _counter >= _threshold:
-    print("[AWAITER]: Signal threshold reached.")
+    _log.info("Signal threshold reached.")
     _finish("THRESHOLD")
 
 
@@ -79,7 +80,7 @@ func _on_timeout():
   if _counter >= _threshold:
     return
 
-  print("[AWAITER]: Timeout.")
+  _log.info("Timeout.")
   _finish("TIMEOUT")
 
 

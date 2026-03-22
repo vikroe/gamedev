@@ -18,11 +18,13 @@ class_name GameObject extends CharacterBody3D
 
 @export var guid: StringName = &""
 @export var origin_offset: Vector3 = Vector3.UP * 0.5
+@export var logging_enabled: bool = true
 
 var origin: Vector3:
   get = _get_global_position
 var angular_speed: float = 0.0
 var _context: GameObjectContext
+var _logger: GameLogger
 
 
 func _enter_tree():
@@ -72,7 +74,10 @@ func _build_context() -> GameObjectContext:
 
 
 func _populate_context(context: GameObjectContext):
+  _logger = GameLogger.new(name)
+  _logger.enabled = logging_enabled
   context.host = self
+  context.logger = _logger
   context.navigation_agent = navigation_agent
   context.turn_agent = turn_agent
   context.navigator = navigator

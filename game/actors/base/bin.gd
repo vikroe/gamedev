@@ -6,8 +6,10 @@ signal bin_opened
 @export var health: Health
 @export var collider: CollisionShape3D
 @export var obstacle: NavigationObstacle3D
+@export var logging_enabled: bool = true
 
 var _context: GameObjectContext
+var _logger: GameLogger
 
 
 func _enter_tree():
@@ -33,7 +35,10 @@ func check_in(world: World):
 
 
 func _populate_context():
+  _logger = GameLogger.new(name)
+  _logger.enabled = logging_enabled
   _context = GameObjectContext.new()
+  _context.logger = _logger
   _context.health = health
   _context.inventory = inventory
   _context.collider = collider
@@ -41,5 +46,5 @@ func _populate_context():
 
 
 func open():
-  print("[BIN]: Bin opened!")
+  _logger.info("Bin opened!")
   bin_opened.emit()

@@ -118,7 +118,7 @@ func get_combat_action() -> Dictionary[String, Variant]:
   # Do the feasible action with highest score, or move towards best target
   # Something like get_best_action_target(targets, actions) -> {pos, action, target}
   var target = targets[0]
-  print("Guard selected target: ", target)
+  _log.info("Selected target: " + str(target))
 
   var attacks := _context.ability_caster.find_abilities(_find_combat_ability)
   if not len(attacks):
@@ -145,7 +145,7 @@ func combat_behavior():
   while true:
     var combat_action = await get_combat_action()
     if combat_action.is_empty():
-      print("[GUARD]: No suitable combat action was found.")
+      _log.info("No suitable combat action was found.")
       break
 
     # TODO: Check stuck condition
@@ -155,7 +155,7 @@ func combat_behavior():
 
     if pos == Vector3.INF:
       if not _context.navigation_agent:
-        print("[GUARD]: Can't act due to missing turn_agent.")
+        _log.info("Can't act due to missing turn_agent.")
         break
       var position = _context.host.position
       var min_distance = target.navigation_agent.radius + _context.navigation_agent.radius
@@ -164,7 +164,7 @@ func combat_behavior():
       )
       if neighbors.is_empty():
         # TODO: Act if can't find target
-        print("[GUARD]: Did not find a suitable position.")
+        _log.info("Did not find a suitable position.")
         break
 
       # TODO: Check stuck condition
@@ -178,7 +178,7 @@ func combat_behavior():
     # TODO: Check stuck condition
     var result = await _context.navigator.target_reached
     if Signals.was_interrupted(result):
-      print("[GUARD]: Combat action was interrupted by navigator. Ending turn.")
+      _log.info("Combat action was interrupted by navigator. Ending turn.")
       break
     if _context.ability_caster.can_cast(ability.id, target, target.origin):
       await _context.ability_caster.cast_ability(ability.id, target, target.origin)

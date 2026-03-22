@@ -7,6 +7,8 @@ var source_mesh_map: Dictionary[RID, NavigationMesh] = {}
 var source_region_map: Dictionary[RID, NavigationRegion3D] = {}
 var clean_regions: Array[RID] = []
 var sampler: MeshSampler
+
+var _log := GameLogger.new("NavigationManager")
 var _permanent_obstacles: Array[NavigationObstacle3D] = []
 
 
@@ -163,13 +165,13 @@ func is_traversable_point(pos: Vector3, tolerance := 0.8) -> bool:
 
 func find_point_on_map(pos: Vector3, map := current_map) -> Vector3:
   if not map.is_valid():
-    printerr("Current map is not valid!")
+    _log.err("Current map is not valid!")
   return NavigationServer3D.map_get_closest_point(map, pos)
 
 
 func map_get_path(start: Vector3, end: Vector3) -> PackedVector3Array:
   if not current_map.is_valid():
-    printerr("Current map is not valid!")
+    _log.err("Current map is not valid!")
   return NavigationServer3D.map_get_path(current_map, start, end, true)
 
 
@@ -182,7 +184,7 @@ func find_neighbors(origin: Vector3, target: Vector3, distance: float):
   var normal = NavigationServer3D.map_get_closest_point_normal(current_map, target).normalized()
   var projection = ab - normal.dot(ab) * normal
   if projection.length() <= 1e-6:
-    printerr("The projection vector is degenerated, should not happen pls fix.")
+    _log.err("The projection vector is degenerated, should not happen pls fix.")
   projection = projection.normalized()
 
   var neighbors: PackedVector3Array = []

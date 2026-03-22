@@ -1,22 +1,22 @@
 [gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://canmpqt40tsle"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3iiwq"]
-animation = &"Throw"
+animation = &"mixamo_animation_library/throw"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ywdx4"]
 fadein_time = 0.1
 fadeout_time = 0.1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d7gsd"]
-animation = &"Death_A"
+animation = &"mixamo_animation_library/combat_die"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mn8pj"]
-animation = &"Idle_Combat"
+animation = &"mixamo_animation_library/idle"
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mwecl"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l3ovs"]
-animation = &"Running_A"
+animation = &"mixamo_animation_library/running"
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_t3bi2"]
 xfade_time = 0.15
@@ -41,12 +41,12 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [resource]
-graph_offset = Vector2(16.757181, 0)
-nodes/output/position = Vector2(1440, 100)
+graph_offset = Vector2(-6.972107, -68.70099)
+nodes/output/position = Vector2(1480, 100)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_mn8pj")
 nodes/Idle/position = Vector2(120, 80)
 nodes/Running/node = SubResource("AnimationNodeAnimation_l3ovs")
-nodes/Running/position = Vector2(140, 400)
+nodes/Running/position = Vector2(-20, 400)
 nodes/movement_state/node = SubResource("AnimationNodeTransition_t3bi2")
 nodes/movement_state/position = Vector2(580, 60)
 nodes/RunTimeScale/node = SubResource("AnimationNodeTimeScale_mwecl")
@@ -54,9 +54,9 @@ nodes/RunTimeScale/position = Vector2(320, 400)
 nodes/ActionOneShot/node = SubResource("AnimationNodeOneShot_ywdx4")
 nodes/ActionOneShot/position = Vector2(880, 60)
 nodes/ActionAnimation/node = SubResource("AnimationNodeAnimation_3iiwq")
-nodes/ActionAnimation/position = Vector2(580, 400)
+nodes/ActionAnimation/position = Vector2(560, 400)
 nodes/Death/node = SubResource("AnimationNodeAnimation_d7gsd")
-nodes/Death/position = Vector2(1020, 400)
+nodes/Death/position = Vector2(900, 400)
 nodes/state/node = SubResource("AnimationNodeTransition_d7gsd")
-nodes/state/position = Vector2(1180, 60)
+nodes/state/position = Vector2(1260, 80)
 node_connections = [&"output", 0, &"state", &"movement_state", 0, &"Idle", &"movement_state", 1, &"RunTimeScale", &"RunTimeScale", 0, &"Running", &"ActionOneShot", 0, &"movement_state", &"ActionOneShot", 1, &"ActionAnimation", &"state", 0, &"ActionOneShot", &"state", 1, &"Death"]

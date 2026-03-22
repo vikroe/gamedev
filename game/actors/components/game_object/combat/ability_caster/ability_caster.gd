@@ -8,6 +8,7 @@ const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registr
 var sources: Array[Callable] = []
 
 var _context: GameObjectContext
+var _log: GameLogger
 
 @onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
 
@@ -21,6 +22,7 @@ func setup(context: GameObjectContext):
       Signals.safe_disconnect(_context.inventory.inventory_updated, update_cache)
 
   _context = context
+  _log = _context.logger.for_component("AbilityCaster")
   if _context.equipment_manager:
     (
       sources
@@ -125,7 +127,7 @@ func get_abilities() -> Array[AbilityEntry]:
 
 func get_ability_by_id(id: String) -> Ability:
   if not cached_abilities.has(id):
-    push_warning(_context.host.name, " does not have ability ", id)
+    _log.warn("Does not have ability " + id)
     return null
   return cached_abilities[id].action
 
@@ -139,7 +141,7 @@ func _default_filter(x: AbilityEntry):
 func find_abilities(filter: Callable = _default_filter) -> Array[AbilityEntry]:
   var out: Array[AbilityEntry] = []
   var entries = get_abilities()
-  print(entries)
+  _log.debug("Entries: " + str(entries))
   for entry in entries:
     if filter.call(entry):
       out.push_back(entry)

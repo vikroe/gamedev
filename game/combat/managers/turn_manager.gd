@@ -2,12 +2,15 @@ class_name TurnManager extends Node
 
 signal queue_updated
 
+@export var logging_enabled: bool = true
+
 var actors: Array[TurnAgent] = []
 var initiatives = []
 var current_index = 0
 var waiting := true
 var player_controller: PlayerController = null
 var region: NavigationRegion3D = null
+var _log: GameLogger
 
 
 func _process(_delta: float) -> void:
@@ -52,7 +55,7 @@ func _check_end_conditions():
   for a in actors:
     faction_dict.set(a.owner.faction, true)
   if faction_dict.keys().size() <= 1:
-    print("[TURN_MANAGER]: Encounter ended.")
+    _log.info("Encounter ended.")
     end_encounter()
 
 
@@ -70,7 +73,7 @@ func _collect_navigation_obstacles(excluded_actor: TurnAgent = null) -> Array[Na
 # In the future we might have multiple encounters at once on one map
 func start_encounter(rebake := true):
   if len(actors):
-    printerr("Could not start an encounter as one is already started")
+    _log.err("Could not start an encounter as one is already started")
     return
   var entities := get_tree().get_nodes_in_group("turn_taker")
   for entity in entities:
@@ -98,7 +101,7 @@ func end_encounter(rebake := true):
 
 
 func trigger_current_actor():
-  print("Triggered action from ", actors[current_index].owner.name)
+  _log.info("Triggered action from " + actors[current_index].owner.name)
   var current_actor = actors[current_index]
   current_actor.act()
 
@@ -133,6 +136,8 @@ func end_turn_button_pressed():
 
 #region save utils
 func _enter_tree():
+  _log = GameLogger.new("TurnManager")
+  _log.enabled = logging_enabled
   SaveManager.turn_manager = self
 
 

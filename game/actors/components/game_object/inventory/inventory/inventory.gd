@@ -12,6 +12,7 @@ var item_stacks: Dictionary[int, int] = {}
 var current_weight: float = 0  # Do not consider in evaluation
 
 var _context: GameObjectContext
+var _log: GameLogger
 
 
 func _ready() -> void:
@@ -28,6 +29,7 @@ func setup(context: GameObjectContext):
   _context = context
   if not _context:
     return
+  _log = _context.logger.for_component("Inventory")
   if _context.ability_caster:
     Signals.safe_connect(_context.ability_caster.ability_cast, _on_consumable_cast)
 
@@ -64,18 +66,14 @@ func _remove_item(item: ItemData, count: int, picked_slot: int):
   if not current_item or current_stack == 0:
     return
   if current_item.name != item.name:
-    printerr(
-      "Trying to remove item {0} from slot where {1} is present.".format(
-        [item.name, items[picked_slot]]
-      )
+    _log.err(
+      "Trying to remove item %s from slot where %s is present." % [item.name, items[picked_slot]]
     )
     return
   var new_stack_size = current_stack - count
   if new_stack_size < 0:
-    printerr(
-      "Trying to remove stack size {0} where only {1} is present.".format(
-        [count, item_stacks[picked_slot]]
-      )
+    _log.err(
+      "Trying to remove stack size %s where only %s is present." % [count, item_stacks[picked_slot]]
     )
     return
   elif new_stack_size == 0:

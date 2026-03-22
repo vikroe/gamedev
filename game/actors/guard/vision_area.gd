@@ -8,11 +8,13 @@ signal object_seen(object: GameObject)
 @export var threshold: float = 0.1
 
 var _visible_bodies: Dictionary[Node3D, float] = {}
+var _log: GameLogger
 
 @onready var _vision_cone: CollisionShape3D = $VisionCone
 
 
 func _ready() -> void:
+  _log = GameLogger.new(owner.name, "VisionArea")
   _generate_cone()
 
 
@@ -62,7 +64,7 @@ func _check_visibility(delta: float):
     _visible_bodies[character] = new_value
 
     if new_value >= threshold:
-      print("Spotted an enemy body {0}".format([character.name]))
+      _log.info("Spotted an enemy body " + character.name)
       object_seen.emit(character)
   keys = _visible_bodies.keys()
   for k in keys:

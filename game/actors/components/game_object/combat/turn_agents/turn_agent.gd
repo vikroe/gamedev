@@ -18,6 +18,7 @@ var current_action_points:
 var acting := false
 var encounter: TurnManager
 var _context: GameObjectContext
+var _log: GameLogger
 
 
 func _ready():
@@ -38,6 +39,7 @@ func setup(context: GameObjectContext):
   assert(context.navigator)
   assert(context.ability_caster)
   _context = context
+  _log = _context.logger.for_component("TurnAgent")
 
   Signals.safe_connect(_context.navigator.character_moved, _parent_moved)
   _context.navigator.register_interrupt(max_distance_reached)
@@ -62,7 +64,7 @@ func act():
   current_action_points = max_action_points
 
   turn_started.emit()
-  print("{0} is currently acting".format([owner.name]))
+  _log.info("Currently acting")
 
 
 func get_distance() -> float:

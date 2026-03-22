@@ -6,6 +6,7 @@ signal combat_initiated
 var _context: GameObjectContext
 var _turn_manager: TurnManager
 var _idle_loop: bool
+var _log: GameLogger
 
 
 func setup(context: GameObjectContext):
@@ -13,6 +14,7 @@ func setup(context: GameObjectContext):
     Signals.safe_disconnect(_context.health.health_changed, _on_health_change)
 
   _context = context
+  _log = _context.logger.for_component(get_script().get_global_name())
 
   if _context and _context.health:
     Signals.safe_connect(_context.health.health_changed, _on_health_change)

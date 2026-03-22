@@ -18,3 +18,4 @@ var rig: CharacterRig
 var behavior: Behavior
 var world: World
 var animator: Animator
+var logger: GameLogger
