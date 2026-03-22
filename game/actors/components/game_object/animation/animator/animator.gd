@@ -2,6 +2,8 @@ class_name Animator extends Node3D
 
 signal marker_reached(animation_id: StringName)
 
+@export var animation_library: StringName
+
 var _context: GameObjectContext
 var _one_shot_awaiter: Awaiter
 
@@ -27,7 +29,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func one_shot(animation_name: StringName):
-  action_clip.animation = animation_name
+  action_clip.animation = animation_library + '/' + animation_name
+  print(animation_library + '/' + animation_name)
   animation_tree["parameters/ActionOneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
   var await_filter := {"animation_finished": animation_name, "marker_reached": animation_name}
@@ -61,4 +64,4 @@ func animation_callback(animation_id: StringName):
 
 func health_animation_handler(_new_health, change: int):
   if change < 0:
-    one_shot("Hit_A")
+    one_shot("combat_hit")

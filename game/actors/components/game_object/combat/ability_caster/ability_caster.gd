@@ -73,7 +73,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     if ability.animation != &"":
       await _context.animator.one_shot_await(ability.animation)
     else:
-      await _context.animator.one_shot_await("Throw")
+      await _context.animator.one_shot_await("throw")
 
   var curve := get_guide(host.origin, target_position)
   if ability.projectile:
