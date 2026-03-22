@@ -13,12 +13,12 @@ dest_files=["res://.godot/imported/y_bot.glb-c4a77512f51c4c66dc19c4859f9477bb.sc
 
 [params]
 
-nodes/root_type=""
-nodes/root_name=""
-nodes/root_script=null
+nodes/root_type="res://game/actors/components/game_object/animation/character_rig/character_rig.gd"
+nodes/root_name="Rig"
+nodes/root_script=Resource("uid://b5clqyihi6f6u", "res://game/actors/components/game_object/animation/character_rig/character_rig.gd")
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
-nodes/import_as_skeleton_bones=false
+nodes/import_as_skeleton_bones=true
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
