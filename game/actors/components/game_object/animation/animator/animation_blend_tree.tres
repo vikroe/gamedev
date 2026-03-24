@@ -41,7 +41,7 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [resource]
-graph_offset = Vector2(406, -49)
+graph_offset = Vector2(12.21698, -88.811966)
 nodes/output/position = Vector2(1580, 100)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_mn8pj")
 nodes/Idle/position = Vector2(120, 80)
@@ -54,7 +54,7 @@ nodes/RunTimeScale/position = Vector2(320, 400)
 nodes/ActionOneShot/node = SubResource("AnimationNodeOneShot_ywdx4")
 nodes/ActionOneShot/position = Vector2(880, 60)
 nodes/ActionAnimation/node = SubResource("AnimationNodeAnimation_3iiwq")
-nodes/ActionAnimation/position = Vector2(580, 400)
+nodes/ActionAnimation/position = Vector2(540, 400)
 nodes/Death/node = SubResource("AnimationNodeAnimation_d7gsd")
 nodes/Death/position = Vector2(980, 400)
 nodes/state/node = SubResource("AnimationNodeTransition_d7gsd")
