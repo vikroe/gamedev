@@ -1,22 +1,22 @@
 [gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://canmpqt40tsle"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3iiwq"]
-animation = &"mixamo_animation_library/throw"
+animation = &"y_bot/throw"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ywdx4"]
 fadein_time = 0.1
 fadeout_time = 0.1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d7gsd"]
-animation = &"mixamo_animation_library/combat_die"
+animation = &"y_bot/combat_die"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mn8pj"]
-animation = &"mixamo_animation_library/idle"
+animation = &"y_bot/idle"
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mwecl"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l3ovs"]
-animation = &"mixamo_animation_library/running"
+animation = &"y_bot/running"
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_t3bi2"]
 xfade_time = 0.15
@@ -41,7 +41,7 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [resource]
-graph_offset = Vector2(-61.721375, -51.206604)
+graph_offset = Vector2(406, -49)
 nodes/output/position = Vector2(1580, 100)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_mn8pj")
 nodes/Idle/position = Vector2(120, 80)

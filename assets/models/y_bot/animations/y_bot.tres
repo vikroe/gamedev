@@ -1,0 +1,24 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cpqynb0v1nnv1"]
+
+[ext_resource type="Animation" uid="uid://c6r54mswjsrvu" path="res://assets/models/y_bot/animations/cast.res" id="1_lqaww"]
+[ext_resource type="Animation" uid="uid://c46impikmi74" path="res://assets/models/y_bot/animations/combat_1H_attack.res" id="2_2wlvv"]
+[ext_resource type="Animation" uid="uid://baj3te3n3xhv3" path="res://assets/models/y_bot/animations/combat_die.res" id="3_mnnno"]
+[ext_resource type="Animation" uid="uid://doujetotcusys" path="res://assets/models/y_bot/animations/combat_hit.res" id="4_wjgit"]
+[ext_resource type="Animation" uid="uid://tqnjcusj5fkq" path="res://assets/models/y_bot/animations/combat_idle.res" id="5_8en85"]
+[ext_resource type="Animation" uid="uid://br51i6fya87i3" path="res://assets/models/y_bot/animations/combat_running.res" id="6_l6hhy"]
+[ext_resource type="Animation" uid="uid://ceb6xvx6qo0de" path="res://assets/models/y_bot/animations/idle.res" id="7_vub3e"]
+[ext_resource type="Animation" uid="uid://bioj0nl45ok4g" path="res://assets/models/y_bot/animations/running.res" id="8_wu37n"]
+[ext_resource type="Animation" uid="uid://cowad7ug00f1q" path="res://assets/models/y_bot/animations/throw.res" id="9_pc3yg"]
+
+[resource]
+_data = {
+&"cast": ExtResource("1_lqaww"),
+&"combat_1H_attack": ExtResource("2_2wlvv"),
+&"combat_die": ExtResource("3_mnnno"),
+&"combat_hit": ExtResource("4_wjgit"),
+&"combat_idle": ExtResource("5_8en85"),
+&"combat_running": ExtResource("6_l6hhy"),
+&"idle": ExtResource("7_vub3e"),
+&"running": ExtResource("8_wu37n"),
+&"throw": ExtResource("9_pc3yg")
+}
