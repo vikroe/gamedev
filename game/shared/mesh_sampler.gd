@@ -11,7 +11,6 @@ var bins: Dictionary[Vector3i, int] = {}
 var owner_range: Dictionary[RID, PackedInt32Array] = {}
 
 
-
 func add_node(p: Vector3) -> int:
   var node_key = Vector3i(p / cell_size)
   var node_id = len(nodes)  # Reuse unused ids

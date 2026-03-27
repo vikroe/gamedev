@@ -52,7 +52,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   var entry := cached_abilities.get(ability_id) as AbilityEntry
   if not entry or not _context or not _context.host or not _context.navigator:
     return
-  var host = _context.host
+  var host := _context.host
 
   # Preparation before casting
   _context.navigator.interrupt()
@@ -75,8 +75,11 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     else:
       await _context.animator.one_shot_await("throw")
 
-  var curve := get_guide(host.origin, target_position)
   if ability.projectile:
+    var projectile_origin := host.origin as Vector3
+    if _context.rig and is_instance_valid(_context.rig) and _context.rig.projectile_origin:
+      projectile_origin = _context.rig.projectile_origin.global_position
+    var curve := get_guide(projectile_origin, target_position)
     var instance = ability.projectile.instantiate(
       curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
     )

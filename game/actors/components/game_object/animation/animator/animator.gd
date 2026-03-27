@@ -29,8 +29,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func one_shot(animation_name: StringName):
-  action_clip.animation = animation_library + '/' + animation_name
-  print(animation_library + '/' + animation_name)
+  action_clip.animation = animation_library + "/" + animation_name
+  print(animation_library + "/" + animation_name)
   animation_tree["parameters/ActionOneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
   var await_filter := {"animation_finished": animation_name, "marker_reached": animation_name}
