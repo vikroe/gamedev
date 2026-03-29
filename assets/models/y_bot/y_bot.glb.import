@@ -41,7 +41,7 @@ _subresources={
 "animations": {
 "cast": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/cast.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/cast.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dom36svm7yigr",
 "settings/loop_mode": 0,
@@ -2097,7 +2097,7 @@ _subresources={
 },
 "combat_1H_attack": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/combat_1H_attack.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/combat_1H_attack.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://cbdu24hmoqx1c",
 "settings/loop_mode": 0,
@@ -4153,7 +4153,7 @@ _subresources={
 },
 "combat_die": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/combat_die.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/combat_die.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://cn255yqll25tu",
 "settings/loop_mode": 0,
@@ -6209,7 +6209,7 @@ _subresources={
 },
 "combat_hit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/combat_hit.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/combat_hit.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bsup1nsfib41",
 "settings/loop_mode": 0,
@@ -8265,7 +8265,7 @@ _subresources={
 },
 "combat_idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/combat_idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/combat_idle.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dtkj525t8mxo8",
 "settings/loop_mode": 1,
@@ -10321,7 +10321,7 @@ _subresources={
 },
 "combat_running": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/combat_running.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/combat_running.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://ruejyi6i60n",
 "settings/loop_mode": 1,
@@ -12377,7 +12377,7 @@ _subresources={
 },
 "idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/idle.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://d1sunlcatjxi5",
 "settings/loop_mode": 1,
@@ -14433,7 +14433,7 @@ _subresources={
 },
 "running": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/running.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/running.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://duvh0epdncxdo",
 "settings/loop_mode": 1,
@@ -16489,7 +16489,7 @@ _subresources={
 },
 "throw": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/y_bot/animations/throw.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/throw.anim",
 "save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://byrxq3fg3i5ta",
 "settings/loop_mode": 0,
@@ -18547,6 +18547,12 @@ _subresources={
 "nodes": {
 "PATH:Rig": {
 "node/node_type": "res://game/actors/components/game_object/animation/character_rig/character_rig.gd"
+},
+"PATH:Rig/Skeleton3D": {
+"retarget/bone_map": Object(BoneMap,"resource_local_to_scene":false,"resource_name":"","profile":Object(SkeletonProfileHumanoid,"resource_local_to_scene":false,"resource_name":"","root_bone":&"Root","scale_base_bone":&"Hips","group_size":4,"bone_size":56,"script":null)
+,"bonemap":null,"bone_map/Root":&"","bone_map/Hips":&"Hips","bone_map/Spine":&"Spine","bone_map/Chest":&"Spine1","bone_map/UpperChest":&"Spine2","bone_map/Neck":&"Neck","bone_map/Head":&"Head","bone_map/LeftEye":&"","bone_map/RightEye":&"","bone_map/Jaw":&"","bone_map/LeftShoulder":&"LeftShoulder","bone_map/LeftUpperArm":&"LeftArm","bone_map/LeftLowerArm":&"LeftForeArm","bone_map/LeftHand":&"LeftHand","bone_map/LeftThumbMetacarpal":&"LeftHandThumb1","bone_map/LeftThumbProximal":&"LeftHandThumb2","bone_map/LeftThumbDistal":&"LeftHandThumb3","bone_map/LeftIndexProximal":&"LeftHandIndex1","bone_map/LeftIndexIntermediate":&"LeftHandIndex2","bone_map/LeftIndexDistal":&"LeftHandIndex3","bone_map/LeftMiddleProximal":&"LeftHandMiddle1","bone_map/LeftMiddleIntermediate":&"LeftHandMiddle2","bone_map/LeftMiddleDistal":&"LeftHandMiddle3","bone_map/LeftRingProximal":&"LeftHandRing1","bone_map/LeftRingIntermediate":&"LeftHandRing2","bone_map/LeftRingDistal":&"LeftHandRing3","bone_map/LeftLittleProximal":&"LeftHandPinky1","bone_map/LeftLittleIntermediate":&"LeftHandPinky2","bone_map/LeftLittleDistal":&"LeftHandPinky3","bone_map/RightShoulder":&"RightShoulder","bone_map/RightUpperArm":&"RightArm","bone_map/RightLowerArm":&"RightForeArm","bone_map/RightHand":&"RightHand","bone_map/RightThumbMetacarpal":&"RightHandThumb1","bone_map/RightThumbProximal":&"RightHandThumb2","bone_map/RightThumbDistal":&"RightHandThumb3","bone_map/RightIndexProximal":&"RightHandIndex1","bone_map/RightIndexIntermediate":&"RightHandIndex2","bone_map/RightIndexDistal":&"RightHandIndex3","bone_map/RightMiddleProximal":&"RightHandMiddle1","bone_map/RightMiddleIntermediate":&"RightHandMiddle2","bone_map/RightMiddleDistal":&"RightHandMiddle3","bone_map/RightRingProximal":&"RightHandRing1","bone_map/RightRingIntermediate":&"RightHandRing2","bone_map/RightRingDistal":&"RightHandRing3","bone_map/RightLittleProximal":&"RightHandPinky1","bone_map/RightLittleIntermediate":&"RightHandPinky2","bone_map/RightLittleDistal":&"RightHandPinky3","bone_map/LeftUpperLeg":&"LeftUpLeg","bone_map/LeftLowerLeg":&"LeftLeg","bone_map/LeftFoot":&"LeftFoot","bone_map/LeftToes":&"LeftToeBase","bone_map/RightUpperLeg":&"RightUpLeg","bone_map/RightLowerLeg":&"RightLeg","bone_map/RightFoot":&"RightFoot","bone_map/RightToes":&"RightToeBase","script":null)
+,
+"retarget/remove_tracks/unmapped_bones": 2
 }
 }
 }
