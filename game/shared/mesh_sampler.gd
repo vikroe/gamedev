@@ -1,6 +1,6 @@
 class_name MeshSampler extends RefCounted
 
-@export var cell_size := 0.5
+@export var cell_size := 0.3
 
 var nodes: PackedVector3Array = []
 var edges: PackedInt32Array = []
@@ -145,7 +145,7 @@ func sample_region(region: RID):
   return added
 
 
-func closest_node_in_region(region: RID, position: Vector3):
+func closest_node_in_region(region: RID, position: Vector3) -> int:
   var region_range = owner_range.get(region, [])
 
   var best_node: int = -1
@@ -166,6 +166,40 @@ func bfs(start_id: int, max_distance: float, quality_func: Callable) -> Vector3:
 
   var frontier := [start_id]
   var distances := {start_id: 0.0}
+  var visited: Array[int] = []
+
+  while len(frontier):
+    var current_point = frontier.pop_front()
+    visited.push_back(current_point)
+
+    var quality = quality_func.call(nodes[current_point], distances[current_point], max_distance)
+    if quality > candidate_score:
+      candidate_score = quality
+      current_candidate = current_point
+    var neighbors = get_bin_neighbors(current_point)
+    for n in neighbors:
+      if n in visited or n in frontier:
+        continue
+      var step = nodes[current_point].distance_to(nodes[n])
+      var distance = distances.get(current_point) + step
+      if distance > max_distance:
+        continue
+      distances.set(n, distance)
+      frontier.push_back(n)
+  if candidate_score == -INF:
+    return Vector3.INF
+  return nodes[current_candidate]
+
+
+func bfs_from_point(
+  region: RID, start: Vector3, max_distance: float, quality_func: Callable
+) -> Vector3:
+  var start_id := closest_node_in_region(region, start)
+  var current_candidate := start_id
+  var candidate_score := -INF
+
+  var frontier := [start_id]
+  var distances := {start_id: start.distance_to(nodes[start_id])}
   var visited: Array[int] = []
 
   while len(frontier):

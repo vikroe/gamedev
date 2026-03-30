@@ -22,6 +22,7 @@ class_name GameObject extends CharacterBody3D
 var origin: Vector3:
   get = _get_global_position
 var angular_speed: float = 0.0
+var pickup_distance := 2.0
 var _context: GameObjectContext
 
 
@@ -119,13 +120,28 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> 
 
   # Inventory handling
   if col is Item and inventory:
-    navigator.look_at_point(pos)
-
-    inventory.insert_item_node(col)
+    if origin.distance_to(pos) > pickup_distance:
+      navigator.move_to_distance(pos, 0.0, pickup_distance)
+      await navigator.target_reached
+    if origin.distance_to(pos) <= pickup_distance:
+      navigator.look_at_point(pos)
+      await navigator.target_reached
+      inventory.insert_item_node(col)
     return
 
   if col is Bin:
-    col.open()
+    var bin_radius := col.obstacle.radius if col.obstacle else 0.0 as float
+    var player_radius := navigation_agent.radius if navigation_agent else 0.0
+    var min_distance := bin_radius + player_radius
+    var interact_distance := min_distance + pickup_distance
+    if origin.distance_to(pos) > interact_distance:
+      navigator.move_to_distance(pos, min_distance, interact_distance)
+      await navigator.target_reached
+    if origin.distance_to(pos) <= interact_distance:
+      navigator.look_at_point(pos)
+      await navigator.target_reached
+      col.open()
+    return
 
   # Movement handling
   if turn_agent.encounter:

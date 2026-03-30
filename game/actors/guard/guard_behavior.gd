@@ -46,7 +46,7 @@ func _idle_step(first := true):
 
   _context.navigator.move_to_point(current_point.global_position)
 
-  _idle_awaiter = Awaiter.new([_context.navigator.target_reached])  #, _vision_area.object_seen])
+  _idle_awaiter = Awaiter.new([_context.navigator.target_reached, _vision_area.object_seen])
   await _idle_awaiter.done
 
 
@@ -57,8 +57,8 @@ func idle_behavior():
 
   _vision_area.start_tracking()
 
-  # _context.navigator.register_interrupt(_vision_area.object_seen)
-  # Signals.safe_connect(_vision_area.object_seen, _initiate_combat)
+  _context.navigator.register_interrupt(_vision_area.object_seen)
+  Signals.safe_connect(_vision_area.object_seen, _initiate_combat)
 
   var first_step := true
   while _idle_loop:
@@ -154,26 +154,15 @@ func combat_behavior():
     var target := combat_action.get("target") as GameObject
 
     if pos == Vector3.INF:
-      if not _context.navigation_agent:
-        print("[GUARD]: Can't act due to missing turn_agent.")
-        break
-      var position = _context.host.position
       var min_distance = target.navigation_agent.radius + _context.navigation_agent.radius
-      var neighbors = await NavigationManager.find_neighbors(
+      pos = await NavigationManager.find_closest_adjacent_point(
         _context.host.position, target.global_position, min_distance
       )
-      if neighbors.is_empty():
-        # TODO: Act if can't find target
+      if pos == Vector3.INF:
         print("[GUARD]: Did not find a suitable position.")
         break
 
-      # TODO: Check stuck condition
-      var target_point = NavigationManager.get_closest_point(position, neighbors)
-      _context.navigator.move_to_point(target_point, _context.turn_agent.max_distance, false)
-
-    # TODO: Check stuck condition
-    else:
-      _context.navigator.move_to_point(pos, _context.turn_agent.max_distance, false)
+    _context.navigator.move_to_point(pos, _context.turn_agent.max_distance, false)
 
     # TODO: Check stuck condition
     var result = await _context.navigator.target_reached

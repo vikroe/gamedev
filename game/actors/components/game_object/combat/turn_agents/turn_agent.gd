@@ -65,11 +65,16 @@ func act():
   print("{0} is currently acting".format([owner.name]))
 
 
+func get_max_distance() -> float:
+  if encounter:
+    return max_distance
+  return INF
+
+
 func get_distance() -> float:
   if encounter:
     return max_distance - current_distance
-  else:
-    return INF
+  return INF
 
 
 func get_navigation_obstacle() -> NavigationObstacle3D:

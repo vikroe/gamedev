@@ -167,52 +167,26 @@ func find_point_on_map(pos: Vector3, map := current_map) -> Vector3:
   return NavigationServer3D.map_get_closest_point(map, pos)
 
 
+func find_closest_adjacent_point(
+  origin: Vector3, target: Vector3, min_distance: float, search_radius := -1.0
+) -> Vector3:
+  var min_search_radius = min_distance + sampler.cell_size
+  if search_radius < 0:
+    search_radius = min_distance + sampler.cell_size * 2.0
+  search_radius = maxf(search_radius, min_search_radius)
+  var region := await get_navigation_region(target)
+  return sampler.bfs_from_point(
+    region,
+    target,
+    search_radius,
+    func(p, d, _max_d):
+      if d < min_distance:
+        return -INF
+      return -p.distance_to(origin),
+  )
+
+
 func map_get_path(start: Vector3, end: Vector3) -> PackedVector3Array:
   if not current_map.is_valid():
     printerr("Current map is not valid!")
   return NavigationServer3D.map_get_path(current_map, start, end, true)
-
-
-# Helper function to find points in distance from target position
-# The neighbors need to be traversible and should be reachable (eh)
-func find_neighbors(origin: Vector3, target: Vector3, distance: float):
-  origin = find_point_on_map(origin)
-  target = find_point_on_map(target, clean_map)
-  var ab = (origin - target).normalized()
-  var normal = NavigationServer3D.map_get_closest_point_normal(current_map, target).normalized()
-  var projection = ab - normal.dot(ab) * normal
-  if projection.length() <= 1e-6:
-    printerr("The projection vector is degenerated, should not happen pls fix.")
-  projection = projection.normalized()
-
-  var neighbors: PackedVector3Array = []
-  for i in range(6):
-    var angle = TAU * float(i) / 6.0
-    var neighbor = target + projection.rotated(normal, angle) * distance
-    if await is_traversable_point(neighbor, 0.3):
-      neighbors.push_back(neighbor)
-  neighbors.push_back(target)
-  return neighbors
-
-
-func get_closest_point(origin: Vector3, candidates: PackedVector3Array):
-  var params := NavigationPathQueryParameters3D.new()
-  params.map = current_map
-  params.start_position = origin
-
-  var result := NavigationPathQueryResult3D.new()
-  var closest := Vector3.ZERO
-  var closest_distance := INF
-
-  for c in candidates:
-    # If euclidian distance is longer the path also must be longer
-    if Math.horizontal_distance(c, origin) > closest_distance:
-      continue
-    params.target_position = c
-    NavigationServer3D.query_path(params, result)
-    var path := result.path
-    var distance = Math.calculate_distance(origin, path)
-    if distance < closest_distance:
-      closest_distance = distance
-      closest = c
-  return closest

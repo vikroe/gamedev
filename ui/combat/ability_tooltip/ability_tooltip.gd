@@ -11,6 +11,7 @@ var _anchor: Vector2
 
 func _ready():
   mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+  visible = false
 
 
 func show_tooltip(entry: AbilityEntry, pos: Vector2, modifiers: Array[AbilityModifier] = []):
