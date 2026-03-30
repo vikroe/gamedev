@@ -102,71 +102,84 @@ func _deinitialize():
     turn_agent.deinitialize()
 
 
-func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> void:
-  # Ability handling
-  if action and ability_caster.cached_abilities.has(action.id):
-    var target = col if col is GameObject else null
-    var target_pos := pos
-    if action.action.target_type == Globals.AbilityTargetType.SELF:
-      target = self
-      target_pos = origin
-    if ability_caster.can_cast(action.id, target, target_pos):
-      ability_caster.cast_ability(action.id, target, target_pos)
+func on_ability_click(ray: RayCastHit, action: AbilityEntry) -> void:
+  if not action or not ability_caster.cached_abilities.has(action.id):
     return
+  var target = ray.collider if ray.collider is GameObject else null
+  var target_pos := ray.position
+  if action.action.target_type == Globals.AbilityTargetType.SELF:
+    target = self
+    target_pos = origin
+  if ability_caster.can_cast(action.id, target, target_pos):
+    ability_caster.cast_ability(action.id, target, target_pos)
 
-  # Wait until casting is done before handling other items
+
+func resolve_interaction(col: Node3D, hit_position: Vector3) -> InteractionResult:
+  var result := InteractionResult.new()
+  result.collider = col
+  result.target_position = hit_position
+
+  if col is Item and inventory:
+    result.type = InteractionResult.Type.ITEM_PICKUP
+    result.target_position = col.global_position
+    result.max_distance = pickup_distance
+    result.needs_nav_query = origin.distance_to(col.global_position) > pickup_distance
+
+  elif col is Bin:
+    var bin_radius := col.obstacle.radius if col.obstacle else 0.0 as float
+    var player_radius := navigation_agent.radius if navigation_agent else 0.0
+    result.type = InteractionResult.Type.BIN_OPEN
+    result.target_position = col.global_position
+    result.min_distance = bin_radius + player_radius
+    result.max_distance = result.min_distance + pickup_distance
+    result.needs_nav_query = (origin.distance_to(col.global_position) > result.max_distance)
+
+  else:
+    result.type = InteractionResult.Type.MOVE
+    result.nav_target = hit_position
+
+  return result
+
+
+func resolve_nav_target(result: InteractionResult) -> Vector3:
+  if not result.needs_nav_query:
+    return result.nav_target
+  return await navigator.move_to_distance(
+    result.target_position, result.min_distance, result.max_distance, true
+  )
+
+
+func execute_interaction(result: InteractionResult) -> void:
   if animator:
     await animator.wait_for_one_shot()
 
-  # Inventory handling
-  if col is Item and inventory:
-    if origin.distance_to(pos) > pickup_distance:
-      navigator.move_to_distance(pos, 0.0, pickup_distance)
-      await navigator.target_reached
-    if origin.distance_to(pos) <= pickup_distance:
-      navigator.look_at_point(pos)
-      await navigator.target_reached
-      inventory.insert_item_node(col)
+  match result.type:
+    InteractionResult.Type.ITEM_PICKUP, InteractionResult.Type.BIN_OPEN:
+      if origin.distance_to(result.target_position) > result.max_distance:
+        navigator.move_to_distance(result.target_position, result.min_distance, result.max_distance)
+        await navigator.target_reached
+      if origin.distance_to(result.target_position) <= result.max_distance:
+        navigator.look_at_point(result.target_position)
+        await navigator.target_reached
+        _perform_interaction(result)
+
+    InteractionResult.Type.MOVE:
+      if turn_agent.encounter:
+        var distance_offset = turn_agent.get_distance()
+        if distance_offset <= 0.10 or not turn_agent.acting:
+          return
+      navigator.move_to_point(result.nav_target)
+
+
+func _perform_interaction(result: InteractionResult) -> void:
+  if not result.collider or not is_instance_valid(result.collider):
     return
-
-  if col is Bin:
-    var bin_radius := col.obstacle.radius if col.obstacle else 0.0 as float
-    var player_radius := navigation_agent.radius if navigation_agent else 0.0
-    var min_distance := bin_radius + player_radius
-    var interact_distance := min_distance + pickup_distance
-    if origin.distance_to(pos) > interact_distance:
-      navigator.move_to_distance(pos, min_distance, interact_distance)
-      await navigator.target_reached
-    if origin.distance_to(pos) <= interact_distance:
-      navigator.look_at_point(pos)
-      await navigator.target_reached
-      col.open()
-    return
-
-  # Movement handling
-  if turn_agent.encounter:
-    var distance_offset = turn_agent.get_distance()
-    if distance_offset <= 0.10 or not turn_agent.acting:
-      return
-    navigator.move_to_point(pos)
-  else:
-    navigator.move_to_point(pos)
-
-
-func get_interaction_point(pos: Vector3, target: Node3D) -> Vector3:
-  var to := pos
-  if target is Item and inventory:
-    if origin.distance_to(target.global_position) > pickup_distance:
-      to = await navigator.move_to_distance(target.global_position, 0.0, pickup_distance, true)
-  if target is Bin:
-    var bin_radius := target.obstacle.radius if target.obstacle else 0.0 as float
-    var player_radius := navigation_agent.radius if navigation_agent else 0.0
-    var min_distance := bin_radius + player_radius
-    var interact_distance := min_distance + pickup_distance
-    if origin.distance_to(pos) > interact_distance:
-      to = await navigator.move_to_distance(pos, min_distance, interact_distance, true)
-
-  return to
+  match result.type:
+    InteractionResult.Type.ITEM_PICKUP:
+      if inventory:
+        inventory.insert_item_node(result.collider)
+    InteractionResult.Type.BIN_OPEN:
+      result.collider.open()
 
 
 #region save_utils

@@ -82,6 +82,11 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   if check_traversable and not await NavigationManager.is_traversable_point(target):
     target_reached.emit({"interrupted": true, "reason": "not_traversable"})
     return
+
+  if _moving:
+    _moving = false
+    target_reached.emit({"interrupted": true, "reason": "new_move_scheduled"})
+
   _interrupted = false
   nav_agent.avoidance_enabled = not _context.turn_agent.encounter
   target = NavigationManager.find_point_on_map(target)
