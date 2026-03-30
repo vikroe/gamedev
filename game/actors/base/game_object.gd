@@ -153,6 +153,22 @@ func _on_player_world_click(pos: Vector3, col: Node3D, action: AbilityEntry) -> 
     navigator.move_to_point(pos)
 
 
+func get_interaction_point(pos: Vector3, target: Node3D) -> Vector3:
+  var to := pos
+  if target is Item and inventory:
+    if origin.distance_to(target.global_position) > pickup_distance:
+      to = await navigator.move_to_distance(target.global_position, 0.0, pickup_distance, true)
+  if target is Bin:
+    var bin_radius := target.obstacle.radius if target.obstacle else 0.0 as float
+    var player_radius := navigation_agent.radius if navigation_agent else 0.0
+    var min_distance := bin_radius + player_radius
+    var interact_distance := min_distance + pickup_distance
+    if origin.distance_to(pos) > interact_distance:
+      to = await navigator.move_to_distance(pos, min_distance, interact_distance, true)
+
+  return to
+
+
 #region save_utils
 func get_save_data():
   var save_data = {

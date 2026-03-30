@@ -11,7 +11,11 @@ var current_character: GameObject:
 var selected_action: AbilityEntry:
   set = set_hotbar_action
 var hovered_object: Node3D
-var cached_ray_cast: Variant = [null, null]
+var cached_ray_cast: Dictionary[String, Variant] = {
+  "position": null,
+  "collider": null,
+  "navigation": null,
+}
 
 @onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
 @onready var action_curve: CurveRenderer = $ActionCurve
@@ -154,14 +158,16 @@ func update_outline(ray_collider: Node3D) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-  var ray_hit = _get_ray_hit()
-  update_outline(ray_hit[1])
+  var ray_hit := _get_ray_hit()
+  _update_ray_cache(ray_hit)
+
+  update_outline(cached_ray_cast[1])
 
   var input_x = Input.get_axis("Left", "Right")
   var input_z = Input.get_axis("Up", "Down")
   var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
-  if ray_hit[0]:
-    handle_guides(ray_hit[0], ray_hit[1])
+  if cached_ray_cast[0]:
+    handle_guides(cached_ray_cast)
   velocity = direction * move_speed
   move_and_slide()
 
@@ -174,10 +180,19 @@ func _get_ray_hit() -> Array:
   var ray_query = PhysicsRayQueryParameters3D.create(from, to)
   var result = get_world_3d().direct_space_state.intersect_ray(ray_query)
   if result and result.has("position"):
-    cached_ray_cast = [result.position, result.collider]
+    return [result.position, result.collider]
   else:
-    cached_ray_cast = [null, null]
-  return cached_ray_cast
+    return [null, null]
+
+
+func _update_ray_cache(ray_hit: Array):
+  if (
+    ray_hit[1] == null
+    or (ray_hit[1] != Item and ray_hit[1] != Bin)
+    or ray_hit[1] == cached_ray_cast[1]
+  ):
+    cached_ray_cast = ray_hit
+    cached_ray_cast.push_back(Vector3.INF)
 
 
 #region save_utils

@@ -105,14 +105,17 @@ func move_to_point(target: Vector3, max_distance: float = INF, check_traversable
   _moving = true
 
 
-func move_to_distance(target_pos: Vector3, min_distance: float, search_radius: float) -> void:
+func move_to_distance(
+  target_pos: Vector3, min_distance: float, search_radius: float, dry_run := false
+) -> Vector3:
   var move_pos = await NavigationManager.find_closest_adjacent_point(
     _context.host.position, target_pos, min_distance, search_radius
   )
-  if move_pos == Vector3.INF:
-    return
+  if dry_run or move_pos == Vector3.INF:
+    return move_pos
   var max_distance := _context.turn_agent.get_max_distance()
   move_to_point(move_pos, max_distance, false)
+  return move_pos
 
 
 func look_at_point(target: Vector3) -> bool:
