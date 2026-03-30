@@ -93,11 +93,23 @@ func _exit_tree():
 
 
 func setup_sampler():
+  var start_time = Time.get_ticks_msec()
   for rid in source_region_map.keys():
     # Sampling step - needed for AI
     sampler.sample_region(rid)
+  var sample_time = Time.get_ticks_msec()
   var adj = sampler.build_adjacency(1.2)
+  var adj_time = Time.get_ticks_msec()
   sampler.adjacency_to_csr(adj)
+  var csr_time = Time.get_ticks_msec()
+  print(
+    (
+      "[NAV] setup_sampler: sample=%dms, adjacency=%dms, csr=%dms, total=%dms"
+      % [
+        sample_time - start_time, adj_time - sample_time, csr_time - adj_time, csr_time - start_time
+      ]
+    )
+  )
 
 
 func wait_for_map_sync():

@@ -1,6 +1,6 @@
 class_name MeshSampler extends RefCounted
 
-@export var cell_size := 0.3
+@export var cell_size := 0.2
 
 var nodes: PackedVector3Array = []
 var edges: PackedInt32Array = []
@@ -11,7 +11,7 @@ var bins: Dictionary[Vector3i, int] = {}
 var owner_range: Dictionary[RID, PackedInt32Array] = {}
 
 
-func add_node(p: Vector3) -> int:
+func _add_node(p: Vector3) -> int:
   var node_key = Vector3i(p / cell_size)
   var node_id = len(nodes)  # Reuse unused ids
 
@@ -22,9 +22,8 @@ func add_node(p: Vector3) -> int:
   return node_id
 
 
-func get_neighbors(key: Vector3i) -> Array[Vector3i]:
-  var keys = bins.keys()
-  if key not in keys:
+func _get_neighbors(key: Vector3i) -> Array[Vector3i]:
+  if not bins.has(key):
     return []
   var result: Array[Vector3i] = []
   var r := 2
@@ -32,12 +31,12 @@ func get_neighbors(key: Vector3i) -> Array[Vector3i]:
     for dy in range(-r, r + 1):
       for dz in range(-r, r + 1):
         var neighbor := Vector3i(key.x + dx, key.y + dy, key.z + dz)
-        if keys.has(neighbor):
+        if bins.has(neighbor):
           result.push_back(neighbor)
   return result
 
 
-func get_bin_neighbors(node: int) -> PackedInt32Array:
+func _get_bin_neighbors(node: int) -> PackedInt32Array:
   if node >= len(nodes):
     printerr("Out of bounds check")
     return []
@@ -47,8 +46,14 @@ func get_bin_neighbors(node: int) -> PackedInt32Array:
   return edges.slice(start, start + degree[node])
 
 
-func check_reachability(start: Vector3, end: Vector3) -> bool:
+func _check_reachability(start: Vector3, end: Vector3) -> bool:
   var map = NavigationManager.current_map
+  # For close nodes, check if the midpoint is on the navmesh — much cheaper than a full path query
+  var midpoint = (start + end) * 0.5
+  var closest_mid = NavigationServer3D.map_get_closest_point(map, midpoint)
+  if closest_mid.distance_to(midpoint) <= cell_size * 0.5:
+    return true
+  # Fall back to full path query for edges near obstacles/gaps
   var path := NavigationServer3D.map_get_path(map, start, end, true)
   if len(path) < 2:
     return false
@@ -74,7 +79,7 @@ func build_adjacency(max_edge_distance: float) -> Array[Array]:
   var adjacency := _alloc_adjacency()
   for i in nodes.size():
     var node := nodes[i]
-    var neighbors := get_neighbors(Vector3i(node / cell_size))
+    var neighbors := _get_neighbors(Vector3i(node / cell_size))
     for n_key in neighbors:
       var j := bins[n_key]
       if j <= i:
@@ -82,7 +87,7 @@ func build_adjacency(max_edge_distance: float) -> Array[Array]:
       var neighbor := nodes[j]
       if node.distance_to(neighbor) > max_edge_distance:
         continue
-      if check_reachability(node, neighbor):
+      if _check_reachability(node, neighbor):
         adjacency[i].push_back(j)
         adjacency[j].push_back(i)
   return adjacency
@@ -139,7 +144,7 @@ func sample_region(region: RID):
         continue
       if Math.horizontal_distance(point, original_point_start) > cell_size:
         continue
-      var id := add_node(point)
+      var id := _add_node(point)
       added.push_back(id)
       owner_range[region].push_back(id)
   return added
@@ -176,7 +181,7 @@ func bfs(start_id: int, max_distance: float, quality_func: Callable) -> Vector3:
     if quality > candidate_score:
       candidate_score = quality
       current_candidate = current_point
-    var neighbors = get_bin_neighbors(current_point)
+    var neighbors = _get_bin_neighbors(current_point)
     for n in neighbors:
       if n in visited or n in frontier:
         continue
@@ -210,7 +215,7 @@ func bfs_from_point(
     if quality > candidate_score:
       candidate_score = quality
       current_candidate = current_point
-    var neighbors = get_bin_neighbors(current_point)
+    var neighbors = _get_bin_neighbors(current_point)
     for n in neighbors:
       if n in visited or n in frontier:
         continue
