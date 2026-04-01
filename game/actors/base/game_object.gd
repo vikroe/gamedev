@@ -102,24 +102,22 @@ func _deinitialize():
     turn_agent.deinitialize()
 
 
-func on_ability_click(ray: RayCastHit, action: AbilityEntry) -> void:
-  if not action or not ability_caster.cached_abilities.has(action.id):
-    return
-  var target = ray.collider if ray.collider is GameObject else null
-  var target_pos := ray.position
-  if action.action.target_type == Globals.AbilityTargetType.SELF:
-    target = self
-    target_pos = origin
-  if ability_caster.can_cast(action.id, target, target_pos):
-    ability_caster.cast_ability(action.id, target, target_pos)
-
-
-func resolve_interaction(col: Node3D, hit_position: Vector3) -> InteractionResult:
+func resolve_interaction(
+  col: Node3D, hit_position: Vector3, ability: AbilityEntry = null
+) -> InteractionResult:
   var result := InteractionResult.new()
   result.collider = col
   result.target_position = hit_position
 
-  if col is Item and inventory:
+  if ability:
+    result.type = InteractionResult.Type.ABILITY
+    result.ability_id = ability.id
+    result.ability_target = col if col is GameObject else null
+    if ability.action.target_type == Globals.AbilityTargetType.SELF:
+      result.ability_target = self
+      result.target_position = origin
+
+  elif col is Item and inventory:
     result.type = InteractionResult.Type.ITEM_PICKUP
     result.target_position = col.global_position
     result.max_distance = pickup_distance
@@ -163,12 +161,28 @@ func execute_interaction(result: InteractionResult) -> void:
         await navigator.target_reached
         _perform_interaction(result)
 
+    InteractionResult.Type.ABILITY:
+      if ability_caster.can_cast(result.ability_id, result.ability_target, result.target_position):
+        ability_caster.cast_ability(
+          result.ability_id, result.ability_target, result.target_position
+        )
+
     InteractionResult.Type.MOVE:
       if turn_agent.encounter:
         var distance_offset = turn_agent.get_distance()
         if distance_offset <= 0.10 or not turn_agent.acting:
           return
       navigator.move_to_point(result.nav_target)
+
+
+func can_cast_ability(id: String, target: GameObject, target_position: Vector3) -> bool:
+  if not ability_caster:
+    return false
+  return ability_caster.can_cast(id, target, target_position)
+
+
+func get_ability_guide(start: Vector3, end: Vector3) -> Curve3D:
+  return ability_caster.get_guide(start, end)
 
 
 func _perform_interaction(result: InteractionResult) -> void:

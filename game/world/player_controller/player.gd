@@ -1,6 +1,5 @@
 class_name PlayerController extends CharacterBody3D
 
-signal world_click(ray: RayCastHit, action: AbilityEntry)
 signal new_hover(object: Node3D)
 signal character_changed(character: GameObject)
 
@@ -31,12 +30,10 @@ func _ready():
 
 func _set_current_character(new_character: GameObject):
   if current_character and is_instance_valid(current_character):
-    Signals.safe_disconnect(world_click, current_character.on_ability_click)
     Signals.safe_disconnect(current_character.tree_exited, _unset_current_character)
   current_character = new_character
   if new_character and is_instance_valid(new_character):
     Signals.safe_connect(new_character.tree_exited, _unset_current_character)
-    Signals.safe_connect(world_click, current_character.on_ability_click)
   else:
     set_hotbar_action(null)
     _current_interaction = null
@@ -59,9 +56,10 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
   if not current_character.ability_caster.cached_abilities.has(entry.id):
     return
   if entry.action.target_type == Globals.AbilityTargetType.SELF:
-    current_character.ability_caster.cast_ability(
-      entry.id, current_character, current_character.origin
+    var interaction := current_character.resolve_interaction(
+      current_character, current_character.origin, entry
     )
+    current_character.execute_interaction(interaction)
     return
   if turn_agent.acting or not turn_agent.encounter:
     if (
@@ -82,14 +80,12 @@ func _unhandled_input(event: InputEvent) -> void:
     cached_ray_cast.update(ray_hit)
     if ray_hit[0] == Vector3.INF or not current_character:
       return
+    var interaction := current_character.resolve_interaction(
+      cached_ray_cast.collider, cached_ray_cast.position, selected_action
+    )
+    current_character.execute_interaction(interaction)
     if selected_action:
-      world_click.emit(cached_ray_cast, selected_action)
       set_hotbar_action(null)
-    else:
-      var interaction := current_character.resolve_interaction(
-        cached_ray_cast.collider, cached_ray_cast.position
-      )
-      current_character.execute_interaction(interaction)
   elif Input.is_action_just_pressed("ui_cancel"):
     if selected_action:
       get_viewport().set_input_as_handled()
@@ -106,25 +102,27 @@ func handle_guides():
   reset_guides()
   if not current_character or not _current_interaction:
     return
-  var turn_agent = current_character.turn_agent
-  var ability_caster := current_character.ability_caster
-  if selected_action and ability_caster.cached_abilities.has(selected_action.id):
-    var target: GameObject = (
-      null if _current_interaction.collider is not GameObject else _current_interaction.collider
-    )
-    var can_cast = ability_caster.can_cast(
-      selected_action.id, target, _current_interaction.target_position
-    )
-    var material = action_curve.material as ShaderMaterial
-    if can_cast:
-      material.set_shader_parameter("tint_color", Color.BLUE)
-      action_curve.curve = ability_caster.get_guide(
-        current_character.origin, _current_interaction.target_position
+  match _current_interaction.type:
+    InteractionResult.Type.ABILITY:
+      var can_cast = (
+        current_character
+        . can_cast_ability(
+          _current_interaction.ability_id,
+          _current_interaction.ability_target,
+          _current_interaction.target_position,
+        )
       )
-      action_curve.show()
-    return
-  if turn_agent.acting or not turn_agent.encounter:
-    _update_navigation_guide(_cached_nav_point)
+      if can_cast:
+        var material = action_curve.material as ShaderMaterial
+        material.set_shader_parameter("tint_color", Color.BLUE)
+        action_curve.curve = current_character.get_ability_guide(
+          current_character.origin, _current_interaction.target_position
+        )
+        action_curve.show()
+    _:
+      var turn_agent = current_character.turn_agent
+      if turn_agent.acting or not turn_agent.encounter:
+        _update_navigation_guide(_cached_nav_point)
 
 
 func _update_navigation_guide(nav_point: Vector3):
@@ -160,9 +158,9 @@ func _physics_process(_delta: float) -> void:
 
   if current_character and cached_ray_cast.position != Vector3.INF:
     var new_interaction := current_character.resolve_interaction(
-      cached_ray_cast.collider, cached_ray_cast.position
+      cached_ray_cast.collider, cached_ray_cast.position, selected_action
     )
-    if _collider_changed(new_interaction):
+    if _interaction_changed(new_interaction):
       _current_interaction = new_interaction
       _request_nav_point(new_interaction)
     handle_guides()
@@ -177,13 +175,18 @@ func _physics_process(_delta: float) -> void:
   move_and_slide()
 
 
-func _collider_changed(new_interaction: InteractionResult) -> bool:
+func _interaction_changed(new_interaction: InteractionResult) -> bool:
   if not _current_interaction:
     return true
-  return _current_interaction.collider != new_interaction.collider
+  if _current_interaction.collider != new_interaction.collider:
+    return true
+  return _current_interaction.type != new_interaction.type
 
 
 func _request_nav_point(interaction: InteractionResult) -> void:
+  if interaction.type == InteractionResult.Type.ABILITY:
+    _cached_nav_point = Vector3.INF
+    return
   if not interaction.needs_nav_query:
     _cached_nav_point = interaction.nav_target
     return
