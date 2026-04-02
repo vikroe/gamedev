@@ -193,7 +193,7 @@ func _perform_interaction(result: InteractionResult) -> void:
       if inventory:
         inventory.insert_item_node(result.collider)
     InteractionResult.Type.BIN_OPEN:
-      result.collider.open()
+      result.collider.interact()
 
 
 #region save_utils

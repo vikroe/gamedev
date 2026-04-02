@@ -51,15 +51,27 @@ func on_action_button_unhovered(ability: AbilityEntry):
   _ability_tooltip.hide_tooltip(ability)
 
 
-func on_dialog_trigger(source: Node3D, flag: ContextType):
+func on_dialog_opened(source: Node3D, flag: ContextType):
   match flag:
     ContextType.INVENTORY:
       if source is Bin:
         var bin := source as Bin
+        var id := _bin_inventory_id(bin)
         if bin.inventory and is_instance_valid(bin.inventory):
           var inventory := bin_inventory_scene.instantiate() as ContainerInventoryCard
           add_child(inventory)
-          var id := "inventory_" + str(bin.get_rid())
           inventory.close_button.button_up.connect(_close_menu.bind(id))
+          inventory.close_button.button_up.connect(bin.close)
           inventory.setup(bin, drag_preview_layer)
           registry.set(id, inventory)
+
+
+func on_dialog_closed(source: Node3D, flag: ContextType):
+  match flag:
+    ContextType.INVENTORY:
+      if source is Bin:
+        _close_menu(_bin_inventory_id(source as Bin))
+
+
+func _bin_inventory_id(bin: Bin) -> String:
+  return "inventory_" + str(bin.get_rid())

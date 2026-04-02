@@ -36,6 +36,9 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager, mask_
   _hud_layer.connect_to_dialog_layer(_dialog_layer)
 
 
-func register_dialog_opener(trigger: Signal, source: Node3D, flag: DialogLayer.ContextType):
+func register_dialog_opener(
+  open_trigger: Signal, close_trigger: Signal, source: Node3D, flag: DialogLayer.ContextType
+):
   print("registered ", source.name)
-  Signals.safe_connect(trigger, _dialog_layer.on_dialog_trigger.bind(source, flag))
+  Signals.safe_connect(open_trigger, _dialog_layer.on_dialog_opened.bind(source, flag))
+  Signals.safe_connect(close_trigger, _dialog_layer.on_dialog_closed.bind(source, flag))
