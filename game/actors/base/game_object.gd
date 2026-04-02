@@ -162,7 +162,7 @@ func execute_interaction(result: InteractionResult) -> void:
         _perform_interaction(result)
 
     InteractionResult.Type.ABILITY:
-      if ability_caster.can_cast(result.ability_id, result.ability_target, result.target_position):
+      if can_cast_ability(result.ability_id, result.ability_target, result.target_position):
         ability_caster.cast_ability(
           result.ability_id, result.ability_target, result.target_position
         )

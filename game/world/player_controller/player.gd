@@ -14,7 +14,10 @@ var cached_ray_cast: RayCastHit = RayCastHit.new()
 
 var _current_interaction: InteractionResult
 var _cached_nav_point: Vector3 = Vector3.INF
+var _cached_char_origin: Vector3 = Vector3.INF
 var _nav_query_id: int = 0
+
+var _ray_query := PhysicsRayQueryParameters3D.new()
 
 @onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
 @onready var action_curve: CurveRenderer = $ActionCurve
@@ -36,9 +39,7 @@ func _set_current_character(new_character: GameObject):
     Signals.safe_connect(new_character.tree_exited, _unset_current_character)
   else:
     set_hotbar_action(null)
-    _current_interaction = null
-    _cached_nav_point = Vector3.INF
-    reset_guides()
+    _clear_interaction()
   character_changed.emit(new_character)
 
 
@@ -160,14 +161,10 @@ func _physics_process(_delta: float) -> void:
     var new_interaction := current_character.resolve_interaction(
       cached_ray_cast.collider, cached_ray_cast.position, selected_action
     )
-    if _interaction_changed(new_interaction):
-      _current_interaction = new_interaction
-      _request_nav_point(new_interaction)
+    _update_interaction(new_interaction)
     handle_guides()
   else:
-    _current_interaction = null
-    _cached_nav_point = Vector3.INF
-    reset_guides()
+    _clear_interaction()
   var input_x = Input.get_axis("Left", "Right")
   var input_z = Input.get_axis("Up", "Down")
   var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
@@ -175,12 +172,26 @@ func _physics_process(_delta: float) -> void:
   move_and_slide()
 
 
-func _interaction_changed(new_interaction: InteractionResult) -> bool:
-  if not _current_interaction:
-    return true
-  if _current_interaction.collider != new_interaction.collider:
-    return true
-  return _current_interaction.type != new_interaction.type
+func _update_interaction(new_interaction: InteractionResult) -> void:
+  var changed := (
+    not _current_interaction
+    or _current_interaction.collider != new_interaction.collider
+    or _current_interaction.type != new_interaction.type
+    or new_interaction.type == InteractionResult.Type.MOVE
+    or current_character.origin.distance_to(_cached_char_origin) > 0.1
+  )
+  if not changed:
+    return
+  _current_interaction = new_interaction
+  _cached_char_origin = current_character.origin
+  _request_nav_point(new_interaction)
+
+
+func _clear_interaction() -> void:
+  _current_interaction = null
+  _cached_nav_point = Vector3.INF
+  _cached_char_origin = Vector3.INF
+  reset_guides()
 
 
 func _request_nav_point(interaction: InteractionResult) -> void:
@@ -193,7 +204,7 @@ func _request_nav_point(interaction: InteractionResult) -> void:
   _nav_query_id += 1
   var query_id := _nav_query_id
   var result = await current_character.resolve_nav_target(interaction)
-  if query_id != _nav_query_id:
+  if query_id != _nav_query_id or not is_instance_valid(current_character):
     return
   _cached_nav_point = result
 
@@ -203,8 +214,9 @@ func _get_ray_hit() -> Array:
   var from = camera.project_ray_origin(mouse_position)
   var to = from + camera.project_ray_normal(mouse_position) * 1000
 
-  var ray_query = PhysicsRayQueryParameters3D.create(from, to)
-  var result = get_world_3d().direct_space_state.intersect_ray(ray_query)
+  _ray_query.from = from
+  _ray_query.to = to
+  var result = get_world_3d().direct_space_state.intersect_ray(_ray_query)
   if result and result.has("position"):
     return [result.position, result.collider]
   else:
