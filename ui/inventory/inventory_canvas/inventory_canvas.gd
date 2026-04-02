@@ -8,7 +8,10 @@ signal consume_requested(data: ItemData, slot_id: int)
 
 var inventory: Inventory = null:
   set = _set_inventory
-var drag_preview_layer: DragPreviewLayer
+var drag_preview_layer: DragPreviewLayer:
+  set(value):
+    drag_preview_layer = value
+    tree_exiting.connect(drag_preview_layer._hide_preview)
 var _slots: Array[InventorySlot] = []
 var _slot_scene = preload("res://ui/inventory/inventory_canvas/inventory_slot.tscn")
 

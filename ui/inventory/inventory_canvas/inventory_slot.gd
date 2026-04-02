@@ -53,7 +53,11 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
   var payload := data as DragData
   if payload.source == self:
     return
-  if payload.source is InventorySlot and payload.source.get_parent() == get_parent():
+  if (
+    is_instance_valid(payload.source)
+    and payload.source is InventorySlot
+    and payload.source.get_parent() == get_parent()
+  ):
     slot_swap.emit(payload.source.get_index(), get_index())
   else:
     payload.source.clear(payload)

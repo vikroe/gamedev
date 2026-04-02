@@ -43,14 +43,13 @@ func _get_drag_data(_pos):
 
 
 func _can_drop_data(_pos, data: Variant) -> bool:
-  return data is DragData and _can_accept(data)
+  return data is DragData and is_instance_valid(data.source) and _can_accept(data)
 
 
 func _drop_data(_pos, data: Variant):
   var payload := data as DragData
-  if payload.source != self:
-    # Clear first before updating
-    data.source.clear(payload)
+  if payload.source != self and is_instance_valid(payload.source):
+    payload.source.clear(payload)
     _accept(payload)
 
 

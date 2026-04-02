@@ -9,6 +9,7 @@ var drag_preview_layer: DragPreviewLayer:
     drag_preview_layer = value
     for slot in _current_slots:
       drag_preview_layer.register(slot)
+    tree_exiting.connect(drag_preview_layer._hide_preview)
 var _current_slots: Array[EquipmentSlot] = []
 
 @onready var _slot_container = $MarginContainer/EquipmentContainer
