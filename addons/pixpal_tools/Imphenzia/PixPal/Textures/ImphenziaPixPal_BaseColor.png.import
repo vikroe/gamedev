@@ -2,29 +2,25 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmahlgif1yxyi"
-path.s3tc="res://.godot/imported/low_poly_human_ImphenziaPixel-Attributes.png-34a0aa50f4fca3c00a3dfa19dc279616.s3tc.ctex"
+uid="uid://c78hml4g8ipgy"
+path="res://.godot/imported/ImphenziaPixPal_BaseColor.png-12a001e2f54ae9d283099d88e05178ac.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "043eb07423174a433ab474f8cd4eb28d"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/models/actors/low_poly_human/low_poly_human_ImphenziaPixel-Attributes.png"
-dest_files=["res://.godot/imported/low_poly_human_ImphenziaPixel-Attributes.png-34a0aa50f4fca3c00a3dfa19dc279616.s3tc.ctex"]
+source_file="res://addons/pixpal_tools/Imphenzia/PixPal/Textures/ImphenziaPixPal_BaseColor.png"
+dest_files=["res://.godot/imported/ImphenziaPixPal_BaseColor.png-12a001e2f54ae9d283099d88e05178ac.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
-compress/hdr_compression=1
+compress/hdr_compression=0
 compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true

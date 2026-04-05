@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csxs3ld2fcy7c"
-path.s3tc="res://.godot/imported/low_poly_human_ImphenziaPixel-BaseColor.png-1d436b14d8b2302263dfa55274140acb.s3tc.ctex"
+uid="uid://bln4kaydk2cal"
+path="res://.godot/imported/ImphenziaPixPal_Emission.png-a648263194541cf3031201037985ec55.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "c8dc4c0d0440d6a46a78624ef794cd0f"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/models/actors/low_poly_human/low_poly_human_ImphenziaPixel-BaseColor.png"
-dest_files=["res://.godot/imported/low_poly_human_ImphenziaPixel-BaseColor.png-1d436b14d8b2302263dfa55274140acb.s3tc.ctex"]
+source_file="res://addons/pixpal_tools/Imphenzia/PixPal/Textures/ImphenziaPixPal_Emission.png"
+dest_files=["res://.godot/imported/ImphenziaPixPal_Emission.png-a648263194541cf3031201037985ec55.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
