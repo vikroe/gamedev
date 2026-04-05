@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipableData" format=3 uid="uid://dr0u1b35075bh"]
+
+[ext_resource type="Texture2D" uid="uid://da7ky636hugt8" path="res://assets/icons/free_guns_pack/Icon29_16.png" id="1_16ls5"]
+[ext_resource type="Script" uid="uid://cgoaajw6ux7ko" path="res://game/combat/abilities/modifiers/ability_modifier.gd" id="2_ldu3n"]
+[ext_resource type="PackedScene" uid="uid://di0j8cb50jg78" path="res://game/inventory/items/weapons/sword/sword.tscn" id="3_6mpdd"]
+[ext_resource type="Script" uid="uid://drn8a4qqk1p3w" path="res://game/inventory/equipable_data.gd" id="4_1rtsg"]
+
+[resource]
+script = ExtResource("4_1rtsg")
+attack_ability_string_id = &"attack"
+accepted_slots = Array[int]([1])
+type = 1
+name = &"Sword"
+base_value = 15
+scene = ExtResource("3_6mpdd")
+icon = ExtResource("1_16ls5")
+metadata/_custom_type_script = "uid://drn8a4qqk1p3w"

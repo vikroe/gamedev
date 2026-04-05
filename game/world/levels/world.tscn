@@ -11,6 +11,7 @@
 [ext_resource type="Shader" uid="uid://bgpu7acdpqyq5" path="res://assets/shaders/outline_mask_composite.gdshader" id="9_2cv0b"]
 [ext_resource type="PackedScene" uid="uid://b24ow5istse4" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="9_sga15"]
 [ext_resource type="PackedScene" uid="uid://waff6gfw20bn" path="res://game/actors/containers/container.tscn" id="10_0fl2i"]
+[ext_resource type="PackedScene" uid="uid://di0j8cb50jg78" path="res://game/inventory/items/weapons/sword/sword.tscn" id="10_five3"]
 [ext_resource type="Script" uid="uid://c6f7igepp2aw8" path="res://ui/layers/outline_layer.gd" id="12_hv4ry"]
 [ext_resource type="Script" uid="uid://ctnmdbnyqtqdm" path="res://ui/gui.gd" id="13_2lf6f"]
 [ext_resource type="Script" uid="uid://b1dawoq35wmdc" path="res://ui/layers/world_text_layer.gd" id="13_7byvb"]
@@ -19,7 +20,6 @@
 [ext_resource type="Script" uid="uid://d3qhlbck36ov2" path="res://ui/world_text/cursor_label.gd" id="14_d8vnd"]
 [ext_resource type="PackedScene" uid="uid://kjb8j5qugxl0" path="res://ui/combat/ability_tooltip/ability_tooltip.tscn" id="17_d8vnd"]
 [ext_resource type="Script" uid="uid://di53g7x08rb4i" path="res://ui/layers/drag_preview_layer.gd" id="19_6p6fs"]
-[ext_resource type="PackedScene" uid="uid://bjxl4gplkoe1x" path="res://assets/models/equipables/sword/sword.glb" id="20_five3"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -180,8 +180,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4530393, 0, 0)
 [node name="Rifle" parent="." unique_id=1425378954 instance=ExtResource("8_4mrxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60891986, -2.6394253)
 
-[node name="sword" parent="." unique_id=684156219 instance=ExtResource("20_five3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64981127, 0.050113298, -18.852892)
+[node name="Sword" parent="." unique_id=655598646 instance=ExtResource("10_five3")]
+transform = Transform3D(0.3299543, -0.9439969, 0, 0.9439969, 0.3299543, 0, 0, 0, 1, -0.06554079, 1.2828283, -10.728442)
 
 [node name="Container" parent="." unique_id=1685988617 instance=ExtResource("10_0fl2i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -7.1525574e-07, -3)
@@ -195,7 +195,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5879183, 0.5, -26.248886)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.102956, 0.5, -26.168493)
 
 [node name="Waypoint3" type="Marker3D" parent="PatrolWaypoints" unique_id=1915943745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.102956, 0.5, -15.8506)
+transform = Transform3D(1, 0, 0, 0, 0.99734885, 0.07276812, 0, -0.07276812, 0.99734885, 8.102956, 0.5, -15.8506)
 
 [node name="Waypoint4" type="Marker3D" parent="PatrolWaypoints" unique_id=1956842373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0521, 0.5, -15.8506)

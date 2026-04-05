@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://di0j8cb50jg78"]
+
+[ext_resource type="Script" uid="uid://cixdrj5t3ov4v" path="res://game/inventory/item.gd" id="1_fck65"]
+[ext_resource type="PackedScene" uid="uid://bjxl4gplkoe1x" path="res://assets/models/equipables/sword/sword.glb" id="2_0rbom"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0rbom"]
+height = 1.0784643
+radius = 0.061516333
+
+[node name="Sword" type="RigidBody3D" unique_id=655598646]
+collision_layer = 4
+continuous_cd = true
+script = ExtResource("1_fck65")
+_data_path = &"res://game/inventory/items/weapons/sword/sword_data.tres"
+metadata/_custom_type_script = "uid://cixdrj5t3ov4v"
+
+[node name="sword" parent="." unique_id=942129659 instance=ExtResource("2_0rbom")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.44, 0.015, 0.03)
+
+[node name="sword" parent="sword" index="0" unique_id=1848959333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=412106570]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.38910806, 0.014999998, 0.03)
+shape = SubResource("CylinderShape3D_0rbom")
+
+[editable path="sword"]
