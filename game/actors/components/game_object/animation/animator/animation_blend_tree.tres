@@ -7,55 +7,54 @@ animation = &"humanoid/throw"
 fadein_time = 0.1
 fadeout_time = 0.1
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d7gsd"]
-animation = &"humanoid/combat_die"
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qhsco"]
+animation = &"humanoid/sas_idle"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mn8pj"]
-animation = &"humanoid/idle"
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hkemi"]
+animation = &"humanoid/sas_walk"
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mwecl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s41jm"]
+animation = &"humanoid/sas_run"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l3ovs"]
-animation = &"humanoid/running"
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lhk75"]
+animation = &"humanoid/sas_rotate_left"
 
-[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_t3bi2"]
-xfade_time = 0.15
-input_0/name = "idle"
-input_0/auto_advance = false
-input_0/break_loop_at_end = false
-input_0/reset = true
-input_1/name = "run"
-input_1/auto_advance = false
-input_1/break_loop_at_end = false
-input_1/reset = true
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20n40"]
+animation = &"humanoid/sas_rotate_right"
 
-[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_d7gsd"]
-xfade_time = 0.1
-input_0/name = "alive"
-input_0/auto_advance = false
-input_0/break_loop_at_end = false
-input_0/reset = true
-input_1/name = "dead"
-input_1/auto_advance = false
-input_1/break_loop_at_end = false
-input_1/reset = true
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_s6chw"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_qhsco")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_hkemi")
+blend_point_1/pos = Vector2(0, 0.3)
+blend_point_2/node = SubResource("AnimationNodeAnimation_s41jm")
+blend_point_2/pos = Vector2(0, 1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_lhk75")
+blend_point_3/pos = Vector2(-0.3, 0)
+blend_point_4/node = SubResource("AnimationNodeAnimation_20n40")
+blend_point_4/pos = Vector2(0.3, 0)
+x_label = "angular"
+y_label = "horizontal"
+sync = true
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pdlyh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_s6chw"]
+allow_transition_to_self = true
+states/Start/position = Vector2(330, 130)
+states/locomotion/node = SubResource("AnimationNodeBlendSpace2D_s6chw")
+states/locomotion/position = Vector2(612, 130)
+transitions = ["Start", "locomotion", SubResource("AnimationNodeStateMachineTransition_pdlyh")]
+graph_offset = Vector2(122, -50)
 
 [resource]
-nodes/output/position = Vector2(1580, 100)
-nodes/Idle/node = SubResource("AnimationNodeAnimation_mn8pj")
-nodes/Idle/position = Vector2(120, 80)
-nodes/Running/node = SubResource("AnimationNodeAnimation_l3ovs")
-nodes/Running/position = Vector2(0, 400)
-nodes/movement_state/node = SubResource("AnimationNodeTransition_t3bi2")
-nodes/movement_state/position = Vector2(580, 60)
-nodes/RunTimeScale/node = SubResource("AnimationNodeTimeScale_mwecl")
-nodes/RunTimeScale/position = Vector2(320, 400)
+graph_offset = Vector2(214.80621, 125.75903)
+nodes/output/position = Vector2(1100, 240)
+nodes/movement/node = SubResource("AnimationNodeStateMachine_s6chw")
+nodes/movement/position = Vector2(540, 240)
 nodes/ActionOneShot/node = SubResource("AnimationNodeOneShot_ywdx4")
-nodes/ActionOneShot/position = Vector2(880, 60)
+nodes/ActionOneShot/position = Vector2(840, 220)
 nodes/ActionAnimation/node = SubResource("AnimationNodeAnimation_3iiwq")
-nodes/ActionAnimation/position = Vector2(540, 400)
-nodes/Death/node = SubResource("AnimationNodeAnimation_d7gsd")
-nodes/Death/position = Vector2(980, 400)
-nodes/state/node = SubResource("AnimationNodeTransition_d7gsd")
-nodes/state/position = Vector2(1360, 80)
-node_connections = [&"output", 0, &"state", &"movement_state", 0, &"Idle", &"movement_state", 1, &"RunTimeScale", &"RunTimeScale", 0, &"Running", &"ActionOneShot", 0, &"movement_state", &"ActionOneShot", 1, &"ActionAnimation", &"state", 0, &"ActionOneShot", &"state", 1, &"Death"]
+nodes/ActionAnimation/position = Vector2(540, 480)
+node_connections = [&"output", 0, &"ActionOneShot", &"ActionOneShot", 0, &"movement", &"ActionOneShot", 1, &"ActionAnimation"]

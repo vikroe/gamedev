@@ -6,6 +6,8 @@ signal marker_reached(animation_id: StringName)
 
 var _context: GameObjectContext
 var _one_shot_awaiter: Awaiter
+var _blend_speed := 0.0
+var _blend_angular := 0.0
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready
@@ -20,12 +22,17 @@ func _physics_process(_delta: float) -> void:
   if not _context:
     return
 
-  var speed = Math.horizontal(_context.host.velocity).length()
-  var angular_speed = _context.host.angular_speed
-  if not speed and not angular_speed:
-    animation_tree["parameters/movement_state/transition_request"] = "idle"
-  else:
-    animation_tree["parameters/movement_state/transition_request"] = "run"
+  var speed = Math.horizontal(_context.host.velocity).length() / _context.navigator.speed
+  var rate = 4.0 if speed > _blend_speed else 6.0
+  _blend_speed = move_toward(_blend_speed, speed, rate * _delta)
+
+  var angular = _context.host.angular_speed / (_context.navigator.angular_speed * _delta)
+  var angular_rate = 8.0 if abs(angular) >= abs(_blend_angular) else 5.0
+  _blend_angular = move_toward(_blend_angular, angular, angular_rate * _delta)
+
+  animation_tree["parameters/movement/locomotion/blend_position"] = Vector2(
+    _blend_angular, _blend_speed
+  )
 
 
 func one_shot(animation_name: StringName):
