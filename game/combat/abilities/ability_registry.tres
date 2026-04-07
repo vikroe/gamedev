@@ -9,9 +9,11 @@ _scan_directory = "res://game/combat/abilities/data"
 _recursive_scan = true
 _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://cfui1qtlcqwx1": &"attack",
+&"uid://drr88fx25d7pg": &"melee_attack",
 &"uid://xcm5hpfhm4iq": &"health_kit"
 })
 _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"attack": &"uid://cfui1qtlcqwx1",
-&"health_kit": &"uid://xcm5hpfhm4iq"
+&"health_kit": &"uid://xcm5hpfhm4iq",
+&"melee_attack": &"uid://drr88fx25d7pg"
 })
