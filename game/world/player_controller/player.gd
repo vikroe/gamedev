@@ -177,6 +177,7 @@ func _update_interaction(new_interaction: InteractionResult) -> void:
     not _current_interaction
     or _current_interaction.collider != new_interaction.collider
     or _current_interaction.type != new_interaction.type
+    or new_interaction.type == InteractionResult.Type.ABILITY
     or new_interaction.type == InteractionResult.Type.MOVE
     or current_character.origin.distance_to(_cached_char_origin) > 0.1
   )
