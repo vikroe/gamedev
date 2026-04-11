@@ -49,7 +49,7 @@ transitions = ["Start", "locomotion", SubResource("AnimationNodeStateMachineTran
 graph_offset = Vector2(122, -50)
 
 [resource]
-graph_offset = Vector2(214.80621, 125.75903)
+graph_offset = Vector2(133.88281, 39.21112)
 nodes/output/position = Vector2(1100, 240)
 nodes/movement/node = SubResource("AnimationNodeStateMachine_s6chw")
 nodes/movement/position = Vector2(540, 240)
