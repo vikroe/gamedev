@@ -55,16 +55,9 @@ func _clear_mask() -> void:
 
 
 func _collect_visual_instances(root: Node) -> Array[VisualInstance3D]:
-  var visuals: Array[VisualInstance3D] = []
-  _collect_visual_instances_recursive(root, visuals)
-  return visuals
-
-
-func _collect_visual_instances_recursive(node: Node, result: Array[VisualInstance3D]) -> void:
-  for child in node.get_children():
-    if child is VisualInstance3D:
-      result.append(child)
-    _collect_visual_instances_recursive(child, result)
+  var result: Array[VisualInstance3D] = []
+  result.assign(root.find_children("*", "VisualInstance3D"))
+  return result
 
 
 func _get_object_color(object: Node3D) -> Color:
