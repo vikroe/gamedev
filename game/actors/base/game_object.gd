@@ -162,6 +162,8 @@ func resolve_nav_target(interaction: InteractionResult) -> Vector3:
 
 
 func execute_interaction(interaction: InteractionResult) -> void:
+  if ability_caster and ability_caster.casting:
+    return
   if animator:
     await animator.wait_for_one_shot()
 

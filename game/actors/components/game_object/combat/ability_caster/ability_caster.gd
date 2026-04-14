@@ -6,6 +6,7 @@ signal ability_cast(entry: AbilityEntry)
 const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
 
 var sources: Array[Callable] = []
+var casting: bool = false
 
 var _context: GameObjectContext
 
@@ -57,6 +58,8 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   # Preparation before casting
   _context.navigator.interrupt()
 
+  casting = true
+
   var ability := entry.action
   # Play the casting animation
   if ability.target_type != Globals.AbilityTargetType.SELF:
@@ -64,6 +67,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     if rotating:
       var result = await _context.navigator.target_reached
       if Signals.was_interrupted(result):
+        casting = false
         return
 
   var modifiers := collect_modifiers(entry)
@@ -88,6 +92,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   else:
     _apply_effects(ability, host, target, target_position, modifiers)
   ability_cast.emit(entry)
+  casting = false
 
 
 static func collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:

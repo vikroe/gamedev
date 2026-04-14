@@ -30,6 +30,9 @@ func unregister_interrupt(sig: Signal):
 
 
 func interrupt(..._a):
+  if _rotating or _moving:
+    target_reached.emit({"interrupted": true, "reason": "external"})
+  reset()
   _interrupted = true
 
 
