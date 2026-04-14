@@ -28,6 +28,7 @@ SaveManager="*uid://c7xpxghxgqjt4"
 Math="*uid://dkr1rdn2vndju"
 Globals="*uid://e38diyp377ux"
 Game="*uid://du37mbhh4mb4p"
+YarnSpinner="*uid://bhiw7fae5n1e8"
 
 [display]
 
@@ -37,7 +38,7 @@ window/size/mode=3
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/pixpal_tools/plugin.cfg", "res://addons/yard/plugin.cfg")
+enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/pixpal_tools/plugin.cfg", "res://addons/yard/plugin.cfg", "res://addons/yarn_spinner/plugin.cfg")
 
 [global_group]
 
