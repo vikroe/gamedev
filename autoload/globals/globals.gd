@@ -1,8 +1,11 @@
 extends Node
 
-enum Faction {
-  PLAYERS,
-  GUARDS,
+enum Faction { PLAYERS, GUARDS, TRADER, NUM_FACTIONS }
+
+enum FactionRelationship {
+  NEUTRAL,
+  ENEMY,
+  ALLY,
 }
 
 enum ItemType {

@@ -245,3 +245,12 @@ func find_casting_position(ability_id: StringName, target: GameObject, filter: C
   var region := await NavigationManager.get_navigation_region(position)
   var node = sampler.closest_node_in_region(region, position)
   return sampler.bfs(node, max_distance, check_firing_pos_score)
+
+
+func get_attack() -> AbilityEntry:
+  if _context:
+    if _context.equipment_manager and is_instance_valid(_context.equipment_manager):
+      return _context.equipment_manager.get_attack_ability()
+    elif _context.host is GameObject:
+      return cached_abilities.get(_context.host.attack_string_id)
+  return null

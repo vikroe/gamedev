@@ -37,12 +37,12 @@ func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item
 
   # TODO: Update animation on different equip
   equipment_data.set(slot, equipable)
-  
+
   # TODO: Update animation on different equip
   if _context.rig:
     var attachment := _context.rig.equipment_slots.get(slot) as Node3D
-    if attachment.has_node('Offset'):
-      attachment = attachment.get_node('Offset')
+    if attachment.has_node("Offset"):
+      attachment = attachment.get_node("Offset")
     if not item:
       var equipment_scene = equipable.scene.instantiate() as Item
       attachment.add_child(equipment_scene)

@@ -110,12 +110,7 @@ func resolve_interaction(
   result.target_position = hit_position
 
   if ability:
-    result.type = InteractionResult.Type.ABILITY
-    result.ability_id = ability.id
-    result.ability_target = col if col is GameObject else null
-    if ability.action.target_type == Globals.AbilityTargetType.SELF:
-      result.ability_target = self
-      result.target_position = origin
+    _resolve_ability_interaction(col, ability, result)
 
   elif col is Item and inventory:
     result.type = InteractionResult.Type.ITEM_PICKUP
@@ -132,6 +127,14 @@ func resolve_interaction(
     result.max_distance = result.min_distance + pickup_distance
     result.needs_nav_query = (origin.distance_to(col.global_position) > result.max_distance)
 
+  elif col is GameObject:
+    var object = col as GameObject
+    var relationship = Game.faction_relationship.get(
+      object.faction, Globals.FactionRelationship.NEUTRAL
+    )
+    if relationship == Globals.FactionRelationship.ENEMY:
+      _resolve_ability_interaction(col, ability_caster.get_attack(), result)
+
   else:
     result.type = InteractionResult.Type.MOVE
     result.nav_target = hit_position
@@ -139,32 +142,47 @@ func resolve_interaction(
   return result
 
 
-func resolve_nav_target(result: InteractionResult) -> Vector3:
-  if not result.needs_nav_query:
-    return result.nav_target
+func _resolve_ability_interaction(
+  target: Node3D, ability: AbilityEntry, interaction: InteractionResult
+):
+  interaction.type = InteractionResult.Type.ABILITY
+  interaction.ability_id = ability.id
+  interaction.ability_target = target if target is GameObject else null
+  if ability.action.target_type == Globals.AbilityTargetType.SELF:
+    interaction.ability_target = self
+    interaction.target_position = origin
+
+
+func resolve_nav_target(interaction: InteractionResult) -> Vector3:
+  if not interaction.needs_nav_query:
+    return interaction.nav_target
   return await navigator.move_to_distance(
-    result.target_position, result.min_distance, result.max_distance, true
+    interaction.target_position, interaction.min_distance, interaction.max_distance, true
   )
 
 
-func execute_interaction(result: InteractionResult) -> void:
+func execute_interaction(interaction: InteractionResult) -> void:
   if animator:
     await animator.wait_for_one_shot()
 
-  match result.type:
+  match interaction.type:
     InteractionResult.Type.ITEM_PICKUP, InteractionResult.Type.BIN_OPEN:
-      if origin.distance_to(result.target_position) > result.max_distance:
-        navigator.move_to_distance(result.target_position, result.min_distance, result.max_distance)
+      if origin.distance_to(interaction.target_position) > interaction.max_distance:
+        navigator.move_to_distance(
+          interaction.target_position, interaction.min_distance, interaction.max_distance
+        )
         await navigator.target_reached
-      if origin.distance_to(result.target_position) <= result.max_distance:
-        navigator.look_at_point(result.target_position)
+      if origin.distance_to(interaction.target_position) <= interaction.max_distance:
+        navigator.look_at_point(interaction.target_position)
         await navigator.target_reached
-        _perform_interaction(result)
+        _perform_interaction(interaction)
 
     InteractionResult.Type.ABILITY:
-      if can_cast_ability(result.ability_id, result.ability_target, result.target_position):
+      if can_cast_ability(
+        interaction.ability_id, interaction.ability_target, interaction.target_position
+      ):
         ability_caster.cast_ability(
-          result.ability_id, result.ability_target, result.target_position
+          interaction.ability_id, interaction.ability_target, interaction.target_position
         )
 
     InteractionResult.Type.MOVE:
@@ -172,7 +190,7 @@ func execute_interaction(result: InteractionResult) -> void:
         var distance_offset = turn_agent.get_distance()
         if distance_offset <= 0.10 or not turn_agent.acting:
           return
-      navigator.move_to_point(result.nav_target)
+      navigator.move_to_point(interaction.nav_target)
 
 
 func can_cast_ability(id: String, target: GameObject, target_position: Vector3) -> bool:
@@ -185,15 +203,15 @@ func get_ability_guide(start: Vector3, end: Vector3) -> Curve3D:
   return ability_caster.get_guide(start, end)
 
 
-func _perform_interaction(result: InteractionResult) -> void:
-  if not result.collider or not is_instance_valid(result.collider):
+func _perform_interaction(interaction: InteractionResult) -> void:
+  if not interaction.collider or not is_instance_valid(interaction.collider):
     return
-  match result.type:
+  match interaction.type:
     InteractionResult.Type.ITEM_PICKUP:
       if inventory:
-        inventory.insert_item_node(result.collider)
+        inventory.insert_item_node(interaction.collider)
     InteractionResult.Type.BIN_OPEN:
-      result.collider.interact()
+      interaction.collider.interact()
 
 
 #region save_utils
