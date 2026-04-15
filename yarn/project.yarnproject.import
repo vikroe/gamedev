@@ -1,0 +1,17 @@
+[remap]
+
+importer="yarn_spinner.project"
+type="Resource"
+uid="uid://bl2agdvef3yuw"
+path="res://.godot/imported/project.yarnproject-96dc97ae77ae9f039cd0ec5dc074bc71.res"
+
+[deps]
+
+source_file="res://yarn/project.yarnproject"
+dest_files=["res://.godot/imported/project.yarnproject-96dc97ae77ae9f039cd0ec5dc074bc71.res"]
+
+[params]
+
+ysc_path="ysc"
+generate_ysls=true
+ysls_scan_path="res://"

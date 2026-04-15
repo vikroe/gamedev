@@ -1,0 +1,14 @@
+[remap]
+
+importer="yarn_spinner.yarn_file"
+type="Resource"
+uid="uid://dlmqnllwb1n2v"
+path="res://.godot/imported/project.yarn-d5556b41b2f66afb6323a8e1981bfe31.res"
+
+[deps]
+
+source_file="res://yarn/project.yarn"
+dest_files=["res://.godot/imported/project.yarn-d5556b41b2f66afb6323a8e1981bfe31.res"]
+
+[params]
+

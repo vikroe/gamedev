@@ -7,7 +7,9 @@ class_name World extends Node3D
 @onready var gui: GUI = $UI
 @onready var outline_mask_viewport: SubViewport = $OutlineMaskViewport
 @onready var outline_viewport_camera: Camera3D = $OutlineMaskViewport/OutlineMaskCamera
-
+@onready var dialogue_runner := $YarnDialogueRunner
+@onready var line_presenter := $UI/DialogueLayer/LinePresenter
+@onready var options_presenter := $UI/DialogueLayer/OptionsPresenter
 
 func _ready() -> void:
   # Preparing navigation server
@@ -38,6 +40,10 @@ func _ready() -> void:
 
   # Check in new game_objects
   get_tree().node_added.connect(_check_in_game_object)
+
+  dialogue_runner.add_presenter(line_presenter)
+  dialogue_runner.add_presenter(options_presenter)
+  dialogue_runner.start_dialogue("Start")
 
 
 func _check_in_game_object(node: Node):

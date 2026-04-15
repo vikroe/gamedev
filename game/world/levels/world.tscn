@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://beudo61go50cs" path="res://game/world/levels/world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://1rcrh0dd71ux" path="res://game/world/player_controller/player.tscn" id="2_4wyf3"]
 [ext_resource type="Script" uid="uid://yoeg3ch8d738" path="res://game/world/camera/outline_mask_camera.gd" id="2_7gkdn"]
+[ext_resource type="Script" uid="uid://flra500ihbix" path="res://addons/yarn_spinner/dialogue_runner.gd" id="2_ndftf"]
 [ext_resource type="PackedScene" uid="uid://cocvrdc8q7743" path="res://game/actors/player/player_character.tscn" id="3_4wyf3"]
+[ext_resource type="Resource" uid="uid://bl2agdvef3yuw" path="res://yarn/project.yarnproject" id="3_xx7nr"]
 [ext_resource type="Script" uid="uid://b66hadr1yf086" path="res://game/combat/managers/turn_manager.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://game/actors/guard/guard.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://game/actors/components/game_object/visual/debug_point/debug_point.gd" id="7_i7141"]
@@ -20,6 +22,8 @@
 [ext_resource type="Script" uid="uid://d3qhlbck36ov2" path="res://ui/world_text/cursor_label.gd" id="14_d8vnd"]
 [ext_resource type="PackedScene" uid="uid://kjb8j5qugxl0" path="res://ui/combat/ability_tooltip/ability_tooltip.tscn" id="17_d8vnd"]
 [ext_resource type="Script" uid="uid://di53g7x08rb4i" path="res://ui/layers/drag_preview_layer.gd" id="19_6p6fs"]
+[ext_resource type="Script" uid="uid://cged8u182768u" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="21_xx7nr"]
+[ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="22_ktd1x"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -72,6 +76,11 @@ shader_parameter/alpha_threshold = 0.01
 
 [node name="World" type="Node3D" unique_id=1301664980]
 script = ExtResource("1_tlwt5")
+
+[node name="YarnDialogueRunner" type="Node" parent="." unique_id=522883926]
+script = ExtResource("2_ndftf")
+yarn_project = ExtResource("3_xx7nr")
+metadata/_custom_type_script = "uid://flra500ihbix"
 
 [node name="OutlineMaskViewport" type="SubViewport" parent="." unique_id=2121663824]
 transparent_bg = true
@@ -222,6 +231,8 @@ material = SubResource("ShaderMaterial_hv4ry")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="WorldTextLayer" type="CanvasLayer" parent="UI" unique_id=519286621]
@@ -267,6 +278,43 @@ offset_top = -54.0
 offset_right = 0.5
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="DialogueLayer" type="CanvasLayer" parent="UI" unique_id=1160704644]
+layer = 40
+
+[node name="LinePresenter" type="PanelContainer" parent="UI/DialogueLayer" unique_id=856219734 node_paths=PackedStringArray("text_label", "character_label", "continue_indicator")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 54.0
+grow_horizontal = 2
+script = ExtResource("21_xx7nr")
+text_label = NodePath("VBoxContainer/TextLabel")
+character_label = NodePath("VBoxContainer/CharacterLabel")
+continue_indicator = NodePath("VBoxContainer/ContinueIndicator")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/LinePresenter" unique_id=2104352990]
+layout_mode = 2
+
+[node name="CharacterLabel" type="Label" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=1043923656]
+layout_mode = 2
+
+[node name="TextLabel" type="RichTextLabel" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=1796235052]
+layout_mode = 2
+
+[node name="ContinueIndicator" type="Label" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=602600077]
+layout_mode = 2
+
+[node name="OptionsPresenter" type="Node" parent="UI/DialogueLayer/LinePresenter" unique_id=629117303 node_paths=PackedStringArray("options_container")]
+script = ExtResource("22_ktd1x")
+options_container = NodePath("VBoxContainer")
+metadata/_custom_type_script = "uid://cogqy630mjgv7"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/LinePresenter/OptionsPresenter" unique_id=1008066866]
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="DragPreviewLayer" type="CanvasLayer" parent="UI" unique_id=380015887]
 layer = 128
