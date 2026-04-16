@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cr12liad46lyx"]
+
+[ext_resource type="Script" uid="uid://csq0kr7fauo1d" path="res://game/actors/base/game_object.gd" id="1_vmvsk"]
+[ext_resource type="Script" uid="uid://d2gby81owat04" path="res://game/actors/components/game_object/character_sheet/health/health.gd" id="2_hkchh"]
+[ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://game/actors/components/game_object/combat/turn_agents/turn_agent.gd" id="3_qkakd"]
+[ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://game/actors/components/game_object/navigation/navigator/navigator.gd" id="4_qkakd"]
+[ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://game/actors/components/game_object/combat/ability_caster/ability_caster.gd" id="5_cxvrn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wqxg3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hkchh"]
+
+[node name="HelpfulBox" type="CharacterBody3D" unique_id=1883190290 node_paths=PackedStringArray("navigation_agent", "turn_agent", "navigator", "obstacle", "collider", "health", "ability_caster")]
+script = ExtResource("1_vmvsk")
+navigation_agent = NodePath("NavigationAgent3D")
+turn_agent = NodePath("TurnAgent")
+navigator = NodePath("Navigator")
+obstacle = NodePath("NavigationObstacle3D")
+collider = NodePath("Collider")
+health = NodePath("Health")
+ability_caster = NodePath("AbilityCaster")
+faction = 2
+metadata/_custom_type_script = "uid://csq0kr7fauo1d"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1504474796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_wqxg3")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=754718847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_hkchh")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=691915465]
+radius = 0.5
+vertices = PackedVector3Array(0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 0, -0.5)
+affect_navigation_mesh = true
+
+[node name="Health" type="Node" parent="." unique_id=1345873383]
+script = ExtResource("2_hkchh")
+metadata/_custom_type_script = "uid://d2gby81owat04"
+
+[node name="TurnAgent" type="Node3D" parent="." unique_id=296836541]
+script = ExtResource("3_qkakd")
+metadata/_custom_type_script = "uid://cn4066dfvjha5"
+
+[node name="Navigator" type="Node3D" parent="." unique_id=1622861916]
+script = ExtResource("4_qkakd")
+metadata/_custom_type_script = "uid://cep1t4cdb7qpv"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1191033236]
+
+[node name="AbilityCaster" type="Node" parent="." unique_id=2121824878]
+script = ExtResource("5_cxvrn")
+metadata/_custom_type_script = "uid://cf38jutqekv7s"

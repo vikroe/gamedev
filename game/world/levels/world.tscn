@@ -24,6 +24,8 @@
 [ext_resource type="Script" uid="uid://di53g7x08rb4i" path="res://ui/layers/drag_preview_layer.gd" id="19_6p6fs"]
 [ext_resource type="Script" uid="uid://cged8u182768u" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="21_xx7nr"]
 [ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="22_ktd1x"]
+[ext_resource type="Script" uid="uid://gfe3ctabgy2q" path="res://ui/layers/dialogue_layer.gd" id="23_3lfg5"]
+[ext_resource type="PackedScene" uid="uid://cr12liad46lyx" path="res://game/actors/helpful_box/helpful_box.tscn" id="25_ktd1x"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vlhxi"]
 resource_local_to_scene = true
@@ -169,6 +171,9 @@ wall_min_slide_angle = 0.879646
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28722, 0, -24.3084)
 patrol_waypoints = NodePath("../PatrolWaypoints")
 
+[node name="HelpfulBox" parent="." unique_id=1883190290 instance=ExtResource("25_ktd1x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -5)
+
 [node name="TurnManager" type="Node" parent="." unique_id=2078656557]
 script = ExtResource("4_k0juu")
 
@@ -281,15 +286,16 @@ grow_vertical = 0
 
 [node name="DialogueLayer" type="CanvasLayer" parent="UI" unique_id=1160704644]
 layer = 40
+script = ExtResource("23_3lfg5")
 
 [node name="LinePresenter" type="PanelContainer" parent="UI/DialogueLayer" unique_id=856219734 node_paths=PackedStringArray("text_label", "character_label", "continue_indicator")]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 54.0
+anchors_preset = -1
+anchor_top = 0.8
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
 grow_horizontal = 2
+grow_vertical = 0
 script = ExtResource("21_xx7nr")
 text_label = NodePath("VBoxContainer/TextLabel")
 character_label = NodePath("VBoxContainer/CharacterLabel")
@@ -303,16 +309,17 @@ layout_mode = 2
 
 [node name="TextLabel" type="RichTextLabel" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=1796235052]
 layout_mode = 2
+fit_content = true
 
 [node name="ContinueIndicator" type="Label" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=602600077]
 layout_mode = 2
 
-[node name="OptionsPresenter" type="Node" parent="UI/DialogueLayer/LinePresenter" unique_id=629117303 node_paths=PackedStringArray("options_container")]
+[node name="OptionsPresenter" type="Node" parent="UI/DialogueLayer" unique_id=629117303 node_paths=PackedStringArray("options_container")]
 script = ExtResource("22_ktd1x")
 options_container = NodePath("VBoxContainer")
 metadata/_custom_type_script = "uid://cogqy630mjgv7"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/LinePresenter/OptionsPresenter" unique_id=1008066866]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/OptionsPresenter" unique_id=1008066866]
 offset_right = 40.0
 offset_bottom = 40.0
 

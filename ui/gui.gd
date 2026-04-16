@@ -5,6 +5,7 @@ class_name GUI extends Control
 @onready var _dialog_layer := $DialogLayer as DialogLayer
 @onready var _world_text_layer := $WorldTextLayer as WorldTextLayer
 @onready var _drag_preview_layer := $DragPreviewLayer as DragPreviewLayer
+@onready var _dialogue_layer := $DialogueLayer as DialogueLayer
 
 
 func _ready() -> void:
@@ -12,7 +13,12 @@ func _ready() -> void:
   mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func setup(player_controller: PlayerController, turn_manager: TurnManager, mask_texture: Texture2D):
+func setup(
+  player_controller: PlayerController,
+  turn_manager: TurnManager,
+  mask_texture: Texture2D,
+  dialogue_runner: YarnDialogueRunner
+):
   if not turn_manager or not player_controller:
     printerr("[GUI]: Failed to initialize due to missing dependencies.")
     return
@@ -31,6 +37,9 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager, mask_
   if mask_texture:
     _outline_layer.set_outline_mask_texture(mask_texture)
   Signals.safe_connect(Highlighter.color_changed, _outline_layer.on_highlighter_color_change)
+
+  # Setup dialogue layer
+  _dialogue_layer.setup(dialogue_runner)
 
   # As final step do interconnections between layers
   _hud_layer.connect_to_dialog_layer(_dialog_layer)
