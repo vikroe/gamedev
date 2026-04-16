@@ -11,6 +11,7 @@ class_name World extends Node3D
 @onready var line_presenter := $UI/DialogueLayer/LinePresenter
 @onready var options_presenter := $UI/DialogueLayer/OptionsPresenter
 
+
 func _ready() -> void:
   # Preparing navigation server
   NavigationManager.setup_navigation_manager([region])
