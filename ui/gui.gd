@@ -39,7 +39,7 @@ func setup(
   Signals.safe_connect(Highlighter.color_changed, _outline_layer.on_highlighter_color_change)
 
   # Setup dialogue layer
-  _dialogue_layer.setup(dialogue_runner)
+  _dialogue_layer.setup(dialogue_runner, player_controller)
 
   # As final step do interconnections between layers
   _hud_layer.connect_to_dialog_layer(_dialog_layer)

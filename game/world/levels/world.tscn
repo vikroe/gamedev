@@ -313,6 +313,7 @@ fit_content = true
 
 [node name="ContinueIndicator" type="Label" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=602600077]
 layout_mode = 2
+text = "Continue"
 
 [node name="OptionsPresenter" type="Node" parent="UI/DialogueLayer" unique_id=629117303 node_paths=PackedStringArray("options_container")]
 script = ExtResource("22_ktd1x")

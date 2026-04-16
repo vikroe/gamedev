@@ -1,5 +1,7 @@
 class_name GameObject extends CharacterBody3D
 
+signal speach_started(target: GameObject)
+
 @export var navigation_agent: NavigationAgent3D
 @export var turn_agent: TurnAgent
 @export var navigator: Navigator
@@ -132,8 +134,16 @@ func resolve_interaction(
     var relationship = Game.faction_relationship.get(
       object.faction, Globals.FactionRelationship.NEUTRAL
     )
+    var object_radius := col.obstacle.radius if col.obstacle else 0.0 as float
+    var player_radius := navigation_agent.radius if navigation_agent else 0.0
     if relationship == Globals.FactionRelationship.ENEMY:
       _resolve_ability_interaction(col, ability_caster.get_attack(), result)
+    else:
+      result.type = InteractionResult.Type.SPEAK
+      result.target_position = col.global_position
+      result.min_distance = object_radius + player_radius
+      result.max_distance = pickup_distance
+      result.needs_nav_query = (origin.distance_to(col.global_position) > result.max_distance)
 
   else:
     result.type = InteractionResult.Type.MOVE
@@ -167,17 +177,26 @@ func execute_interaction(interaction: InteractionResult) -> void:
   if animator:
     await animator.wait_for_one_shot()
 
+  if interaction.max_distance != 0.0:
+    if origin.distance_to(interaction.target_position) > interaction.max_distance:
+      navigator.move_to_distance(
+        interaction.target_position, interaction.min_distance, interaction.max_distance
+      )
+      await navigator.target_reached
+    if origin.distance_to(interaction.target_position) <= interaction.max_distance:
+      navigator.look_at_point(interaction.target_position)
+      await navigator.target_reached
+
+  
+  if origin.distance_to(interaction.target_position) > interaction.max_distance:
+    return
+
   match interaction.type:
     InteractionResult.Type.ITEM_PICKUP, InteractionResult.Type.BIN_OPEN:
-      if origin.distance_to(interaction.target_position) > interaction.max_distance:
-        navigator.move_to_distance(
-          interaction.target_position, interaction.min_distance, interaction.max_distance
-        )
-        await navigator.target_reached
-      if origin.distance_to(interaction.target_position) <= interaction.max_distance:
-        navigator.look_at_point(interaction.target_position)
-        await navigator.target_reached
-        _perform_interaction(interaction)
+      _perform_interaction(interaction)
+
+    InteractionResult.Type.SPEAK:
+      speach_started.emit(interaction.collider)
 
     InteractionResult.Type.ABILITY:
       if can_cast_ability(

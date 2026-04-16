@@ -1,6 +1,6 @@
 class_name InteractionResult extends RefCounted
 
-enum Type { NONE, MOVE, ITEM_PICKUP, BIN_OPEN, ABILITY }
+enum Type { NONE, MOVE, ITEM_PICKUP, BIN_OPEN, ABILITY, SPEAK }
 
 var type: Type = Type.NONE
 var collider: Node3D
