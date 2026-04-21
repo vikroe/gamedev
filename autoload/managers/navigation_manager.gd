@@ -19,6 +19,17 @@ func unregister_permanent_obstacle(obstacle: NavigationObstacle3D) -> void:
   _permanent_obstacles.erase(obstacle)
 
 
+func get_obstacle_radius(obstacle: NavigationObstacle3D) -> float:
+  if not obstacle:
+    return 0.0
+  var max_sq := obstacle.radius * obstacle.radius
+  for vertex in obstacle.vertices:
+    var d_sq := vertex.x * vertex.x + vertex.z * vertex.z
+    if d_sq > max_sq:
+      max_sq = d_sq
+  return sqrt(max_sq)
+
+
 func setup_navigation_manager(regions: Array[NavigationRegion3D]):
   clear_navigation_manager()
 

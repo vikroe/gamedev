@@ -8,13 +8,14 @@ var _player_controller: PlayerController
 
 
 func _ready() -> void:
-  line_presenter.set('visible', false)
+  line_presenter.set("visible", false)
 
 
 func setup(dialogue_runner: YarnDialogueRunner, player_controller: PlayerController):
   _dialogue_runner = dialogue_runner
-  _player_controller = player_controller
+  # Signals.safe_connect(_dialogue_layer.dialogue_completed, )
 
+  _player_controller = player_controller
   Signals.safe_connect(_player_controller.speach_started, start_dialogue)
 
   dialogue_runner.add_presenter(line_presenter)

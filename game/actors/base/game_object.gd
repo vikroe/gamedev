@@ -115,41 +115,41 @@ func resolve_interaction(
     _resolve_ability_interaction(col, ability, result)
 
   elif col is Item and inventory:
-    result.type = InteractionResult.Type.ITEM_PICKUP
-    result.target_position = col.global_position
-    result.max_distance = pickup_distance
-    result.needs_nav_query = origin.distance_to(col.global_position) > pickup_distance
+    _set_proximity_target(result, col, InteractionResult.Type.ITEM_PICKUP)
 
   elif col is Bin:
-    var bin_radius := col.obstacle.radius if col.obstacle else 0.0 as float
-    var player_radius := navigation_agent.radius if navigation_agent else 0.0
-    result.type = InteractionResult.Type.BIN_OPEN
-    result.target_position = col.global_position
-    result.min_distance = bin_radius + player_radius
-    result.max_distance = result.min_distance + pickup_distance
-    result.needs_nav_query = (origin.distance_to(col.global_position) > result.max_distance)
+    _set_proximity_target(result, col, InteractionResult.Type.BIN_OPEN, col.obstacle)
 
   elif col is GameObject:
     var object = col as GameObject
     var relationship = Game.faction_relationship.get(
       object.faction, Globals.FactionRelationship.NEUTRAL
     )
-    var object_radius := col.obstacle.radius if col.obstacle else 0.0 as float
-    var player_radius := navigation_agent.radius if navigation_agent else 0.0
     if relationship == Globals.FactionRelationship.ENEMY:
       _resolve_ability_interaction(col, ability_caster.get_attack(), result)
     else:
-      result.type = InteractionResult.Type.SPEAK
-      result.target_position = col.global_position
-      result.min_distance = object_radius + player_radius
-      result.max_distance = pickup_distance
-      result.needs_nav_query = (origin.distance_to(col.global_position) > result.max_distance)
+      _set_proximity_target(result, col, InteractionResult.Type.SPEAK, object.obstacle)
 
   else:
     result.type = InteractionResult.Type.MOVE
     result.nav_target = hit_position
 
   return result
+
+
+func _set_proximity_target(
+  result: InteractionResult,
+  target: Node3D,
+  type: InteractionResult.Type,
+  target_obstacle: NavigationObstacle3D = null
+) -> void:
+  var target_radius := NavigationManager.get_obstacle_radius(target_obstacle)
+  var player_radius := navigation_agent.radius if navigation_agent else 0.0
+  result.type = type
+  result.target_position = target.global_position
+  result.min_distance = target_radius + player_radius
+  result.max_distance = result.min_distance + pickup_distance
+  result.needs_nav_query = origin.distance_to(target.global_position) > result.max_distance
 
 
 func _resolve_ability_interaction(
@@ -186,10 +186,8 @@ func execute_interaction(interaction: InteractionResult) -> void:
     if origin.distance_to(interaction.target_position) <= interaction.max_distance:
       navigator.look_at_point(interaction.target_position)
       await navigator.target_reached
-
-  
-  if origin.distance_to(interaction.target_position) > interaction.max_distance:
-    return
+    if origin.distance_to(interaction.target_position) > interaction.max_distance:
+      return
 
   match interaction.type:
     InteractionResult.Type.ITEM_PICKUP, InteractionResult.Type.BIN_OPEN:

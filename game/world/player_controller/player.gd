@@ -35,7 +35,9 @@ func _ready():
 func _set_current_character(new_character: GameObject):
   if current_character and is_instance_valid(current_character):
     Signals.safe_disconnect(current_character.tree_exited, _unset_current_character)
-    Signals.safe_disconnect(current_character.speach_started, speach_started.emit.bind(current_character))
+    Signals.safe_disconnect(
+      current_character.speach_started, speach_started.emit.bind(current_character)
+    )
   current_character = new_character
   if new_character and is_instance_valid(new_character):
     Signals.safe_connect(new_character.tree_exited, _unset_current_character)
