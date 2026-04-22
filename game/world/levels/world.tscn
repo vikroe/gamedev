@@ -288,42 +288,49 @@ grow_vertical = 0
 layer = 40
 script = ExtResource("23_3lfg5")
 
-[node name="LinePresenter" type="PanelContainer" parent="UI/DialogueLayer" unique_id=856219734 node_paths=PackedStringArray("text_label", "character_label", "continue_indicator")]
-anchors_preset = -1
-anchor_top = 0.8
+[node name="DialogueContainer" type="PanelContainer" parent="UI/DialogueLayer" unique_id=1211300651]
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -54.0
 grow_horizontal = 2
 grow_vertical = 0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="LinePresenter" type="Control" parent="UI/DialogueLayer/DialogueContainer" unique_id=29838751 node_paths=PackedStringArray("text_label", "character_label", "continue_indicator")]
+layout_mode = 2
 mouse_filter = 2
 script = ExtResource("21_xx7nr")
 text_label = NodePath("VBoxContainer/TextLabel")
 character_label = NodePath("VBoxContainer/CharacterLabel")
 continue_indicator = NodePath("VBoxContainer/ContinueIndicator")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/LinePresenter" unique_id=2104352990]
-layout_mode = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/DialogueContainer/LinePresenter" unique_id=2104352990]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 54.0
 mouse_filter = 2
 
-[node name="CharacterLabel" type="Label" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=1043923656]
+[node name="CharacterLabel" type="Label" parent="UI/DialogueLayer/DialogueContainer/LinePresenter/VBoxContainer" unique_id=1043923656]
 layout_mode = 2
 
-[node name="TextLabel" type="RichTextLabel" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=1796235052]
+[node name="TextLabel" type="RichTextLabel" parent="UI/DialogueLayer/DialogueContainer/LinePresenter/VBoxContainer" unique_id=1796235052]
 layout_mode = 2
 mouse_filter = 2
 fit_content = true
 
-[node name="ContinueIndicator" type="Label" parent="UI/DialogueLayer/LinePresenter/VBoxContainer" unique_id=602600077]
+[node name="ContinueIndicator" type="Label" parent="UI/DialogueLayer/DialogueContainer/LinePresenter/VBoxContainer" unique_id=602600077]
 layout_mode = 2
 text = "Continue"
 
-[node name="OptionsPresenter" type="Node" parent="UI/DialogueLayer" unique_id=629117303 node_paths=PackedStringArray("options_container")]
+[node name="OptionsPresenter" type="Node" parent="UI/DialogueLayer/DialogueContainer" unique_id=629117303 node_paths=PackedStringArray("options_container")]
 script = ExtResource("22_ktd1x")
 options_container = NodePath("VBoxContainer")
 metadata/_custom_type_script = "uid://cogqy630mjgv7"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/OptionsPresenter" unique_id=1008066866]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayer/DialogueContainer/OptionsPresenter" unique_id=1008066866]
 offset_right = 40.0
 offset_bottom = 40.0
 

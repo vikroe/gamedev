@@ -3,12 +3,13 @@ class_name DialogueLayer extends CanvasLayer
 var _dialogue_runner: YarnDialogueRunner
 var _player_controller: PlayerController
 
-@onready var line_presenter: YarnLinePresenter = $LinePresenter
-@onready var options_presenter: YarnOptionsPresenter = $OptionsPresenter
+@onready var line_presenter: YarnLinePresenter = $DialogueContainer/LinePresenter
+@onready var options_presenter: YarnOptionsPresenter = $DialogueContainer/OptionsPresenter
+@onready var dialogue_container: PanelContainer = $DialogueContainer
 
 
 func _ready() -> void:
-  line_presenter.set("visible", false)
+  dialogue_container.set("visible", false)
 
 
 func setup(dialogue_runner: YarnDialogueRunner, player_controller: PlayerController):
