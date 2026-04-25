@@ -1,6 +1,6 @@
 class_name HUDLayer extends CanvasLayer
 
-@onready var _turn_gui = $TurnGUI
+@onready var _turn_gui: TurnGUI = $TurnGUI
 @onready var _action_bar = $ActionBar
 @onready var _enemy_gui = $EnemyGUI
 

@@ -1,6 +1,8 @@
 class_name TurnManager extends Node
 
 signal queue_updated
+signal encounter_started
+signal encounter_ended
 
 var actors: Array[TurnAgent] = []
 var initiatives = []
@@ -89,6 +91,7 @@ func start_encounter(rebake := true):
     await NavigationManager.rebake_with_obstacles(obstacles)
 
   queue_updated.emit()
+  encounter_started.emit()
   trigger_current_actor()
 
 
@@ -98,6 +101,7 @@ func end_encounter(rebake := true):
   if rebake:
     await NavigationManager.rebake_with_obstacles([])
   queue_updated.emit()
+  encounter_ended.emit()
 
 
 func trigger_current_actor():
