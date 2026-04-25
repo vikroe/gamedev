@@ -111,6 +111,9 @@ func calculate_initiative(offset: int):
 
 
 func join_encounter(turn_manager: TurnManager):
+  if Game.faction_relationship[_context.faction] == Globals.FactionRelationship.NEUTRAL:
+    return false
+
   current_distance = 0
   current_action_points = max_action_points
 
@@ -120,6 +123,7 @@ func join_encounter(turn_manager: TurnManager):
     _context.obstacle.affect_navigation_mesh = true
   if is_instance_valid(_context.navigator):
     _context.navigator.interrupt()
+  return true
 
 
 func leave_encounter():

@@ -17,6 +17,10 @@ func _process(_delta: float) -> void:
 
 
 func add_actor(actor: TurnAgent):
+  var joined = actor.join_encounter(self)
+  if not joined:
+    return
+
   var new_initiative = actor.calculate_initiative(0)
   var found_place = false
   for i in range(len(initiatives)):
@@ -28,7 +32,6 @@ func add_actor(actor: TurnAgent):
   if not found_place:
     initiatives.push_back(new_initiative)
     actors.push_back(actor)
-  actor.join_encounter(self)
   queue_updated.emit()
 
 

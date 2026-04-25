@@ -120,7 +120,7 @@ func resolve_interaction(
   elif col is Bin:
     _set_proximity_target(result, col, InteractionResult.Type.BIN_OPEN, col.obstacle)
 
-  elif col is GameObject:
+  elif col is GameObject and not col == self:
     var object = col as GameObject
     var relationship = Game.faction_relationship.get(
       object.faction, Globals.FactionRelationship.NEUTRAL

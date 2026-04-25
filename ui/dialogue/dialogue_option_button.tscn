@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bu0itlyf6ts1j"]
+
+[ext_resource type="Script" uid="uid://dh4slvebc2nsn" path="res://ui/dialogue/dialogue_option_button.gd" id="1_v460p"]
+
+[sub_resource type="Theme" id="Theme_gafju"]
+
+[node name="DialogueOptionButton" type="LinkButton" unique_id=557491570]
+offset_right = 40.0
+offset_bottom = 23.0
+size_flags_horizontal = 0
+theme = SubResource("Theme_gafju")
+underline = 1
+script = ExtResource("1_v460p")
