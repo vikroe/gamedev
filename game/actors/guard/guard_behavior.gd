@@ -76,7 +76,7 @@ func _initiate_combat(target: GameObject):
   if target and target.turn_agent and target.turn_agent.encounter:
     _context.turn_agent.join_encounter(target.turn_agent.encounter)
   else:
-    combat_initiated.emit()
+    combat_initiated.emit(_context.turn_agent)
 
 
 func _on_health_change(_current_health: int, change: int) -> void:

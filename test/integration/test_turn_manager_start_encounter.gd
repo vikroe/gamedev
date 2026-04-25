@@ -84,7 +84,7 @@ func test_start_encounter_adds_turn_takers_and_triggers_first_actor() -> void:
   var mid := _spawn_agent("mid", 10, true)
 
   await wait_process_frames(1)
-  _manager.start_encounter(false)
+  _manager.start_encounter(slow, false)
 
   assert_eq(_manager.actors.size(), 3)
   assert_true(slow.joined)

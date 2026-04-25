@@ -1,7 +1,7 @@
 @abstract
 class_name Behavior extends Node
 
-signal combat_initiated
+signal combat_initiated(initiator: TurnAgent)
 
 var _context: GameObjectContext
 var _turn_manager: TurnManager

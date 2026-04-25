@@ -4,6 +4,8 @@ signal queue_updated
 signal encounter_started
 signal encounter_ended
 
+@export var encounter_radius := 12.0
+
 var actors: Array[TurnAgent] = []
 var initiatives = []
 var current_index = 0
@@ -61,6 +63,24 @@ func _check_end_conditions():
     end_encounter()
 
 
+func _gather_candidates(initiator: TurnAgent, radius: float) -> Array[TurnAgent]:
+  var candidates: Array[TurnAgent] = [initiator]
+  var origin := _agent_position(initiator)
+  var radius_sq := radius * radius
+  for entity in get_tree().get_nodes_in_group("turn_taker"):
+    if not entity is TurnAgent or entity == initiator:
+      continue
+    if origin.distance_squared_to(_agent_position(entity)) <= radius_sq:
+      candidates.push_back(entity)
+  return candidates
+
+
+func _agent_position(agent: TurnAgent) -> Vector3:
+  if agent.owner is Node3D:
+    return (agent.owner as Node3D).global_position
+  return agent.global_position
+
+
 func _collect_navigation_obstacles(excluded_actor: TurnAgent = null) -> Array[NavigationObstacle3D]:
   var obstacles: Array[NavigationObstacle3D] = []
   for actor in actors:
@@ -73,14 +93,16 @@ func _collect_navigation_obstacles(excluded_actor: TurnAgent = null) -> Array[Na
 
 
 # In the future we might have multiple encounters at once on one map
-func start_encounter(rebake := true):
+func start_encounter(initiator: TurnAgent, rebake := true):
   if len(actors):
     printerr("Could not start an encounter as one is already started")
     return
-  var entities := get_tree().get_nodes_in_group("turn_taker")
-  for entity in entities:
-    if entity is TurnAgent:
-      add_actor(entity)
+  if not initiator or not is_instance_valid(initiator):
+    printerr("start_encounter called without a valid initiator")
+    return
+
+  for candidate in _gather_candidates(initiator, encounter_radius):
+    add_actor(candidate)
   waiting = true
 
   if rebake:

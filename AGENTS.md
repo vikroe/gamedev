@@ -11,6 +11,12 @@ Run the project headlessly:
 godot_console --headless --path . --quit-after 300
 ```
 
+Validate scripts after edits (forces a project-wide parse; surfaces errors the running editor would only catch on focus):
+```
+godot_console --headless --path . --quit-after 1
+```
+Use this when the IDE's GDScript diagnostics look stale after a `.gd` edit — running editor only reloads scripts when its window regains focus, so headless is the reliable way to confirm a change parses cleanly.
+
 Run tests (GUT framework):
 ```
 godot_console -d -s addons/gut/gut_cmdln.gd -gconfig='./test/gutconf.json' -gexit
