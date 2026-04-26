@@ -17,9 +17,10 @@ class TestTurnAgent:
   func calculate_initiative(offset: int):
     return initiative + offset
 
-  func join_encounter(turn_manager: TurnManager):
+  func join_encounter(turn_manager: TurnManager) -> bool:
     joined = true
     encounter = turn_manager
+    return true
 
   func leave_encounter():
     joined = false
