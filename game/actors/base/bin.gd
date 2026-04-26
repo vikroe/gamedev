@@ -46,12 +46,17 @@ func _populate_context():
 
 
 func interact():
-  if opened:
-    close()
-  else:
-    print("[BIN]: Bin opened!")
-    opened = true
-    bin_opened.emit()
+  match opened:
+    true:
+      close()
+    false:
+      open()
+
+
+func open():
+  print("[BIN]: Bin opened!")
+  opened = true
+  bin_opened.emit()
 
 
 func close():

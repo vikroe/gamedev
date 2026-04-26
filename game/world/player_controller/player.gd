@@ -17,6 +17,7 @@ var _current_interaction: InteractionResult
 var _cached_nav_point: Vector3 = Vector3.INF
 var _cached_char_origin: Vector3 = Vector3.INF
 var _nav_query_id: int = 0
+var _open_bin: Bin
 
 var _ray_query := PhysicsRayQueryParameters3D.new()
 
@@ -65,7 +66,7 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
     var interaction := current_character.resolve_interaction(
       current_character, current_character.origin, entry
     )
-    current_character.execute_interaction(interaction)
+    _trigger_interaction(interaction)
     return
   if turn_agent.acting or not turn_agent.encounter:
     if (
@@ -89,13 +90,42 @@ func _unhandled_input(event: InputEvent) -> void:
     var interaction := current_character.resolve_interaction(
       cached_ray_cast.collider, cached_ray_cast.position, selected_action
     )
-    current_character.execute_interaction(interaction)
+    _trigger_interaction(interaction)
     if selected_action:
       set_hotbar_action(null)
   elif Input.is_action_just_pressed("ui_cancel"):
     if selected_action:
       get_viewport().set_input_as_handled()
     selected_action = null
+
+
+func _trigger_interaction(interaction: InteractionResult) -> void:
+  _close_open_bin_if_needed(interaction)
+  if interaction.type == InteractionResult.Type.BIN_OPEN and interaction.collider is Bin:
+    _watch_bin(interaction.collider as Bin)
+  current_character.execute_interaction(interaction)
+
+
+func _close_open_bin_if_needed(interaction: InteractionResult) -> void:
+  if not _open_bin or not is_instance_valid(_open_bin):
+    _open_bin = null
+    return
+  if not _open_bin.opened:
+    _open_bin = null
+    return
+  if interaction.type == InteractionResult.Type.BIN_OPEN and interaction.collider == _open_bin:
+    return
+  _open_bin.close()
+  _open_bin = null
+
+
+func _watch_bin(bin: Bin) -> void:
+  if not bin.bin_opened.is_connected(_on_bin_opened):
+    bin.bin_opened.connect(_on_bin_opened.bind(bin), CONNECT_ONE_SHOT)
+
+
+func _on_bin_opened(bin: Bin) -> void:
+  _open_bin = bin
 
 
 func reset_guides():
