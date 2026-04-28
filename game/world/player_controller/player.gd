@@ -33,6 +33,10 @@ func _ready():
   Signals.safe_connect(new_hover, Highlighter._set_outlined_object)
 
 
+func setup(dialogue_runner: YarnDialogueRunner):
+  _register_yarn_functions(dialogue_runner)
+
+
 func _set_current_character(new_character: GameObject):
   if current_character and is_instance_valid(current_character):
     Signals.safe_disconnect(current_character.tree_exited, _unset_current_character)
@@ -257,6 +261,36 @@ func _get_ray_hit() -> Array:
     return [result.position, result.collider]
   else:
     return [Vector3.INF, null]
+
+
+#region yarn_utils
+func _register_yarn_functions(dialogue_runner: YarnDialogueRunner):
+  dialogue_runner.add_function('has_equipped_item', has_equipped_item, 1)
+  dialogue_runner.add_function('has_item_in_inventory', has_item_in_inventory, 1)
+
+
+func has_equipped_item(item_name: StringName) -> bool:
+  if not current_character or not is_instance_valid(current_character):
+    return false
+  if (
+    not current_character.equipment_manager
+    or not is_instance_valid(current_character.equipment_manager)
+  ):
+    return false
+  return current_character.equipment_manager.has_equipped_item(item_name)
+
+
+func has_item_in_inventory(item_name: StringName) -> bool:
+  if not current_character or not is_instance_valid(current_character):
+    return false
+  if (
+    not current_character.inventory
+    or not is_instance_valid(current_character.inventory)
+  ):
+    return false
+  return current_character.inventory.has_item_in_inventory(item_name)
+
+#endregion
 
 
 #region save_utils

@@ -72,6 +72,16 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
   equipment_updated.emit()
 
 
+func has_equipped_item(item_name: StringName) -> bool:
+  var target_uid := EQUIPABLES.get_uid(item_name)
+  if target_uid == &"":
+    return false
+  for equipable in equipment_data.values():
+    if ResourceUID.path_to_uid(equipable.resource_path) == target_uid:
+      return true
+  return false
+
+
 func get_equipment_abilities() -> Array[AbilityEntry]:
   var abilities: Array[AbilityEntry] = []
   for slot in equipment_data.keys():

@@ -20,6 +20,7 @@ func _ready() -> void:
   # Player character and turn manager
   player_controller.current_character = current_character
   turn_manager.player_controller = player_controller
+  player_controller.setup(dialogue_runner)
 
   # Outline mask viewport setup
   outline_viewport_camera.main_camera = player_controller.camera

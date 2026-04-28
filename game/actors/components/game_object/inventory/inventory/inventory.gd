@@ -3,6 +3,7 @@ class_name Inventory extends Node
 signal inventory_updated
 
 const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
+const ITEMS: Registry = preload("res://game/inventory/items/item_registry.tres")
 
 @export var carry_capacity := 50
 @export var initial_items: Array[ItemStack] = []
@@ -171,6 +172,16 @@ func get_consumable_abilities() -> Array[AbilityEntry]:
       new_entry.source_slot = slot
       entries.push_back(new_entry)
   return entries
+
+
+func has_item_in_inventory(item_name: StringName) -> bool:
+  var target_uid := ITEMS.get_uid(item_name)
+  if target_uid == &"":
+    return false
+  for item in items.values():
+    if ResourceUID.path_to_uid(item.resource_path) == target_uid:
+      return true
+  return false
 
 
 func _on_consumable_cast(entry: AbilityEntry) -> void:
