@@ -12,6 +12,10 @@ var _previous_mask_values: Dictionary = {}
 var _current_color: Color = Color.BLACK
 
 
+func _ready() -> void:
+  Signals.safe_connect(WorldEvents.new_hover, _set_outlined_object)
+
+
 func _set_outlined_object(new_object: Node3D) -> void:
   if outlined_object == new_object:
     return

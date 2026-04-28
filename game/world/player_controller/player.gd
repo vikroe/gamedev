@@ -1,8 +1,6 @@
 class_name PlayerController extends CharacterBody3D
 
-signal new_hover(object: Node3D)
-signal character_changed(character: GameObject)
-signal speach_started(target: GameObject, character: GameObject)
+signal speech_started(target: GameObject, character: GameObject)
 
 @export var move_speed = 10
 
@@ -29,10 +27,6 @@ func _enter_tree():
   SaveManager.player = self
 
 
-func _ready():
-  Signals.safe_connect(new_hover, Highlighter._set_outlined_object)
-
-
 func setup(dialogue_runner: YarnDialogueRunner):
   _register_yarn_functions(dialogue_runner)
 
@@ -41,16 +35,16 @@ func _set_current_character(new_character: GameObject):
   if current_character and is_instance_valid(current_character):
     Signals.safe_disconnect(current_character.tree_exited, _unset_current_character)
     Signals.safe_disconnect(
-      current_character.speach_started, speach_started.emit.bind(current_character)
+      current_character.speach_started, speech_started.emit.bind(current_character)
     )
   current_character = new_character
   if new_character and is_instance_valid(new_character):
     Signals.safe_connect(new_character.tree_exited, _unset_current_character)
-    Signals.safe_connect(new_character.speach_started, speach_started.emit.bind(new_character))
+    Signals.safe_connect(new_character.speach_started, speech_started.emit.bind(new_character))
   else:
     set_hotbar_action(null)
     _clear_interaction()
-  character_changed.emit(new_character)
+  WorldEvents.selected_character_changed.emit(new_character)
 
 
 func _unset_current_character():
@@ -186,7 +180,7 @@ func update_outline(ray_collider: Node3D) -> void:
   if not object is GameObject and not object is Item and not object is Bin:
     object = null
   if hovered_object != object:
-    new_hover.emit(object)
+    WorldEvents.new_hover.emit(object)
     hovered_object = object
 
 
@@ -265,8 +259,8 @@ func _get_ray_hit() -> Array:
 
 #region yarn_utils
 func _register_yarn_functions(dialogue_runner: YarnDialogueRunner):
-  dialogue_runner.add_function('has_equipped_item', has_equipped_item, 1)
-  dialogue_runner.add_function('has_item_in_inventory', has_item_in_inventory, 1)
+  dialogue_runner.add_function("has_equipped_item", has_equipped_item, 1)
+  dialogue_runner.add_function("has_item_in_inventory", has_item_in_inventory, 1)
 
 
 func has_equipped_item(item_name: StringName) -> bool:
@@ -283,12 +277,10 @@ func has_equipped_item(item_name: StringName) -> bool:
 func has_item_in_inventory(item_name: StringName) -> bool:
   if not current_character or not is_instance_valid(current_character):
     return false
-  if (
-    not current_character.inventory
-    or not is_instance_valid(current_character.inventory)
-  ):
+  if not current_character.inventory or not is_instance_valid(current_character.inventory):
     return false
   return current_character.inventory.has_item_in_inventory(item_name)
+
 
 #endregion
 

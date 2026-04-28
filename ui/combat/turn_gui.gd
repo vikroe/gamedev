@@ -1,6 +1,6 @@
 class_name TurnGUI extends VBoxContainer
 
-var current_character: GameObject = null
+var selected_character: GameObject = null
 
 @onready var health_bar: ExtendedProgressBar = $HealthBar
 @onready var _distance_bar: ExtendedProgressBar = $DistanceBar
@@ -13,23 +13,23 @@ func _ready() -> void:
 
 
 func setup(character: GameObject, turn_manager: TurnManager):
-  if character == null or character == current_character:
-    return
-
   Signals.safe_connect(turn_manager.encounter_started, _show_turn_hud)
   Signals.safe_connect(turn_manager.encounter_ended, _hide_turn_hud)
+  _end_button.pressed.connect(turn_manager.end_turn_button_pressed)
   if len(turn_manager.actors):
     _show_turn_hud()
+  update_selected_character(character)
 
-  # End turn button is connected here
-  current_character = character
 
+func update_selected_character(new_character: GameObject):
+  if new_character == null or new_character == selected_character:
+    return
   #HealthBar connection
-  var health := character.health
+  var health := new_character.health
   health_bar.initialize(health.max_health, health.current_health, health.health_changed)
 
   # Distance bar is connected here
-  var turn_agent := character.turn_agent
+  var turn_agent := new_character.turn_agent
   _distance_bar.initialize(
     turn_agent.max_distance, turn_agent.current_distance, turn_agent.distance_travelled
   )
@@ -37,8 +37,7 @@ func setup(character: GameObject, turn_manager: TurnManager):
     turn_agent.max_action_points, turn_agent.current_action_points, turn_agent.action_point_update
   )
 
-  # End turn button is connected here
-  _end_button.pressed.connect(turn_manager.end_turn_button_pressed)
+  selected_character = new_character
 
 
 func _hide_turn_hud() -> void:

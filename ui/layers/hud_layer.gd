@@ -16,17 +16,15 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager):
     return
 
   _turn_gui.setup(player_controller.current_character, turn_manager)
-  player_controller.character_changed.connect(_turn_gui.setup.bindv([turn_manager]))
+  Signals.safe_connect(WorldEvents.selected_character_changed, _turn_gui.update_selected_character)
 
   var turn_queue: TurnQueue = $TurnQueue
   turn_queue.setup(turn_manager)
 
-  if player_controller.current_character:
-    _action_bar.update_character(player_controller.current_character)
-
+  _action_bar.update_character(player_controller.current_character)
   _action_bar.action_callback = player_controller.set_hotbar_action
-  player_controller.character_changed.connect(_action_bar.update_character)
-  player_controller.new_hover.connect(_enemy_gui.set_hovered_object)
+  Signals.safe_connect(WorldEvents.selected_character_changed, _action_bar.update_character)
+  Signals.safe_connect(WorldEvents.new_hover, _enemy_gui.set_hovered_object)
 
 
 func connect_to_dialog_layer(dialog_layer: DialogLayer):

@@ -18,7 +18,7 @@ func setup(dialogue_runner: YarnDialogueRunner, player_controller: PlayerControl
   Signals.safe_connect(_dialogue_runner.dialogue_completed, _on_dialogue_completed)
 
   _player_controller = player_controller
-  Signals.safe_connect(_player_controller.speach_started, start_dialogue)
+  Signals.safe_connect(_player_controller.speech_started, start_dialogue)
 
   dialogue_runner.add_presenter(_line_presenter)
   dialogue_runner.add_presenter(_options_presenter)
