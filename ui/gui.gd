@@ -39,11 +39,3 @@ func setup(
 
   # As final step do interconnections between layers
   _hud_layer.connect_to_dialog_layer(_dialog_layer)
-
-
-func register_dialog_opener(
-  open_trigger: Signal, close_trigger: Signal, source: Node3D, flag: DialogLayer.ContextType
-):
-  print("registered ", source.name)
-  Signals.safe_connect(open_trigger, _dialog_layer.on_dialog_opened.bind(source, flag))
-  Signals.safe_connect(close_trigger, _dialog_layer.on_dialog_closed.bind(source, flag))

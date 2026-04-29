@@ -11,6 +11,11 @@ var drag_preview_layer: DragPreviewLayer
 @onready var _ability_tooltip := $AbilityTooltip as AbilityTooltip
 
 
+func _ready() -> void:
+  Signals.safe_connect(GuiEvents.dialog_open_requested, on_dialog_open_request)
+  Signals.safe_connect(GuiEvents.dialog_close_requested, on_dialog_close_request)
+
+
 func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed("inventory"):
     if not _close_menu("inventory"):
@@ -51,7 +56,7 @@ func on_action_button_unhovered(ability: AbilityEntry):
   _ability_tooltip.hide_tooltip(ability)
 
 
-func on_dialog_opened(source: Node3D, flag: ContextType):
+func on_dialog_open_request(source: Node3D, flag: ContextType):
   match flag:
     ContextType.INVENTORY:
       if source is Bin:
@@ -66,7 +71,7 @@ func on_dialog_opened(source: Node3D, flag: ContextType):
           registry.set(id, inventory)
 
 
-func on_dialog_closed(source: Node3D, flag: ContextType):
+func on_dialog_close_request(source: Node3D, flag: ContextType):
   match flag:
     ContextType.INVENTORY:
       if source is Bin:

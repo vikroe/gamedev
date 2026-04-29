@@ -33,19 +33,12 @@ func _ready() -> void:
   for character in game_objects:
     _check_in_game_object(character)
 
-  # Check in containers already in scene
-  var bins = get_tree().get_nodes_in_group("bins") as Array[Bin]
-  for bin in bins:
-    _check_in_game_object(bin)
-
   # Check in new game_objects
   get_tree().node_added.connect(_check_in_game_object)
 
 
 func _check_in_game_object(node: Node):
   if node is GameObject:
-    node.check_in(self)
-  if node is Bin:
     node.check_in(self)
 
 

@@ -30,6 +30,7 @@ Globals="*uid://e38diyp377ux"
 Game="*uid://du37mbhh4mb4p"
 YarnSpinner="*uid://bhiw7fae5n1e8"
 WorldEvents="*uid://m7k66pf6jiq7"
+GuiEvents="*uid://4tacnog30g5u"
 
 [display]
 

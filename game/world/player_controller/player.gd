@@ -27,6 +27,11 @@ func _enter_tree():
   SaveManager.player = self
 
 
+func _ready() -> void:
+  Signals.safe_connect(GuiEvents.dialog_open_requested, _on_dialog_open_requested)
+  Signals.safe_connect(GuiEvents.dialog_close_requested, _on_dialog_close_requested)
+
+
 func setup(dialogue_runner: YarnDialogueRunner):
   _register_yarn_functions(dialogue_runner)
 
@@ -99,9 +104,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _trigger_interaction(interaction: InteractionResult) -> void:
   _close_open_bin_if_needed(interaction)
-  if interaction.type == InteractionResult.Type.BIN_OPEN and interaction.collider is Bin:
-    _watch_bin(interaction.collider as Bin)
   current_character.execute_interaction(interaction)
+
+
+func _on_dialog_open_requested(source: Node3D, flag: DialogLayer.ContextType) -> void:
+  if flag == DialogLayer.ContextType.INVENTORY and source is Bin:
+    _open_bin = source as Bin
+
+
+func _on_dialog_close_requested(source: Node3D, flag: DialogLayer.ContextType) -> void:
+  if flag == DialogLayer.ContextType.INVENTORY and source == _open_bin:
+    _open_bin = null
 
 
 func _close_open_bin_if_needed(interaction: InteractionResult) -> void:
@@ -114,16 +127,6 @@ func _close_open_bin_if_needed(interaction: InteractionResult) -> void:
   if interaction.type == InteractionResult.Type.BIN_OPEN and interaction.collider == _open_bin:
     return
   _open_bin.close()
-  _open_bin = null
-
-
-func _watch_bin(bin: Bin) -> void:
-  if not bin.bin_opened.is_connected(_on_bin_opened):
-    bin.bin_opened.connect(_on_bin_opened.bind(bin), CONNECT_ONE_SHOT)
-
-
-func _on_bin_opened(bin: Bin) -> void:
-  _open_bin = bin
 
 
 func reset_guides():
