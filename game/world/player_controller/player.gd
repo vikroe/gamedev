@@ -107,13 +107,13 @@ func _trigger_interaction(interaction: InteractionResult) -> void:
   current_character.execute_interaction(interaction)
 
 
-func _on_dialog_open_requested(source: Node3D, flag: DialogLayer.ContextType) -> void:
-  if flag == DialogLayer.ContextType.INVENTORY and source is Bin:
+func _on_dialog_open_requested(source: Node3D, flag: Globals.DialogContextType) -> void:
+  if flag == Globals.DialogContextType.INVENTORY and source is Bin:
     _open_bin = source as Bin
 
 
-func _on_dialog_close_requested(source: Node3D, flag: DialogLayer.ContextType) -> void:
-  if flag == DialogLayer.ContextType.INVENTORY and source == _open_bin:
+func _on_dialog_close_requested(source: Node3D, flag: Globals.DialogContextType) -> void:
+  if flag == Globals.DialogContextType.INVENTORY and source == _open_bin:
     _open_bin = null
 
 

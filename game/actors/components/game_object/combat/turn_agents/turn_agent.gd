@@ -111,7 +111,7 @@ func calculate_initiative(offset: int):
 
 
 func join_encounter(turn_manager: TurnManager):
-  if Game.faction_relationship[_context.faction] == Globals.FactionRelationship.NEUTRAL:
+  if Game.relationship_with(_context.faction) == Globals.FactionRelationship.NEUTRAL:
     return false
 
   current_distance = 0

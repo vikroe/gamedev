@@ -5,3 +5,7 @@ var faction_relationship: Dictionary[Globals.Faction, Globals.FactionRelationshi
   Globals.Faction.GUARDS: Globals.FactionRelationship.ENEMY,
   Globals.Faction.TRADER: Globals.FactionRelationship.NEUTRAL,
 }
+
+
+func relationship_with(faction: Globals.Faction):
+  return faction_relationship.get(faction)

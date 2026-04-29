@@ -45,6 +45,9 @@ enum ModifiedStat {
   MULTIPLIER,  ## Multiplies the final value
 }
 
+enum DialogContextType { INVENTORY }
+
 const ENEMY_OUTLINE := Color(0.9607843, 0.4627451, 0.4627451, 0.9)
-const FRIEND_OUTLINE := Color(0.4627451, 0.4627451, 0.9607843, 0.9)
+const ALLY_OUTLINE := Color(0.4627451, 0.4627451, 0.9607843, 0.9)
+const NEUTRAL_OUTLINE := Color(0.3, 0.9607843, 0.9607843, 0.9)
 const ITEM_OUTLINE := Color(0.95, 0.95, 0.95, 0.95)
