@@ -36,6 +36,3 @@ func setup(
 
   # Setup dialogue layer
   _dialogue_layer.setup(dialogue_runner, player_controller)
-
-  # As final step do interconnections between layers
-  _hud_layer.connect_to_dialog_layer(_dialog_layer)

@@ -1,8 +1,6 @@
 class_name ActionButton extends TextureButton
 
 signal action_selected(action: AbilityEntry)
-signal action_button_hovered(entry: AbilityEntry, position: Vector2)
-signal action_button_unhovered(entry: AbilityEntry)
 
 var action: AbilityEntry = null:
   set = _set_action
@@ -18,13 +16,15 @@ func _set_action(new_action: AbilityEntry) -> void:
   if new_action == null:
     texture_normal = load("res://ui/common/action_button/action_button.png")
     disabled = true
-  action = new_action
   if previous_action == new_action:
+    action = new_action
     return
+
   if previous_action != null:
-    action_button_unhovered.emit(previous_action)
+    GuiEvents.tooltip_cleared.emit(self)
+  action = new_action
   if _hovered and new_action != null:
-    action_button_hovered.emit(new_action, global_position + Vector2(size.x / 2.0, 0))
+    GuiEvents.tooltip_requested.emit(self, global_position + Vector2(size.x / 2.0, 0))
 
 
 func _ready():
@@ -41,10 +41,10 @@ func _on_pushed() -> void:
 func _on_mouse_entered() -> void:
   _hovered = true
   if action != null and not disabled:
-    action_button_hovered.emit(action, global_position + Vector2(size.x / 2.0, 0))
+    GuiEvents.tooltip_requested.emit(self, global_position + Vector2(size.x / 2.0, 0))
 
 
 func _on_mouse_exited() -> void:
   _hovered = false
   if action != null and not disabled:
-    action_button_unhovered.emit(action)
+    GuiEvents.tooltip_cleared.emit(self)

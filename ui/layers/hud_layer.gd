@@ -1,7 +1,7 @@
 class_name HUDLayer extends CanvasLayer
 
 @onready var _turn_gui: TurnGUI = $TurnGUI
-@onready var _action_bar = $ActionBar
+@onready var _action_bar: ActionBar = $ActionBar
 @onready var _enemy_gui = $EnemyGUI
 
 
@@ -25,11 +25,6 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager):
   _action_bar.action_callback = player_controller.set_hotbar_action
   Signals.safe_connect(WorldEvents.selected_character_changed, _action_bar.update_character)
   Signals.safe_connect(WorldEvents.new_hover, _enemy_gui.set_hovered_object)
-
-
-func connect_to_dialog_layer(dialog_layer: DialogLayer):
-  Signals.safe_connect(_action_bar.action_button_hovered, dialog_layer.on_action_button_hovered)
-  Signals.safe_connect(_action_bar.action_button_unhovered, dialog_layer.on_action_button_unhovered)
 
 
 func _ready():

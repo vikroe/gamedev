@@ -15,6 +15,9 @@ func _ready() -> void:
   Signals.safe_connect(GuiEvents.dialog_open_requested, on_dialog_open_request)
   Signals.safe_connect(GuiEvents.dialog_close_requested, on_dialog_close_request)
 
+  Signals.safe_connect(GuiEvents.tooltip_requested, on_tooltip_requested)
+  Signals.safe_connect(GuiEvents.tooltip_cleared, on_tooltip_cleared)
+
 
 func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed("inventory"):
@@ -39,6 +42,17 @@ func _close_menu(identifier: String):
     registry.erase(identifier)
     return true
   return false
+
+
+func on_tooltip_requested(source: Control, position: Vector2):
+  if source is ActionButton:
+    if source.action:
+      on_action_button_hovered(source.action, position)
+
+
+func on_tooltip_cleared(source: Control):
+  if source is ActionButton:
+    on_action_button_unhovered(source.action)
 
 
 func on_action_button_hovered(ability: AbilityEntry, position: Vector2):

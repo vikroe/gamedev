@@ -1,18 +1,8 @@
 class_name ActionBar extends HBoxContainer
 
-signal action_button_hovered(entry: AbilityEntry, position: Vector2)
-signal action_button_unhovered(entry: AbilityEntry)
-
 var action_callback: Callable:
   set = _set_action_callback
 var _character: GameObject
-
-
-func _ready():
-  var children = get_children() as Array[ActionButton]
-  for child in children:
-    Signals.safe_connect(child.action_button_hovered, action_button_hovered.emit)
-    Signals.safe_connect(child.action_button_unhovered, action_button_unhovered.emit)
 
 
 ## Handle reconnecting the signals of child buttons
