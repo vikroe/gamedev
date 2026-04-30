@@ -1,7 +1,5 @@
 class_name DialogLayer extends CanvasLayer
 
-enum ContextType { INVENTORY }
-
 var registry: Dictionary[String, Node] = {}
 var player_controller: PlayerController
 var drag_preview_layer: DragPreviewLayer
@@ -70,9 +68,9 @@ func on_action_button_unhovered(ability: AbilityEntry):
   _ability_tooltip.hide_tooltip(ability)
 
 
-func on_dialog_open_request(source: Node3D, flag: ContextType):
+func on_dialog_open_request(source: Node3D, flag: Globals.DialogContextType):
   match flag:
-    ContextType.INVENTORY:
+    Globals.DialogContextType.INVENTORY:
       if source is Bin:
         var bin := source as Bin
         var id := _bin_inventory_id(bin)
@@ -85,9 +83,9 @@ func on_dialog_open_request(source: Node3D, flag: ContextType):
           registry.set(id, inventory)
 
 
-func on_dialog_close_request(source: Node3D, flag: ContextType):
+func on_dialog_close_request(source: Node3D, flag: Globals.DialogContextType):
   match flag:
-    ContextType.INVENTORY:
+    Globals.DialogContextType.INVENTORY:
       if source is Bin:
         _close_menu(_bin_inventory_id(source as Bin))
 

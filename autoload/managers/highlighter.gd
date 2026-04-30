@@ -14,6 +14,7 @@ var _current_color: Color = Color.BLACK
 
 func _ready() -> void:
   Signals.safe_connect(WorldEvents.new_hover, _set_outlined_object)
+  color_changed.emit(_current_color)
 
 
 func _set_outlined_object(new_object: Node3D) -> void:
@@ -68,10 +69,12 @@ func _get_object_color(object: Node3D) -> Color:
   if object is Item or object is Bin:
     return Globals.ITEM_OUTLINE
   elif object is GameObject:
-    match object.faction:
-      Globals.Faction.GUARDS:
+    match Game.relationship_with(object.faction):
+      Globals.FactionRelationship.ALLY:
+        return Globals.ALLY_OUTLINE
+      Globals.FactionRelationship.ENEMY:
         return Globals.ENEMY_OUTLINE
-      Globals.Faction.PLAYERS:
-        return Globals.FRIEND_OUTLINE
+      Globals.FactionRelationship.NEUTRAL:
+        return Globals.NEUTRAL_OUTLINE
 
   return Color.BLACK

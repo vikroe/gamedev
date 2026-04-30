@@ -122,9 +122,7 @@ func resolve_interaction(
 
   elif col is GameObject and not col == self:
     var object = col as GameObject
-    var relationship = Game.faction_relationship.get(
-      object.faction, Globals.FactionRelationship.NEUTRAL
-    )
+    var relationship = Game.relationship_with(object.faction)
     if relationship == Globals.FactionRelationship.ENEMY:
       _resolve_ability_interaction(col, ability_caster.get_attack(), result)
     else:

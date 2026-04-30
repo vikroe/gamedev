@@ -44,10 +44,10 @@ func interact():
 func open():
   print("[BIN]: Bin opened!")
   opened = true
-  GuiEvents.dialog_open_requested.emit(self, DialogLayer.ContextType.INVENTORY)
+  GuiEvents.dialog_open_requested.emit(self, Globals.DialogContextType.INVENTORY)
 
 
 func close():
   print("[BIN]: Bin closed!")
   opened = false
-  GuiEvents.dialog_close_requested.emit(self, DialogLayer.ContextType.INVENTORY)
+  GuiEvents.dialog_close_requested.emit(self, Globals.DialogContextType.INVENTORY)
