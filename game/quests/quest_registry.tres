@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Registry" format=3 uid="uid://bo0610ngbie76"]
+
+[ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_k7u4a"]
+
+[resource]
+script = ExtResource("1_k7u4a")
+_class_restriction = &"\"res://game/quests/scripts/quest.gd\""
+_scan_directory = "res://game/quests/data"
+_recursive_scan = true

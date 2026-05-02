@@ -19,15 +19,19 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed("inventory"):
-    if not _close_menu("inventory"):
-      if not player_controller or not player_controller.current_character:
-        return
-      var inventory := inventory_scene.instantiate() as InventoryCard
-      add_child(inventory)
-      inventory.close_button.button_up.connect(_close_menu.bind("inventory"))
-      inventory.setup(player_controller.current_character, drag_preview_layer)
-      Signals.safe_connect(WorldEvents.selected_character_changed, inventory.set_character)
-      registry.set("inventory", inventory)
+    if _close_menu("inventory"):
+      return
+    if not player_controller or not player_controller.current_character:
+      return
+    var inventory := inventory_scene.instantiate() as InventoryCard
+    add_child(inventory)
+    inventory.close_button.button_up.connect(_close_menu.bind("inventory"))
+    inventory.setup(player_controller.current_character, drag_preview_layer)
+    Signals.safe_connect(WorldEvents.selected_character_changed, inventory.set_character)
+    registry.set("inventory", inventory)
+  if event.is_action_pressed("journal"):
+    if _close_menu("journal"):
+      return
 
 
 func _close_menu(identifier: String):
