@@ -2,7 +2,7 @@ class_name ContainerInventoryCard extends Draggable
 
 var bin: Bin
 
-@onready var close_button: Button = $Background/Margins/OuterContainer/NavBar/CloseButton
+@onready var close_button: Button = $Background/Margins/OuterContainer/Header/CloseButton
 @onready var _inventory_canvas = $Background/Margins/OuterContainer/Content/InventoryCanvas
 
 

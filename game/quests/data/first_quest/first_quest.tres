@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" format=3 uid="uid://c0bdomowxev1i"]
+
+[ext_resource type="Script" uid="uid://dp701fqp7i47l" path="res://game/quests/scripts/quest_condition.gd" id="1_22km5"]
+[ext_resource type="Script" uid="uid://cpb5yoq6r48kx" path="res://game/quests/scripts/quest.gd" id="2_uwxo5"]
+[ext_resource type="Script" uid="uid://ubiypbsel10g" path="res://game/quests/scripts/quest_stage.gd" id="3_vus0y"]
+
+[resource]
+script = ExtResource("2_uwxo5")
+name = &"First Quest"
+metadata/_custom_type_script = "uid://cpb5yoq6r48kx"

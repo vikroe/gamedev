@@ -1,9 +1,51 @@
 [gd_scene format=3 uid="uid://cjyvvj7a3mp2"]
 
-[node name="Journal" type="Control" unique_id=328277765]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[ext_resource type="Script" uid="uid://b86getcgudk8m" path="res://ui/journal/journal.gd" id="1_8wcqu"]
+[ext_resource type="PackedScene" uid="uid://c451lboortj4u" path="res://ui/common/card_header/card_header.tscn" id="2_allqr"]
+[ext_resource type="PackedScene" uid="uid://lssdhbt1wbme" path="res://ui/journal/journal_list.tscn" id="3_allqr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en1wh"]
+bg_color = Color(0.816637, 0.7952675, 0.79218847, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Journal" type="MarginContainer" unique_id=1302037659]
+offset_right = 101.0
+offset_bottom = 312.0
+script = ExtResource("1_8wcqu")
+
+[node name="Background" type="PanelContainer" parent="." unique_id=1591029144]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_en1wh")
+
+[node name="Margins" type="MarginContainer" parent="Background" unique_id=622276493]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="OuterContainer" type="VBoxContainer" parent="Background/Margins" unique_id=1943116508]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" parent="Background/Margins/OuterContainer" unique_id=68697889 instance=ExtResource("2_allqr")]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+
+[node name="Title" parent="Background/Margins/OuterContainer/Header" index="0" unique_id=595056618]
+text = "Journal"
+
+[node name="Content" type="HBoxContainer" parent="Background/Margins/OuterContainer" unique_id=461200126]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="List" parent="Background/Margins/OuterContainer/Content" unique_id=1387498892 instance=ExtResource("3_allqr")]
+layout_mode = 2
+
+[editable path="Background/Margins/OuterContainer/Header"]

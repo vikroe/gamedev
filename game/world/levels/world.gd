@@ -22,6 +22,8 @@ func _ready() -> void:
   turn_manager.player_controller = player_controller
   player_controller.setup(dialogue_runner)
 
+  dialogue_runner.add_command("start_quest", QuestLog.start_quest)
+
   # Outline mask viewport setup
   outline_viewport_camera.main_camera = player_controller.camera
 

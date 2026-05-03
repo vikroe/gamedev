@@ -5,6 +5,7 @@ var player_controller: PlayerController
 var drag_preview_layer: DragPreviewLayer
 
 @onready var inventory_scene := preload("res://ui/inventory/inventory_card.tscn")
+@onready var journal_scene := preload("res://ui/journal/journal.tscn")
 @onready var bin_inventory_scene := preload("res://ui/inventory/container_inventory_card.tscn")
 @onready var _ability_tooltip := $AbilityTooltip as AbilityTooltip
 
@@ -32,6 +33,10 @@ func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed("journal"):
     if _close_menu("journal"):
       return
+    var journal := journal_scene.instantiate() as Journal
+    add_child(journal)
+    journal.close_button.button_up.connect(_close_menu.bind("journal"))
+    registry.set("journal", journal)
 
 
 func _close_menu(identifier: String):
