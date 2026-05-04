@@ -7,4 +7,5 @@
 [resource]
 script = ExtResource("2_uwxo5")
 name = &"First Quest"
+description = "This weird cube has asked me to destroy the robot that is patrolling on the other side of the bridge."
 metadata/_custom_type_script = "uid://cpb5yoq6r48kx"

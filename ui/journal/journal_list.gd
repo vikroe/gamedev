@@ -1,5 +1,7 @@
 class_name JournalList extends VBoxContainer
 
+signal quest_selected(quest: QuestTracker)
+
 
 func list():
   var children = get_children()
@@ -8,6 +10,7 @@ func list():
 
   var quests = QuestLog.quests.values() as Array[QuestTracker]
   for quest in quests:
-    var label = Label.new()
-    label.text = quest.quest.name
-    add_child(label)
+    var button = Button.new()
+    button.button_up.connect(quest_selected.emit.bind(quest))
+    button.text = quest.quest.name
+    add_child(button)

@@ -1,6 +1,6 @@
 class_name QuestStage extends Resource
 
-@export var journal_text: String = ""
+@export var description: String = ""
 @export var next: QuestStage = null
 @export var conditions: Array[QuestCondition] = []
 
