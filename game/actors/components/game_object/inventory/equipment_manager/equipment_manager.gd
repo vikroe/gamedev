@@ -10,7 +10,7 @@ var _context: GameObjectContext
 @onready var equipment_nodes: Dictionary[Globals.EquipmentSlotType, Node] = {}
 
 
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, _data: GameObjectData):
   _context = context
 
 

@@ -7,9 +7,9 @@ signal distance_travelled(new_distance: float)
 signal action_point_update(new_ap: int)
 signal max_distance_reached
 
-@export var base_initiative := 0
-@export var max_distance := 10.0
-@export var max_action_points := 5
+var base_initiative := 0
+var max_distance := 6.0
+var max_action_points := 2
 
 var current_distance:
   set = _set_current_distance
@@ -26,7 +26,7 @@ func _ready():
   add_to_group("turn_taker")
 
 
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, data: GameObjectData):
   if _context and _context.navigator:
     Signals.safe_disconnect(_context.navigator.character_moved, _parent_moved)
     _context.navigator.unregister_interrupt(max_distance_reached)
@@ -42,6 +42,12 @@ func setup(context: GameObjectContext):
   Signals.safe_connect(_context.navigator.character_moved, _parent_moved)
   _context.navigator.register_interrupt(max_distance_reached)
   Signals.safe_connect(_context.ability_caster.ability_cast, _spend_action_points)
+
+  # Setting data from resource
+  if data:
+    base_initiative = data.base_initiative
+    max_distance = data.max_distance
+    max_action_points = data.max_action_points
 
 
 func _set_current_distance(new_distance: float):

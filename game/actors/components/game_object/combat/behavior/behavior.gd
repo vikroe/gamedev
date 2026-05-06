@@ -8,7 +8,7 @@ var _turn_manager: TurnManager
 var _idle_loop: bool
 
 
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, _data: GameObjectData):
   if _context and _context.health:
     Signals.safe_disconnect(_context.health.health_changed, _on_health_change)
 

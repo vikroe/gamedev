@@ -2,7 +2,6 @@ class_name Guard extends GameObject
 
 # This will be implemented for when the guard is out of combat
 @export var patrol_waypoints: Node3D
-@export var max_fire_distance := 10.0
 
 @onready var debug_point: DebugPoint = $DebugPoint
 @onready var vision_area: VisionArea = $VisionArea

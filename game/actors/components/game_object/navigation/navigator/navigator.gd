@@ -6,8 +6,8 @@ signal target_reached(args: Dictionary[String, Variant])
 const Y_OFFSET := Vector3(0, 0.5, 0)
 const GRAVITY := 10.0
 
-@export var angular_speed := 8.0
-@export var speed := 2.0
+var angular_speed := 8.0
+var speed := 2.0
 
 var _context: GameObjectContext
 var _navigation_target: Vector3
@@ -36,7 +36,7 @@ func interrupt(..._a):
   _interrupted = true
 
 
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, data: GameObjectData):
   if _context and _context.turn_agent:
     Signals.safe_disconnect(_context.turn_agent.turn_finished, reset)
   if _context and _context.navigation_agent:
@@ -50,6 +50,10 @@ func setup(context: GameObjectContext):
   reset()
   Signals.safe_connect(_context.turn_agent.turn_finished, reset)
   Signals.safe_connect(_context.navigation_agent.velocity_computed, _on_velocity_computed)
+
+  if data:
+    angular_speed = data.angular_speed
+    speed = data.speed
 
 
 func reset():

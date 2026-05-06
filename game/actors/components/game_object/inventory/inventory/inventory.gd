@@ -5,9 +5,8 @@ signal inventory_updated
 const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
 const ITEMS: Registry = preload("res://game/inventory/items/item_registry.tres")
 
-@export var carry_capacity := 50
-@export var initial_items: Array[ItemStack] = []
-
+var carry_capacity := 50
+var initial_items: Array[ItemStack] = []
 var items: Dictionary[int, ItemData] = {}
 var item_stacks: Dictionary[int, int] = {}
 var current_weight: float = 0  # Do not consider in evaluation
@@ -15,13 +14,7 @@ var current_weight: float = 0  # Do not consider in evaluation
 var _context: GameObjectContext
 
 
-func _ready() -> void:
-  for stack in initial_items:
-    if stack and stack.item:
-      insert_item(stack.item, stack.count, -1, false)
-
-
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, data: GameObjectData):
   if _context:
     if _context.ability_caster:
       Signals.safe_disconnect(_context.ability_caster.ability_cast, _on_consumable_cast)
@@ -31,6 +24,16 @@ func setup(context: GameObjectContext):
     return
   if _context.ability_caster:
     Signals.safe_connect(_context.ability_caster.ability_cast, _on_consumable_cast)
+
+  # Set data from resource
+  if data:
+    carry_capacity = data.carry_capacity
+    initial_items = data.initial_items
+
+    for stack in initial_items:
+      if stack and stack.item:
+        var item = ITEMS.load_entry(stack.item_id)
+        insert_item(item, stack.count, -1, false)
 
 
 func _find_first_empty_slot() -> int:

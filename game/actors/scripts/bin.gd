@@ -17,9 +17,9 @@ func _enter_tree():
 func _ready():
   _populate_context()
   if health and is_instance_valid(health):
-    _context.health.setup(_context)
+    _context.health.setup(_context, null)
   if inventory and is_instance_valid(inventory):
-    _context.inventory.setup(_context)
+    _context.inventory.setup(_context, null)
   if obstacle and is_instance_valid(obstacle):
     NavigationManager.register_permanent_obstacle(obstacle)
     tree_exiting.connect(NavigationManager.unregister_permanent_obstacle.bind(obstacle))

@@ -3,17 +3,12 @@ class_name Health extends Node
 signal dies
 signal health_changed
 
-@export var max_health := 12
-
+var max_health := 1
 var current_health: int
 var _context: GameObjectContext
 
 
-func _ready():
-  current_health = max_health
-
-
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, data: GameObjectData):
   if _context and _context.animator:
     var animation_handler = _context.animator.health_animation_handler
     Signals.safe_disconnect(health_changed, animation_handler)
@@ -21,6 +16,11 @@ func setup(context: GameObjectContext):
   _context = context
   if _context.animator:
     Signals.safe_connect(health_changed, _context.animator.health_animation_handler)
+
+  # Setting data from resource
+  if data:
+    max_health = data.max_health
+  current_health = max_health
 
 
 func update_health(change: int):

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameObjectData" format=3 uid="uid://bakgo5pwjtmxb"]
+
+[ext_resource type="Script" uid="uid://1hgtfvc75jwl" path="res://game/inventory/item_stack.gd" id="1_mliyd"]
+[ext_resource type="Script" uid="uid://soqpuswce43p" path="res://game/actors/scripts/game_object_data.gd" id="1_xe3wl"]
+[ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://game/actors/data/guard/guard.tscn" id="2_7g78q"]
+
+[resource]
+script = ExtResource("1_xe3wl")
+display_name = "Guard"
+faction = 1
+max_health = 20
+max_action_points = 4
+scene = ExtResource("2_7g78q")
+metadata/_custom_type_script = "uid://soqpuswce43p"

@@ -2,6 +2,8 @@ class_name GameObject extends CharacterBody3D
 
 signal speach_started(target: GameObject)
 
+const GAME_OBJECTS: Registry = preload("res://game/actors/data/game_object_registry.tres")
+
 @export var navigation_agent: NavigationAgent3D
 @export var turn_agent: TurnAgent
 @export var navigator: Navigator
@@ -14,15 +16,15 @@ signal speach_started(target: GameObject)
 @export var inventory: Inventory
 @export var ability_caster: AbilityCaster
 @export var behavior: Behavior
-
-@export var attack_string_id: StringName = &"attack"
-@export var faction: Globals.Faction
-
+@export var resource_id: StringName = &""
 @export var guid: StringName = &""
-@export var origin_offset: Vector3 = Vector3.UP * 0.5
 
+@export var origin_offset: Vector3 = Vector3.UP * 0.5
 var origin: Vector3:
   get = _get_global_position
+
+var attack_string_id: StringName = &"attack"
+var faction: Globals.Faction
 var angular_speed: float = 0.0
 var pickup_distance := 2.0
 var _context: GameObjectContext
@@ -42,30 +44,35 @@ func _get_global_position():
 func _ready():
   tree_exiting.connect(_deinitialize)
   _context = _build_context()
+  var data := _get_resource_data()
+
+  if data:
+    faction = data.faction
+    attack_string_id = data.attack_string_id
 
   if navigator and is_instance_valid(navigator):
-    navigator.setup(_context)
+    navigator.setup(_context, data)
 
   if turn_agent and is_instance_valid(turn_agent):
-    turn_agent.setup(_context)
+    turn_agent.setup(_context, data)
 
   if behavior and is_instance_valid(behavior):
-    behavior.setup(_context)
+    behavior.setup(_context, data)
 
   if health and is_instance_valid(health):
-    health.setup(_context)
+    health.setup(_context, data)
 
   if equipment_manager and is_instance_valid(equipment_manager):
-    equipment_manager.setup(_context)
+    equipment_manager.setup(_context, data)
 
   if ability_caster and is_instance_valid(ability_caster):
-    ability_caster.setup(_context)
+    ability_caster.setup(_context, data)
 
   if animator and is_instance_valid(animator):
-    animator.setup(_context)
+    animator.setup(_context, data)
 
   if inventory and is_instance_valid(inventory):
-    inventory.setup(_context)
+    inventory.setup(_context, data)
 
 
 func _build_context() -> GameObjectContext:
@@ -90,6 +97,12 @@ func _populate_context(context: GameObjectContext):
   context.behavior = behavior
   context.rig = character_rig
   context.attack_string_id = attack_string_id
+
+
+func _get_resource_data() -> GameObjectData:
+  if resource_id == &"":
+    return null
+  return GAME_OBJECTS.load_entry(resource_id)
 
 
 func check_in(world: World):
@@ -235,6 +248,7 @@ func _perform_interaction(interaction: InteractionResult) -> void:
 func get_save_data():
   var save_data = {
     "lifecycle": SaveManager.LifeCycle.PRESENT,
+    "resource_id": resource_id,
     "transform": self.transform,
   }
   if turn_agent:

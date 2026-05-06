@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://cxvsguho4oqp"]
 
-[ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://game/actors/guard/guard.gd" id="1_og15d"]
+[ext_resource type="Script" uid="uid://dnjg2en027i5r" path="res://game/actors/scripts/guard/guard.gd" id="1_og15d"]
 [ext_resource type="ArrayMesh" uid="uid://6pxajel4hvdn" path="res://assets/models/actors/guard/walle.obj" id="2_5aika"]
 [ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://game/actors/components/game_object/navigation/navigator/navigator.gd" id="3_5nbw2"]
 [ext_resource type="Script" uid="uid://cn4066dfvjha5" path="res://game/actors/components/game_object/combat/turn_agents/turn_agent.gd" id="4_kitoj"]
 [ext_resource type="PackedScene" uid="uid://m23a0spjf87v" path="res://game/actors/components/game_object/visual/debug_point/debug_point.tscn" id="5_5aika"]
 [ext_resource type="PackedScene" uid="uid://cqlg0a2x66y16" path="res://game/actors/components/game_object/character_sheet/health/health.tscn" id="6_5nbw2"]
 [ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://game/actors/components/game_object/combat/ability_caster/ability_caster.gd" id="7_kitoj"]
-[ext_resource type="Script" uid="uid://c78xfdxnc8ug1" path="res://game/actors/guard/guard_behavior.gd" id="9_snmkp"]
-[ext_resource type="Script" uid="uid://bj10m5fx8qc0j" path="res://game/actors/guard/vision_area.gd" id="10_yjwqp"]
+[ext_resource type="Script" uid="uid://c78xfdxnc8ug1" path="res://game/actors/scripts/guard/guard_behavior.gd" id="9_snmkp"]
+[ext_resource type="Script" uid="uid://bj10m5fx8qc0j" path="res://game/actors/scripts/guard/vision_area.gd" id="10_yjwqp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uiian"]
 size = Vector3(0.680962, 0.813301, 0.509026)
@@ -25,7 +25,7 @@ collider = NodePath("CollisionShape3D")
 health = NodePath("Health")
 ability_caster = NodePath("AbilityCaster")
 behavior = NodePath("GuardBehavior")
-faction = 1
+resource_id = &"guard"
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1241383663]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.0925643, 0)
@@ -66,7 +66,6 @@ avoidance_enabled = false
 [node name="DebugPoint" parent="." unique_id=1912113689 instance=ExtResource("5_5aika")]
 
 [node name="Health" parent="." unique_id=1045733680 instance=ExtResource("6_5nbw2")]
-max_health = 20
 
 [node name="AbilityCaster" type="Node" parent="." unique_id=973894133]
 script = ExtResource("7_kitoj")

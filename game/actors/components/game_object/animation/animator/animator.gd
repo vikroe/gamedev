@@ -14,7 +14,7 @@ var _blend_angular := 0.0
 var action_clip := animation_tree.tree_root.get_node(&"ActionAnimation") as AnimationNodeAnimation
 
 
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, _data: GameObjectData):
   _context = context
 
 

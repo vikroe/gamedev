@@ -1,7 +1,5 @@
 class_name GuardBehavior extends Behavior
 
-@export var idle_step_time: float = 0.2
-
 var _vision_area: VisionArea
 var _waypoints: Node3D
 var _current_target: int = 0

@@ -13,7 +13,7 @@ var _context: GameObjectContext
 @onready var cached_abilities: Dictionary[String, AbilityEntry] = {}
 
 
-func setup(context: GameObjectContext):
+func setup(context: GameObjectContext, _data: GameObjectData):
   sources = []
   if _context:
     if _context.equipment_manager:

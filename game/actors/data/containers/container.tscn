@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://waff6gfw20bn"]
 
-[ext_resource type="Script" uid="uid://blb7ddjbyrhmo" path="res://game/actors/base/bin.gd" id="1_yax4j"]
+[ext_resource type="Script" uid="uid://blb7ddjbyrhmo" path="res://game/actors/scripts/bin.gd" id="1_yax4j"]
 [ext_resource type="Script" uid="uid://d2gby81owat04" path="res://game/actors/components/game_object/character_sheet/health/health.gd" id="2_yax4j"]
 [ext_resource type="Script" uid="uid://d3umy4binlg27" path="res://game/actors/components/game_object/inventory/inventory/inventory.gd" id="3_p3e6a"]
 
@@ -30,7 +30,6 @@ metadata/_custom_type_script = "uid://d2gby81owat04"
 
 [node name="Inventory" type="Node" parent="." unique_id=401202517]
 script = ExtResource("3_p3e6a")
-carry_capacity = 24
 metadata/_custom_type_script = "uid://d3umy4binlg27"
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=853566113]

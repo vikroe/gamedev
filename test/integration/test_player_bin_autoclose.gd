@@ -1,8 +1,8 @@
 extends GutTest
 
 const PlayerControllerScript = preload("res://game/world/player_controller/player.gd")
-const GameObjectScript = preload("res://game/actors/base/game_object.gd")
-const BinScript = preload("res://game/actors/base/bin.gd")
+const GameObjectScript = preload("res://game/actors/scripts/game_object.gd")
+const BinScript = preload("res://game/actors/scripts/bin.gd")
 
 
 class TestPlayer:

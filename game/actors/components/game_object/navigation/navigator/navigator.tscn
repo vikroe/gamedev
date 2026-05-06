@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://ogocewah7b71"]
+[gd_scene format=3 uid="uid://ogocewah7b71"]
 
 [ext_resource type="Script" uid="uid://cep1t4cdb7qpv" path="res://game/actors/components/game_object/navigation/navigator/navigator.gd" id="1_utie6"]
 
