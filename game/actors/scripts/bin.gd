@@ -1,9 +1,12 @@
 class_name Bin extends StaticBody3D
 
+const GAME_OBJECTS: Registry = preload("res://game/actors/data/game_object_registry.tres")
+
 @export var inventory: Inventory
 @export var health: Health
 @export var collider: CollisionShape3D
 @export var obstacle: NavigationObstacle3D
+@export var resource_id: StringName = &""
 
 var opened := false
 
@@ -16,13 +19,20 @@ func _enter_tree():
 
 func _ready():
   _populate_context()
+  var data := _get_resource_data()
   if health and is_instance_valid(health):
-    _context.health.setup(_context, null)
+    _context.health.setup(_context, data)
   if inventory and is_instance_valid(inventory):
-    _context.inventory.setup(_context, null)
+    _context.inventory.setup(_context, data)
   if obstacle and is_instance_valid(obstacle):
     NavigationManager.register_permanent_obstacle(obstacle)
     tree_exiting.connect(NavigationManager.unregister_permanent_obstacle.bind(obstacle))
+
+
+func _get_resource_data() -> GameObjectData:
+  if resource_id == &"":
+    return null
+  return GAME_OBJECTS.load_entry(resource_id)
 
 
 func _populate_context():

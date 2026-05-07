@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameObjectData" format=3 uid="uid://sfc2q7fntwjn"]
+
+[ext_resource type="Script" uid="uid://1hgtfvc75jwl" path="res://game/inventory/item_stack.gd" id="1_nhk4y"]
+[ext_resource type="Script" uid="uid://soqpuswce43p" path="res://game/actors/scripts/game_object_data.gd" id="2_as0n1"]
+[ext_resource type="PackedScene" uid="uid://cr12liad46lyx" path="res://game/actors/data/helpful_box/helpful_box.tscn" id="2_xbplf"]
+
+[resource]
+script = ExtResource("2_as0n1")
+display_name = "Helpful Box"
+faction = 2
+max_distance = 0.0
+scene = ExtResource("2_xbplf")
+metadata/_custom_type_script = "uid://soqpuswce43p"

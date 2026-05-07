@@ -19,6 +19,7 @@ obstacle = NodePath("NavigationObstacle3D")
 collider = NodePath("Collider")
 health = NodePath("Health")
 ability_caster = NodePath("AbilityCaster")
+resource_id = &"helpful_box"
 metadata/_custom_type_script = "uid://csq0kr7fauo1d"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1504474796]
