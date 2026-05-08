@@ -253,7 +253,7 @@ func _get_ray_hit() -> Array:
 
   _ray_query.from = from
   _ray_query.to = to
-  var result = get_world_3d().direct_space_state.intersect_ray(_ray_query)
+  var result := get_world_3d().direct_space_state.intersect_ray(_ray_query)
   if result and result.has("position"):
     return [result.position, result.collider]
   else:
@@ -299,8 +299,8 @@ func get_save_data() -> Dictionary:
 func load_save_data(data: Dictionary):
   transform = data.get("transform", transform)
   var character_guid = data.get("current_character", "")
-  if SaveManager.saveable_db.has(character_guid):
-    current_character = SaveManager.saveable_db[character_guid]
+  if EntityRegistry.has(character_guid):
+    current_character = EntityRegistry.get_node_by_guid(character_guid)
   else:
     current_character = null
 #endregion

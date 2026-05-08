@@ -37,6 +37,12 @@ func _die():
   dies.emit()
   if _context and _context.host:
     _context.host.queue_free()
+
+    if _context.host is Bin:
+      WorldEvents.bin_destroyed.emit(_context.host)
+    elif _context.host is GameObject:
+      WorldEvents.game_object_died.emit(_context.host)
+
   else:
     owner.queue_free()
 

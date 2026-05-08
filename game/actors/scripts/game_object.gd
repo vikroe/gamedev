@@ -33,8 +33,9 @@ var _context: GameObjectContext
 func _enter_tree():
   add_to_group("game_objects")
   if not len(guid):
+    printerr("[GAME OBJECT]: New object entered without GUID, generating a new one.")
     guid = name + "_" + str(get_instance_id())
-  SaveManager.register_object(self)
+  EntityRegistry.register(self)
 
 
 func _get_global_position():

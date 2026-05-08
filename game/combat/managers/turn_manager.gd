@@ -188,8 +188,8 @@ func load_save_data(data: Dictionary):
   waiting = true
   for i in len(actor_guids):
     initiatives.push_back(inits[i])
-    if SaveManager.saveable_db.has(actor_guids[i]):
-      var turn_agent = SaveManager.saveable_db[actor_guids[i]].turn_agent
+    if EntityRegistry.has(actor_guids[i]):
+      var turn_agent = EntityRegistry.get_node_by_guid(actor_guids[i]).turn_agent
       actors.push_back(turn_agent)
       turn_agent.join_encounter(self)
 #endregion

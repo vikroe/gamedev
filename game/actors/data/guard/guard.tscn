@@ -26,6 +26,7 @@ health = NodePath("Health")
 ability_caster = NodePath("AbilityCaster")
 behavior = NodePath("GuardBehavior")
 resource_id = &"guard"
+guid = &"guard"
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1241383663]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.0925643, 0)
