@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestStep" format=3 uid="uid://mghraequkq1j"]
+
+[ext_resource type="Script" uid="uid://dp701fqp7i47l" path="res://game/quests/scripts/quest_condition.gd" id="1_5w3b3"]
+[ext_resource type="Script" uid="uid://brl7tobxw50em" path="res://game/quests/scripts/conditions/death_quest_condition.gd" id="1_ysysx"]
+[ext_resource type="Script" uid="uid://ubiypbsel10g" path="res://game/quests/scripts/quest_step.gd" id="2_a8ici"]
+
+[sub_resource type="Resource" id="Resource_a8ici"]
+script = ExtResource("1_ysysx")
+character_guid = &"guard"
+metadata/_custom_type_script = "uid://brl7tobxw50em"
+
+[resource]
+script = ExtResource("2_a8ici")
+description = "I have killed the patrolling robot."
+conditions = Array[ExtResource("1_5w3b3")]([SubResource("Resource_a8ici")])
+metadata/_custom_type_script = "uid://ubiypbsel10g"

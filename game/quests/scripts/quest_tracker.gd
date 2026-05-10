@@ -1,24 +1,34 @@
 class_name QuestTracker extends Resource
 
 var quest: Quest
-var current_stage: QuestStage
+var steps: Dictionary[QuestStep, bool] = {}
+var completed_steps: Array[QuestStep] = []
 var state := Globals.QuestState.ACTIVE
 
 
-# TODO: Guards
 func _init(new_quest: Quest):
   quest = new_quest
-  if len(new_quest.stages):
-    current_stage = new_quest.stages[0]
+  var new_steps: Array[QuestStep] = quest.steps
+  for step in new_steps:
+    steps.set(step, false)
+    Signals.safe_connect(step.quest_step_completed, _on_step_completed.bind(step))
+    step.activate()
 
 
-func try_progress():
-  if state != Globals.QuestState.ACTIVE:
-    return
+# TODO: Check if quest completed
+func _on_step_completed(step: QuestStep):
+  steps.set(step, true)
+  if step not in completed_steps:
+    completed_steps.push_back(step)
+    if step.final:
+      state = Globals.QuestState.FINISHED
 
-  if not current_stage.next:
-    state = Globals.QuestState.FINISHED
 
-  var can_progress = current_stage.check_conditions()
-  if can_progress:
-    current_stage = current_stage.next
+func gather_journal_entry() -> Array[String]:
+  var entry: Array[String] = []
+
+  entry.push_back(quest.description)
+  for step in completed_steps:
+    entry.push_back(step.description)
+
+  return entry

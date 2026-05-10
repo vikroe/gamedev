@@ -3,5 +3,8 @@
     "projectFileVersion": 4,
     "sourceFiles": [
         "**/*.yarn"
+    ],
+    "definitions": [
+        "project.ysls.json"
     ]
 }

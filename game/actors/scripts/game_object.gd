@@ -44,13 +44,12 @@ func _get_global_position():
 
 func _ready():
   tree_exiting.connect(_deinitialize)
-  _context = _build_context()
   var data := _get_resource_data()
-
   if data:
     faction = data.faction
     attack_string_id = data.attack_string_id
 
+  _context = _build_context()
   if navigator and is_instance_valid(navigator):
     navigator.setup(_context, data)
 
