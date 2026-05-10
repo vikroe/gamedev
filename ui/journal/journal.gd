@@ -7,6 +7,6 @@ class_name Journal extends Draggable
 
 func _ready():
   list.list()
-  Signals.safe_connect(list.quest_selected, journal_log.write_log)
+  Signals.safe_connect(list.quest_selected, journal_log.write_journal_entry)
   if len(QuestLog.quests):
-    journal_log.write_log(QuestLog.quests.values()[0])
+    journal_log.write_journal_entry(QuestLog.quests.values()[0])
