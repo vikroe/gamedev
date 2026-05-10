@@ -2,6 +2,8 @@ class_name JournalLog extends VBoxContainer
 
 
 func write_journal_entry(selected_quest: QuestTracker):
+  _clear_journal_entry()
+
   if not selected_quest:
     return
 
@@ -16,3 +18,9 @@ func _create_journal_line(text: String) -> Label:
   line.autowrap_mode = TextServer.AUTOWRAP_WORD
   line.text = text
   return line
+
+
+func _clear_journal_entry() -> void:
+  var children = get_children()
+  for child in children:
+    child.queue_free()
