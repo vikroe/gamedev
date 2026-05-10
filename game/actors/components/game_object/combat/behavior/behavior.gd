@@ -30,6 +30,7 @@ func bind_turn_manager(turn_manager: TurnManager):
 func _get_enemies() -> Array[GameObject]:
   if not _context or not _context.turn_agent or not _context.turn_agent.encounter:
     return []
+  print("what ", _context.host.name, " ", _context.faction)
   var enemies: Array[GameObject] = []
   var actors = _context.turn_agent.encounter.actors
   for a in actors:
