@@ -1,4 +1,4 @@
-class_name DialogLayer extends CanvasLayer
+class_name DialogLayer extends Control
 
 enum Slot { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT, CENTER }
 
@@ -73,10 +73,10 @@ func _close_menu(identifier: String):
   return false
 
 
-func on_tooltip_requested(source: Control, position: Vector2):
+func on_tooltip_requested(source: Control, pos: Vector2):
   if source is ActionButton:
     if source.action:
-      on_action_button_hovered(source.action, position)
+      on_action_button_hovered(source.action, pos)
 
 
 func on_tooltip_cleared(source: Control):
@@ -84,7 +84,7 @@ func on_tooltip_cleared(source: Control):
     on_action_button_unhovered(source.action)
 
 
-func on_action_button_hovered(ability: AbilityEntry, position: Vector2):
+func on_action_button_hovered(ability: AbilityEntry, pos: Vector2):
   var modifiers: Array[AbilityModifier] = []
   if (
     player_controller
@@ -92,7 +92,7 @@ func on_action_button_hovered(ability: AbilityEntry, position: Vector2):
     and player_controller.current_character.ability_caster
   ):
     modifiers = AbilityCaster.collect_modifiers(ability)
-  _ability_tooltip.show_tooltip(ability, position, modifiers)
+  _ability_tooltip.show_tooltip(ability, pos, modifiers)
 
 
 func on_action_button_unhovered(ability: AbilityEntry):

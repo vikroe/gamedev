@@ -1,4 +1,4 @@
-class_name DialogueLayer extends CanvasLayer
+class_name DialogueLayer extends Control
 
 var _dialogue_runner: YarnDialogueRunner
 var _player_controller: PlayerController

@@ -3,28 +3,61 @@
 [ext_resource type="Script" uid="uid://blb7ddjbyrhmo" path="res://game/actors/scripts/bin.gd" id="1_yax4j"]
 [ext_resource type="Script" uid="uid://d2gby81owat04" path="res://game/actors/components/game_object/character_sheet/health/health.gd" id="2_yax4j"]
 [ext_resource type="Script" uid="uid://d3umy4binlg27" path="res://game/actors/components/game_object/inventory/inventory/inventory.gd" id="3_p3e6a"]
+[ext_resource type="ArrayMesh" uid="uid://bpctw2b1vcdcn" path="res://assets/models/containers/chest/chest_chest_mesh.res" id="4_yhc8d"]
+[ext_resource type="Animation" uid="uid://dg2cbjvlmau68" path="res://assets/models/containers/chest/close.res" id="5_nc4fd"]
+[ext_resource type="Animation" uid="uid://b2rrr8vaj860v" path="res://assets/models/containers/chest/open.res" id="6_p0rjb"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_7sb4r"]
+[sub_resource type="Skin" id="Skin_73qnj"]
+resource_name = "Skin"
+bind_count = 2
+bind/0/name = &"body"
+bind/0/bone = -1
+bind/0/pose = Transform3D(1.3394151, 0, 0, 0, 1.3394151, 0, 0, 0, 1.3394151, -0.67270464, 0, 0)
+bind/1/name = &"lid"
+bind/1/bone = -1
+bind/1/pose = Transform3D(-0.0036298363, 1.3394102, 1.7183255e-07, -1.3394102, -0.0036297946, -4.876954e-10, -2.203002e-11, -1.7183322e-07, 1.3394152, -0.9981733, 0.6754122, 1.2830081e-07)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_xedwm"]
-size = Vector3(1, 0.5, 0.5)
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u3yqy"]
+_data = {
+&"close": ExtResource("5_nc4fd"),
+&"open": ExtResource("6_p0rjb")
+}
 
-[node name="Container" type="StaticBody3D" unique_id=1685988617 node_paths=PackedStringArray("inventory", "health", "collider", "obstacle")]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yhc8d"]
+animation = &"close"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nc4fd"]
+animation = &"open"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p0rjb"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_olleq"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gwwoo"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fbyx7"]
+states/Start/position = Vector2(211, 100)
+states/close/node = SubResource("AnimationNodeAnimation_yhc8d")
+states/close/position = Vector2(390, 155)
+states/open/node = SubResource("AnimationNodeAnimation_nc4fd")
+states/open/position = Vector2(390, 48)
+transitions = ["Start", "open", SubResource("AnimationNodeStateMachineTransition_p0rjb"), "open", "close", SubResource("AnimationNodeStateMachineTransition_olleq"), "close", "open", SubResource("AnimationNodeStateMachineTransition_gwwoo")]
+graph_offset = Vector2(-67, -144)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhc8d"]
+size = Vector3(1, 0.8, 1.4)
+
+[node name="Container" type="StaticBody3D" unique_id=1685988617 node_paths=PackedStringArray("inventory", "health", "collider", "obstacle", "animation_tree")]
 script = ExtResource("1_yax4j")
 inventory = NodePath("Inventory")
 health = NodePath("Health")
 collider = NodePath("CollisionShape3D")
 obstacle = NodePath("NavigationObstacle3D")
+animation_tree = NodePath("AnimationTree")
 guid = &"container"
 resource_id = &"container"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1015055085]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.25, 0)
-mesh = SubResource("BoxMesh_7sb4r")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=731438920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-shape = SubResource("BoxShape3D_xedwm")
 
 [node name="Health" type="Node" parent="." unique_id=1439523173]
 script = ExtResource("2_yax4j")
@@ -35,6 +68,40 @@ script = ExtResource("3_p3e6a")
 metadata/_custom_type_script = "uid://d3umy4binlg27"
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=853566113]
-height = 0.5
-vertices = PackedVector3Array(0.5, 0, 0.25, 0.5, 0, -0.25, -0.5, 0, -0.25, -0.5, 0, 0.25)
+height = 0.8
+vertices = PackedVector3Array(0.5, 0, 0.7, 0.5, 0, -0.7, -0.5, 0, -0.7, -0.5, 0, 0.7)
 affect_navigation_mesh = true
+
+[node name="chest_armature" type="Node3D" parent="." unique_id=857078679]
+transform = Transform3D(0.74659455, 0, 0, 0, 0.74659455, 0, 0, 0, 0.74659455, 0.5022376, 0, 0)
+
+[node name="Skeleton3D" type="Skeleton3D" parent="chest_armature" unique_id=2004829426]
+bones/0/name = "body"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "lid"
+bones/1/parent = 0
+bones/1/rest = Transform3D(-0.0027098653, -0.9999963, -1.6455504e-11, 0.9999963, -0.0027098653, -1.2828974e-07, 1.2828922e-07, -3.641034e-10, 1, 0, 1, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 1, 0)
+bones/1/rotation = Quaternion(3.7048057e-08, -5.2364168e-08, 0.5798831, 0.81469965)
+bones/1/scale = Vector3(0.99999994, 0.99999994, 1)
+
+[node name="chest" type="MeshInstance3D" parent="chest_armature/Skeleton3D" unique_id=1890145945]
+mesh = ExtResource("4_yhc8d")
+skin = SubResource("Skin_73qnj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1505464788]
+libraries/ = SubResource("AnimationLibrary_u3yqy")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1205663531]
+tree_root = SubResource("AnimationNodeStateMachine_fbyx7")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1129820136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_yhc8d")

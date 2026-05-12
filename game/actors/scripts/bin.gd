@@ -6,6 +6,7 @@ const GAME_OBJECTS: Registry = preload("res://game/actors/data/game_object_regis
 @export var health: Health
 @export var collider: CollisionShape3D
 @export var obstacle: NavigationObstacle3D
+@export var animation_tree: AnimationTree
 @export var guid: StringName = &""
 @export var resource_id: StringName = &""
 
@@ -60,9 +61,16 @@ func open():
   print("[BIN]: Bin opened!")
   opened = true
   GuiEvents.dialog_open_requested.emit(self, Globals.DialogContextType.INVENTORY)
+  if animation_tree:
+    var state_machine = animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
+    state_machine.travel("open")
 
 
 func close():
   print("[BIN]: Bin closed!")
   opened = false
   GuiEvents.dialog_close_requested.emit(self, Globals.DialogContextType.INVENTORY)
+  if animation_tree:
+    var state_machine = animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
+    state_machine.travel("close")
+

@@ -5,11 +5,17 @@
 [ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="3_dj2iw"]
 [ext_resource type="PackedScene" uid="uid://bu0itlyf6ts1j" path="res://ui/dialogue/dialogue_option_button.tscn" id="4_amlgq"]
 
-[node name="DialogueLayer" type="CanvasLayer" unique_id=1300994216]
-layer = 40
+[node name="DialogueLayer" type="Control" unique_id=818609749]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_jidrh")
 
 [node name="DialogueContainer" type="PanelContainer" parent="." unique_id=833450687]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
 anchor_top = 0.9

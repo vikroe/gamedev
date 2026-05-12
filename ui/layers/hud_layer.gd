@@ -1,4 +1,4 @@
-class_name HUDLayer extends CanvasLayer
+class_name HUDLayer extends Control
 
 @onready var _turn_gui: TurnGUI = $TurnGUI
 @onready var _action_bar: ActionBar = $ActionBar

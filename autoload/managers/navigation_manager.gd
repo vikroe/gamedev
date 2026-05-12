@@ -30,20 +30,24 @@ func get_obstacle_radius(obstacle: NavigationObstacle3D) -> float:
   return sqrt(max_sq)
 
 
+func _set_map_params(map: RID):
+  NavigationServer3D.map_set_cell_size(map, 0.1)
+  NavigationServer3D.map_set_cell_height(map, 0.1)
+  NavigationServer3D.map_set_active(map, true)
+
+
 func setup_navigation_manager(regions: Array[NavigationRegion3D]):
   clear_navigation_manager()
 
   # Create and setup a map
   current_map = NavigationServer3D.map_create()
-  NavigationServer3D.map_set_cell_size(current_map, 0.1)
-  NavigationServer3D.map_set_active(current_map, true)
+  _set_map_params(current_map)
 
   sampler = MeshSampler.new()
 
   # Create a copy of map without obstacles
   clean_map = NavigationServer3D.map_create()
-  NavigationServer3D.map_set_cell_size(clean_map, 0.1)
-  NavigationServer3D.map_set_active(clean_map, true)
+  _set_map_params(clean_map)
 
   # Add the regions to the map and save their data
   for region in regions:

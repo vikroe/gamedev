@@ -1,4 +1,4 @@
-class_name WorldTextLayer extends CanvasLayer
+class_name WorldTextLayer extends Control
 
 @onready var cursor_label: CursorLabel = $CursorLabel
 

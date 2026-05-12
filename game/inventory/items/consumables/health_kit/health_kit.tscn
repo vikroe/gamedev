@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://b24ow5istse4"]
 
 [ext_resource type="Script" uid="uid://cixdrj5t3ov4v" path="res://game/inventory/item.gd" id="1_ehbtl"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0yqp0"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_l641p"]
-material = SubResource("StandardMaterial3D_0yqp0")
-size = Vector3(0.2, 0.2, 0.2)
+[ext_resource type="ArrayMesh" uid="uid://c2v2tuqi42rrb" path="res://assets/models/items/health_potion/health_potion_mesh.res" id="2_kamxu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l641p"]
-size = Vector3(0.2, 0.2, 0.2)
+size = Vector3(0.1, 0.3, 0.1)
 
 [node name="HealthKit" type="RigidBody3D" unique_id=1015994632]
 collision_layer = 4
@@ -20,8 +14,9 @@ metadata/_custom_type_script = "uid://cixdrj5t3ov4v"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=122597190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-mesh = SubResource("BoxMesh_l641p")
+mesh = ExtResource("2_kamxu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2138684913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13287959, 0)
+visible = false
 shape = SubResource("BoxShape3D_l641p")

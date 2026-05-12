@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://ctdqu3d6m1pon"]
+
+[ext_resource type="FontFile" uid="uid://c3lkgd03pjm40" path="res://assets/fonts/CrimsonText-SemiBold.ttf" id="1_7mchg"]
+
+[resource]
+default_font = ExtResource("1_7mchg")
+default_font_size = 18

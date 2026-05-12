@@ -1,4 +1,4 @@
-class_name OutlineLayer extends CanvasLayer
+class_name OutlineLayer extends Control
 
 @onready var outline_overlay = $OutlineOverlay
 

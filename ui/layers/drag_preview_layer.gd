@@ -1,4 +1,4 @@
-class_name DragPreviewLayer extends CanvasLayer
+class_name DragPreviewLayer extends Control
 
 var _preview: Control
 
