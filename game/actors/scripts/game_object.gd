@@ -255,6 +255,10 @@ func get_save_data():
     save_data.set("turn_agent", turn_agent.get_save_data())
   if health:
     save_data.set("health", health.get_save_data())
+  if inventory:
+    save_data.set("inventory", inventory.get_save_data())
+  if equipment_manager:
+    save_data.set("equipment_manager", equipment_manager.get_save_data())
   return save_data
 
 
@@ -264,4 +268,8 @@ func load_save_data(data: Dictionary):
     turn_agent.load_save_data(data["turn_agent"])
   if health and data.has("health"):
     health.load_save_data(data["health"])
+  if inventory and data.has("inventory"):
+    inventory.load_save_data(data["inventory"])
+  if equipment_manager and data.has("equipment_manager"):
+    equipment_manager.load_save_data(data["equipment_manager"])
 #endregion

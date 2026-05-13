@@ -25,12 +25,14 @@ func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotTy
   return true
 
 
-func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item = null):
+func equip(
+  equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item = null, emit: bool = false
+):
   if not _slot_requirements(equipable, slot):
     return
 
   # TODO: Update animation on different equip
-  _unequip_slot(slot)
+  _unequip_slot(slot, false, emit)
 
   if not equipable:
     return
@@ -53,10 +55,11 @@ func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item
       item.global_transform = attachment.global_transform
       item.freeze = true
       equipment_nodes.set(slot, item)
-  equipment_updated.emit()
+  if emit:
+    equipment_updated.emit()
 
 
-func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
+func _unequip_slot(slot: Globals.EquipmentSlotType, dropped: bool = false, emit: bool = true):
   if not equipment_data.has(slot):
     return
   # TODO: Remove node from animation
@@ -69,7 +72,8 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped := false):
   elif scene:
     scene.queue_free()
   equipment_data.erase(slot)
-  equipment_updated.emit()
+  if emit:
+    equipment_updated.emit()
 
 
 func has_equipped_item(item_name: StringName) -> bool:
@@ -115,3 +119,40 @@ func get_attack_ability() -> AbilityEntry:
     ability.source_type = Globals.AbilitySourceType.CHARACTER
     ability.source = _context.host
   return ability
+
+
+func _clear_equipments():
+  var occupied_slots = equipment_data.keys()
+  for slot in occupied_slots:
+    _unequip_slot(slot, false, false)
+
+
+#region save_utils
+func _build_equipment_manager_save_data() -> Array[Dictionary]:
+  var result = []
+  var slots = equipment_data.keys()
+  for slot in slots:
+    var equipment: EquipableData = equipment_data.get(slot)
+    if equipment:
+      var string_id = EQUIPABLES.get_string_id(ResourceUID.path_to_uid(equipment.resource_path))
+      result.push_back({"slot": slot, "id": string_id})
+  return result
+
+
+func get_save_data():
+  return {
+    "equipment_data": _build_equipment_manager_save_data(),
+  }
+
+
+func load_save_data(data: Dictionary) -> void:
+  var save_data: Array = data.get("equipment_data", [])
+  _clear_equipments()
+  for equipment in save_data:
+    var equipable_resource := EQUIPABLES.load_entry(equipment["id"])
+    if not equipable_resource:
+      printerr("[EQUIPMENT_MANAGER]: Could not load equipment resource")
+      continue
+    equip(equipable_resource, equipment["slot"])
+  equipment_updated.emit()
+#endregion

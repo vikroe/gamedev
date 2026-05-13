@@ -9,7 +9,6 @@ var carry_capacity := 50
 var initial_items: Array[ItemStack] = []
 var items: Dictionary[int, ItemData] = {}
 var item_stacks: Dictionary[int, int] = {}
-var current_weight: float = 0  # Do not consider in evaluation
 
 var _context: GameObjectContext
 
@@ -199,3 +198,39 @@ func on_consume_requested(data: ItemData, slot: int) -> void:
   var key := String(data.consume_ability) + ":" + str(slot)
   var host := _context.host
   _context.ability_caster.cast_ability(key, host, host.origin)
+
+
+#region save_utils
+func _build_inventory_save_data() -> Array[Dictionary]:
+  var result: Array[Dictionary] = []
+  var slots = items.keys()
+  for i in slots:
+    result.push_back(
+      {
+        "slot": i,
+        "id": ITEMS.get_string_id(ResourceUID.path_to_uid(items[i].resource_path)),
+        "stack": item_stacks[i]
+      }
+    )
+  return result
+
+
+func get_save_data():
+  return {
+    "item_data": _build_inventory_save_data(),
+  }
+
+
+func load_save_data(data: Dictionary):
+  var item_data: Array = data.get("item_data", [])
+  items.clear()
+  item_stacks.clear()
+  for item in item_data:
+    var item_resource := ITEMS.load_entry(item["id"])
+    if not item_resource:
+      printerr("[INVENTORY]: Could not load item resource")
+      continue
+    items.set(item["slot"], item_resource)
+    item_stacks.set(item["slot"], item["stack"])
+  inventory_updated.emit()
+#endregion

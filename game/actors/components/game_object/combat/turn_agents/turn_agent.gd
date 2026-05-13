@@ -169,10 +169,15 @@ func _can_start_idle_behavior() -> bool:
 
 #region save_utils
 func get_save_data():
-  return {"acting": acting, "current_distance": current_distance}
+  return {
+    "acting": acting,
+    "current_distance": current_distance,
+    "current_action_points": current_action_points
+  }
 
 
 func load_save_data(data: Dictionary):
   acting = data.get("acting", acting)
   current_distance = data.get("current_distance", current_distance)
+  current_action_points = data.get("current_action_points", current_action_points)
 #endregion
