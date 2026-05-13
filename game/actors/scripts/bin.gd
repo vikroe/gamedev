@@ -73,4 +73,3 @@ func close():
   if animation_tree:
     var state_machine = animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
     state_machine.travel("close")
-

@@ -195,8 +195,8 @@ func execute_interaction(interaction: InteractionResult) -> void:
       )
       await navigator.target_reached
     if origin.distance_to(interaction.target_position) <= interaction.max_distance:
-      navigator.look_at_point(interaction.target_position)
-      await navigator.target_reached
+      if navigator.look_at_point(interaction.target_position):
+        await navigator.target_reached
     if origin.distance_to(interaction.target_position) > interaction.max_distance:
       return
 
