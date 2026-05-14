@@ -59,3 +59,11 @@ func _start_idle_async():
 @abstract func combat_behavior() -> void
 
 @abstract func _on_health_change(current_health: int, change: int) -> void
+
+
+func get_save_data() -> Dictionary:
+  return {}
+
+
+func load_save_data(_data: Dictionary) -> void:
+  pass

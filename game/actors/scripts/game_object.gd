@@ -247,7 +247,6 @@ func _perform_interaction(interaction: InteractionResult) -> void:
 #region save_utils
 func get_save_data():
   var save_data = {
-    "lifecycle": SaveManager.LifeCycle.PRESENT,
     "resource_id": resource_id,
     "transform": self.transform,
   }
@@ -259,6 +258,8 @@ func get_save_data():
     save_data.set("inventory", inventory.get_save_data())
   if equipment_manager:
     save_data.set("equipment_manager", equipment_manager.get_save_data())
+  if behavior:
+    save_data.set("behavior", behavior.get_save_data())
   return save_data
 
 
@@ -272,4 +273,6 @@ func load_save_data(data: Dictionary):
     inventory.load_save_data(data["inventory"])
   if equipment_manager and data.has("equipment_manager"):
     equipment_manager.load_save_data(data["equipment_manager"])
+  if behavior and data.has("behavior"):
+    behavior.load_save_data(data["behavior"])
 #endregion

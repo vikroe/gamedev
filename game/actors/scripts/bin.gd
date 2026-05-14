@@ -73,3 +73,26 @@ func close():
   if animation_tree:
     var state_machine = animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
     state_machine.travel("close")
+
+
+#region save_utils
+func get_save_data():
+  var save_data = {
+    "resource_id": resource_id,
+    "transform": self.transform,
+  }
+
+  if health:
+    save_data.set("health", health.get_save_data())
+  if inventory:
+    save_data.set("inventory", inventory.get_save_data())
+  return save_data
+
+
+func load_save_data(data: Dictionary):
+  transform = data.get("transform", transform)
+  if health and data.has("health"):
+    health.load_save_data(data["health"])
+  if inventory and data.has("inventory"):
+    inventory.load_save_data(data["inventory"])
+#endregion

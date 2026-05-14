@@ -165,7 +165,7 @@ func _enter_tree():
   SaveManager.turn_manager = self
 
 
-func get_save_dat():
+func get_save_data():
   var data = {"current_index": current_index}
   var actor_guids = []
   if len(actors):
