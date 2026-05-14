@@ -170,7 +170,10 @@ func combat_behavior():
     if _context.ability_caster.can_cast(ability.id, target, target.origin):
       await _context.ability_caster.cast_ability(ability.id, target, target.origin)
   _context.turn_agent.end_turn()
+
+
 #endregion
+
 
 #region SAVE_UTILS
 func get_save_data() -> Dictionary:

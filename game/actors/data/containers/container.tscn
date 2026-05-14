@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://blb7ddjbyrhmo" path="res://game/actors/scripts/bin.gd" id="1_yax4j"]
 [ext_resource type="Script" uid="uid://d2gby81owat04" path="res://game/actors/components/game_object/character_sheet/health/health.gd" id="2_yax4j"]
 [ext_resource type="Script" uid="uid://d3umy4binlg27" path="res://game/actors/components/game_object/inventory/inventory/inventory.gd" id="3_p3e6a"]
-[ext_resource type="ArrayMesh" uid="uid://bpctw2b1vcdcn" path="res://assets/models/containers/chest/chest_chest_mesh.res" id="4_yhc8d"]
-[ext_resource type="Animation" uid="uid://dg2cbjvlmau68" path="res://assets/models/containers/chest/close.res" id="5_nc4fd"]
-[ext_resource type="Animation" uid="uid://b2rrr8vaj860v" path="res://assets/models/containers/chest/open.res" id="6_p0rjb"]
+[ext_resource type="ArrayMesh" uid="uid://3vlkwp4q61g" path="res://assets/models/containers/chest/chest_chest_mesh.res" id="4_yhc8d"]
+[ext_resource type="Animation" uid="uid://53xcra554chm" path="res://assets/models/containers/chest/close.res" id="5_nc4fd"]
+[ext_resource type="Animation" uid="uid://d2s5xvca5jatv" path="res://assets/models/containers/chest/open.res" id="6_p0rjb"]
 
 [sub_resource type="Skin" id="Skin_73qnj"]
 resource_name = "Skin"
@@ -88,7 +88,7 @@ bones/1/parent = 0
 bones/1/rest = Transform3D(-0.0027098653, -0.9999963, -1.6455504e-11, 0.9999963, -0.0027098653, -1.2828974e-07, 1.2828922e-07, -3.641034e-10, 1, 0, 1, 0)
 bones/1/enabled = true
 bones/1/position = Vector3(0, 1, 0)
-bones/1/rotation = Quaternion(3.7048057e-08, -5.2364168e-08, 0.5798831, 0.81469965)
+bones/1/rotation = Quaternion(4.5289948e-08, -4.54245e-08, 0.70806426, 0.706148)
 bones/1/scale = Vector3(0.99999994, 0.99999994, 1)
 
 [node name="chest" type="MeshInstance3D" parent="chest_armature/Skeleton3D" unique_id=1890145945]
