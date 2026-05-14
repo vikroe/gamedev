@@ -171,3 +171,12 @@ func combat_behavior():
       await _context.ability_caster.cast_ability(ability.id, target, target.origin)
   _context.turn_agent.end_turn()
 #endregion
+
+#region SAVE_UTILS
+func get_save_data() -> Dictionary:
+  return {"current_waypoint": _current_target}
+
+
+func load_save_data(data: Dictionary) -> void:
+  _current_target = data.get("current_waypoint", 0)
+#endregion
