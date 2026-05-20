@@ -4,6 +4,8 @@ enum LifeCycle { PRESENT, DESTROYED, CORPSE, MISSING }
 
 # GUID: {lifecycle, node}
 var entries: Dictionary[String, Dictionary] = {}
+# GUID: Item node
+var items: Dictionary[StringName, Item] = {}
 
 
 func _ready():
@@ -11,6 +13,7 @@ func _ready():
   WorldEvents.bin_destroyed.connect(_on_entity_destroyed)
 
 
+#region entities
 func register(entity: Node3D) -> void:
   if not entity is GameObject and not entity is Bin:
     return
@@ -92,3 +95,50 @@ func apply_load_data(load_data: Dictionary):
       _:
         registered_node.load_save_data(object)
         entries[guid].lifecycle = registered_node.lifecycle
+
+
+#endregion
+
+
+#region items
+func register_item(item: Item):
+  var guid = item.guid
+  if items.has(guid) and items[guid] != item:
+    printerr("[ENTITY REGISTRY]: Duplicate item guid %s" % guid)
+    return
+
+  items[guid] = item
+  Signals.safe_connect(item.tree_exiting, deregister_item.bind(guid))
+
+
+func deregister_item(guid: StringName):
+  items.erase(guid)
+
+
+func gather_item_data() -> Dictionary[StringName, Dictionary]:
+  var out: Dictionary[StringName, Dictionary] = {}
+  for guid in items.keys():
+    var item := items[guid]
+    if item and is_instance_valid(item):
+      out[guid] = item.get_save_data()
+  return out
+
+
+func apply_item_load_data(data: Dictionary[StringName, Dictionary]) -> void:
+  for guid in items.keys():
+    if not data.has(guid):
+      var node := items[guid]
+      if node and is_instance_valid(node):
+        node.queue_free()
+      items.erase(guid)
+
+  for guid in data.keys():
+    var entry: Dictionary = data[guid]
+    var node: Item = items.get(guid)
+    if node and is_instance_valid(node):
+      node.load_save_data(entry)
+    else:
+      # TODO: Ensure item spawns properly
+      continue
+
+#endregion

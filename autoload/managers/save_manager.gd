@@ -16,6 +16,7 @@ func save_world() -> bool:
   var save_data := {
     "player": player.get_save_data(),
     "game_objects": EntityRegistry.gather_object_data(),
+    "items": EntityRegistry.gather_item_data(),
     "turn_manager": turn_manager.get_save_data(),
   }
 
@@ -80,6 +81,7 @@ func load_world() -> bool:
 
   var save_data: Dictionary = raw
   EntityRegistry.apply_load_data(save_data.get("game_objects", {}))
+  EntityRegistry.apply_item_load_data(save_data.get("items", {}))
   player.load_save_data(save_data.get("player", {}))
   turn_manager.load_save_data(save_data.get("turn_manager", {}))
   return true
