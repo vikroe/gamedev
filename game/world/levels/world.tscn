@@ -78,7 +78,6 @@ shader_parameter/thickness_px = 3.0
 shader_parameter/alpha_threshold = 0.01
 
 [node name="World" type="Node3D" unique_id=1301664980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.011062145)
 script = ExtResource("1_tlwt5")
 
 [node name="YarnDialogueRunner" type="Node" parent="." unique_id=522883926]
@@ -186,19 +185,19 @@ type = 1
 metadata/_custom_type_script = "uid://1ob7i86hhkt7"
 
 [node name="HealthKit3" parent="." unique_id=1015994632 instance=ExtResource("9_sga15")]
-transform = Transform3D(0.6378139, 0.7701905, 0, -0.7701905, 0.6378139, 0, 0, 0, 1, -0.80797654, 1.1541791, -0.053914547)
+transform = Transform3D(-0.008237779, 0.999966, 0, -0.999966, -0.008237779, 0, 0, 0, 1, -0.9589751, 1.0523291, -0.09556277)
 
 [node name="HealthKit2" parent="." unique_id=365153808 instance=ExtResource("9_sga15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8599421, 1.0401694, -0.35575676)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8599421, 1.0171208, -0.35575676)
 
 [node name="HealthKit" parent="." unique_id=32826674 instance=ExtResource("9_sga15")]
-transform = Transform3D(0.6129484, 0, -0.7901229, 0, 1, 0, 0.7901229, 0, 0.6129484, -2.076326, 1.0449921, -0.3297398)
+transform = Transform3D(0.6129484, 0, -0.7901229, 0, 1, 0, 0.7901229, 0, 0.6129484, -2.076326, 1.0171208, -0.3297398)
 
 [node name="Rifle" parent="." unique_id=1425378954 instance=ExtResource("8_4mrxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60891986, -2.6394253)
 
 [node name="Sword" parent="." unique_id=655598646 instance=ExtResource("10_five3")]
-transform = Transform3D(0.9996664, -0.025827974, 0, 0.025827974, 0.9996664, 0, 0, 0, 1, 0.87074685, 1.0370224, -6.727598)
+transform = Transform3D(0.9996664, -0.025827974, 0, 0.025827974, 0.9996664, 0, 0, 0, 1, 0.87074685, 0.894224, -6.727598)
 
 [node name="Container" parent="." unique_id=1685988617 instance=ExtResource("10_0fl2i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -7.1525574e-07, -3)

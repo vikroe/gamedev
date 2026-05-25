@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bybv6rch25vnd"]
 
 [ext_resource type="Script" uid="uid://caahd83q0i11w" path="res://game/combat/abilities/projectiles/base_projectile/projectile.gd" id="1_cyjjq"]
+[ext_resource type="Script" uid="uid://c7qlmmtxl1wxt" path="res://game/combat/abilities/projectiles/base_projectile/projectile_trail.gd" id="2_8fuhf"]
+[ext_resource type="Shader" uid="uid://cepfdr5uy4tfg" path="res://assets/shaders/trail_shader.tres" id="2_bdous"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_cyjjq"]
 radius = 0.05
@@ -8,6 +10,13 @@ height = 0.1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_45kds"]
 size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ufr3v"]
+render_priority = 0
+shader = ExtResource("2_bdous")
+shader_parameter/ColorParameter = Color(1, 0.90015465, 0.88309574, 1)
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_bdous"]
 
 [node name="Projectile" type="StaticBody3D" unique_id=1375797239]
 script = ExtResource("1_cyjjq")
@@ -17,3 +26,15 @@ mesh = SubResource("SphereMesh_cyjjq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=353232457]
 shape = SubResource("BoxShape3D_45kds")
+
+[node name="ProjectileTrail" type="MeshInstance3D" parent="." unique_id=580059454]
+material_override = SubResource("ShaderMaterial_ufr3v")
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("ImmediateMesh_bdous")
+script = ExtResource("2_8fuhf")
+speed_scale = 0.1
+width = 0.1
+lifetime = 0.04
+texture_length = 0.1
+metadata/_custom_type_script = "uid://c7qlmmtxl1wxt"

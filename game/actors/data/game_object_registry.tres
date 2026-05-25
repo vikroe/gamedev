@@ -9,6 +9,7 @@ _scan_directory = "res://game/actors/data"
 _recursive_scan = true
 _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://bakgo5pwjtmxb": &"guard",
+&"uid://bqv2xbb8yv6m4": &"test_object",
 &"uid://cx1he6iiy45px": &"player_character",
 &"uid://demfy7kbva08w": &"container",
 &"uid://sfc2q7fntwjn": &"helpful_box"
@@ -17,5 +18,6 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"container": &"uid://demfy7kbva08w",
 &"guard": &"uid://bakgo5pwjtmxb",
 &"helpful_box": &"uid://sfc2q7fntwjn",
-&"player_character": &"uid://cx1he6iiy45px"
+&"player_character": &"uid://cx1he6iiy45px",
+&"test_object": &"uid://bqv2xbb8yv6m4"
 })

@@ -49,6 +49,11 @@ func setup(context: GameObjectContext, _data: GameObjectData):
   update_cache()
 
 
+func register_source(source: Callable) -> void:
+  sources.append(source)
+  update_cache()
+
+
 func cast_ability(ability_id: String, target: GameObject, target_position: Vector3):
   var entry := cached_abilities.get(ability_id) as AbilityEntry
   if not entry or not _context or not _context.host or not _context.navigator:
@@ -259,3 +264,28 @@ func get_attack() -> AbilityEntry:
     elif _context.host is GameObject:
       return cached_abilities.get(_context.host.attack_string_id)
   return null
+
+
+func debug_cast(ability_id: StringName, target: GameObject, target_position: Vector3):
+  var entry := cached_abilities.get(ability_id) as AbilityEntry
+  if not entry or not _context or not _context.host:
+    return
+  var host := _context.host
+
+  casting = true
+
+  var ability := entry.action
+  var modifiers := collect_modifiers(entry)
+
+  if ability.projectile:
+    var projectile_origin := host.origin as Vector3
+    var curve := get_guide(projectile_origin, target_position)
+    var instance = ability.projectile.instantiate(
+      curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
+    )
+    host.add_child(instance)
+    await instance.hit
+  else:
+    _apply_effects(ability, host, target, target_position, modifiers)
+  ability_cast.emit(entry)
+  casting = false

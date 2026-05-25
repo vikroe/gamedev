@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1_gm08i")
 scene = ExtResource("1_x8x3d")
-id = "26531b0b-9469-4c86-a012-59ddc89188b4"
+speed = 16.0
 metadata/_custom_type_script = "uid://uf38lupuofpg"
