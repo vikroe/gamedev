@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://vhayk8jeqpja" path="res://test/manual/projectile_test.gd" id="1_undys"]
 [ext_resource type="Script" uid="uid://d2gby81owat04" path="res://game/actors/components/game_object/character_sheet/health/health.gd" id="2_undys"]
 [ext_resource type="Script" uid="uid://cf38jutqekv7s" path="res://game/actors/components/game_object/combat/ability_caster/ability_caster.gd" id="3_pfmhp"]
-[ext_resource type="Texture2D" uid="uid://b8hrmqy8og2vd" path="res://assets/textures/placeholders/light/texture_08.png" id="5_jcaal"]
 [ext_resource type="Script" uid="uid://bmuabmaa15gda" path="res://test/manual/control.gd" id="5_kisoh"]
 [ext_resource type="Script" uid="uid://l7siogide0ds" path="res://test/manual/ability_select.gd" id="5_pfmhp"]
 
@@ -22,7 +21,7 @@ albedo_color = Color(0.50318396, 0.50318396, 0.9704087, 1)
 size = Vector2(50, 50)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2yx6t"]
-albedo_texture = ExtResource("5_jcaal")
+albedo_color = Color(0.11858138, 0.11858138, 0.11858138, 1)
 uv1_scale = Vector3(50, 50, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_66sr3"]

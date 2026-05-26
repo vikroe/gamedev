@@ -5,6 +5,7 @@ signal cast_requested(name: String)
 @onready var button = $VBoxContainer/Cast
 @onready var select: OptionButton = $VBoxContainer/AbilitySelect
 
+
 func _ready() -> void:
   Signals.safe_connect(button.button_up, _on_button_pressed)
 

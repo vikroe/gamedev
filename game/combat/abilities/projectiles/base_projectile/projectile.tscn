@@ -14,7 +14,7 @@ size = Vector3(0.1, 0.1, 0.1)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ufr3v"]
 render_priority = 0
 shader = ExtResource("2_bdous")
-shader_parameter/ColorParameter = Color(1, 0.90015465, 0.88309574, 1)
+shader_parameter/ColorParameter = Color(0.7254902, 0.6784314, 0.8117647, 0.9647059)
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_bdous"]
 
@@ -34,7 +34,7 @@ cast_shadow = 0
 mesh = SubResource("ImmediateMesh_bdous")
 script = ExtResource("2_8fuhf")
 speed_scale = 0.1
-width = 0.1
-lifetime = 0.04
+width = 0.12
+lifetime = 0.03
 texture_length = 0.1
 metadata/_custom_type_script = "uid://c7qlmmtxl1wxt"

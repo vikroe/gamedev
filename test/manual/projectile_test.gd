@@ -8,10 +8,16 @@ var abilities: Dictionary[StringName, Resource]
 @onready var receiver: GameObject = $Receiver
 @onready var ui: Control = $Control
 
+
 func _ready() -> void:
   Signals.safe_connect(ui.cast_requested, _on_cast_requested)
   abilities = ABILITIES.load_all_blocking() as Dictionary[StringName, Resource]
   caster.ability_caster.register_source(get_abilities)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+  if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+    get_tree().quit()
 
 
 func _on_cast_requested(ability_name: String):

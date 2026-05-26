@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by4ggrl8jjw2v"
-path.s3tc="res://.godot/imported/throw.png-d327ea4e4fbe843db3e18ace591561e7.s3tc.ctex"
+uid="uid://dpir5sxf6h7t5"
+path="res://.godot/imported/throw_texture.png-c8e81372b0c12d2dfbed59fd2ebcb301.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/throw/throw.png"
-dest_files=["res://.godot/imported/throw.png-d327ea4e4fbe843db3e18ace591561e7.s3tc.ctex"]
+source_file="res://assets/textures/throw/throw_texture.png"
+dest_files=["res://.godot/imported/throw_texture.png-c8e81372b0c12d2dfbed59fd2ebcb301.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -24,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
