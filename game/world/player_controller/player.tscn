@@ -5,12 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://game/actors/components/game_object/visual/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
 [ext_resource type="Shader" uid="uid://ia5lfy18peqn" path="res://assets/shaders/curve_renderer.gdshader" id="3_qlg0r"]
 [ext_resource type="Script" uid="uid://0jj4rg3ex2no" path="res://game/actors/components/game_object/visual/curve_renderer/curve_renderer.gd" id="5_qlg0r"]
+[ext_resource type="Shader" uid="uid://71v6p7xrb470" path="res://assets/shaders/ability_guide_shader.tres" id="6_ly7ni"]
 [ext_resource type="Script" uid="uid://drgmaq0ftrxuw" path="res://game/world/camera/camera_controller.gd" id="6_tuyoq"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
 radius = 0.05
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_boyw3"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_4c8uv"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
@@ -22,7 +23,7 @@ shader_parameter/cutoff = 0.2
 shader_parameter/dash_frequency = 2.5
 shader_parameter/dash_speed = -0.33
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_ly7ni"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_d25wq"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tuyoq"]
@@ -39,14 +40,9 @@ orientation = 2
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_tuyoq"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fjrip"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ehti"]
 render_priority = 0
-shader = ExtResource("3_qlg0r")
-shader_parameter/tint_color = Color(0, 0, 1, 1)
-shader_parameter/softness = 0.5
-shader_parameter/cutoff = 0.2
-shader_parameter/dash_frequency = 0.0
-shader_parameter/dash_speed = 4.750000002218258e-07
+shader = ExtResource("6_ly7ni")
 
 [sub_resource type="Curve3D" id="Curve3D_qlg0r"]
 bake_interval = 0.01
@@ -66,13 +62,15 @@ shape = SubResource("SphereShape3D_tlwt5")
 
 [node name="InaccessiblePath" parent="." unique_id=1027564357 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_boyw3")
+mesh = SubResource("ImmediateMesh_4c8uv")
 skeleton = NodePath("../PathGuide")
+thickness = 0.1
 material = SubResource("ShaderMaterial_dqkch")
 
 [node name="PathGuide" parent="." unique_id=234196440 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_ly7ni")
+mesh = SubResource("ImmediateMesh_d25wq")
+thickness = 0.1
 material = SubResource("ShaderMaterial_tuyoq")
 
 [node name="StencilMasker" type="Node3D" parent="." unique_id=230670984]
@@ -85,9 +83,9 @@ mesh = SubResource("PlaneMesh_qlg0r")
 [node name="ActionCurve" type="MeshInstance3D" parent="." unique_id=1754195440]
 mesh = SubResource("ImmediateMesh_tuyoq")
 script = ExtResource("5_qlg0r")
-thickness = 0.03
+thickness = 0.2
 type = 1
-material = SubResource("ShaderMaterial_fjrip")
+material = SubResource("ShaderMaterial_4ehti")
 metadata/_custom_type_script = "uid://0jj4rg3ex2no"
 
 [node name="CameraController" type="Node3D" parent="." unique_id=164471933]

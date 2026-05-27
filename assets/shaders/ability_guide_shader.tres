@@ -1,0 +1,43 @@
+[gd_resource type="VisualShader" format=3 uid="uid://71v6p7xrb470"]
+
+[ext_resource type="Texture2D" uid="uid://bleslwtrqt58b" path="res://assets/textures/throw/throw_guide.png" id="1_5md21"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_y2jo1"]
+expanded_output_ports = [0]
+texture = ExtResource("1_5md21")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_hl5uy"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_5md21"]
+parameter_name = "Texture2DParameter"
+texture_filter = 4
+texture_repeat = 1
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_5md21"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_5md21"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+operator = 1
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_y2jo1"]
+op_type = 0
+
+[resource]
+nodes/vertex/0/position = Vector2(540, 160)
+nodes/fragment/0/position = Vector2(740, 40)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_y2jo1")
+nodes/fragment/2/position = Vector2(-320, 100)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_hl5uy")
+nodes/fragment/3/position = Vector2(-1340, -40)
+nodes/fragment/6/node = SubResource("VisualShaderNodeTexture2DParameter_5md21")
+nodes/fragment/6/position = Vector2(-780, 340)
+nodes/fragment/7/node = SubResource("VisualShaderNodeInput_5md21")
+nodes/fragment/7/position = Vector2(-1340, 220)
+nodes/fragment/8/node = SubResource("VisualShaderNodeVectorOp_5md21")
+nodes/fragment/8/position = Vector2(-620, 0)
+nodes/fragment/9/node = SubResource("VisualShaderNodeVectorCompose_y2jo1")
+nodes/fragment/9/position = Vector2(-980, 160)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 2, 4, 0, 1, 6, 0, 2, 2, 9, 0, 8, 1, 8, 0, 2, 0, 3, 0, 8, 0, 7, 0, 9, 0)
