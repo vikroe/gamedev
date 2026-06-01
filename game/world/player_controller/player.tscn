@@ -11,7 +11,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_tlwt5"]
 radius = 0.05
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_4c8uv"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ly7ni"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
@@ -23,7 +23,7 @@ shader_parameter/cutoff = 0.2
 shader_parameter/dash_frequency = 2.5
 shader_parameter/dash_speed = -0.33
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_d25wq"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_4c8uv"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tuyoq"]
@@ -43,6 +43,8 @@ orientation = 2
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4ehti"]
 render_priority = 0
 shader = ExtResource("6_ly7ni")
+shader_parameter/fade_ratio = 1.0
+shader_parameter/curve_length = 0.1
 
 [sub_resource type="Curve3D" id="Curve3D_qlg0r"]
 bake_interval = 0.01
@@ -62,14 +64,14 @@ shape = SubResource("SphereShape3D_tlwt5")
 
 [node name="InaccessiblePath" parent="." unique_id=1027564357 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_4c8uv")
+mesh = SubResource("ImmediateMesh_ly7ni")
 skeleton = NodePath("../PathGuide")
 thickness = 0.1
 material = SubResource("ShaderMaterial_dqkch")
 
 [node name="PathGuide" parent="." unique_id=234196440 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_d25wq")
+mesh = SubResource("ImmediateMesh_4c8uv")
 thickness = 0.1
 material = SubResource("ShaderMaterial_tuyoq")
 

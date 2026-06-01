@@ -11,6 +11,7 @@ radius = 0.061516333
 collision_layer = 4
 continuous_cd = true
 script = ExtResource("1_fck65")
+data_string_id = &"sword_data"
 metadata/_custom_type_script = "uid://cixdrj5t3ov4v"
 
 [node name="sword" parent="." unique_id=942129659 instance=ExtResource("2_0rbom")]

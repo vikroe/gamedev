@@ -2,6 +2,34 @@
 
 [ext_resource type="Texture2D" uid="uid://bleslwtrqt58b" path="res://assets/textures/throw/throw_guide.png" id="1_5md21"]
 
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_5md21"]
+parameter_name = "curve_length"
+default_value_enabled = true
+default_value = 0.1
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_hl5uy"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_7cm7h"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_5md21"]
+operator = 7
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_y2jo1"]
+function = 31
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_hl5uy"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_7cm7h"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_y2jo1"]
+parameter_name = "fade_ratio"
+default_value_enabled = true
+default_value = 1.0
+
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_y2jo1"]
 expanded_output_ports = [0]
 texture = ExtResource("1_5md21")
@@ -10,7 +38,7 @@ texture = ExtResource("1_5md21")
 input_name = "uv"
 
 [sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_5md21"]
-parameter_name = "Texture2DParameter"
+parameter_name = "input_texture"
 texture_filter = 4
 texture_repeat = 1
 
@@ -27,17 +55,33 @@ op_type = 0
 
 [resource]
 nodes/vertex/0/position = Vector2(540, 160)
-nodes/fragment/0/position = Vector2(740, 40)
+nodes/fragment/0/position = Vector2(420, 680)
 nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_y2jo1")
-nodes/fragment/2/position = Vector2(-320, 100)
+nodes/fragment/2/position = Vector2(-400, -20)
 nodes/fragment/3/node = SubResource("VisualShaderNodeInput_hl5uy")
 nodes/fragment/3/position = Vector2(-1340, -40)
 nodes/fragment/6/node = SubResource("VisualShaderNodeTexture2DParameter_5md21")
-nodes/fragment/6/position = Vector2(-780, 340)
+nodes/fragment/6/position = Vector2(-1780, 20)
 nodes/fragment/7/node = SubResource("VisualShaderNodeInput_5md21")
-nodes/fragment/7/position = Vector2(-1340, 220)
+nodes/fragment/7/position = Vector2(-1340, 140)
 nodes/fragment/8/node = SubResource("VisualShaderNodeVectorOp_5md21")
-nodes/fragment/8/position = Vector2(-620, 0)
+nodes/fragment/8/position = Vector2(-680, 40)
 nodes/fragment/9/node = SubResource("VisualShaderNodeVectorCompose_y2jo1")
-nodes/fragment/9/position = Vector2(-980, 160)
-nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 2, 4, 0, 1, 6, 0, 2, 2, 9, 0, 8, 1, 8, 0, 2, 0, 3, 0, 8, 0, 7, 0, 9, 0)
+nodes/fragment/9/position = Vector2(-940, 120)
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatParameter_5md21")
+nodes/fragment/10/position = Vector2(-1340, 340)
+nodes/fragment/12/node = SubResource("VisualShaderNodeSmoothStep_hl5uy")
+nodes/fragment/12/position = Vector2(-120, 720)
+nodes/fragment/13/node = SubResource("VisualShaderNodeInput_7cm7h")
+nodes/fragment/13/position = Vector2(-1340, 820)
+nodes/fragment/14/node = SubResource("VisualShaderNodeFloatOp_5md21")
+nodes/fragment/14/position = Vector2(-680, 800)
+nodes/fragment/15/node = SubResource("VisualShaderNodeFloatFunc_y2jo1")
+nodes/fragment/15/position = Vector2(-940, 860)
+nodes/fragment/16/node = SubResource("VisualShaderNodeFloatOp_hl5uy")
+nodes/fragment/16/position = Vector2(-400, 800)
+nodes/fragment/17/node = SubResource("VisualShaderNodeFloatOp_7cm7h")
+nodes/fragment/17/position = Vector2(160, 700)
+nodes/fragment/18/node = SubResource("VisualShaderNodeFloatParameter_y2jo1")
+nodes/fragment/18/position = Vector2(-1340, 580)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 6, 0, 2, 2, 9, 0, 8, 1, 8, 0, 2, 0, 3, 0, 8, 0, 7, 0, 9, 0, 13, 1, 14, 0, 13, 1, 15, 0, 15, 0, 14, 1, 14, 0, 16, 0, 10, 0, 16, 1, 16, 0, 12, 2, 17, 0, 0, 1, 12, 0, 17, 1, 2, 4, 17, 0, 18, 0, 12, 1)
