@@ -43,7 +43,8 @@ orientation = 2
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4ehti"]
 render_priority = 0
 shader = ExtResource("6_ly7ni")
-shader_parameter/fade_ratio = 1.0
+shader_parameter/hide_distance = 0.2
+shader_parameter/fade_distance = 1.0
 shader_parameter/curve_length = 0.1
 
 [sub_resource type="Curve3D" id="Curve3D_qlg0r"]

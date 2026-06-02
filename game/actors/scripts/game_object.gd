@@ -209,7 +209,7 @@ func execute_interaction(interaction: InteractionResult) -> void:
 
     InteractionResult.Type.ABILITY:
       if can_cast_ability(
-        interaction.ability_id, interaction.ability_target, interaction.target_position
+        interaction.ability_id, interaction.ability_target, interaction.target_position, true
       ):
         ability_caster.cast_ability(
           interaction.ability_id, interaction.ability_target, interaction.target_position
@@ -223,14 +223,21 @@ func execute_interaction(interaction: InteractionResult) -> void:
       navigator.move_to_point(interaction.nav_target)
 
 
-func can_cast_ability(id: String, target: GameObject, target_position: Vector3) -> bool:
+func can_cast_ability(
+  id: String, target: GameObject, target_position: Vector3, use_arc: bool = false
+) -> bool:
   if not ability_caster:
     return false
-  return ability_caster.can_cast(id, target, target_position)
+  return ability_caster.can_cast(id, target, target_position, use_arc)
 
 
-func get_ability_guide(start: Vector3, end: Vector3) -> Curve3D:
-  return ability_caster.get_guide(start, end)
+func get_ability_guide(start: Vector3, end: Vector3, ability_id: String = "") -> Curve3D:
+  var arc_height_ratio := 0.15
+  if ability_id != "":
+    var ability := ability_caster.get_ability_by_id(ability_id)
+    if ability and ability.projectile:
+      arc_height_ratio = ability.projectile.arc_height_ratio
+  return ability_caster.get_guide(start, end, arc_height_ratio)
 
 
 func _perform_interaction(interaction: InteractionResult) -> void:

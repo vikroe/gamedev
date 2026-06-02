@@ -147,13 +147,19 @@ func handle_guides():
           _current_interaction.ability_id,
           _current_interaction.ability_target,
           _current_interaction.target_position,
+          true,
         )
       )
       if can_cast:
         var material = action_curve.material as ShaderMaterial
         material.set_shader_parameter("tint_color", Color.BLUE)
-        action_curve.curve = current_character.get_ability_guide(
-          current_character.origin, _current_interaction.target_position
+        action_curve.curve = (
+          current_character
+          . get_ability_guide(
+            current_character.origin,
+            _current_interaction.target_position,
+            _current_interaction.ability_id,
+          )
         )
         action_curve.show()
     _:

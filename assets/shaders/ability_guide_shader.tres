@@ -26,13 +26,23 @@ operator = 2
 operator = 2
 
 [sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_y2jo1"]
-parameter_name = "fade_ratio"
+parameter_name = "fade_distance"
 default_value_enabled = true
-default_value = 1.0
+default_value = 0.2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_hl5uy"]
+parameter_name = "hide_distance"
+default_value_enabled = true
+default_value = 0.1
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_y2jo1"]
 expanded_output_ports = [0]
 texture = ExtResource("1_5md21")
+
+[sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_7cm7h"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_3ucou"]
+operator = 2
 
 [sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_hl5uy"]
 input_name = "uv"
@@ -55,7 +65,7 @@ op_type = 0
 
 [resource]
 nodes/vertex/0/position = Vector2(540, 160)
-nodes/fragment/0/position = Vector2(420, 680)
+nodes/fragment/0/position = Vector2(580, 640)
 nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_y2jo1")
 nodes/fragment/2/position = Vector2(-400, -20)
 nodes/fragment/3/node = SubResource("VisualShaderNodeInput_hl5uy")
@@ -81,7 +91,13 @@ nodes/fragment/15/position = Vector2(-940, 860)
 nodes/fragment/16/node = SubResource("VisualShaderNodeFloatOp_hl5uy")
 nodes/fragment/16/position = Vector2(-400, 800)
 nodes/fragment/17/node = SubResource("VisualShaderNodeFloatOp_7cm7h")
-nodes/fragment/17/position = Vector2(160, 700)
+nodes/fragment/17/position = Vector2(300, 700)
 nodes/fragment/18/node = SubResource("VisualShaderNodeFloatParameter_y2jo1")
-nodes/fragment/18/position = Vector2(-1340, 580)
-nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 6, 0, 2, 2, 9, 0, 8, 1, 8, 0, 2, 0, 3, 0, 8, 0, 7, 0, 9, 0, 13, 1, 14, 0, 13, 1, 15, 0, 15, 0, 14, 1, 14, 0, 16, 0, 10, 0, 16, 1, 16, 0, 12, 2, 17, 0, 0, 1, 12, 0, 17, 1, 2, 4, 17, 0, 18, 0, 12, 1)
+nodes/fragment/18/position = Vector2(-640, 520)
+nodes/fragment/19/node = SubResource("VisualShaderNodeFloatParameter_hl5uy")
+nodes/fragment/19/position = Vector2(-740, 1080)
+nodes/fragment/20/node = SubResource("VisualShaderNodeStep_7cm7h")
+nodes/fragment/20/position = Vector2(-120, 1000)
+nodes/fragment/21/node = SubResource("VisualShaderNodeFloatOp_3ucou")
+nodes/fragment/21/position = Vector2(80, 860)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 6, 0, 2, 2, 9, 0, 8, 1, 8, 0, 2, 0, 3, 0, 8, 0, 7, 0, 9, 0, 13, 1, 14, 0, 13, 1, 15, 0, 15, 0, 14, 1, 14, 0, 16, 0, 10, 0, 16, 1, 16, 0, 12, 2, 17, 0, 0, 1, 2, 4, 17, 0, 18, 0, 12, 1, 12, 0, 21, 0, 20, 0, 21, 1, 21, 0, 17, 1, 19, 0, 20, 0, 16, 0, 20, 1, 19, 0, 12, 0)

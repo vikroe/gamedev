@@ -88,7 +88,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     var projectile_origin := host.origin as Vector3
     if _context.rig and is_instance_valid(_context.rig) and _context.rig.projectile_origin:
       projectile_origin = _context.rig.projectile_origin.global_position
-    var curve := get_guide(projectile_origin, target_position)
+    var curve := get_guide(projectile_origin, target_position, ability.projectile.arc_height_ratio)
     var instance = ability.projectile.instantiate(
       curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
     )
@@ -159,25 +159,33 @@ func find_abilities(filter: Callable = _default_filter) -> Array[AbilityEntry]:
   return out
 
 
-func get_guide(start: Vector3, end: Vector3) -> Curve3D:
+func get_guide(start: Vector3, end: Vector3, arc_height_ratio: float = 0.15) -> Curve3D:
   var curve := Curve3D.new()
   curve.bake_interval = 0.05
 
-  var mid := start.lerp(end, 0.5) + Vector3.UP * 0.3
-  var dir := (end - start).normalized()
-  var distance := start.distance_to(end)
+  var delta := end - start
+  var horizontal := Vector3(delta.x, 0, delta.z)
+  var horizontal_distance := horizontal.length()
+  if horizontal_distance < 0.1:
+    curve.add_point(start)
+    curve.add_point(end)
+    return curve
 
-  curve.add_point(start)
+  var horizontal_dir := horizontal / horizontal_distance
+  var arc_height := horizontal_distance * arc_height_ratio
+  # Cubic Bezier peak sits at 3/4 the control-point height; compensate so the
+  # rendered apex actually reaches arc_height.
+  var control_height := arc_height * 4.0 / 3.0
+  var tangent_horizontal := horizontal_dir * (horizontal_distance / 3.0)
 
-  curve.add_point(mid)
-  curve.set_point_in(1, -dir * (distance * 0.25))
-  curve.set_point_out(1, dir * (distance * 0.25))
-
-  curve.add_point(end)
+  curve.add_point(start, Vector3.ZERO, tangent_horizontal + Vector3.UP * control_height)
+  curve.add_point(end, -tangent_horizontal + Vector3.UP * control_height, Vector3.ZERO)
   return curve
 
 
-func can_cast(ability_id: String, target: GameObject, target_position: Vector3) -> bool:
+func can_cast(
+  ability_id: String, target: GameObject, target_position: Vector3, use_arc: bool = false
+) -> bool:
   var ability := get_ability_by_id(ability_id)
   if not ability:
     return false
@@ -185,11 +193,15 @@ func can_cast(ability_id: String, target: GameObject, target_position: Vector3) 
   if _context.turn_agent:
     if not _context.turn_agent.can_spend_action_points(ability.action_point_cost):
       return false
-  return can_cast_from_position(ability, _context.host.origin, target, target_position)
+  return can_cast_from_position(ability, _context.host.origin, target, target_position, use_arc)
 
 
 func can_cast_from_position(
-  ability: Ability, position: Vector3, target: GameObject, ray_position: Vector3
+  ability: Ability,
+  position: Vector3,
+  target: GameObject,
+  ray_position: Vector3,
+  use_arc: bool = false
 ):
   if ability.target_type == Globals.AbilityTargetType.SELF:
     return true
@@ -197,8 +209,31 @@ func can_cast_from_position(
     return false
   if position.distance_to(ray_position) > ability.max_distance:
     return false
+
+  var space_state := _context.host.get_world_3d().direct_space_state
+
+  if use_arc and ability.projectile:
+    var curve := get_guide(position, ray_position, ability.projectile.arc_height_ratio)
+    var length := curve.get_baked_length()
+    var samples := 20
+    var prev := position
+    for i in range(1, samples + 1):
+      var t := length * float(i) / samples
+      var p := curve.sample_baked(t)
+      var arc_query := PhysicsRayQueryParameters3D.create(prev, p)
+      var arc_result := space_state.intersect_ray(arc_query)
+      if arc_result:
+        var arc_hit_collider = arc_result.get("collider")
+        var arc_hit_position = arc_result.get("position")
+        if target:
+          return arc_hit_collider == target
+        if arc_hit_position.distance_to(ray_position) > 0.05:
+          return false
+      prev = p
+    return true
+
   var query = PhysicsRayQueryParameters3D.create(position, ray_position)
-  var result := _context.host.get_world_3d().direct_space_state.intersect_ray(query)
+  var result := space_state.intersect_ray(query)
 
   if not result:
     return true
@@ -279,7 +314,7 @@ func debug_cast(ability_id: StringName, target: GameObject, target_position: Vec
 
   if ability.projectile:
     var projectile_origin := host.origin as Vector3
-    var curve := get_guide(projectile_origin, target_position)
+    var curve := get_guide(projectile_origin, target_position, ability.projectile.arc_height_ratio)
     var instance = ability.projectile.instantiate(
       curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
     )
