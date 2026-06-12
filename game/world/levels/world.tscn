@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b66hadr1yf086" path="res://game/combat/managers/turn_manager.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://game/actors/data/guard/guard.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://game/actors/components/game_object/visual/debug_point/debug_point.gd" id="7_i7141"]
-[ext_resource type="PackedScene" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="8_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://fbwnnlvkgkur" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="8_4mrxx"]
 [ext_resource type="Shader" uid="uid://bgpu7acdpqyq5" path="res://assets/shaders/outline_mask_composite.gdshader" id="9_2cv0b"]
 [ext_resource type="PackedScene" uid="uid://b24ow5istse4" path="res://game/inventory/items/consumables/health_kit/health_kit.tscn" id="9_sga15"]
 [ext_resource type="PackedScene" uid="uid://waff6gfw20bn" path="res://game/actors/data/containers/container.tscn" id="10_0fl2i"]
@@ -197,7 +197,7 @@ transform = Transform3D(0.6129484, 0, -0.7901229, 0, 1, 0, 0.7901229, 0, 0.61294
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60891986, -2.6394253)
 
 [node name="Sword" parent="." unique_id=655598646 instance=ExtResource("10_five3")]
-transform = Transform3D(0.9996664, -0.025827974, 0, 0.025827974, 0.9996664, 0, 0, 0, 1, 0.87074685, 0.894224, -6.727598)
+transform = Transform3D(0.9981155, -0.023469279, -0.056697704, -0.05567284, 0.04223302, -0.99755555, 0.02580642, 0.99883217, 0.040846825, 0.87074685, 0.9373435, -6.727598)
 
 [node name="Container" parent="." unique_id=1685988617 instance=ExtResource("10_0fl2i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -7.1525574e-07, -3)

@@ -223,6 +223,12 @@ func execute_interaction(interaction: InteractionResult) -> void:
       navigator.move_to_point(interaction.nav_target)
 
 
+func track(target: Vector3):
+  # TODO: Figure out how to do this with better animations
+  navigator.look_at_point(target)
+  pass
+
+
 func can_cast_ability(
   id: String, target: GameObject, target_position: Vector3, use_arc: bool = false
 ) -> bool:
@@ -232,7 +238,7 @@ func can_cast_ability(
 
 
 func get_ability_guide(start: Vector3, end: Vector3, ability_id: String = "") -> Curve3D:
-  var arc_height_ratio := 0.15
+  var arc_height_ratio := 0.0
   if ability_id != "":
     var ability := ability_caster.get_ability_by_id(ability_id)
     if ability and ability.projectile:

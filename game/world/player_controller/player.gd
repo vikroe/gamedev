@@ -20,7 +20,7 @@ var _open_bin: Bin
 var _ray_query := PhysicsRayQueryParameters3D.new()
 
 @onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
-@onready var action_curve: CurveRenderer = $ActionCurve
+@onready var guide_handler := $GuideHandler
 
 
 func _enter_tree():
@@ -129,61 +129,6 @@ func _close_open_bin_if_needed(interaction: InteractionResult) -> void:
   _open_bin.close()
 
 
-func reset_guides():
-  $PathGuide.hide()
-  $InaccessiblePath.hide()
-  action_curve.hide()
-
-
-func handle_guides():
-  reset_guides()
-  if not current_character or not _current_interaction:
-    return
-  match _current_interaction.type:
-    InteractionResult.Type.ABILITY:
-      var can_cast = (
-        current_character
-        . can_cast_ability(
-          _current_interaction.ability_id,
-          _current_interaction.ability_target,
-          _current_interaction.target_position,
-          true,
-        )
-      )
-      if can_cast:
-        var material = action_curve.material as ShaderMaterial
-        material.set_shader_parameter("tint_color", Color.BLUE)
-        action_curve.curve = (
-          current_character
-          . get_ability_guide(
-            current_character.origin,
-            _current_interaction.target_position,
-            _current_interaction.ability_id,
-          )
-        )
-        action_curve.show()
-    _:
-      var turn_agent = current_character.turn_agent
-      if turn_agent.acting or not turn_agent.encounter:
-        _update_navigation_guide(_cached_nav_point)
-
-
-func _update_navigation_guide(nav_point: Vector3):
-  if nav_point == Vector3.INF:
-    return
-  var char_origin = current_character.position
-  var distance = current_character.turn_agent.get_distance()
-  var target = NavigationManager.find_point_on_map(nav_point)
-  var path = NavigationManager.map_get_path(char_origin, target)
-  if distance < 0.1:
-    distance = 0
-  var processed_path = Math.split_path_by_distance(path, distance)
-  $PathGuide.points = processed_path[0]
-  $PathGuide.show()
-  $InaccessiblePath.points = processed_path[1]
-  $InaccessiblePath.show()
-
-
 func update_outline(ray_collider: Node3D) -> void:
   var object = ray_collider
   if not object is GameObject and not object is Item and not object is Bin:
@@ -204,7 +149,14 @@ func _physics_process(_delta: float) -> void:
       cached_ray_cast.collider, cached_ray_cast.position, selected_action
     )
     _update_interaction(new_interaction)
-    handle_guides()
+    guide_handler.handle_guides(current_character, new_interaction, _cached_nav_point)
+    
+    if (
+      new_interaction.type == InteractionResult.Type.ABILITY and 
+      new_interaction.ability_target != current_character
+    ):
+      current_character.track(new_interaction.target_position)
+
   else:
     _clear_interaction()
   var input_x = Input.get_axis("Left", "Right")
@@ -234,7 +186,7 @@ func _clear_interaction() -> void:
   _current_interaction = null
   _cached_nav_point = Vector3.INF
   _cached_char_origin = Vector3.INF
-  reset_guides()
+  guide_handler.reset_guides()
 
 
 func _request_nav_point(interaction: InteractionResult) -> void:

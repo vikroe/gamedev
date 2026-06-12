@@ -17,10 +17,10 @@ animation = &"humanoid/sas_walk"
 animation = &"humanoid/sas_run"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lhk75"]
-animation = &"humanoid/sas_rotate_left"
+animation = &"humanoid/sas_walk"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20n40"]
-animation = &"humanoid/sas_rotate_right"
+animation = &"humanoid/sas_walk"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_s6chw"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_qhsco")
@@ -30,9 +30,9 @@ blend_point_1/pos = Vector2(0, 0.3)
 blend_point_2/node = SubResource("AnimationNodeAnimation_s41jm")
 blend_point_2/pos = Vector2(0, 1)
 blend_point_3/node = SubResource("AnimationNodeAnimation_lhk75")
-blend_point_3/pos = Vector2(-0.3, 0)
+blend_point_3/pos = Vector2(-1, 0)
 blend_point_4/node = SubResource("AnimationNodeAnimation_20n40")
-blend_point_4/pos = Vector2(0.3, 0)
+blend_point_4/pos = Vector2(1, 0)
 x_label = "angular"
 y_label = "horizontal"
 sync = true
@@ -49,7 +49,7 @@ transitions = ["Start", "locomotion", SubResource("AnimationNodeStateMachineTran
 graph_offset = Vector2(122, -50)
 
 [resource]
-graph_offset = Vector2(133.88281, 39.21112)
+graph_offset = Vector2(386, 36)
 nodes/output/position = Vector2(1100, 240)
 nodes/movement/node = SubResource("AnimationNodeStateMachine_s6chw")
 nodes/movement/position = Vector2(540, 240)
