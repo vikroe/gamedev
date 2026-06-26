@@ -223,10 +223,8 @@ func execute_interaction(interaction: InteractionResult) -> void:
       navigator.move_to_point(interaction.nav_target)
 
 
-func track(target: Vector3):
-  # TODO: Figure out how to do this with better animations
-  navigator.look_at_point(target)
-  pass
+func track(target: Vector3, delta: float):
+  navigator.face_toward(target, delta)
 
 
 func can_cast_ability(

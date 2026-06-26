@@ -6,6 +6,10 @@ signal target_reached(args: Dictionary[String, Variant])
 const Y_OFFSET := Vector3(0, 0.5, 0)
 const GRAVITY := 10.0
 
+const FACE_SMOOTHING := 12.0
+const FACE_DEADZONE_ENTER := 0.02
+const FACE_DEADZONE_EXIT := 0.005
+
 var angular_speed := 8.0
 var speed := 2.0
 
@@ -16,6 +20,7 @@ var _moving := false
 
 var _rotation_offset := 0.0
 var _rotating := false
+var _facing := false
 
 var _interrupted = false
 var _safe_velocity := Vector3.ZERO
@@ -67,6 +72,7 @@ func reset():
   host.angular_speed = 0.0
   _rotation_offset = 0.0
   _rotating = false
+  _facing = false
   _interrupted = false
 
 
@@ -128,6 +134,34 @@ func move_to_distance(
   var max_distance := _context.turn_agent.get_max_distance()
   move_to_point(move_pos, max_distance, false)
   return move_pos
+
+
+func face_toward(target: Vector3, delta: float) -> void:
+  if not _context or not _context.host or delta <= 0.0:
+    return
+  var host := _context.host as GameObject
+  var pos = host.position
+  var rot = host.rotation
+
+  var target_pos = Vector3(target.x, pos.y, target.z)
+  var to_target = -(target_pos - pos).normalized()
+  var target_angle = atan2(to_target.x, to_target.z)
+  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+
+  if _facing:
+    if abs(angle_diff) < FACE_DEADZONE_EXIT:
+      _facing = false
+  elif abs(angle_diff) >= FACE_DEADZONE_ENTER:
+    _facing = true
+
+  if not _facing:
+    host.angular_speed = 0.0
+    return
+
+  var smoothing = 1.0 - exp(-FACE_SMOOTHING * delta)
+  var step = clamp(angle_diff * smoothing, -angular_speed * delta, angular_speed * delta)
+  host.angular_speed = step
+  host.rotation.y = wrapf(rot.y + step, -PI, PI)
 
 
 func look_at_point(target: Vector3) -> bool:

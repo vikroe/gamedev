@@ -1,8 +1,9 @@
 class_name GuideHandler extends Node3D
 
 @onready var action_curve = $ActionCurve
-@onready var inaccessible_path = $InaccessiblePath 
+@onready var inaccessible_path = $InaccessiblePath
 @onready var reachable_path = $PathGuide
+
 
 func reset_guides():
   reachable_path.hide()
@@ -10,7 +11,9 @@ func reset_guides():
   action_curve.hide()
 
 
-func handle_guides(character: GameObject, interaction: InteractionResult, nav_point: Vector3) -> void:
+func handle_guides(
+  character: GameObject, interaction: InteractionResult, nav_point: Vector3
+) -> void:
   reset_guides()
   if not character or not interaction:
     return

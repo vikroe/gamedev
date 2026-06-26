@@ -122,7 +122,7 @@ bones/1/parent = 0
 bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011646607, 0.851832, -0.047176432)
 bones/1/enabled = true
 bones/1/position = Vector3(0, 0, 0)
-bones/1/rotation = Quaternion(0.02860972, -0.14104468, 0.01902271, 0.98940694)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
 bones/1/scale = Vector3(0.9999999, 0.9999999, 1)
 bones/2/name = "Spine"
 bones/2/parent = 1
@@ -387,17 +387,17 @@ mesh = ExtResource("11_vife2")
 skin = ExtResource("10_rtgn6")
 
 [node name="AbilityOrigin" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=393127607]
-transform = Transform3D(0.12868012, 0.71411484, 0.6880997, 0.9085662, -0.36297, 0.20678401, 0.3974278, 0.5985756, -0.6955275, -0.53076756, 1.0525393, 0.039722666)
+transform = Transform3D(0.26169035, 0.84216636, 0.47145957, 0.9209059, -0.36408198, 0.13919705, 0.28887755, 0.39774373, -0.8708325, -0.49997693, 0.32377446, 0.16542876)
 bone_name = "RightMiddleProximal"
 bone_idx = 24
 
 [node name="Weapon" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=2106760819]
-transform = Transform3D(0.12868012, 0.71411484, 0.6880997, 0.9085662, -0.36297, 0.20678401, 0.3974278, 0.5985756, -0.6955275, -0.53076756, 1.0525393, 0.039722666)
+transform = Transform3D(0.26169035, 0.84216636, 0.47145957, 0.9209059, -0.36408198, 0.13919705, 0.28887755, 0.39774373, -0.8708325, -0.49997693, 0.32377446, 0.16542876)
 bone_name = "RightMiddleProximal"
 bone_idx = 24
 
 [node name="SwordSheath" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=1155878919]
-transform = Transform3D(0.959489, -0.045712892, -0.27801266, 0.029571902, 0.9976391, -0.061979406, 0.28018957, 0.051247194, 0.9585758, 0.0097468225, 0.7545675, 0.0046424754)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
 bone_name = "Hips"
 bone_idx = 1
 

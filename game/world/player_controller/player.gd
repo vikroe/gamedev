@@ -138,7 +138,7 @@ func update_outline(ray_collider: Node3D) -> void:
     hovered_object = object
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
   var ray_hit := _get_ray_hit()
   cached_ray_cast.update(ray_hit)
 
@@ -150,12 +150,12 @@ func _physics_process(_delta: float) -> void:
     )
     _update_interaction(new_interaction)
     guide_handler.handle_guides(current_character, new_interaction, _cached_nav_point)
-    
+
     if (
-      new_interaction.type == InteractionResult.Type.ABILITY and 
-      new_interaction.ability_target != current_character
+      new_interaction.type == InteractionResult.Type.ABILITY
+      and new_interaction.ability_target != current_character
     ):
-      current_character.track(new_interaction.target_position)
+      current_character.track(new_interaction.target_position, delta)
 
   else:
     _clear_interaction()
