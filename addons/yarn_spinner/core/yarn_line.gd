@@ -47,6 +47,20 @@ var markup_attributes: Array[YarnMarkupAttribute] = []
 ## Full markup parse result — populated on first access to [member text].
 var markup_result: YarnMarkupParseResult = null
 
+## Optional source that handles requests to end this line early.
+##
+## The dialogue runner sets this to itself when it dispatches the line to its
+## presenters. Wrapper presenters (such as the Interruption add-on) may
+## substitute themselves as the source so that requests from child presenters
+## to end the line can be intercepted.
+##
+## A source object should implement [code]request_line_cancellation(line: YarnLine)[/code].
+## Presenters should route end-of-line requests through
+## [method YarnDialoguePresenter._request_line_end], which uses this field if
+## set and otherwise falls back to calling
+## [method YarnDialogueRunner.signal_content_complete] directly.
+var source: Object = null
+
 
 # ---------------------------------------------------------------------------
 # Lazy-computed properties
@@ -76,7 +90,6 @@ var character_name: String:
 		_character_name = value
 
 ## The text with the character name prefix removed.
-## Equivalent to Unity's TextWithoutCharacterName.
 var text_without_character_name: String:
 	get:
 		_ensure_processed()

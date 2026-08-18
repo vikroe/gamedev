@@ -135,6 +135,17 @@ func generate_ysls_json(pretty: bool = true) -> String:
 
 func save_ysls(path: String) -> Error:
 	var json := generate_ysls_json(true)
+
+	# Skip the write if contents are unchanged. Godot's filesystem_changed
+	# signal retriggers YSLS regeneration, so a no-op write would loop forever.
+	if FileAccess.file_exists(path):
+		var existing := FileAccess.open(path, FileAccess.READ)
+		if existing != null:
+			var existing_text := existing.get_as_text()
+			existing.close()
+			if existing_text == json:
+				return OK
+
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		var err := FileAccess.get_open_error()
@@ -182,6 +193,12 @@ func _scan_gdscript_file(path: String) -> void:
 	var source := FileAccess.get_file_as_string(path)
 	if not source.is_empty():
 		_scan_runtime_bindings(source, file_name)
+
+	# Loading the script (below) compiles it, which is expensive and noisy when
+	# scanning a whole project. It is only needed to discover annotated
+	# `_yarn_command_*` / `_yarn_function_*` methods, so skip it otherwise.
+	if not (source.contains("_yarn_command_") or source.contains("_yarn_function_")):
+		return
 
 	var script := ResourceLoader.load(path, "GDScript", ResourceLoader.CACHE_MODE_IGNORE) as GDScript
 	if script == null:
@@ -606,7 +623,10 @@ static func find_scan_root(yarn_project_path: String) -> String:
 			if has_gd:
 				return dir
 		dir = dir.get_base_dir()
-	return yarn_project_path.get_base_dir()
+	# No code directory found near the .yarnproject (e.g. scripts live elsewhere
+	# under res://). Fall back to scanning the whole project rather than just the
+	# project file's folder, so commands defined anywhere are still discovered.
+	return "res://"
 
 
 static func generate_from_runner(yarn_project_path: String, dialogue_runner) -> Error:
