@@ -7,7 +7,6 @@ enum EditMenuAction {
 	COPY_STRING_ID = 1,
 	COPY_UID = 2,
 	SHOW_IN_FILESYSTEM = 3,
-	INSPECT_RESOURCE = 4,
 	CUT_CELL_VALUE = 5,
 	COPY_CELL_VALUE = 6,
 	PASTE_TO_CELL = 7,
@@ -23,31 +22,45 @@ const EditorThemeUtils := Namespace.EditorThemeUtils
 const DynamicTable := Namespace.DynamicTable
 const RegistryCacheData := Namespace.YardEditorCache.RegistryCacheData
 
-const ACCELERATORS: Dictionary = {
-	EditMenuAction.DELETE_ENTRIES: KEY_MASK_CMD_OR_CTRL | KEY_BACKSPACE,
-	EditMenuAction.CUT_CELL_VALUE: KEY_MASK_CMD_OR_CTRL | KEY_X,
-	EditMenuAction.COPY_CELL_VALUE: KEY_MASK_CMD_OR_CTRL | KEY_C,
-	EditMenuAction.PASTE_TO_CELL: KEY_MASK_CMD_OR_CTRL | KEY_V,
+const ACCELERATORS_WIN: Dictionary = {
+	EditMenuAction.DELETE_ENTRIES: KEY_MASK_CTRL | KEY_BACKSPACE,
+	EditMenuAction.CUT_CELL_VALUE: KEY_MASK_CTRL | KEY_X,
+	EditMenuAction.COPY_CELL_VALUE: KEY_MASK_CTRL | KEY_C,
+	EditMenuAction.PASTE_TO_CELL: KEY_MASK_CTRL | KEY_V,
+	EditMenuAction.SELECT_ALL: KEY_MASK_CTRL | KEY_A,
 }
 
+const ACCELERATORS_MAC: Dictionary = {
+	EditMenuAction.DELETE_ENTRIES: KEY_MASK_META | KEY_BACKSPACE,
+	EditMenuAction.CUT_CELL_VALUE: KEY_MASK_META | KEY_X,
+	EditMenuAction.COPY_CELL_VALUE: KEY_MASK_META | KEY_C,
+	EditMenuAction.PASTE_TO_CELL: KEY_MASK_META | KEY_V,
+	EditMenuAction.SELECT_ALL: KEY_MASK_META | KEY_A,
+}
+
+const INVALID_UID := "uid://<invalid>"
 const LOGGING_INFO_COLOR := "lightslategray"
 const UID_COLUMN_CONFIG := ["uid", "UID", TYPE_STRING]
 const STRINGID_COLUMN_CONFIG := ["string_id", "String ID", TYPE_STRING]
 const NON_PROP_COLUMNS_COUNT := 2
 const STRINGID_COLUMN := 0
 const UID_COLUMN := 1
-const DISABLED_BY_DEFAULT_PROPERTIES: Array[StringName] = RegistryCacheData.DISABLED_BY_DEFAULT_PROPERTIES
 
-var current_registry: Registry:
-	set(new):
-		current_registry = new
-		current_cache_data = RegistryCacheData.load_or_default(new) if current_registry else null
-		update_view()
 var current_cache_data: RegistryCacheData
-
 var properties_column_info: Array[Dictionary]
 var entries_data: Array[Array] # inner arrays are rows, their content is columns
 var clipboard: Variant
+
+var current_registry: Registry:
+	set(new):
+		var is_another := new != current_registry
+		current_registry = new
+		current_cache_data = RegistryCacheData.load_or_default(new) if new else null
+		if current_cache_data:
+			_setup_add_entry()
+			if is_another:
+				dynamic_table.ordering_data(STRINGID_COLUMN, true)
+		update_view()
 
 var toggle_button_forward := false:
 	set(forward):
@@ -63,6 +76,7 @@ var id_columns_frozen := true:
 var _texture_rect_parent: Button
 var _res_picker: EditorResourcePicker
 var _uid_resource_to_inspect: String
+var _subresource_to_inspect: Resource
 
 @onready var dynamic_table: DynamicTable = %DynamicTable
 @onready var toggle_registry_panel_button: Button = %ToggleRegistryPanelButton
@@ -77,10 +91,12 @@ var _uid_resource_to_inspect: String
 
 
 func _ready() -> void:
-	if Engine.is_editor_hint():
-		EditorInterface.get_inspector().property_edited.connect(
-			_on_inspector_property_edited,
-		)
+	if not Engine.is_editor_hint() or EditorInterface.get_edited_scene_root() == self:
+		return
+
+	EditorInterface.get_inspector().property_edited.connect(
+		_on_inspector_property_edited,
+	)
 
 	dynamic_table.cell_selected.connect(_on_cell_selected)
 	dynamic_table.cell_right_selected.connect(_on_cell_right_selected)
@@ -88,10 +104,12 @@ func _ready() -> void:
 	dynamic_table.header_clicked.connect(_on_header_clicked)
 	dynamic_table.column_resized.connect(_on_column_resized)
 	dynamic_table.multiple_rows_selected.connect(_on_multiple_rows_selected)
+	entry_name_line_edit.text_submitted.connect(_on_new_entry_text_submitted)
 
-	for action: EditMenuAction in ACCELERATORS:
+	var accelerators := ACCELERATORS_MAC if OS.get_name() == "macOS" else ACCELERATORS_WIN
+	for action: EditMenuAction in accelerators:
 		if edit_context_menu.get_item_index(action) != -1:
-			edit_context_menu.set_item_accelerator(edit_context_menu.get_item_index(action), ACCELERATORS.get(action))
+			edit_context_menu.set_item_accelerator(edit_context_menu.get_item_index(action), accelerators.get(action))
 
 	# Resource Picker Theming
 	resource_picker_container.add_theme_stylebox_override(
@@ -109,6 +127,11 @@ func _ready() -> void:
 	drag_and_drop_info_panel.get_theme_stylebox(&"panel").bg_color.a = 0.8
 	focus_panel.add_theme_stylebox_override(&"panel", get_theme_stylebox("Focus", "EditorStyles"))
 
+	if ClassUtils.is_engine_version_equal_or_newer(4, 6):
+		var files_shortcut: Shortcut = EditorInterface.get_editor_settings().get_shortcut("script_editor/toggle_files_panel")
+		if files_shortcut:
+			toggle_registry_panel_button.shortcut = files_shortcut
+
 	grow_horizontal = Control.GROW_DIRECTION_END
 	grow_vertical = Control.GROW_DIRECTION_END
 	id_columns_frozen = id_columns_frozen # to refresh
@@ -116,9 +139,13 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	# Too many load() and inspect requests might be the source of the 'Abort trap: 6' crashes
-	if _uid_resource_to_inspect and Engine.get_process_frames() % 30 == 0:
-		EditorInterface.edit_resource(load(_uid_resource_to_inspect))
-		_uid_resource_to_inspect = ""
+	if (_uid_resource_to_inspect or _subresource_to_inspect) and Engine.get_process_frames() % 30 == 0:
+		if _subresource_to_inspect:
+			EditorInterface.edit_resource(_subresource_to_inspect)
+			_subresource_to_inspect = null
+		elif _uid_resource_to_inspect:
+			EditorInterface.edit_resource(load(_uid_resource_to_inspect))
+			_uid_resource_to_inspect = ""
 
 	if _texture_rect_parent and _texture_rect_parent.custom_minimum_size != Vector2(1, 1):
 		# It's set by C++ code to enlarge the resource preview in the inspector.
@@ -154,13 +181,19 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	if not current_registry:
 		return false
 
+	var settings := RegistryIO.get_registry_settings(current_registry)
+	var all_class_restrictions := settings.get_all_class_restrictions()
+	var scan_rulesets := settings.get_compiled_rulesets()
+
 	for path: String in data.files:
 		if ResourceLoader.exists(path):
-			if RegistryIO.is_resource_matching_restriction(current_registry, load(path)):
+			if RegistryIO.does_resource_match_class_restrictions(load(path), all_class_restrictions):
 				return true
+
 		elif path.ends_with("/"): # is dir
-			if RegistryIO.dir_has_matching_resource(current_registry, path, true):
-				return true
+			for scan_ruleset in scan_rulesets:
+				if RegistryIO.dir_has_matching_resource(path, scan_ruleset, "", true):
+					return true
 
 	return false
 
@@ -168,23 +201,25 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var n_added := 0
 
+	var settings := RegistryIO.get_registry_settings(current_registry)
+	var all_class_restrictions := settings.get_all_class_restrictions()
+	var scan_rulesets := settings.get_compiled_rulesets()
+
 	for path: String in data.files:
 		if ResourceLoader.exists(path):
-			if RegistryIO.is_resource_matching_restriction(current_registry, load(path)):
+			if RegistryIO.does_resource_match_class_restrictions(load(path), all_class_restrictions):
 				var status := RegistryIO.add_entry(current_registry, ResourceUID.path_to_uid(path))
 				n_added += int(status == OK)
+
 		elif path.ends_with("/"):
-			var matching_resources := RegistryIO.dir_get_matching_resources(
-				current_registry,
-				path,
-				true,
-			)
-			for res in matching_resources:
-				var status := RegistryIO.add_entry(
-					current_registry,
-					ResourceUID.path_to_uid(res.resource_path),
-				)
-				n_added += int(status == OK)
+			for scan_ruleset in scan_rulesets:
+				var matching_resources := RegistryIO.dir_get_matching_resources(path, scan_ruleset, "", true)
+				for res in matching_resources:
+					var status := RegistryIO.add_entry(
+						current_registry,
+						ResourceUID.path_to_uid(res.resource_path),
+					)
+					n_added += int(status == OK)
 
 	print_rich("[color=%s]Added %s new Resources to the registry.[/color]" % [LOGGING_INFO_COLOR, n_added])
 	update_view()
@@ -198,10 +233,13 @@ func update_view() -> void:
 		dynamic_table.set_data(empty_data)
 		return
 
-	add_entry_container.visible = true
-	_setup_add_entry()
+	var table_state := [dynamic_table.focused_row, dynamic_table.focused_col, dynamic_table.selected_rows, dynamic_table._last_column_sorted, dynamic_table._ascending]
+	var focus_owner := get_viewport().gui_get_focus_owner() if get_viewport() else null
+	var table_had_focus := focus_owner and (dynamic_table == focus_owner or dynamic_table.is_ancestor_of(focus_owner))
 
-	var resources: Dictionary[StringName, Resource] = current_registry.load_all_blocking() # WARNING: Blocking! # Source erreur
+	add_entry_container.visible = true
+
+	var resources: Dictionary[StringName, Resource] = current_registry.load_all_blocking()
 	set_columns_data(resources.values())
 	entries_data.clear()
 	for uid in current_registry.get_all_uids():
@@ -209,7 +247,7 @@ func update_view() -> void:
 		if RegistryIO.is_uid_valid(uid):
 			entry_data.append_array(get_res_row_data(current_registry.load_entry(uid)))
 		else:
-			entry_data[UID_COLUMN] = "(!) " + uid
+			entry_data[UID_COLUMN] = INVALID_UID
 			entry_data.append_array(get_res_row_data(null))
 		entries_data.append(entry_data)
 
@@ -228,7 +266,53 @@ func update_view() -> void:
 					column.current_width = current_cache_data.property_columns_widths[prop_name]
 
 	dynamic_table.set_data(entries_data)
-	dynamic_table.ordering_data(STRINGID_COLUMN, true)
+
+	dynamic_table.ordering_data(table_state[3], table_state[4])
+	if table_had_focus:
+		dynamic_table.grab_focus()
+		dynamic_table.set_selected_cell(table_state[0], table_state[1])
+		dynamic_table.selected_rows = table_state[2]
+
+
+func do_edit_menu_action(action_id: int) -> void:
+	if not current_registry:
+		return
+	match action_id:
+		EditMenuAction.DELETE_ENTRIES:
+			_ask_confirm_delete_entries()
+		EditMenuAction.COPY_STRING_ID:
+			DisplayServer.clipboard_set(get_row_resource_string_id(dynamic_table.focused_row))
+		EditMenuAction.COPY_UID:
+			DisplayServer.clipboard_set(get_row_resource_uid(dynamic_table.focused_row))
+		EditMenuAction.SHOW_IN_FILESYSTEM:
+			var uid := get_row_resource_uid(dynamic_table.focused_row)
+			var path := ResourceUID.uid_to_path(uid)
+			EditorInterface.get_file_system_dock().navigate_to_path(path)
+		EditMenuAction.CUT_CELL_VALUE:
+			var row := dynamic_table.focused_row
+			var col := dynamic_table.focused_col
+			var value: Variant = dynamic_table.get_cell_value(row, col)
+			if not dynamic_table.is_cell_invalid(row, col):
+				clipboard = value
+				_on_cell_edited(row, col, value, null)
+		EditMenuAction.COPY_CELL_VALUE:
+			var row := dynamic_table.focused_row
+			var col := dynamic_table.focused_col
+			var value: Variant = dynamic_table.get_cell_value(row, col)
+			if not dynamic_table.is_cell_invalid(row, col):
+				clipboard = value
+		EditMenuAction.PASTE_TO_CELL:
+			var row := dynamic_table.focused_row
+			var col := dynamic_table.focused_col
+			var value: Variant = dynamic_table.get_cell_value(row, col)
+			if not dynamic_table.is_cell_invalid(row, col):
+				_on_cell_edited(row, col, value, clipboard)
+		EditMenuAction.SELECT_ALL:
+			_select_all()
+		EditMenuAction.INVERT_SELECTION:
+			_invert_selection()
+		EditMenuAction.UNSELECT:
+			_unselect()
 
 
 func is_property_disabled(property_info: Dictionary) -> bool:
@@ -237,18 +321,18 @@ func is_property_disabled(property_info: Dictionary) -> bool:
 
 func set_columns_data(resources: Array[Resource]) -> void:
 	properties_column_info.clear()
-	var found_props := { }
-	for res: Resource in resources:
-		if not res:
-			continue
+	var found_props := _collect_props(resources)
+	var grouped := _group_props_by_class(found_props)
 
-		for prop: Dictionary in res.get_property_list():
-			found_props[prop[&"name"]] = prop
-			prop[&"owner_object"] = res
+	var ordered_groups: Array[String] = ClassUtils.sort_by_inheritance(grouped.keys())
+	if not current_cache_data.parent_props_first:
+		ordered_groups.reverse()
 
-	for prop: Dictionary in found_props.values():
-		if _can_display_property(prop):
-			properties_column_info.append(prop)
+	for class_str: String in ordered_groups:
+		for prop_name: StringName in grouped[class_str]:
+			var prop := found_props[prop_name]
+			if _can_display_property(prop) or ClassUtils.is_class_property(prop):
+				properties_column_info.append(prop)
 
 
 func get_res_row_data(res: Resource) -> Array[Variant]:
@@ -257,7 +341,7 @@ func get_res_row_data(res: Resource) -> Array[Variant]:
 
 	var row: Array[Variant] = []
 	for prop: Dictionary in properties_column_info:
-		if is_property_disabled(prop):
+		if is_property_disabled(prop) or ClassUtils.is_class_property(prop):
 			continue
 		if prop[&"name"] in res:
 			row.append(res.get(prop[&"name"]))
@@ -267,9 +351,9 @@ func get_res_row_data(res: Resource) -> Array[Variant]:
 
 
 func get_row_resource_uid(row: int) -> StringName:
-	var uid: Variant = dynamic_table.get_cell_value(row, UID_COLUMN)
-	if uid and uid is StringName:
-		return uid
+	var string_id: Variant = dynamic_table.get_cell_value(row, STRINGID_COLUMN)
+	if string_id and string_id is StringName:
+		return current_registry.get_uid(string_id)
 	else:
 		return &""
 
@@ -279,31 +363,44 @@ func get_row_resource_string_id(row: int) -> StringName:
 	return string_id
 
 
-func _on_drag_begin() -> void:
-	if not current_registry:
-		drag_and_drop_info_panel.visible = false
-		return
-	var drag_data: Variant = get_viewport().gui_get_drag_data()
-	var can_drop := drag_data != null and _can_drop_data(Vector2.ZERO, drag_data)
-	drag_and_drop_info_panel.visible = can_drop or current_registry.is_empty()
-	focus_panel.visible = can_drop
+func toggle_edit_menu_items(edit_menu: PopupMenu) -> void:
+	var row := dynamic_table.focused_row
+	var col := dynamic_table.focused_col
+	var has_selected_cell := -1 not in [row, col]
+	var has_selected_row: = row != -1
+	var cell_value: Variant = dynamic_table.get_cell_value(row, col) if has_selected_cell else null
+	var cant_be_cut := col in [UID_COLUMN, STRINGID_COLUMN]
+	var is_cell_invalid: bool = cell_value is String and cell_value == dynamic_table.CELL_INVALID
+	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.DELETE_ENTRIES), !has_selected_row)
+	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.COPY_STRING_ID), !has_selected_row)
+	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.COPY_UID), !has_selected_row)
+	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.SHOW_IN_FILESYSTEM), !has_selected_row)
+	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.CUT_CELL_VALUE), !has_selected_cell or cant_be_cut or is_cell_invalid)
+	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.COPY_CELL_VALUE), !has_selected_cell or is_cell_invalid)
+	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.PASTE_TO_CELL), !has_selected_cell or is_cell_invalid)
 
+	for select_action: int in [EditMenuAction.SELECT_ALL, EditMenuAction.INVERT_SELECTION, EditMenuAction.UNSELECT]:
+		edit_menu.set_item_disabled(edit_menu.get_item_index(select_action), false)
 
-func _on_drag_end() -> void:
-	drag_and_drop_info_panel.hide()
-	focus_panel.hide()
+	if dynamic_table.selected_rows.size() > 1:
+		edit_menu.set_item_text(
+			edit_menu.get_item_index(EditMenuAction.DELETE_ENTRIES),
+			"Delete Entries (%s)" % dynamic_table.selected_rows.size(),
+		)
+	else:
+		edit_menu.set_item_text(edit_menu.get_item_index(EditMenuAction.DELETE_ENTRIES), "Delete Entry")
 
 
 func _build_columns() -> Array[DynamicTable.ColumnConfig]:
 	var columns: Array[DynamicTable.ColumnConfig] = []
 
 	var string_id_column: DynamicTable.ColumnConfig = DynamicTable.ColumnConfig.new.callv(STRINGID_COLUMN_CONFIG)
-	string_id_column.custom_font_color = get_theme_color("font_hover_pressed_color", "Editor")
+	string_id_column.custom_font_color = get_theme_color(&"accent_color", &"Editor")
 	string_id_column.h_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	columns.append(string_id_column) #0
 
 	var uid_column: DynamicTable.ColumnConfig = DynamicTable.ColumnConfig.new.callv(UID_COLUMN_CONFIG)
-	uid_column.custom_font_color = get_theme_color("disabled_font_color", "Editor")
+	uid_column.custom_font_color = get_theme_color(&"disabled_font_color", &"Editor")
 	uid_column.property_hint = PROPERTY_HINT_FILE
 	columns.append(uid_column) #1
 
@@ -333,6 +430,36 @@ func _build_columns() -> Array[DynamicTable.ColumnConfig]:
 		columns.append(column)
 
 	return columns
+
+
+func _collect_props(resources: Array[Resource]) -> Dictionary[StringName, Dictionary]:
+	var found_props: Dictionary[StringName, Dictionary] = { }
+	for res: Resource in resources:
+		if res:
+			for prop: Dictionary in res.get_property_list():
+				prop[&"owner_object"] = res
+				found_props[prop[&"name"]] = prop
+	return found_props
+
+
+func _group_props_by_class(found_props: Dictionary) -> Dictionary[String, Array]:
+	var grouped: Dictionary[String, Array] = { }
+	var current_group: Array[String] = []
+	var current_class: String
+
+	for prop: Dictionary in found_props.values():
+		if ClassUtils.is_class_property(prop):
+			if current_group.size() > 0:
+				grouped[current_class] = current_group
+			current_group = [prop[&"name"]]
+			current_class = ClassUtils.get_class_name_or_path_from_prop(prop)
+		else:
+			current_group.append(prop[&"name"])
+
+	if current_group.size() > 0:
+		grouped[current_class] = current_group
+
+	return grouped
 
 
 func _can_display_property(property_info: Dictionary) -> bool:
@@ -392,12 +519,15 @@ func _edit_entry_property(entry: StringName, property: StringName, old_value: Va
 		return
 
 	res.set(property, new_value)
+	var old_is_string := typeof(old_value) in [TYPE_STRING, TYPE_STRING_NAME]
+	var new_is_string := typeof(res.get(property)) in [TYPE_STRING, TYPE_STRING_NAME]
 	print_rich(
-		"[color=%s]Set %s from %s to %s[/color]" % [
+		"[color=%s]Set %s—>%s from %s to %s[/color]" % [
 			LOGGING_INFO_COLOR,
+			current_registry.get_string_id(uid),
 			property,
-			old_value,
-			res.get(property),
+			'"' + old_value + '"' if old_is_string else old_value,
+			'"' + res.get(property) + '"' if new_is_string else res.get(property),
 		],
 	)
 
@@ -416,15 +546,64 @@ func _setup_add_entry() -> void:
 		_res_picker.queue_free()
 	_res_picker = EditorResourcePicker.new()
 	_res_picker.custom_minimum_size = Vector2(240, 0)
-	if current_registry._class_restriction:
-		_res_picker.base_type = current_registry._class_restriction
-	else:
-		_res_picker.base_type = "Resource"
+
+	_res_picker.base_type = "Resource"
+	var settings := RegistryIO.get_registry_settings(current_registry)
+
+	if settings.has_any_class_restrictions():
+		var all_class_restrictions_usable_strings: PackedStringArray
+		for restriction in settings.get_all_class_restrictions():
+			if not RegistryIO.is_quoted_string(restriction):
+				all_class_restrictions_usable_strings.append(restriction)
+			else:
+				var script: Script = load(RegistryIO.unquote(restriction))
+				all_class_restrictions_usable_strings.append(ClassUtils.get_type_name(script))
+		if not all_class_restrictions_usable_strings.is_empty():
+			_res_picker.base_type = ",".join(all_class_restrictions_usable_strings)
+
 	resource_picker_container.add_child(_res_picker)
 	_texture_rect_parent = _res_picker.get_child(0)
 	_res_picker.resource_changed.connect(_on_res_picker_resource_changed)
+	_res_picker.resource_selected.connect(_on_res_picker_resource_selected)
 	_toggle_add_entry_button()
 	entry_name_line_edit.text = ""
+
+
+func _add_entry_from_picker(res: Resource, string_id: StringName) -> void:
+	var res_is_file := res.resource_path and ResourceLoader.exists(res.resource_path)
+	if not res_is_file:
+		var current_dir := EditorInterface.get_current_path().get_base_dir()
+		var save_path := current_dir.path_join(str(string_id) + ".tres")
+		if ResourceLoader.exists(save_path):
+			_print_fake_error("A file already exists at '%s'. Choose a different String ID or save the resource manually first." % save_path)
+			return
+		var save_status := ResourceSaver.save(res, save_path, ResourceSaver.FLAG_CHANGE_PATH)
+		if save_status != OK:
+			_print_fake_error("Failed to save resource to '%s'." % save_path)
+			return
+		EditorInterface.get_editor_toaster().push_toast("Resource saved to %s" % save_path)
+		res = load(save_path) # Required because of race condition shinenigans I guess
+
+	var uid := ResourceUID.path_to_uid(res.resource_path)
+
+	var adding_status := RegistryIO.add_entry(current_registry, uid, string_id)
+	match adding_status:
+		OK:
+			if res_is_file:
+				_res_picker.edited_resource = null
+			entry_name_line_edit.text = ""
+			_toggle_add_entry_button()
+			update_view()
+		ERR_ALREADY_EXISTS:
+			_print_fake_error("An entry with the same UID already exists in the registry.")
+		ERR_CANT_ACQUIRE_RESOURCE:
+			_print_fake_error("This resource is not saved as a file. Click [b]⌄[/b] then [b]Save[/b] on the resource picker to save it first.")
+		ERR_INVALID_PARAMETER:
+			_print_fake_error("The String ID is invalid. It must not start with 'uid://'.")
+		ERR_DATABASE_CANT_WRITE:
+			_print_fake_error("This resource doesn't match the registry class restriction.")
+		_:
+			_print_fake_error("Failed to add entry to the registry.")
 
 
 func _toggle_add_entry_button() -> void:
@@ -434,87 +613,23 @@ func _toggle_add_entry_button() -> void:
 
 
 func _toggle_edit_context_menu_items() -> void:
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.DELETE_ENTRIES), dynamic_table.focused_row == -1)
-
-	if dynamic_table.selected_rows.size() > 1:
-		edit_context_menu.set_item_text(
-			edit_context_menu.get_item_index(EditMenuAction.DELETE_ENTRIES),
-			"Delete Entries (%s)" % dynamic_table.selected_rows.size(),
-		)
-	else:
-		edit_context_menu.set_item_text(edit_context_menu.get_item_index(EditMenuAction.DELETE_ENTRIES), "Delete Entry")
-
-	var has_selected_cell := -1 not in [dynamic_table.focused_row, dynamic_table.focused_col]
-	var cant_be_cut := dynamic_table.focused_col in [UID_COLUMN, STRINGID_COLUMN]
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.CUT_CELL_VALUE), !has_selected_cell or cant_be_cut)
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.COPY_CELL_VALUE), !has_selected_cell)
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.PASTE_TO_CELL), !has_selected_cell)
-
-	var is_resource_cell := has_selected_cell and dynamic_table.get_column(dynamic_table.focused_col).is_resource_column()
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.INSPECT_RESOURCE), !is_resource_cell)
-
-	var has_selected_row: = dynamic_table.focused_row != -1
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.COPY_STRING_ID), !has_selected_row)
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.COPY_UID), !has_selected_row)
-	edit_context_menu.set_item_disabled(edit_context_menu.get_item_index(EditMenuAction.SHOW_IN_FILESYSTEM), !has_selected_row)
-
-
-func do_edit_menu_action(action_id: int) -> void:
-	if not current_registry:
-		return
-	match action_id:
-		EditMenuAction.DELETE_ENTRIES:
-			_ask_confirm_delete_entries()
-		EditMenuAction.COPY_STRING_ID:
-			DisplayServer.clipboard_set(get_row_resource_string_id(dynamic_table.focused_row))
-		EditMenuAction.COPY_UID:
-			DisplayServer.clipboard_set(get_row_resource_uid(dynamic_table.focused_row))
-		EditMenuAction.SHOW_IN_FILESYSTEM:
-			var uid := get_row_resource_uid(dynamic_table.focused_row)
-			var path := ResourceUID.uid_to_path(uid)
-			EditorInterface.get_file_system_dock().navigate_to_path(path)
-		EditMenuAction.INSPECT_RESOURCE:
-			var row := dynamic_table.focused_row
-			var col := dynamic_table.focused_col
-			if -1 not in [row, col]:
-				var value: Variant = dynamic_table.get_cell_value(row, col)
-				if value is Resource:
-					EditorInterface.edit_resource(value)
-		EditMenuAction.CUT_CELL_VALUE:
-			var row := dynamic_table.focused_row
-			var col := dynamic_table.focused_col
-			var value: Variant = dynamic_table.get_cell_value(row, col)
-			clipboard = value
-			_on_cell_edited(row, col, value, null)
-		EditMenuAction.COPY_CELL_VALUE:
-			var row := dynamic_table.focused_row
-			var col := dynamic_table.focused_col
-			var value: Variant = dynamic_table.get_cell_value(row, col)
-			clipboard = value
-		EditMenuAction.PASTE_TO_CELL:
-			var row := dynamic_table.focused_row
-			var col := dynamic_table.focused_col
-			var value: Variant = dynamic_table.get_cell_value(row, col)
-			_on_cell_edited(row, col, value, clipboard)
-		EditMenuAction.SELECT_ALL:
-			_select_all()
-		EditMenuAction.INVERT_SELECTION:
-			_invert_selection()
-		EditMenuAction.UNSELECT:
-			_unselect()
+	toggle_edit_menu_items(edit_context_menu)
 
 
 func _delete_selected_entries() -> void:
 	for row_idx: int in dynamic_table.selected_rows:
 		var uid := get_row_resource_uid(row_idx)
-		RegistryIO.erase_entry(current_registry, uid)
+		if RegistryIO.erase_entry(current_registry, uid) != OK:
+			_print_fake_error(
+				"Failed to remove %s from %s." % [uid, current_registry.resource_path.get_file()],
+			)
 
 	dynamic_table.set_selected_cell(-1, -1) # cancel current selection
 	update_view()
 
 
 func _select_all() -> void:
-	dynamic_table.selected_rows = range(dynamic_table._total_rows)
+	dynamic_table.select_all_rows()
 	dynamic_table.queue_redraw()
 
 
@@ -533,8 +648,28 @@ func _unselect() -> void:
 	dynamic_table.queue_redraw()
 
 
-func _warn_unimplemented() -> void:
-	push_warning("This feature is not implemented yet. Demand to see my manager !")
+func _print_fake_error(message: String) -> void:
+	print_rich(
+		"[color=%s]● [b]ERROR:[/b] %s[/color]" % [
+			EditorThemeUtils.color_error.to_html(false),
+			message,
+		],
+	)
+
+
+func _on_drag_begin() -> void:
+	if not current_registry:
+		drag_and_drop_info_panel.visible = false
+		return
+	var drag_data: Variant = get_viewport().gui_get_drag_data()
+	var can_drop := drag_data != null and _can_drop_data(Vector2.ZERO, drag_data)
+	drag_and_drop_info_panel.visible = can_drop or current_registry.is_empty()
+	focus_panel.visible = can_drop
+
+
+func _on_drag_end() -> void:
+	drag_and_drop_info_panel.hide()
+	focus_panel.hide()
 
 
 func _on_cell_selected(row: int, column: int) -> void:
@@ -542,24 +677,28 @@ func _on_cell_selected(row: int, column: int) -> void:
 	# but supposedly related to switching selected cell with arrow keys. Only report: 'Abort trap: 6'
 	#print("Cell selected on row ", row, ", column ", column, " Cell value: ", dynamic_table.get_cell_value(row, column)) #, " Row value: ", dynamic_table.get_row_value(row))
 	if row != -1 and column != -1:
-		var uid: StringName = get_row_resource_uid(row)
-		if RegistryIO.is_uid_valid(uid):
-			_uid_resource_to_inspect = uid
+		var cell_value: Variant = dynamic_table.get_cell_value(row, column)
+		if cell_value is Resource:
+			_subresource_to_inspect = cell_value
+			_uid_resource_to_inspect = ""
+		else:
+			_subresource_to_inspect = null
+			var uid: StringName = get_row_resource_uid(row)
+			if RegistryIO.is_uid_valid(uid):
+				_uid_resource_to_inspect = uid
 
 
-func _on_cell_right_selected(row: int, column: int, mouse_pos: Vector2) -> void:
-	#print("Cell right selected on row ", row, ", column ", column, " Mouse position x: ", mouse_pos.x, " y: ", mouse_pos.y)
+func _on_cell_right_selected(row: int, _column: int, _mouse_pos: Vector2) -> void:
 	if (row >= 0): # ignore header cells
 		edit_context_menu.popup(Rect2(DisplayServer.mouse_get_position(), Vector2.ZERO))
 
 
-func _on_multiple_rows_selected(rows: Array) -> void:
+func _on_multiple_rows_selected(_rows: Array) -> void:
 	#print("Multiple row selected : ", rows)
 	pass
 
 
 func _on_cell_edited(row: int, column: int, old_value: Variant, new_value: Variant) -> void:
-	#print("Cell edited on row ", row, ", column ", column, " Old value: ", old_value, " New value: ", new_value)
 	if column not in [UID_COLUMN, STRINGID_COLUMN]:
 		var entry := get_row_resource_uid(row)
 		var col_config: DynamicTable.ColumnConfig = dynamic_table.get_column(column)
@@ -569,13 +708,14 @@ func _on_cell_edited(row: int, column: int, old_value: Variant, new_value: Varia
 	elif column == STRINGID_COLUMN and new_value:
 		RegistryIO.rename_entry(current_registry, old_value, new_value)
 	elif column == UID_COLUMN and new_value:
-		RegistryIO.change_entry_uid(current_registry, old_value, new_value)
+		var old_uid := get_row_resource_uid(row) # Needed because the cell might store uid://<invalid>
+		RegistryIO.change_entry_uid(current_registry, old_uid, new_value)
 	update_view()
 
 
-func _on_header_clicked(column: int) -> void:
-	pass
+func _on_header_clicked(_column: int) -> void:
 	#print("Header clicked on column ", column)
+	pass
 
 
 func _on_column_resized(column: int, new_width: float) -> void:
@@ -592,7 +732,7 @@ func _on_column_resized(column: int, new_width: float) -> void:
 	current_cache_data.save()
 
 
-func _on_inspector_property_edited(property: StringName) -> void:
+func _on_inspector_property_edited(_property: StringName) -> void:
 	var object := EditorInterface.get_inspector().get_edited_object()
 	if object is not Resource or not current_registry:
 		return
@@ -615,6 +755,11 @@ func _on_res_picker_resource_changed(_new_resource: Resource) -> void:
 	_toggle_add_entry_button()
 
 
+func _on_res_picker_resource_selected(resource: Resource, inspect: bool) -> void:
+	if inspect:
+		EditorInterface.edit_resource(resource)
+
+
 func _on_delete_entries_confirmation_dialog_confirmed() -> void:
 	_delete_selected_entries()
 
@@ -623,25 +768,13 @@ func _on_edit_context_menu_about_to_popup() -> void:
 	_toggle_edit_context_menu_items()
 
 
+func _on_new_entry_text_submitted(_new_text: String) -> void:
+	_on_add_entry_button_pressed()
+
+
 func _on_add_entry_button_pressed() -> void:
 	_toggle_add_entry_button()
 	if add_entry_button.disabled:
 		return
 
-	var res: Resource = _res_picker.edited_resource
-	var string_id: StringName = StringName(entry_name_line_edit.text)
-	var path := res.resource_path
-	var uid := ResourceUID.path_to_uid(path)
-
-	var status := RegistryIO.add_entry(current_registry, uid, string_id)
-	if status == OK:
-		_res_picker.edited_resource = null
-		entry_name_line_edit.text = ""
-		_toggle_add_entry_button()
-		update_view()
-	else:
-		print_rich(
-			"[color=%s]● [b]ERROR:[/b] Invalid Resource Error: are you sure it is saved as a file ?[/color]" % [
-				EditorThemeUtils.color_error.to_html(false),
-			],
-		)
+	_add_entry_from_picker(_res_picker.edited_resource, StringName(entry_name_line_edit.text))

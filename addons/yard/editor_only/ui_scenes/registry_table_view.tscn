@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://crnac01bnyk3"]
+[gd_scene load_steps=14 format=3 uid="uid://crnac01bnyk3"]
 
 [ext_resource type="Script" uid="uid://tahli441tq7q" path="res://addons/yard/editor_only/ui_scenes/registry_table_view.gd" id="1_isv8r"]
 [ext_resource type="Script" uid="uid://0fmlvbrxn2lf" path="res://addons/yard/editor_only/classes/editor_icon_popup_menu.gd" id="2_8g0vx"]
@@ -39,6 +39,18 @@ border_width_right = 2
 border_width_bottom = 2
 corner_detail = 1
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p6h1j"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_ae6j4"]
+command_or_control_autoremap = true
+keycode = 92
+unicode = 92
+
+[sub_resource type="Shortcut" id="Shortcut_8bvbn"]
+resource_name = "Toggle Files Panel"
+events = [SubResource("InputEventKey_ae6j4")]
+metadata/original = [SubResource("InputEventKey_ae6j4")]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3v8u8"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -66,40 +78,37 @@ script = ExtResource("1_isv8r")
 [node name="EditContextMenu" type="PopupMenu" parent="."]
 unique_name_in_owner = true
 size = Vector2i(130, 65)
-item_count = 13
+item_count = 12
 item_0/text = "Delete Entry"
 item_0/id = 0
 item_1/text = "Copy String ID"
 item_1/id = 1
 item_2/text = "Copy UID"
 item_2/id = 2
-item_3/text = "Show In Filesystem"
+item_3/text = "Show in FileSystem"
 item_3/id = 3
 item_4/id = 100
 item_4/separator = true
-item_5/text = "Edit Resource"
-item_5/id = 4
-item_6/text = "Cut Cell Value"
-item_6/id = 5
-item_7/text = "Copy Cell Value"
-item_7/id = 6
-item_8/text = "Paste to Cell"
-item_8/id = 7
-item_9/id = 8
-item_9/separator = true
-item_10/text = "Select All"
-item_10/id = 9
-item_11/text = "Invert Selection"
-item_11/id = 10
-item_12/text = "Unselect"
-item_12/id = 11
+item_5/text = "Cut Cell Value"
+item_5/id = 5
+item_6/text = "Copy Cell Value"
+item_6/id = 6
+item_7/text = "Paste to Cell"
+item_7/id = 7
+item_8/id = 8
+item_8/separator = true
+item_9/text = "Select All"
+item_9/id = 9
+item_10/text = "Invert Selection"
+item_10/id = 10
+item_11/text = "Unselect"
+item_11/id = 11
 script = ExtResource("2_8g0vx")
 icon_names = Dictionary[int, String]({
 0: "Remove",
 1: "ActionCopy",
 2: "Instance",
 3: "ShowInFileSystem",
-4: "Edit",
 5: "ActionCut",
 6: "ActionCopy",
 7: "ActionPaste"
@@ -173,6 +182,7 @@ text = "Drop resource files here to add them to the registry."
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_p6h1j")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
 layout_mode = 2
@@ -180,7 +190,9 @@ layout_mode = 2
 [node name="ToggleRegistryPanelButton" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+tooltip_text = "Toggle Files Panel"
 theme_type_variation = &"FlatButton"
+shortcut = SubResource("Shortcut_8bvbn")
 script = ExtResource("3_5vsn3")
 icon_name = "Back"
 
@@ -202,6 +214,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 placeholder_text = "String ID"
+keep_editing_on_text_submit = true
 
 [node name="AddEntryButton" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer/AddEntryContainer"]
 unique_name_in_owner = true

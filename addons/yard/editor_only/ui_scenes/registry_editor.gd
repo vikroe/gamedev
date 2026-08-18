@@ -25,26 +25,36 @@ const EditMenuAction := RegistryTableView.EditMenuAction # Enum
 const Namespace := preload("res://addons/yard/editor_only/namespace.gd")
 const PluginCFG := Namespace.PluginCFG
 const RegistryIO := Namespace.RegistryIO
+const ClassUtils := Namespace.ClassUtils
 const EditorStateData := Namespace.YardEditorCache.EditorStateData
+const RegistryCacheData := Namespace.YardEditorCache.RegistryCacheData
 const RegistriesItemList := Namespace.RegistriesItemList
 const RegistryTableView := Namespace.RegistryTableView
 const NewRegistryDialog := Namespace.NewRegistryDialog
 const AnyIcon := Namespace.AnyIcon
 const FuzzySearch := Namespace.FuzzySearch
 const FuzzySearchResult := FuzzySearch.FuzzySearchResult
+const BUILTIN_RESOURCE_PROPERTIES: Array[StringName] = RegistryCacheData.BUILTIN_RESOURCE_PROPERTIES
 
-const ACCELERATORS: Dictionary = {
-	FileMenuAction.NEW: KEY_MASK_CMD_OR_CTRL | KEY_N,
-	FileMenuAction.REOPEN_CLOSED: KEY_MASK_SHIFT | KEY_MASK_CMD_OR_CTRL | KEY_T,
-	FileMenuAction.CLOSE: KEY_MASK_CMD_OR_CTRL | KEY_W,
+const ACCELERATORS_WIN: Dictionary = {
+	FileMenuAction.NEW: KEY_MASK_CTRL | KEY_N,
+	FileMenuAction.REOPEN_CLOSED: KEY_MASK_SHIFT | KEY_MASK_CTRL | KEY_T,
+	FileMenuAction.CLOSE: KEY_MASK_CTRL | KEY_W,
+	FileMenuAction.MOVE_UP: KEY_MASK_SHIFT | KEY_MASK_ALT | KEY_UP,
+	FileMenuAction.MOVE_DOWN: KEY_MASK_SHIFT | KEY_MASK_ALT | KEY_DOWN,
+}
+
+const ACCELERATORS_MAC: Dictionary = {
+	FileMenuAction.NEW: KEY_MASK_META | KEY_N,
+	FileMenuAction.REOPEN_CLOSED: KEY_MASK_SHIFT | KEY_MASK_META | KEY_T,
+	FileMenuAction.CLOSE: KEY_MASK_META | KEY_W,
 	FileMenuAction.MOVE_UP: KEY_MASK_SHIFT | KEY_MASK_ALT | KEY_UP,
 	FileMenuAction.MOVE_DOWN: KEY_MASK_SHIFT | KEY_MASK_ALT | KEY_DOWN,
 }
 
 var _editor_state_data: EditorStateData
 var _session_closed_uids: Array[String] = [] # Array[uid]
-var _file_dialog: EditorFileDialog # TODO: refactor as Node in packed scene
-var _file_dialog_option: FileMenuAction = FileMenuAction.NONE
+var _file_dialog: EditorFileDialog
 var _current_registry_uid: String = ""
 var _fuz := FuzzySearch.new()
 
@@ -55,6 +65,7 @@ var _fuz := FuzzySearch.new()
 @onready var registry_settings_button: Button = %RegistrySettingsButton
 @onready var refresh_view_button: Button = %RefreshViewButton
 @onready var reindex_button: Button = %ReindexButton
+@onready var rescan_button: Button = %RescanButton
 @onready var registries_filter: LineEdit = %RegistriesFilter
 @onready var registries_container: VBoxContainer = %RegistriesContainer
 @onready var registries_itemlist: RegistriesItemList = %RegistriesItemList
@@ -65,10 +76,21 @@ var _fuz := FuzzySearch.new()
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint() or EditorInterface.get_edited_scene_root() == self:
+		return
+
 	EditorInterface.get_resource_filesystem().filesystem_changed.connect(_on_filesystem_changed)
 
 	_file_dialog = EditorFileDialog.new()
 	_file_dialog.access = EditorFileDialog.ACCESS_RESOURCES
+	_file_dialog.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
+	_file_dialog.title = tr("Open Registry")
+	var filter := ", ".join(
+		RegistryIO.REGISTRY_FILE_EXTENSIONS.map(
+			func(e: String) -> String: return "*.%s" % e
+		),
+	)
+	_file_dialog.add_filter(filter, "Registries")
 	_file_dialog.file_selected.connect(_on_file_dialog_action)
 	add_child(_file_dialog)
 
@@ -81,6 +103,7 @@ func _ready() -> void:
 	columns_menu_button.get_popup().hide_on_checkable_item_selection = false
 	registries_itemlist.registries_dropped.connect(_on_itemlist_registries_dropped)
 	registry_table_view.toggle_registry_panel_button.pressed.connect(_on_toggle_registries_pressed)
+	new_registry_dialog.settings_saved.connect(_on_new_registry_dialog_settings_saved)
 
 	# Fuzzy Search settings
 	_fuz.max_results = 20
@@ -113,10 +136,14 @@ func open_registry(registry: Registry) -> void:
 		_editor_state_data = _editor_state_data.save_and_reload()
 	_update_registries_itemlist()
 	_editor_state_data.add_recent(registry)
+
+	if RegistryIO.get_registry_settings(registry).auto_rescan:
+		RegistryIO.sync_from_scan_directories(registry)
+
 	select_registry(uid)
 
 
-## Close a registry, ask for save if not saved, and remove it from the list
+## Close a registry, which removes it from the registry list and from memory
 func close_registry(uid: String) -> void:
 	assert(_editor_state_data.opened_registries.has(uid))
 	_editor_state_data.opened_registries.erase(uid)
@@ -161,10 +188,10 @@ func select_registry(uid: String) -> void:
 	if EditorInterface.get_inspector().get_edited_object() != registry:
 		EditorInterface.inspect_object(registry, "", true)
 
-	#print("registry selected:  ", registry.resource_path, " (", uid, ")")
-	RegistryIO.sync_registry_entries_from_scan_dir(registry)
 	registry_table_view.current_registry = registry
 	_toggle_visibility_topbar_buttons()
+	_toggle_file_menu_items()
+	_toggle_registry_context_menu_items()
 
 
 func unselect_registry() -> void:
@@ -183,42 +210,19 @@ func _setup_accelerators() -> void:
 	# and reuse already registered ones using `EditorSettings.get_shortcut()`
 	# https://github.com/godotengine/godot/pull/102889
 	var file_menu := file_menu_button.get_popup()
-	for action: FileMenuAction in ACCELERATORS:
+	var is_mac := OS.get_name() == "macOS"
+	var accelerators := ACCELERATORS_MAC if is_mac else ACCELERATORS_WIN
+	var edit_accelerators := RegistryTableView.ACCELERATORS_MAC if is_mac else RegistryTableView.ACCELERATORS_WIN
+	for action: FileMenuAction in accelerators:
 		if file_menu.get_item_index(action) != -1:
-			file_menu.set_item_accelerator(file_menu.get_item_index(action), ACCELERATORS.get(action))
+			file_menu.set_item_accelerator(file_menu.get_item_index(action), accelerators.get(action))
 		if registry_context_menu.get_item_index(action) != -1:
-			registry_context_menu.set_item_accelerator(registry_context_menu.get_item_index(action), ACCELERATORS.get(action))
+			registry_context_menu.set_item_accelerator(registry_context_menu.get_item_index(action), accelerators.get(action))
 
 	var edit_menu := edit_menu_button.get_popup()
-	for action: EditMenuAction in registry_table_view.ACCELERATORS:
+	for action: EditMenuAction in edit_accelerators:
 		if edit_menu.get_item_index(action) != -1:
-			edit_menu.set_item_accelerator(edit_menu.get_item_index(action), registry_table_view.ACCELERATORS.get(action))
-
-
-func _populate_open_recent_submenu() -> void:
-	var file_menu := file_menu_button.get_popup()
-
-	var recent := PopupMenu.new()
-	for entry in _editor_state_data.recent_registry_uids:
-		if ResourceUID.has_id(ResourceUID.text_to_id(entry)):
-			recent.add_item(ResourceUID.uid_to_path(entry))
-	recent.add_separator()
-	recent.add_item(tr("Clear Recent Registries"), FileMenuAction.CLEAR_RECENT)
-	recent.set_item_disabled(recent.get_item_index(FileMenuAction.CLEAR_RECENT), recent.get_item_count() == 2) # only the "Clear" item
-	recent.id_pressed.connect(
-		func(id: int) -> void:
-			if id == FileMenuAction.CLEAR_RECENT:
-				_editor_state_data.clear_recent()
-				return
-			var uid := _editor_state_data.recent_registry_uids[id]
-			if RegistryIO.is_uid_valid(uid):
-				select_registry(uid) if _editor_state_data.opened_registries.has(uid) else open_registry(load(uid))
-	)
-
-	file_menu.set_item_submenu_node(
-		file_menu.get_item_index(FileMenuAction.OPEN_RECENT),
-		recent,
-	)
+			edit_menu.set_item_accelerator(edit_menu.get_item_index(action), edit_accelerators.get(action))
 
 
 ## Returns the index in the ItemList of the specified registry (by uid)
@@ -230,48 +234,39 @@ func _get_registry_list_index(uid: String) -> int:
 	return -1
 
 
-## Update the ItemList of opened registries, based on the filter and avoid
-## duplicates (mimicks the Script list behavior, showing path elements if needed)
+## Update the ItemList of opened registries based on the filter,
+## disambiguating duplicate names by prepending parent folders (mimicking the Script list).
 func _update_registries_itemlist() -> void:
 	registries_itemlist.set_block_signals(true)
 	registries_itemlist.clear()
 
-	if _editor_state_data.opened_registries.is_empty():
-		registries_itemlist.set_block_signals(false)
-		return
-
-	_editor_state_data = _editor_state_data.save_and_reload()
-	var all_uids: Array[String] = _editor_state_data.opened_registries.keys()
-
-	# Determine which uids to show using fuzzy search, based on LineEdit filter.
-	var display_name_by_uid := _build_registry_display_names(all_uids)
-	var filter_text := registries_filter.text.strip_edges()
-	var uids_to_show: Array[String] = []
-	if filter_text == "":
-		uids_to_show = all_uids
-	else:
-		_fuz.set_query(filter_text)
-		var targets := PackedStringArray()
-		for uid in all_uids:
-			# Fuzzy match on displayed names, mimicking the Godot Editor script list.
-			# To match on full resource paths, replace by the following :
-			# `targets.append(_editor_state_data.opened_registries[uid].resource_path)`
-			targets.append(display_name_by_uid[uid])
-		var fuzzy_results: Array = []
-		_fuz.search_all(targets, fuzzy_results) # sorted by score already
-		for res: FuzzySearchResult in fuzzy_results:
-			# res.original_index maps back to `targets` (thus to `all_uids`)
-			var idx: int = int(res.original_index)
-			if idx >= 0 and idx < all_uids.size():
-				uids_to_show.append(all_uids[idx])
-
-	for uid in uids_to_show:
-		_add_registry_to_itemlist(uid, display_name_by_uid[uid])
-
-	if _current_registry_uid:
-		_restore_selection(_current_registry_uid)
+	if not _editor_state_data.opened_registries.is_empty():
+		_editor_state_data = _editor_state_data.save_and_reload()
+		var all_uids: Array[String] = _editor_state_data.opened_registries.keys()
+		var display_name_by_uid := _build_registry_display_names(all_uids)
+		for uid in _get_uids_to_show(all_uids, display_name_by_uid):
+			_add_registry_to_itemlist(uid, display_name_by_uid[uid])
+		if _current_registry_uid:
+			_restore_selection(_current_registry_uid)
 
 	registries_itemlist.set_block_signals(false)
+
+
+# Fuzzy match on display names (mimicking the Godot script list).
+# To match on full paths instead: replace display_name_by_uid[uid] with the resource_path.
+func _get_uids_to_show(all_uids: Array[String], display_name_by_uid: Dictionary) -> Array[String]:
+	var filter_text := registries_filter.text.strip_edges()
+	if filter_text.is_empty():
+		return all_uids
+
+	_fuz.set_query(filter_text)
+	var targets := PackedStringArray(all_uids.map(func(uid: String) -> String: return display_name_by_uid[uid]))
+	var fuzzy_results: Array[FuzzySearchResult] = []
+	_fuz.search_all(targets, fuzzy_results)
+	var result: Array[String] = []
+	for r: FuzzySearchResult in fuzzy_results:
+		result.append(all_uids[r.original_index])
+	return result
 
 
 func _add_registry_to_itemlist(uid: String, display_name: String) -> int:
@@ -287,15 +282,20 @@ func _add_registry_to_itemlist(uid: String, display_name: String) -> int:
 
 
 func _resolve_registry_itemlist_icon(registry: Registry) -> Texture2D:
-	var restriction := registry._class_restriction
-	if restriction != "":
-		if RegistryIO.is_quoted_string(restriction):
-			var path := restriction.substr(1, restriction.length() - 2)
-			return AnyIcon.get_script_icon(ResourceLoader.load(path))
-		else:
-			var icon := AnyIcon.get_class_icon(restriction, &"Resource")
-			if icon:
-				return icon
+	var settings := RegistryIO.get_registry_settings(registry)
+
+	if settings.has_any_class_restrictions():
+		var all_class_restrictions := settings.get_all_class_restrictions()
+		var only_class_restriction := all_class_restrictions[0] if all_class_restrictions.size() == 1 else &""
+
+		if only_class_restriction:
+			if RegistryIO.is_quoted_string(only_class_restriction):
+				var path := only_class_restriction.substr(1, only_class_restriction.length() - 2)
+				return AnyIcon.get_script_icon(ResourceLoader.load(path))
+			else:
+				var icon := AnyIcon.get_class_icon(only_class_restriction, &"Resource")
+				if icon:
+					return icon
 
 	var custom_icon := AnyIcon.get_variant_icon(registry, &"Resource")
 	var registry_icon := AnyIcon.get_class_icon(&"Registry")
@@ -320,144 +320,79 @@ func _toggle_visibility_topbar_buttons() -> void:
 	refresh_view_button.visible = false #has_registry # TODO: add project setting for showing it based on user preference
 	reindex_button.visible = has_registry
 	reindex_button.disabled = not has_registry or registry_table_view.current_registry.get_indexed_properties().is_empty()
+	rescan_button.visible = has_registry and not RegistryIO.get_registry_settings(registry_table_view.current_registry).auto_rescan
 
 
-## Returns: uid -> display name in list.
-## Show basename; if duplicates, prepend parent folders until unique within that duplicate set.
+## Returns uid -> display name, showing basename and prepending parent folders to disambiguate duplicates.
 func _build_registry_display_names(uids: Array[String]) -> Dictionary:
-	var parts_by_uid: Dictionary = { } # uid -> Array[String] (path components, without "res://")
+	var parts_by_uid: Dictionary = { }
 	var groups: Dictionary = { } # basename -> Array[String] of uids
-	var result: Dictionary = { } # uid -> display name
+	var result: Dictionary = { }
 
-	# 1) Collect path parts and group by basename
 	for uid in uids:
-		var path := _editor_state_data.opened_registries[uid].resource_path
-		var rel := path
-		if rel.begins_with("res://"):
-			rel = rel.substr(6)
-
-		var parts := rel.split("/", false)
+		var path: String = _editor_state_data.opened_registries[uid].resource_path
+		var parts := path.trim_prefix("res://").split("/", false)
 		parts_by_uid[uid] = parts
+		groups.get_or_add(parts[-1], []).append(uid)
 
-		var base := parts[parts.size() - 1] if parts.size() > 0 else rel
-		if not groups.has(base):
-			groups[base] = []
-		groups[base].append(uid)
-
-	# 2) Disambiguate only the duplicate basenames (keep unique ones as plain filename)
-	for base: String in groups.keys():
+	for base: String in groups:
 		var group: Array = groups[base]
-
 		if group.size() == 1:
 			result[group[0]] = base
 			continue
 
-		# Compute how deep we might need to go for this group.
-		var max_depth := 0
-		for uid: String in group:
-			var parts: Array = parts_by_uid[uid]
-			max_depth = max(max_depth, parts.size())
-
-		# Increase suffix depth until names are unique within the group.
-		var level := 1 # 1 parent folder + filename
-		while true:
+		var max_depth: int = group.map(func(uid: String) -> int: return parts_by_uid[uid].size()).max()
+		var found_unique := false
+		for level in range(1, max_depth):
 			var seen: Dictionary = { }
-			var all_unique := true
-
 			for uid: String in group:
 				var parts: Array = parts_by_uid[uid]
-				var take: int = min(parts.size(), 1 + level)
-				var start := parts.size() - take
-				var label := "/".join(parts.slice(start, parts.size()))
+				var label := "/".join(parts.slice(parts.size() - min(parts.size(), 1 + level)))
 				result[uid] = label
-
-				if seen.has(label):
-					all_unique = false
-				else:
-					seen[label] = true
-
-			if all_unique:
+				seen[label] = seen.get(label, 0) + 1
+			if seen.values().max() == 1:
+				found_unique = true
 				break
 
-			level += 1
-			if 1 + level >= max_depth:
-				# Fallback: full relative path (still the best you can do if identical)
-				for uid: String in group:
-					var parts: Array = parts_by_uid[uid]
-					result[uid] = "/".join(parts)
-				break
+		if not found_unique:
+			for uid: String in group:
+				result[uid] = "/".join(parts_by_uid[uid])
 
 	return result
 
 
 func _toggle_file_menu_items() -> void:
 	var file_menu := file_menu_button.get_popup()
-	var disabled := !is_any_registry_selected()
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.COPY_PATH), disabled)
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.COPY_UID), disabled)
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.SHOW_IN_FILESYSTEM), disabled)
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.COPY_UID), disabled)
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.CLOSE), disabled)
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.CLOSE_ALL), disabled)
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.CLOSE_OTHER_TABS), disabled)
-	file_menu.set_item_disabled(file_menu.get_item_index(FileMenuAction.CLOSE_TABS_BELOW), disabled)
+	_toggle_generic_file_menu_items(file_menu)
 
-	var no_closed_uids := _session_closed_uids.is_empty()
 	file_menu.set_item_disabled(
 		file_menu.get_item_index(FileMenuAction.REOPEN_CLOSED),
-		no_closed_uids,
+		_session_closed_uids.is_empty(),
 	)
-
-	var idx := _get_registry_list_index(_current_registry_uid)
-	var is_last := idx == registries_itemlist.item_count - 1
-	var has_single_file := registries_itemlist.item_count == 1
-	var has_no_file := registries_itemlist.item_count == 0
-	file_menu.set_item_disabled(
-		file_menu.get_item_index(FileMenuAction.CLOSE_TABS_BELOW),
-		is_last,
-	)
-	file_menu.set_item_disabled(
-		file_menu.get_item_index(FileMenuAction.CLOSE_OTHER_TABS),
-		has_single_file or has_no_file,
-	)
-	file_menu.set_item_disabled(
-		file_menu.get_item_index(FileMenuAction.CLOSE_ALL),
-		has_no_file,
-	)
-
 	_populate_open_recent_submenu()
 
 
 func _toggle_registry_context_menu_items() -> void:
+	_toggle_generic_file_menu_items(registry_context_menu)
+
+
+func _toggle_generic_file_menu_items(menu: PopupMenu) -> void:
+	var no_registry := !is_any_registry_selected()
+	for action: FileMenuAction in [
+		FileMenuAction.COPY_PATH,
+		FileMenuAction.COPY_UID,
+		FileMenuAction.SHOW_IN_FILESYSTEM,
+		FileMenuAction.CLOSE,
+	]:
+		menu.set_item_disabled(menu.get_item_index(action), no_registry)
+
 	var idx := _get_registry_list_index(_current_registry_uid)
-	var is_first := idx == 0
-	var is_last := idx == registries_itemlist.item_count - 1
-	var has_single_file := registries_itemlist.item_count == 1
-	var has_no_file := registries_itemlist.item_count == 0
-	registry_context_menu.set_item_disabled(
-		registry_context_menu.get_item_index(FileMenuAction.MOVE_UP),
-		is_first,
-	)
-	registry_context_menu.set_item_disabled(
-		registry_context_menu.get_item_index(FileMenuAction.MOVE_DOWN),
-		is_last,
-	)
-	registry_context_menu.set_item_disabled(
-		registry_context_menu.get_item_index(FileMenuAction.CLOSE_TABS_BELOW),
-		is_last,
-	)
-	registry_context_menu.set_item_disabled(
-		registry_context_menu.get_item_index(FileMenuAction.CLOSE_TABS_BELOW),
-		is_last,
-	)
-	registry_context_menu.set_item_disabled(
-		registry_context_menu.get_item_index(FileMenuAction.CLOSE_OTHER_TABS),
-		has_single_file or has_no_file,
-	)
-	registry_context_menu.set_item_disabled(
-		registry_context_menu.get_item_index(FileMenuAction.CLOSE_ALL),
-		has_no_file,
-	)
+	var count := registries_itemlist.item_count
+	menu.set_item_disabled(menu.get_item_index(FileMenuAction.MOVE_UP), idx == 0)
+	menu.set_item_disabled(menu.get_item_index(FileMenuAction.MOVE_DOWN), idx == count - 1)
+	menu.set_item_disabled(menu.get_item_index(FileMenuAction.CLOSE_TABS_BELOW), idx == count - 1)
+	menu.set_item_disabled(menu.get_item_index(FileMenuAction.CLOSE_OTHER_TABS), count <= 1)
+	menu.set_item_disabled(menu.get_item_index(FileMenuAction.CLOSE_ALL), count == 0)
 
 
 func _toggle_edit_menu_items() -> void:
@@ -467,30 +402,97 @@ func _toggle_edit_menu_items() -> void:
 			edit_menu.set_item_disabled(idx, true)
 		return
 
-	var dynamic_table := registry_table_view.dynamic_table
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.DELETE_ENTRIES), dynamic_table.focused_row == -1)
+	registry_table_view.toggle_edit_menu_items(edit_menu)
 
-	if dynamic_table.selected_rows.size() > 1:
-		edit_menu.set_item_text(
-			edit_menu.get_item_index(EditMenuAction.DELETE_ENTRIES),
-			"Delete Entries (%s)" % dynamic_table.selected_rows.size(),
-		)
-	else:
-		edit_menu.set_item_text(edit_menu.get_item_index(EditMenuAction.DELETE_ENTRIES), "Delete Entry")
 
-	var has_selected_cell := -1 not in [dynamic_table.focused_row, dynamic_table.focused_col]
-	var cant_be_cut := dynamic_table.focused_col in [registry_table_view.UID_COLUMN, registry_table_view.STRINGID_COLUMN]
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.CUT_CELL_VALUE), !has_selected_cell or cant_be_cut)
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.COPY_CELL_VALUE), !has_selected_cell)
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.PASTE_TO_CELL), !has_selected_cell)
+func _populate_open_recent_submenu() -> void:
+	var file_menu := file_menu_button.get_popup()
 
-	var is_resource_cell := has_selected_cell and dynamic_table.get_column(dynamic_table.focused_col).is_resource_column()
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.INSPECT_RESOURCE), !is_resource_cell)
+	var recent := PopupMenu.new()
+	for entry in _editor_state_data.recent_registry_uids:
+		if ResourceUID.has_id(ResourceUID.text_to_id(entry)):
+			recent.add_item(ResourceUID.uid_to_path(entry))
+	recent.add_separator()
+	recent.add_item(tr("Clear Recent Registries"), FileMenuAction.CLEAR_RECENT)
+	recent.set_item_disabled(recent.get_item_index(FileMenuAction.CLEAR_RECENT), recent.get_item_count() == 2) # only the "Clear" item
+	recent.id_pressed.connect(
+		func(id: int) -> void:
+			if id == FileMenuAction.CLEAR_RECENT:
+				_editor_state_data.clear_recent()
+				return
+			var uid := _editor_state_data.recent_registry_uids[id]
+			if RegistryIO.is_uid_valid(uid):
+				@warning_ignore("standalone_ternary")
+				select_registry(uid) if _editor_state_data.opened_registries.has(uid) else open_registry(load(uid))
+	)
 
-	var has_selected_row: = dynamic_table.focused_row != -1
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.COPY_STRING_ID), !has_selected_row)
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.COPY_UID), !has_selected_row)
-	edit_menu.set_item_disabled(edit_menu.get_item_index(EditMenuAction.SHOW_IN_FILESYSTEM), !has_selected_row)
+	file_menu.set_item_submenu_node(
+		file_menu.get_item_index(FileMenuAction.OPEN_RECENT),
+		recent,
+	)
+
+
+func _populate_columns_popup_menu() -> void:
+	var popup := columns_menu_button.get_popup()
+	popup.clear()
+
+	if not registry_table_view.current_registry:
+		popup.add_separator("Select a registry first")
+		return
+
+	_add_check_item(
+		popup,
+		tr("Freeze ID Columns"),
+		tr("Keep the UID and string ID columns visible while scrolling horizontally."),
+		registry_table_view.id_columns_frozen,
+	)
+
+	_add_check_item(
+		popup,
+		tr("Show Parent Properties First"),
+		tr(
+			"Reorder columns so parent class properties appear before subclass ones." +
+			"\nBy default, columns follow the inspector order (subclass properties first).",
+		),
+		registry_table_view.current_cache_data.parent_props_first,
+	)
+
+	if not registry_table_view.properties_column_info:
+		return
+
+	for prop: Dictionary in registry_table_view.properties_column_info:
+		var prop_name: StringName = prop[&"name"]
+		if ClassUtils.is_class_property(prop):
+			if prop_name not in [&"Resource", &"RefCounted"]:
+				var class_str: String = ClassUtils.get_class_name_or_path_from_prop(prop)
+				var separator_label := class_str.get_file() if class_str.begins_with("res://") else class_str
+				popup.add_separator(separator_label)
+				popup.set_item_auto_translate_mode(popup.item_count - 1, AUTO_TRANSLATE_MODE_DISABLED)
+		elif prop_name not in BUILTIN_RESOURCE_PROPERTIES:
+			_add_column_check_item(popup, prop)
+
+	popup.add_separator("Resource/RefCounted")
+	popup.set_item_auto_translate_mode(popup.item_count - 1, AUTO_TRANSLATE_MODE_DISABLED)
+	for prop: Dictionary in registry_table_view.properties_column_info:
+		if prop[&"name"] in BUILTIN_RESOURCE_PROPERTIES:
+			_add_column_check_item(popup, prop)
+
+
+func _add_check_item(popup: PopupMenu, label: String, tooltip: String, checked: bool) -> void:
+	popup.add_check_item(label)
+	var idx := popup.item_count - 1
+	popup.set_item_tooltip(idx, tooltip)
+	popup.set_item_checked(idx, checked)
+
+
+func _add_column_check_item(popup: PopupMenu, prop: Dictionary) -> void:
+	var prop_name: String = prop[&"name"]
+	popup.add_check_item(prop_name.capitalize())
+	var idx := popup.item_count - 1
+	popup.set_item_auto_translate_mode(idx, AUTO_TRANSLATE_MODE_DISABLED)
+	popup.set_item_tooltip(idx, prop_name)
+	popup.set_item_icon(idx, AnyIcon.get_property_icon_from_dict(prop))
+	popup.set_item_checked(idx, prop_name not in registry_table_view.current_cache_data.disabled_columns)
 
 
 func _do_file_menu_action(action_id: int) -> void:
@@ -500,13 +502,6 @@ func _do_file_menu_action(action_id: int) -> void:
 				new_registry_dialog.RegistryDialogState.NEW_REGISTRY,
 			)
 		FileMenuAction.OPEN:
-			_file_dialog_option = FileMenuAction.OPEN
-			_file_dialog.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
-			_file_dialog.title = tr("Open Registry")
-			var filter := ""
-			for ext: String in RegistryIO.REGISTRY_FILE_EXTENSIONS:
-				filter += "%s*.%s" % ["" if filter == "" else ", ", ext]
-			_file_dialog.add_filter(filter, "Registries")
 			_file_dialog.popup_file_dialog()
 		FileMenuAction.REOPEN_CLOSED:
 			if _session_closed_uids.is_empty(): # check because of shortcut
@@ -545,26 +540,19 @@ func _do_file_menu_action(action_id: int) -> void:
 		FileMenuAction.SORT:
 			_sort_opened_registries_by_filename()
 			_update_registries_itemlist()
+	_toggle_file_menu_items()
+	_toggle_registry_context_menu_items()
 
 
 func _reorder_opened_registries_move(uid: String, delta: int) -> bool:
-	# delta = -1 -> move one up,
-	# delta = +1 -> move one down
-	if not _editor_state_data.opened_registries.has(uid):
-		return false
-
 	var keys: Array[String] = _editor_state_data.opened_registries.keys()
 	var i := keys.find(uid)
-	if i == -1:
+	var j := i + delta
+	if i == -1 or j < 0 or j >= keys.size():
 		return false
 
-	var j := i + delta
-	if j < 0 or j >= keys.size():
-		return false # can't move
-
-	var tmp := keys[i]
 	keys[i] = keys[j]
-	keys[j] = tmp
+	keys[j] = uid
 
 	var reordered: Dictionary[String, Registry] = { }
 	for k in keys:
@@ -615,10 +603,6 @@ func _show_in_filesystem(uid: String) -> void:
 	fs.navigate_to_path(path)
 
 
-func _warn_unimplemented() -> void:
-	push_warning("This feature is not implemented yet. Demand to see my manager !")
-
-
 func _on_registries_filter_text_changed(_new_text: String) -> void:
 	_update_registries_itemlist()
 
@@ -666,23 +650,25 @@ func _on_registry_context_menu_id_pressed(id: int) -> void:
 func _on_columns_menu_id_pressed(id: int) -> void:
 	var popup := columns_menu_button.get_popup()
 
-	if id == 0: # Freeze ID Columns
-		popup.toggle_item_checked(0)
-		registry_table_view.id_columns_frozen = popup.is_item_checked(0)
-		return
-
-	var prop_name: StringName = popup.get_item_tooltip(id)
-	popup.toggle_item_checked(id)
-
-	if popup.is_item_checked(id):
-		registry_table_view.current_cache_data.disabled_columns.erase(prop_name)
-		registry_table_view.current_cache_data.save()
-	else:
-		if not prop_name in registry_table_view.current_cache_data.disabled_columns:
-			registry_table_view.current_cache_data.disabled_columns.append(prop_name)
+	match id:
+		0: # Freeze ID Columns
+			popup.toggle_item_checked(0)
+			registry_table_view.id_columns_frozen = popup.is_item_checked(0)
+		1: # Parent props first
+			popup.toggle_item_checked(1)
+			registry_table_view.current_cache_data.parent_props_first = popup.is_item_checked(1)
 			registry_table_view.current_cache_data.save()
-
-	registry_table_view.update_view()
+			registry_table_view.update_view()
+		_:
+			var prop_name: StringName = popup.get_item_tooltip(id)
+			popup.toggle_item_checked(id)
+			if popup.is_item_checked(id):
+				registry_table_view.current_cache_data.disabled_columns.erase(prop_name)
+			else:
+				if not prop_name in registry_table_view.current_cache_data.disabled_columns:
+					registry_table_view.current_cache_data.disabled_columns.append(prop_name)
+			registry_table_view.current_cache_data.save()
+			registry_table_view.update_view()
 
 
 func _on_itemlist_registries_dropped(registries: Array[Registry]) -> void:
@@ -691,17 +677,13 @@ func _on_itemlist_registries_dropped(registries: Array[Registry]) -> void:
 
 
 func _on_file_dialog_action(path: String) -> void:
-	match _file_dialog_option:
-		FileMenuAction.NEW:
-			_warn_unimplemented()
-		FileMenuAction.OPEN:
-			var res := load(path)
-			if res is Registry:
-				open_registry(res)
-			elif res.get_script():
-				push_error("Tried to open %s as a Registry" % res.get_script().get_global_name())
-			else:
-				push_error("Tried to open %s as a Registry" % res.get_class())
+	var res := load(path)
+	if res is Registry:
+		open_registry(res)
+	elif res.get_script():
+		push_error("Tried to open %s as a Registry" % res.get_script().get_global_name())
+	else:
+		push_error("Tried to open %s as a Registry" % res.get_class())
 
 
 func _on_refresh_view_button_pressed() -> void:
@@ -716,12 +698,19 @@ func _on_reindex_button_pressed() -> void:
 		print("Registry reindexed for %s." % ", ".join(registry.get_indexed_properties()))
 
 
+func _on_rescan_button_pressed() -> void:
+	var registry := registry_table_view.current_registry
+	if registry:
+		RegistryIO.sync_from_scan_directories(registry)
+	registry_table_view.update_view()
+
+
 func _on_report_issue_button_pressed() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(PluginCFG)
 	var repo: String = cfg.get_value("plugin", "repository", "")
 	if repo:
-		OS.shell_open(repo + "/issues/new")
+		OS.shell_open(repo + "/issues/new?template=bug_report.yml")
 
 
 func _on_make_floating_button_pressed() -> void:
@@ -731,40 +720,10 @@ func _on_make_floating_button_pressed() -> void:
 		"https://github.com/godotengine/godot/pull/113051",
 		"[/url][/color]",
 	)
-	#_warn_unimplemented()
 
 
 func _on_columns_menu_button_about_to_popup() -> void:
-	var popup := columns_menu_button.get_popup()
-	var registry := registry_table_view.current_registry
-	popup.clear()
-
-	if not registry:
-		popup.add_separator("Select a registry first")
-		return
-
-	popup.add_check_item("Freeze ID Columns")
-	popup.set_item_checked(0, registry_table_view.id_columns_frozen)
-
-	popup.add_separator()
-
-	for prop: Dictionary in registry_table_view.properties_column_info:
-		var prop_name: String = prop[&"name"]
-		if prop_name not in registry_table_view.DISABLED_BY_DEFAULT_PROPERTIES:
-			popup.add_check_item(prop_name.capitalize())
-			popup.set_item_tooltip(popup.item_count - 1, prop_name)
-			popup.set_item_icon(popup.item_count - 1, AnyIcon.get_property_icon_from_dict(prop))
-			popup.set_item_checked(popup.item_count - 1, prop_name not in registry_table_view.current_cache_data.disabled_columns)
-
-	popup.add_separator()
-
-	for prop: Dictionary in registry_table_view.properties_column_info:
-		var prop_name: String = prop[&"name"]
-		if prop_name in registry_table_view.DISABLED_BY_DEFAULT_PROPERTIES:
-			popup.add_check_item(prop_name.capitalize())
-			popup.set_item_tooltip(popup.item_count - 1, prop_name)
-			popup.set_item_icon(popup.item_count - 1, AnyIcon.get_property_icon_from_dict(prop))
-			popup.set_item_checked(popup.item_count - 1, prop_name not in registry_table_view.current_cache_data.disabled_columns)
+	_populate_columns_popup_menu()
 
 
 func _on_registry_settings_button_pressed() -> void:
@@ -779,7 +738,7 @@ func _on_toggle_registries_pressed() -> void:
 	registry_table_view.toggle_button_forward = !registries_container.visible
 
 
-func _on_new_registry_dialog_confirmed() -> void:
+func _on_new_registry_dialog_settings_saved() -> void:
 	_update_registries_itemlist()
 	if (
 		new_registry_dialog._state == new_registry_dialog.RegistryDialogState.REGISTRY_SETTINGS
@@ -790,7 +749,8 @@ func _on_new_registry_dialog_confirmed() -> void:
 
 func _on_filesystem_changed() -> void:
 	for registry: Registry in _editor_state_data.opened_registries.values():
-		RegistryIO.sync_registry_entries_from_scan_dir(registry)
+		if RegistryIO.get_registry_settings(registry).auto_rescan:
+			RegistryIO.sync_from_scan_directories(registry)
 	_update_registries_itemlist()
 	registry_table_view.update_view()
 
