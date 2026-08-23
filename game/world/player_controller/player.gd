@@ -2,8 +2,6 @@ class_name PlayerController extends CharacterBody3D
 
 signal speech_started(target: GameObject, character: GameObject)
 
-@export var move_speed = 10
-
 var current_character: GameObject:
   set = _set_current_character
 var selected_action: AbilityEntry:
@@ -20,6 +18,7 @@ var _open_bin: Bin
 var _ray_query := PhysicsRayQueryParameters3D.new()
 
 @onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
+@onready var controller := $CameraController
 @onready var guide_handler := $GuideHandler
 
 
@@ -28,6 +27,7 @@ func _enter_tree():
 
 
 func _ready() -> void:
+  controller.move_parent = self
   Signals.safe_connect(GuiEvents.dialog_open_requested, _on_dialog_open_requested)
   Signals.safe_connect(GuiEvents.dialog_close_requested, _on_dialog_close_requested)
 
@@ -46,6 +46,7 @@ func _set_current_character(new_character: GameObject):
   if new_character and is_instance_valid(new_character):
     Signals.safe_connect(new_character.tree_exited, _unset_current_character)
     Signals.safe_connect(new_character.speach_started, speech_started.emit.bind(new_character))
+    controller.set_tracking_target(new_character)
   else:
     set_hotbar_action(null)
     _clear_interaction()
@@ -81,11 +82,8 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
       selected_action = entry
 
 
-func _unhandled_input(event: InputEvent) -> void:
-  if event is InputEventMouseMotion:
-    if Input.is_action_pressed("MMB"):
-      rotate_y(-event.relative.x * 0.005)
-  elif Input.is_action_just_pressed("LMB"):
+func _unhandled_input(_event: InputEvent) -> void:
+  if Input.is_action_just_pressed("LMB"):
     var ray_hit := _get_ray_hit()
     cached_ray_cast.update(ray_hit)
     if ray_hit[0] == Vector3.INF or not current_character:
@@ -159,11 +157,6 @@ func _physics_process(delta: float) -> void:
 
   else:
     _clear_interaction()
-  var input_x = Input.get_axis("Left", "Right")
-  var input_z = Input.get_axis("Up", "Down")
-  var direction = Vector3(input_x, 0, input_z).rotated(Vector3.UP, rotation.y)
-  velocity = direction * move_speed
-  move_and_slide()
 
 
 func _update_interaction(new_interaction: InteractionResult) -> void:
