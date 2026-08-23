@@ -33,6 +33,7 @@ WorldEvents="*uid://m7k66pf6jiq7"
 EntityRegistry="*uid://b5jo7tifg7kyx"
 GuiEvents="*uid://4tacnog30g5u"
 QuestLog="*uid://yowsgjmy87he"
+Utils="*uid://bdlhnr23j0fby"
 
 [editor_plugins]
 

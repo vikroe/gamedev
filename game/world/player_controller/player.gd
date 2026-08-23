@@ -18,7 +18,7 @@ var _open_bin: Bin
 var _ray_query := PhysicsRayQueryParameters3D.new()
 
 @onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
-@onready var controller := $CameraController
+@onready var controller: CameraController = $CameraController
 @onready var guide_handler := $GuideHandler
 
 

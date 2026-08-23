@@ -1,4 +1,4 @@
-extends Node3D
+class_name CameraController extends Node3D
 
 @export var change_speed := 1.0
 @export var change_amount := 0.08
@@ -48,8 +48,20 @@ func _physics_process(delta: float) -> void:
     move_parent.position = tracking.global_position + tracking.origin_offset
 
 
-func set_tracking_target(new_target: GameObject):
+func set_tracking_target(new_target: GameObject) -> void:
+  if not Utils.node_exists(new_target):
+    printerr("[CAMERA]: Cannot track target as it does not exist in tree.")
+    tracking = null
+    return
+
   print("[CAMERA]: Now tracking ", new_target.name)
   if move_parent.velocity.length() > 0:
     move_parent.velocity = Vector3.ZERO
   move_parent.position = new_target.global_position + new_target.origin_offset
+  tracking = new_target
+
+
+func track_current_character() -> void:
+  if not Utils.node_exists(move_parent.current_character):
+    printerr("[CAMERA]: Cannot track character because parent is not connected.")
+  set_tracking_target(move_parent.current_character)

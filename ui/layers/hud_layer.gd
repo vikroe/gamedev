@@ -3,6 +3,7 @@ class_name HUDLayer extends Control
 @onready var _turn_gui: TurnGUI = $TurnGUI
 @onready var _action_bar: ActionBar = $ActionBar
 @onready var _enemy_gui = $EnemyGUI
+@onready var _helpers: Helpers = $Helpers
 
 
 func setup(player_controller: PlayerController, turn_manager: TurnManager):
@@ -25,6 +26,8 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager):
   _action_bar.action_callback = player_controller.set_hotbar_action
   Signals.safe_connect(WorldEvents.selected_character_changed, _action_bar.update_character)
   Signals.safe_connect(WorldEvents.new_hover, _enemy_gui.set_hovered_object)
+
+  _helpers.setup(player_controller)
 
 
 func _ready():

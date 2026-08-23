@@ -7,8 +7,33 @@
 [ext_resource type="Script" uid="uid://b3myp8un3htn" path="res://ui/combat/enemy_gui.gd" id="4_qqs64"]
 [ext_resource type="Script" uid="uid://bhxfd6ws6ncwm" path="res://ui/combat/action_bar.gd" id="4_ra8gh"]
 [ext_resource type="PackedScene" uid="uid://dy0tdsgaxct8a" path="res://ui/combat/turn_queue/turn_queue.tscn" id="7_shrs1"]
+[ext_resource type="Script" uid="uid://c62dw17trlkr7" path="res://ui/helpers/helpers.gd" id="8_w8spt"]
 
 [sub_resource type="Theme" id="Theme_e3i1c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3i1c"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.581033, 0.58103293, 0.5810329, 0.3019608)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8spt"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.63105136, 0, 0.012920001, 0.717)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
 
 [node name="HUDLayer" type="Control" unique_id=1301876549]
 layout_mode = 3
@@ -30,6 +55,8 @@ script = ExtResource("2_ioosd")
 
 [node name="HealthBar" parent="TurnGUI" unique_id=1809447330 instance=ExtResource("3_ra8gh")]
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_e3i1c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_w8spt")
 
 [node name="DistanceBar" parent="TurnGUI" unique_id=8262131 instance=ExtResource("3_ra8gh")]
 layout_mode = 2
@@ -131,3 +158,21 @@ text = "- move camera around with WASD
 - scroll with mouse wheel to zoom
 - hold mouse wheel and move cursor
 to rotate camera"
+
+[node name="Helpers" type="VBoxContainer" parent="." unique_id=950845372]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+script = ExtResource("8_w8spt")
+
+[node name="Track" type="Button" parent="Helpers" unique_id=209077365]
+layout_mode = 2
+text = "Track player"

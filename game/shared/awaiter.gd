@@ -27,7 +27,7 @@ func _init(
       sig.connect(bound_callable, ConnectFlags.CONNECT_ONE_SHOT)
 
   if timeout > 0:
-    var timer = Signals.get_timer(timeout)
+    var timer = Utils.get_timer(timeout)
     if timer != null:
       timer.timeout.connect(_on_timeout, ConnectFlags.CONNECT_ONE_SHOT)
 
