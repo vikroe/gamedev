@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dtdqx4ycpy3ry"]
 
-[ext_resource type="Script" uid="uid://brvdeetjks1fd" path="res://ui/inventory/container_inventory_card.gd" id="1_wdlb4"]
+[ext_resource type="Script" uid="uid://brvdeetjks1fd" path="res://ui/dialogs/inventory/container_inventory_card.gd" id="1_wdlb4"]
 [ext_resource type="PackedScene" uid="uid://c451lboortj4u" path="res://ui/common/card_header/card_header.tscn" id="2_wdlb4"]
-[ext_resource type="PackedScene" uid="uid://e436xv2v1jfb" path="res://ui/inventory/inventory_canvas/inventory_canvas.tscn" id="4_uye0c"]
+[ext_resource type="PackedScene" uid="uid://e436xv2v1jfb" path="res://ui/dialogs/inventory/inventory_canvas/inventory_canvas.tscn" id="4_uye0c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16bt2"]
 bg_color = Color(0.816637, 0.7952675, 0.79218847, 1)

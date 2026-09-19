@@ -36,7 +36,7 @@ enum AbilityRole {
   KIT,
 }
 
-enum ModifierTargetType { ALL, TAG, ID }  ## Affect all effects attached to ability  ## Affects all effects that share the specified tag / tags  ## Affects a specific effect based on type
+enum ModifierTargetType { ALL, TAG, ID }
 
 enum ModifiedStat {
   DIE,  ## Affects the amount of die sides
@@ -45,7 +45,7 @@ enum ModifiedStat {
   MULTIPLIER,  ## Multiplies the final value
 }
 
-enum DialogContextType { INVENTORY }
+enum DialogContextType { INVENTORY, JOURNAL }
 
 enum QuestState { ACTIVE, FINISHED, FAILED }
 

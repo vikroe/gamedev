@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://02ypkvichq5t"]
+[gd_scene format=3 uid="uid://02ypkvichq5t"]
 
-[ext_resource type="Script" uid="uid://bfobydedgc7j3" path="res://ui/inventory/equipment_canvas/equipment_slot.gd" id="1_jl44r"]
+[ext_resource type="Script" uid="uid://bfobydedgc7j3" path="res://ui/dialogs/inventory/equipment_canvas/equipment_slot.gd" id="1_jl44r"]
 
 [node name="EquipmentSlot" type="Control"]
 custom_minimum_size = Vector2(64, 64)

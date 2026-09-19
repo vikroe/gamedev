@@ -13,7 +13,7 @@ var drag_preview_layer: DragPreviewLayer:
     drag_preview_layer = value
     tree_exiting.connect(drag_preview_layer._hide_preview)
 var _slots: Array[InventorySlot] = []
-var _slot_scene = preload("res://ui/inventory/inventory_canvas/inventory_slot.tscn")
+var _slot_scene = preload("res://ui/dialogs/inventory/inventory_canvas/inventory_slot.tscn")
 
 @onready var _inner_container := $InventoryBackground/InnerContainer as GridContainer
 @onready var _margins := $InventoryBackground as MarginContainer

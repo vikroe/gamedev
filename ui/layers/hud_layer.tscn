@@ -176,3 +176,11 @@ script = ExtResource("8_w8spt")
 [node name="Track" type="Button" parent="Helpers" unique_id=209077365]
 layout_mode = 2
 text = "Track player"
+
+[node name="Journal" type="Button" parent="Helpers" unique_id=1430381590]
+layout_mode = 2
+text = "Journal (J)"
+
+[node name="Inventory" type="Button" parent="Helpers" unique_id=273957056]
+layout_mode = 2
+text = "Inventory (I)"

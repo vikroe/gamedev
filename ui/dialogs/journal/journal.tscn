@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cjyvvj7a3mp2"]
 
-[ext_resource type="Script" uid="uid://b86getcgudk8m" path="res://ui/journal/journal.gd" id="1_8wcqu"]
+[ext_resource type="Script" uid="uid://b86getcgudk8m" path="res://ui/dialogs/journal/journal.gd" id="1_8wcqu"]
 [ext_resource type="PackedScene" uid="uid://c451lboortj4u" path="res://ui/common/card_header/card_header.tscn" id="2_allqr"]
-[ext_resource type="PackedScene" uid="uid://lssdhbt1wbme" path="res://ui/journal/journal_list.tscn" id="3_allqr"]
-[ext_resource type="Script" uid="uid://cntyw8vcmcr0e" path="res://ui/journal/journal_log.gd" id="4_en1wh"]
+[ext_resource type="PackedScene" uid="uid://lssdhbt1wbme" path="res://ui/dialogs/journal/journal_list.tscn" id="3_allqr"]
+[ext_resource type="Script" uid="uid://cntyw8vcmcr0e" path="res://ui/dialogs/journal/journal_log.gd" id="4_en1wh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en1wh"]
 bg_color = Color(0.816637, 0.7952675, 0.79218847, 1)

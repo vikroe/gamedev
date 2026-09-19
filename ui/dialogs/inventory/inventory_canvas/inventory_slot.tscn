@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dusfxdqhbha3f"]
 
-[ext_resource type="Script" uid="uid://caeo558f3s1ks" path="res://ui/inventory/inventory_canvas/inventory_slot.gd" id="1_gr1u4"]
+[ext_resource type="Script" uid="uid://caeo558f3s1ks" path="res://ui/dialogs/inventory/inventory_canvas/inventory_slot.gd" id="1_gr1u4"]
 
 [node name="InventorySlot" type="Control" unique_id=1238609516]
 custom_minimum_size = Vector2(64, 64)

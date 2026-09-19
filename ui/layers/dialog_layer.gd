@@ -1,31 +1,12 @@
 class_name DialogLayer extends Control
 
-enum Slot { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT, CENTER }
-
-const _SLOT_MARGIN := 24
-const _CHAIN_RIGHT_FIRST := [
-  Slot.TOP_RIGHT,
-  Slot.BOTTOM_RIGHT,
-  Slot.TOP_LEFT,
-  Slot.BOTTOM_LEFT,
-  Slot.CENTER,
-]
-const _CHAIN_LEFT_FIRST := [
-  Slot.TOP_LEFT,
-  Slot.BOTTOM_LEFT,
-  Slot.TOP_RIGHT,
-  Slot.BOTTOM_RIGHT,
-  Slot.CENTER,
-]
-
 var registry: Dictionary[String, Node] = {}
-var slot_assignments: Dictionary[String, Slot] = {}
 var player_controller: PlayerController
 var drag_preview_layer: DragPreviewLayer
 
-@onready var inventory_scene := preload("res://ui/inventory/inventory_card.tscn")
-@onready var journal_scene := preload("res://ui/journal/journal.tscn")
-@onready var bin_inventory_scene := preload("res://ui/inventory/container_inventory_card.tscn")
+@onready var inventory_scene := preload("res://ui/dialogs/inventory/inventory_card.tscn")
+@onready var journal_scene := preload("res://ui/dialogs/journal/journal.tscn")
+@onready var bin_inventory_scene := preload("res://ui/dialogs/inventory/container_inventory_card.tscn")
 @onready var _ability_tooltip := $AbilityTooltip as AbilityTooltip
 
 
@@ -39,28 +20,17 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed("inventory"):
-    if _close_menu("inventory"):
-      return
     if not player_controller or not player_controller.current_character:
       return
-    var inventory := inventory_scene.instantiate() as InventoryCard
-    add_child(inventory)
-    _assign_slot("inventory", inventory, _CHAIN_RIGHT_FIRST)
-    inventory.close_button.button_up.connect(_close_menu.bind("inventory"))
-    inventory.setup(player_controller.current_character, drag_preview_layer)
+    var inventory = _open_dialog(inventory_scene, "inventory")
+    inventory.setup(player_controller.current_character, "inventory")
     Signals.safe_connect(WorldEvents.selected_character_changed, inventory.set_character)
-    registry.set("inventory", inventory)
+
   if event.is_action_pressed("journal"):
-    if _close_menu("journal"):
-      return
-    var journal := journal_scene.instantiate() as Journal
-    add_child(journal)
-    _assign_slot("journal", journal, _CHAIN_LEFT_FIRST)
-    journal.close_button.button_up.connect(_close_menu.bind("journal"))
-    registry.set("journal", journal)
+    _open_dialog(journal_scene, "journal")
 
 
-func _close_menu(identifier: String):
+func _close_menu(identifier: String) -> bool:
   if registry.has(identifier):
     var menu = registry[identifier]
     if menu is InventoryCard and is_instance_valid(menu) and player_controller:
@@ -68,7 +38,6 @@ func _close_menu(identifier: String):
     if is_instance_valid(menu):
       menu.queue_free()
     registry.erase(identifier)
-    slot_assignments.erase(identifier)
     return true
   return false
 
@@ -105,15 +74,19 @@ func on_dialog_open_request(source: Node3D, flag: Globals.DialogContextType):
       if source is Bin:
         var bin := source as Bin
         var id := _bin_inventory_id(bin)
-        if bin.inventory and is_instance_valid(bin.inventory):
-          var inventory := bin_inventory_scene.instantiate() as ContainerInventoryCard
-          add_child(inventory)
-          _assign_slot(id, inventory, _container_chain())
-          inventory.close_button.button_up.connect(_close_menu.bind(id))
-          inventory.close_button.button_up.connect(bin.close)
-          inventory.setup(bin, drag_preview_layer)
-          registry.set(id, inventory)
-
+        if Utils.node_exists(bin.inventory):
+          var inventory := _open_dialog(bin_inventory_scene, id, false)
+          if Utils.node_exists(inventory):
+            inventory.setup(bin, drag_preview_layer)
+            inventory.close_button.button_up.connect(bin.close)
+      if source is GameObject:
+        var game_object = source as GameObject
+        if Utils.node_exists(game_object.inventory):
+          var inventory := _open_dialog(inventory_scene, "inventory")
+          if Utils.node_exists(inventory):
+            inventory.setup(game_object, drag_preview_layer)
+    Globals.DialogContextType.JOURNAL:
+      _open_dialog(journal_scene, "journal")
 
 func on_dialog_close_request(source: Node3D, flag: Globals.DialogContextType):
   match flag:
@@ -126,45 +99,11 @@ func _bin_inventory_id(bin: Bin) -> String:
   return "inventory_" + str(bin.get_rid())
 
 
-func _assign_slot(identifier: String, control: Control, chain: Array) -> void:
-  var slot: Slot = _resolve_slot(chain)
-  slot_assignments.set(identifier, slot)
-  _apply_slot(control, slot)
-
-
-func _resolve_slot(chain: Array) -> Slot:
-  var occupied := slot_assignments.values()
-  for slot in chain:
-    if slot not in occupied:
-      return slot
-  return chain[0]
-
-
-func _apply_slot(control: Control, slot: Slot) -> void:
-  control.set_anchors_and_offsets_preset(
-    _preset_for(slot), Control.PRESET_MODE_KEEP_SIZE, _SLOT_MARGIN
-  )
-
-
-func _preset_for(slot: Slot) -> int:
-  match slot:
-    Slot.TOP_LEFT:
-      return Control.PRESET_TOP_LEFT
-    Slot.TOP_RIGHT:
-      return Control.PRESET_TOP_RIGHT
-    Slot.BOTTOM_LEFT:
-      return Control.PRESET_BOTTOM_LEFT
-    Slot.BOTTOM_RIGHT:
-      return Control.PRESET_BOTTOM_RIGHT
-    Slot.CENTER:
-      return Control.PRESET_CENTER
-  return Control.PRESET_TOP_LEFT
-
-
-func _container_chain() -> Array:
-  if slot_assignments.has("inventory"):
-    var inv_slot: Slot = slot_assignments["inventory"]
-    if inv_slot == Slot.TOP_RIGHT or inv_slot == Slot.BOTTOM_RIGHT:
-      return _CHAIN_LEFT_FIRST
-    return _CHAIN_RIGHT_FIRST
-  return _CHAIN_LEFT_FIRST
+func _open_dialog(dialog_scene: PackedScene, dialog_id: String, close_if_open: bool = true) -> Draggable:
+  if close_if_open and _close_menu(dialog_id):
+    return
+  var dialog := dialog_scene.instantiate() as Draggable
+  add_child(dialog)
+  dialog.close_button.button_up.connect(_close_menu.bind(dialog_id))
+  registry.set(dialog_id, dialog)
+  return dialog

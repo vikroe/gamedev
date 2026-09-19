@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://lssdhbt1wbme"]
 
-[ext_resource type="Script" uid="uid://dwxq13wfm27tt" path="res://ui/journal/journal_list.gd" id="1_qwvdm"]
+[ext_resource type="Script" uid="uid://dwxq13wfm27tt" path="res://ui/dialogs/journal/journal_list.gd" id="1_qwvdm"]
 
 [node name="JournalList" type="VBoxContainer" unique_id=1387498892]
 script = ExtResource("1_qwvdm")
