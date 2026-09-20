@@ -1,15 +1,9 @@
 [gd_scene format=3 uid="uid://dtdqx4ycpy3ry"]
 
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_mxopa"]
 [ext_resource type="Script" uid="uid://brvdeetjks1fd" path="res://ui/dialogs/inventory/container_inventory_card.gd" id="1_wdlb4"]
 [ext_resource type="PackedScene" uid="uid://c451lboortj4u" path="res://ui/common/card_header/card_header.tscn" id="2_wdlb4"]
 [ext_resource type="PackedScene" uid="uid://e436xv2v1jfb" path="res://ui/dialogs/inventory/inventory_canvas/inventory_canvas.tscn" id="4_uye0c"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16bt2"]
-bg_color = Color(0.816637, 0.7952675, 0.79218847, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 
 [node name="ContainerInventory" type="MarginContainer" unique_id=897917213]
 custom_minimum_size = Vector2(120, 38)
@@ -25,12 +19,13 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme = ExtResource("1_mxopa")
 script = ExtResource("1_wdlb4")
 
 [node name="Background" type="PanelContainer" parent="." unique_id=639553303]
 layout_mode = 2
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_16bt2")
+theme_type_variation = &"DialogBackground"
 
 [node name="Margins" type="MarginContainer" parent="Background" unique_id=1762972100]
 layout_mode = 2
@@ -46,9 +41,6 @@ theme_override_constants/separation = 12
 [node name="Header" parent="Background/Margins/OuterContainer" unique_id=68697889 instance=ExtResource("2_wdlb4")]
 layout_mode = 2
 
-[node name="Title" parent="Background/Margins/OuterContainer/Header" index="0" unique_id=595056618]
-text = "Chest"
-
 [node name="Content" type="HBoxContainer" parent="Background/Margins/OuterContainer" unique_id=150161298]
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
@@ -56,8 +48,6 @@ size_flags_vertical = 3
 theme_override_constants/separation = 8
 
 [node name="InventoryCanvas" parent="Background/Margins/OuterContainer/Content" unique_id=1497640334 instance=ExtResource("4_uye0c")]
-custom_minimum_size = Vector2(344, 276)
+custom_minimum_size = Vector2(304, 276)
 layout_mode = 2
 size_flags_horizontal = 3
-
-[editable path="Background/Margins/OuterContainer/Header"]

@@ -1,41 +1,38 @@
 [gd_scene format=3 uid="uid://c44fox35426g8"]
 
 [ext_resource type="Script" uid="uid://cajh01nos5vw0" path="res://ui/dialogs/inventory/inventory_card.gd" id="1_l07en"]
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_mddcb"]
 [ext_resource type="PackedScene" uid="uid://c451lboortj4u" path="res://ui/common/card_header/card_header.tscn" id="2_vfcyd"]
 [ext_resource type="PackedScene" uid="uid://1eud8v84io7a" path="res://ui/dialogs/inventory/equipment_canvas/equipment_canvas.tscn" id="3_gat8c"]
 [ext_resource type="PackedScene" uid="uid://e436xv2v1jfb" path="res://ui/dialogs/inventory/inventory_canvas/inventory_canvas.tscn" id="4_fru5t"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16bt2"]
-bg_color = Color(0.816637, 0.7952675, 0.79218847, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [node name="InventoryCard" type="MarginContainer" unique_id=1331919008]
 custom_minimum_size = Vector2(120, 38)
 anchors_preset = -1
-anchor_top = -0.032407407
-anchor_right = 0.90729165
-anchor_bottom = 1.0324074
-offset_left = 240.0
-offset_top = 240.0
-offset_right = -1126.0
-offset_bottom = -504.0
-grow_horizontal = 2
+anchor_left = -0.015625
+anchor_top = -0.08179013
+anchor_right = 0.95416665
+anchor_bottom = 1.0848765
+offset_left = 78.0
+offset_top = 43.0
+offset_right = -519.19995
+offset_bottom = -241.0
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme = ExtResource("1_mddcb")
 script = ExtResource("1_l07en")
 metadata/_edit_use_anchors_ = true
 
 [node name="Background" type="PanelContainer" parent="." unique_id=206521987]
 layout_mode = 2
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_16bt2")
+theme = ExtResource("1_mddcb")
+theme_type_variation = &"DialogBackground"
 
 [node name="Margins" type="MarginContainer" parent="Background" unique_id=37012539]
 layout_mode = 2
+theme = ExtResource("1_mddcb")
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
@@ -49,6 +46,7 @@ theme_override_constants/separation = 12
 layout_mode = 2
 
 [node name="Title" parent="Background/Margins/OuterContainer/Header" index="0" unique_id=595056618]
+theme = ExtResource("1_mddcb")
 text = "Inventory"
 
 [node name="Content" type="HBoxContainer" parent="Background/Margins/OuterContainer" unique_id=445413723]
@@ -58,12 +56,11 @@ size_flags_vertical = 3
 theme_override_constants/separation = 8
 
 [node name="EquipmentCanvas" parent="Background/Margins/OuterContainer/Content" unique_id=1574534019 instance=ExtResource("3_gat8c")]
-custom_minimum_size = Vector2(72, 0)
+custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="InventoryCanvas" parent="Background/Margins/OuterContainer/Content" unique_id=1981164509 instance=ExtResource("4_fru5t")]
-custom_minimum_size = Vector2(344, 344)
+custom_minimum_size = Vector2(304, 344)
 layout_mode = 2
 size_flags_horizontal = 3
 

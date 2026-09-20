@@ -22,6 +22,14 @@ enum EquipmentSlotType {
   BOOTS,
 }
 
+const EquipmentSlotTypeName := {
+  EquipmentSlotType.HELMET: "Head",
+  EquipmentSlotType.ARMOR: "Body",
+  EquipmentSlotType.GLOVES: "Arms",
+  EquipmentSlotType.BOOTS: "Legs",
+  EquipmentSlotType.WEAPON: "Weapon",
+}
+
 enum AbilityTargetType {  ## Selects the target type
   SELF,  ## can only target the caster entity
   SINGLE,  ## can target any position or single entity

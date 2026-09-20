@@ -1,46 +1,43 @@
 [gd_scene format=3 uid="uid://1eud8v84io7a"]
 
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_7slti"]
 [ext_resource type="Script" uid="uid://ddbk3jpnhew8e" path="res://ui/dialogs/inventory/equipment_canvas/equipment_canvas.gd" id="1_soc3r"]
 [ext_resource type="PackedScene" uid="uid://02ypkvichq5t" path="res://ui/dialogs/inventory/equipment_canvas/equipment_slot.tscn" id="2_iy5t8"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soc3r"]
-bg_color = Color(0.78352344, 0.78352344, 0.78352326, 1)
-
-[node name="EquipmentCanvas" type="PanelContainer"]
+[node name="EquipmentCanvas" type="PanelContainer" unique_id=1802097041]
 anchors_preset = -1
-anchor_right = 0.0375
-anchor_bottom = 0.31851852
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_soc3r")
+anchor_right = 0.13900001
+anchor_bottom = 0.59000003
+offset_right = -0.12802124
+offset_bottom = -0.32000732
+size_flags_horizontal = 3
+theme = ExtResource("1_7slti")
+theme_type_variation = &"DialogContent"
 script = ExtResource("1_soc3r")
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="EquipmentContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1154456340]
 layout_mode = 2
 
-[node name="Helmet" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+[node name="EquipmentContainer" type="VBoxContainer" parent="MarginContainer" unique_id=454084384]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Helmet" parent="MarginContainer/EquipmentContainer" unique_id=932455208 instance=ExtResource("2_iy5t8")]
 layout_mode = 2
 
-[node name="Armor" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+[node name="Armor" parent="MarginContainer/EquipmentContainer" unique_id=1110675904 instance=ExtResource("2_iy5t8")]
 layout_mode = 2
 slot_type = 3
 
-[node name="Gloves" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+[node name="Gloves" parent="MarginContainer/EquipmentContainer" unique_id=1760013149 instance=ExtResource("2_iy5t8")]
 layout_mode = 2
 slot_type = 2
 
-[node name="Weapon" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+[node name="Weapon" parent="MarginContainer/EquipmentContainer" unique_id=447291709 instance=ExtResource("2_iy5t8")]
 layout_mode = 2
 slot_type = 1
 
-[node name="Boots" parent="MarginContainer/EquipmentContainer" instance=ExtResource("2_iy5t8")]
+[node name="Boots" parent="MarginContainer/EquipmentContainer" unique_id=1913435722 instance=ExtResource("2_iy5t8")]
 layout_mode = 2
 slot_type = 4

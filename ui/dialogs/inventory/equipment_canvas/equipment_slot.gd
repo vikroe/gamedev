@@ -8,12 +8,14 @@ signal drop_received(data: EquipableData)
 var equipable_data: EquipableData:
   set = _set_item
 
-@onready var icon := $Background/Icon as TextureRect
+@onready var icon := $HBoxContainer/Background/Icon as TextureRect
+@onready var label := $HBoxContainer/Name as Label
 
 
 func _ready() -> void:
   if placeholder_icon:
     icon.texture = placeholder_icon
+  label.text = Globals.EquipmentSlotTypeName[slot_type]
 
 
 func _set_item(new_item: EquipableData):

@@ -1,18 +1,15 @@
 [gd_scene format=3 uid="uid://c451lboortj4u"]
 
 [ext_resource type="PackedScene" uid="uid://dygsh17f438i1" path="res://ui/common/close_button/close_button.tscn" id="1_cohui"]
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_ummo4"]
 
 [node name="NavBar" type="HBoxContainer" unique_id=68697889]
+theme = ExtResource("1_ummo4")
 
 [node name="Title" type="Label" parent="." unique_id=595056618]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "title"
 
 [node name="CloseButton" parent="." unique_id=518053611 instance=ExtResource("1_cohui")]
 layout_mode = 2
-theme_override_colors/font_focus_color = Color(0.15487581, 0.15487596, 0.15487641, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0.25565857, 0.2556588, 0.2556594, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.46618086, 0.4661808, 0.4661808, 1)

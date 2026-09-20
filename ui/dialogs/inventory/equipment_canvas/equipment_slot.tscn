@@ -1,28 +1,38 @@
 [gd_scene format=3 uid="uid://02ypkvichq5t"]
 
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_2rgdf"]
 [ext_resource type="Script" uid="uid://bfobydedgc7j3" path="res://ui/dialogs/inventory/equipment_canvas/equipment_slot.gd" id="1_jl44r"]
 
-[node name="EquipmentSlot" type="Control"]
-custom_minimum_size = Vector2(64, 64)
+[node name="EquipmentSlot" type="Control" unique_id=309888487]
+custom_minimum_size = Vector2(66, 66)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchor_right = 0.122395836
+anchor_bottom = 0.10185185
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_2rgdf")
 script = ExtResource("1_jl44r")
 metadata/_edit_use_anchors_ = true
 
-[node name="Background" type="PanelContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=407401183]
 layout_mode = 0
-anchor_right = 0.033333335
-anchor_bottom = 0.05925926
-offset_right = -24.0
-offset_bottom = -24.0
+offset_right = 140.0
+offset_bottom = 66.0
+
+[node name="Background" type="PanelContainer" parent="HBoxContainer" unique_id=370668589]
+layout_mode = 2
 mouse_filter = 1
+theme_type_variation = &"DragSlotPanel"
 metadata/_edit_use_anchors_ = true
 
-[node name="Icon" type="TextureRect" parent="Background"]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/Background" unique_id=1922930548]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 expand_mode = 2
+
+[node name="Name" type="Label" parent="HBoxContainer" unique_id=1003270525]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_type_variation = &"SlotLabel"
+text = "Slot Name"
+vertical_alignment = 1

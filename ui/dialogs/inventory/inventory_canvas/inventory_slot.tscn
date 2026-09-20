@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://dusfxdqhbha3f"]
 
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_abfj8"]
 [ext_resource type="Script" uid="uid://caeo558f3s1ks" path="res://ui/dialogs/inventory/inventory_canvas/inventory_slot.gd" id="1_gr1u4"]
 
 [node name="InventorySlot" type="Control" unique_id=1238609516]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(66, 66)
 layout_mode = 3
 anchor_right = 0.033333335
 anchor_bottom = 0.05925926
 size_flags_stretch_ratio = 0.0
 mouse_default_cursor_shape = 2
+theme = ExtResource("1_abfj8")
 script = ExtResource("1_gr1u4")
 metadata/_edit_use_anchors_ = true
 
@@ -19,6 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+theme_type_variation = &"DragSlotPanel"
 
 [node name="Icon" type="TextureRect" parent="PanelContainer" unique_id=978111001]
 layout_mode = 2

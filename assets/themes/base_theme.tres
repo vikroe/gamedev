@@ -1,7 +1,81 @@
 [gd_resource type="Theme" format=3 uid="uid://ctdqu3d6m1pon"]
 
-[ext_resource type="FontFile" uid="uid://c3lkgd03pjm40" path="res://assets/fonts/CrimsonText-SemiBold.ttf" id="1_7mchg"]
+[ext_resource type="FontFile" uid="uid://cvusklh07nmfb" path="res://assets/fonts/IBMPlexSans-VariableFont_wdth,wght.ttf" id="1_7mchg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mchg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07846785, 0.07016479, 0.06100855, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.43137255, 0.3764706, 0.34509805, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty7gv"]
+bg_color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.43137255, 0.3764706, 0.34509805, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y7qj0"]
+bg_color = Color(0.16862746, 0.13725491, 0.1254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43137255, 0.3764706, 0.34509805, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="FontVariation" id="FontVariation_cjrw0"]
+base_font = ExtResource("1_7mchg")
+variation_opentype = {
+2003072104: 75,
+2003265652: 600
+}
+
+[sub_resource type="FontVariation" id="FontVariation_7mchg"]
+base_font = ExtResource("1_7mchg")
 
 [resource]
-default_font = ExtResource("1_7mchg")
-default_font_size = 18
+default_font = SubResource("FontVariation_cjrw0")
+default_font_size = 0
+CloseButton/base_type = &"Button"
+CloseButton/colors/font_color = Color(0.92941177, 0.9019608, 0.8627451, 1)
+CloseButton/colors/font_focus_color = Color(0.7882353, 0.72156864, 0.627451, 1)
+CloseButton/colors/font_hover_color = Color(0.7882353, 0.72156864, 0.627451, 1)
+CloseButton/colors/font_hover_pressed_color = Color(0.9254902, 0.89411765, 0.85490197, 1)
+CloseButton/colors/font_pressed_color = Color(0.9254902, 0.89411765, 0.85490197, 1)
+DialogBackground/base_type = &"PanelContainer"
+DialogBackground/styles/panel = SubResource("StyleBoxFlat_7mchg")
+DialogContent/base_type = &"PanelContainer"
+DialogContent/styles/panel = SubResource("StyleBoxFlat_ty7gv")
+DragSlotPanel/base_type = &"PanelContainer"
+DragSlotPanel/styles/panel = SubResource("StyleBoxFlat_y7qj0")
+Label/colors/font_color = Color(0.92941177, 0.9019608, 0.8627451, 1)
+Label/fonts/font = SubResource("FontVariation_cjrw0")
+MarginContainer/constants/margin_bottom = 8
+MarginContainer/constants/margin_left = 8
+MarginContainer/constants/margin_right = 8
+MarginContainer/constants/margin_top = 8
+SlotLabel/base_type = &"Label"
+SlotLabel/colors/font_color = Color(0.7754764, 0.7335827, 0.6983418, 1)
+SlotLabel/font_sizes/font_size = 14
+SlotLabel/fonts/font = SubResource("FontVariation_7mchg")

@@ -23,8 +23,9 @@ func _unhandled_input(event: InputEvent) -> void:
     if not player_controller or not player_controller.current_character:
       return
     var inventory = _open_dialog(inventory_scene, "inventory")
-    inventory.setup(player_controller.current_character, "inventory")
-    Signals.safe_connect(WorldEvents.selected_character_changed, inventory.set_character)
+    if Utils.node_exists(inventory):
+      inventory.setup(player_controller.current_character, drag_preview_layer)
+      Signals.safe_connect(WorldEvents.selected_character_changed, inventory.set_character)
 
   if event.is_action_pressed("journal"):
     _open_dialog(journal_scene, "journal")

@@ -32,7 +32,7 @@ func _get_needed_slots() -> int:
   return result
 
 
-func _find_row_count():
+func _find_row_count() -> int:
   var v_separation = _inner_container.get_theme_constant("v_separation")
   var height = (
     size.y
@@ -42,7 +42,7 @@ func _find_row_count():
   )
   var cell_height = InventorySlot.new().square_side + v_separation
 
-  return height / cell_height
+  return ceil(height / cell_height)
 
 
 # TODO: This can generate an impressive amount of nodes, might be a good idea
