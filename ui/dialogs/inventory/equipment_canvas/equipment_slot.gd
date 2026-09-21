@@ -30,6 +30,7 @@ func _set_item(new_item: EquipableData):
 
 func clear(_d: DragData):
   drop_received.emit(null)
+  equipable_data = null
 
 
 func _can_accept(data: DragData) -> bool:
@@ -42,6 +43,7 @@ func _can_accept(data: DragData) -> bool:
 
 func _accept(data: DragData) -> void:
   drop_received.emit(data.data)
+  equipable_data = data.data
 
 
 func _build_payload() -> DragData:

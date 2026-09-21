@@ -65,12 +65,16 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped: bool = false, emit:
   # TODO: Remove node from animation
 
   var scene := equipment_nodes.get(slot) as Item
-  if dropped and scene:
-    scene.reparent(_context.world)
-    scene.freeze = false
-    equipment_nodes.erase(slot)
-  elif scene:
-    scene.queue_free()
+  if dropped:
+    if scene:
+      scene.reparent(_context.world)
+      scene.freeze = false
+  else:
+    _context.inventory.insert_item(equipment_data.get(slot) as EquipableData)
+    if scene:
+      scene.queue_free()
+
+  equipment_nodes.erase(slot)
   equipment_data.erase(slot)
   if emit:
     equipment_updated.emit()

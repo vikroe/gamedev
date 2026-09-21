@@ -89,6 +89,7 @@ func on_dialog_open_request(source: Node3D, flag: Globals.DialogContextType):
     Globals.DialogContextType.JOURNAL:
       _open_dialog(journal_scene, "journal")
 
+
 func on_dialog_close_request(source: Node3D, flag: Globals.DialogContextType):
   match flag:
     Globals.DialogContextType.INVENTORY:
@@ -107,4 +108,15 @@ func _open_dialog(dialog_scene: PackedScene, dialog_id: String, close_if_open: b
   add_child(dialog)
   dialog.close_button.button_up.connect(_close_menu.bind(dialog_id))
   registry.set(dialog_id, dialog)
+  _center_dialog(dialog)
   return dialog
+
+
+func _center_dialog(dialog: Draggable) -> void:
+  var d_size = dialog.size
+  var viewport = get_viewport().get_visible_rect().size
+
+  dialog.position = Vector2(
+    viewport.x / 2 - d_size.x / 2,
+    viewport.y / 2 - d_size.y / 2
+  )
