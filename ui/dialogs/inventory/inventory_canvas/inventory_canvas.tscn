@@ -18,6 +18,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="InnerContainer" type="GridContainer" parent="InventoryBackground" unique_id=2014869788]
 layout_mode = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
 columns = 4

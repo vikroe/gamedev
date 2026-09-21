@@ -6,10 +6,10 @@
 
 [node name="EquipmentCanvas" type="PanelContainer" unique_id=1802097041]
 anchors_preset = -1
-anchor_right = 0.13900001
-anchor_bottom = 0.59000003
+anchor_right = 0.12511113
+anchor_bottom = 0.34462965
 offset_right = -0.12802124
-offset_bottom = -0.32000732
+offset_bottom = -1.3200073
 size_flags_horizontal = 3
 theme = ExtResource("1_7slti")
 theme_type_variation = &"DialogContent"
@@ -21,7 +21,7 @@ layout_mode = 2
 
 [node name="EquipmentContainer" type="VBoxContainer" parent="MarginContainer" unique_id=454084384]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 4
 
 [node name="Helmet" parent="MarginContainer/EquipmentContainer" unique_id=932455208 instance=ExtResource("2_iy5t8")]
 layout_mode = 2

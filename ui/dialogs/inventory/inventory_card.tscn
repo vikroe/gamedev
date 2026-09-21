@@ -11,8 +11,8 @@ custom_minimum_size = Vector2(120, 38)
 anchors_preset = -1
 anchor_left = -0.015625
 anchor_top = -0.08179013
-anchor_right = 0.95416665
-anchor_bottom = 1.0848765
+anchor_right = 0.88124996
+anchor_bottom = 0.837963
 offset_left = 78.0
 offset_top = 43.0
 offset_right = -519.19995
@@ -50,7 +50,7 @@ theme = ExtResource("1_mddcb")
 text = "Inventory"
 
 [node name="Content" type="HBoxContainer" parent="Background/Margins/OuterContainer" unique_id=445413723]
-custom_minimum_size = Vector2(0, 300)
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
@@ -60,7 +60,7 @@ custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 
 [node name="InventoryCanvas" parent="Background/Margins/OuterContainer/Content" unique_id=1981164509 instance=ExtResource("4_fru5t")]
-custom_minimum_size = Vector2(304, 344)
+custom_minimum_size = Vector2(229, 286)
 layout_mode = 2
 size_flags_horizontal = 3
 

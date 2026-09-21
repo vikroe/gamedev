@@ -6,7 +6,7 @@ signal slot_set(data: ItemData, stack: int)
 signal slot_swap(from_slot: int, to_slot: int)
 signal consume_requested(data: ItemData, stack: int)
 
-var square_side := 64
+static var square_side = 50
 var _item_data: ItemData = null
 var _stack: int = 0
 

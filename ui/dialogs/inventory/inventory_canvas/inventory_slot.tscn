@@ -4,10 +4,12 @@
 [ext_resource type="Script" uid="uid://caeo558f3s1ks" path="res://ui/dialogs/inventory/inventory_canvas/inventory_slot.gd" id="1_gr1u4"]
 
 [node name="InventorySlot" type="Control" unique_id=1238609516]
-custom_minimum_size = Vector2(66, 66)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 3
-anchor_right = 0.033333335
-anchor_bottom = 0.05925926
+anchor_right = 0.043
+anchor_bottom = 0.07700001
+offset_right = 0.4639969
+offset_bottom = 0.10399628
 size_flags_stretch_ratio = 0.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_abfj8")
@@ -15,11 +17,10 @@ script = ExtResource("1_gr1u4")
 metadata/_edit_use_anchors_ = true
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=451069010]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 1
 theme_type_variation = &"DragSlotPanel"
 
@@ -32,10 +33,11 @@ layout_mode = 2
 mouse_filter = 1
 
 [node name="Stack" type="Label" parent="PanelContainer" unique_id=1528981081]
-custom_minimum_size = Vector2(20, 24)
+custom_minimum_size = Vector2(14, 20)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
+theme_type_variation = &"SlotLabel"
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1

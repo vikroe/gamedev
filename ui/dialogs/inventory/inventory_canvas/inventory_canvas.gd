@@ -40,9 +40,10 @@ func _find_row_count() -> int:
     - _margins.get_theme_constant("margin_bottom")
     + v_separation
   )
-  var cell_height = InventorySlot.new().square_side + v_separation
 
-  return ceil(height / cell_height)
+  var cell_height = InventorySlot.square_side + v_separation
+
+  return floor(height / cell_height)
 
 
 # TODO: This can generate an impressive amount of nodes, might be a good idea

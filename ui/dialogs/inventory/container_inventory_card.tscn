@@ -41,13 +41,17 @@ theme_override_constants/separation = 12
 [node name="Header" parent="Background/Margins/OuterContainer" unique_id=68697889 instance=ExtResource("2_wdlb4")]
 layout_mode = 2
 
+[node name="Title" parent="Background/Margins/OuterContainer/Header" index="0" unique_id=595056618]
+text = "Chest"
+
 [node name="Content" type="HBoxContainer" parent="Background/Margins/OuterContainer" unique_id=150161298]
-custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
 [node name="InventoryCanvas" parent="Background/Margins/OuterContainer/Content" unique_id=1497640334 instance=ExtResource("4_uye0c")]
-custom_minimum_size = Vector2(304, 276)
+custom_minimum_size = Vector2(228, 178)
 layout_mode = 2
 size_flags_horizontal = 3
+
+[editable path="Background/Margins/OuterContainer/Header"]
