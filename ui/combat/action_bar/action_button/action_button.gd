@@ -1,4 +1,4 @@
-class_name ActionButton extends TextureButton
+class_name ActionButton extends Button
 
 signal action_selected(action: AbilityEntry)
 
@@ -6,15 +6,16 @@ var action: AbilityEntry = null:
   set = _set_action
 var _hovered: bool = false
 
+@onready var icon_texture: TextureRect = $Icon 
+
 
 func _set_action(new_action: AbilityEntry) -> void:
   var previous_action := action
   if new_action != null:
     if new_action.action.icon != null:
-      texture_normal = new_action.action.icon
+      icon_texture.texture = new_action.action.icon
     disabled = false
   if new_action == null:
-    texture_normal = load("res://ui/common/action_button/action_button.png")
     disabled = true
   if previous_action == new_action:
     action = new_action

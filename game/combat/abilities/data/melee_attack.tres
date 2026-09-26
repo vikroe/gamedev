@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4cb65hmtscu6" path="res://game/combat/abilities/effects/action_effect.gd" id="1_smbcf"]
 [ext_resource type="Script" uid="uid://dtte5xle2rna7" path="res://game/combat/abilities/effects/damage/damage_effect.gd" id="2_k0dqv"]
-[ext_resource type="Texture2D" uid="uid://3pgl5p4b1gma" path="res://assets/icons/free_guns_pack/Icon29_17.png" id="3_5bcqk"]
+[ext_resource type="Texture2D" uid="uid://bfy0a1pce1k8d" path="res://assets/icons/fist.png" id="3_5bcqk"]
 [ext_resource type="Script" uid="uid://v5qi505nhm5i" path="res://game/combat/abilities/ability.gd" id="5_qoqmy"]
 
 [sub_resource type="Resource" id="Resource_6ydtu"]

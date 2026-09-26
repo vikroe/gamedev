@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c8kg8rltqnf3s"]
+
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_nokol"]
+[ext_resource type="Script" uid="uid://dm2ry4y6ktrif" path="res://ui/combat/action_bar/action_button/action_button.gd" id="2_gvgj2"]
+
+[node name="ActionButton" type="Button" unique_id=1906505037]
+custom_minimum_size = Vector2(42, 42)
+offset_right = 42.0
+offset_bottom = 42.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("1_nokol")
+theme_type_variation = &"ActionButton"
+script = ExtResource("2_gvgj2")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=364925482]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 41.0
+offset_bottom = 41.0
+expand_mode = 2

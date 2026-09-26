@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dgfmgonjlnjkv"]
+
+[ext_resource type="Script" uid="uid://drc1h2s1k0l0w" path="res://ui/combat/turn_gui.gd" id="1_e2oul"]
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_j2bp4"]
+[ext_resource type="PackedScene" uid="uid://dq8f4saprynwt" path="res://ui/common/extended_progess_bar/extended_progress_bar.tscn" id="2_j2bp4"]
+
+[sub_resource type="Theme" id="Theme_e3i1c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x8h5s"]
+bg_color = Color(0.94905585, 0.33715135, 0.6080301, 0.90000004)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43137255, 0.3764706, 0.34509805, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty7gv"]
+bg_color = Color(0.4977886, 0.83116233, 0.75668746, 0.90000004)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43137255, 0.3764706, 0.34509805, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 4
+
+[node name="TurnGUI" type="PanelContainer" unique_id=1027317111]
+anchors_preset = -1
+anchor_right = 0.11111111
+anchor_bottom = 0.14814815
+theme = ExtResource("1_j2bp4")
+script = ExtResource("1_e2oul")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1906660959]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=599995022]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+mouse_behavior_recursive = 2
+theme = SubResource("Theme_e3i1c")
+
+[node name="DistanceBar" parent="MarginContainer/VBoxContainer" unique_id=1394772430 instance=ExtResource("2_j2bp4")]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_x8h5s")
+precision = 1
+
+[node name="APBar" parent="MarginContainer/VBoxContainer" unique_id=931679260 instance=ExtResource("2_j2bp4")]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_ty7gv")
+
+[node name="EndTurnButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=277812117]
+layout_mode = 2
+size_flags_vertical = 3
+text = "End turn"
