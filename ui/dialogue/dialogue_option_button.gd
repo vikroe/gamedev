@@ -1,18 +1,22 @@
-class_name DialogueOptionButton extends LinkButton
+class_name DialogueOptionButton extends Button
 
-var _option_text: String = ""
+var _original_text = ""
 
-
-func set_option_text(new_text: String) -> void:
-  _option_text = new_text
-  _refresh()
-
-
-func _enter_tree() -> void:
-  _refresh()
+func _ready() -> void:
+  mouse_entered.connect(_on_mouse_entered)
+  focus_exited.connect(_on_focus_exited)
+  focus_entered.connect(_on_focus_entered)
 
 
-func _refresh() -> void:
-  if not is_inside_tree():
-    return
-  text = "%d. %s" % [get_index() - 1, _option_text]
+func _on_mouse_entered() -> void:
+  if not disabled:
+    grab_focus()
+
+
+func _on_focus_exited():
+  text = _original_text
+
+
+func _on_focus_entered():
+  _original_text = text
+  text = "[u]" + text + "[/u]"

@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://bu0itlyf6ts1j"]
 
 [ext_resource type="Script" uid="uid://dh4slvebc2nsn" path="res://ui/dialogue/dialogue_option_button.gd" id="1_v460p"]
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_wjs52"]
 
-[sub_resource type="Theme" id="Theme_gafju"]
-
-[node name="DialogueOptionButton" type="LinkButton" unique_id=557491570]
+[node name="DialogueOptionButton" type="Button" unique_id=1992747759]
 offset_right = 40.0
 offset_bottom = 23.0
-size_flags_horizontal = 0
-theme = SubResource("Theme_gafju")
-underline = 1
+size_flags_horizontal = 3
+theme = ExtResource("1_wjs52")
+theme_type_variation = &"TextButton"
+autowrap_mode = 3
+autowrap_trim_flags = 192
 script = ExtResource("1_v460p")

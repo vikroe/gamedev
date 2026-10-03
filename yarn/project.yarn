@@ -5,11 +5,9 @@ color: green
 Helpful Box: Hello, why don't you go and destroy that robot on the other side of the bridge?
 -> Sure, that makes sense.
     <<start_quest 'first_quest'>>
-    Eh
 -> Why would I do that? That seems a little drastic.
     Helpful Box: Is there anything else to do though?
     <<start_quest 'first_quest'>>
-    Eh
 <<if has_item_in_inventory("sword_data")>>
 Helpful Box: I saw you pick up that sword. Why don't you use that?
 <<elseif has_equipped_item("sword_data")>>

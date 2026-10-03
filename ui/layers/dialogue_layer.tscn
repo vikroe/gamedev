@@ -1,9 +1,21 @@
 [gd_scene format=3 uid="uid://bdeh03p7dvnya"]
 
+[ext_resource type="Theme" uid="uid://ctdqu3d6m1pon" path="res://assets/themes/base_theme.tres" id="1_dj2iw"]
 [ext_resource type="Script" uid="uid://gfe3ctabgy2q" path="res://ui/layers/dialogue_layer.gd" id="1_jidrh"]
 [ext_resource type="Script" uid="uid://cged8u182768u" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="2_amlgq"]
-[ext_resource type="Script" uid="uid://cogqy630mjgv7" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="3_dj2iw"]
-[ext_resource type="PackedScene" uid="uid://bu0itlyf6ts1j" path="res://ui/dialogue/dialogue_option_button.tscn" id="4_amlgq"]
+[ext_resource type="Script" uid="uid://bl0pf7s2b4a3a" path="res://ui/dialogue/yarn_helpers/extended_options_presenter.gd" id="4_amlgq"]
+[ext_resource type="PackedScene" uid="uid://bu0itlyf6ts1j" path="res://ui/dialogue/dialogue_option_button.tscn" id="5_dj2iw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj2iw"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07846785, 0.07016479, 0.06100855, 0.8)
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.43137255, 0.3764706, 0.34509805, 1)
+corner_detail = 1
 
 [node name="DialogueLayer" type="Control" unique_id=818609749]
 layout_mode = 3
@@ -12,20 +24,22 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_dj2iw")
 script = ExtResource("1_jidrh")
 
-[node name="DialogueContainer" type="PanelContainer" parent="." unique_id=833450687]
+[node name="DialogueContainer" type="PanelContainer" parent="." unique_id=465367155]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.9
-anchor_right = 0.85
+anchor_left = 0.6970486
+anchor_right = 0.9140625
 anchor_bottom = 1.0
-offset_top = -54.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 6
 size_flags_vertical = 6
+theme_type_variation = &"DialogBackground"
+theme_override_styles/panel = SubResource("StyleBoxFlat_dj2iw")
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="DialogueContainer" unique_id=2041829575]
 layout_mode = 2
@@ -33,41 +47,52 @@ theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 12
+metadata/_edit_use_anchors_ = true
 
 [node name="LinePresenter" type="VBoxContainer" parent="DialogueContainer/MarginContainer" unique_id=1631699454 node_paths=PackedStringArray("text_label", "character_label", "continue_indicator")]
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 script = ExtResource("2_amlgq")
-text_label = NodePath("TextLabel")
-character_label = NodePath("CharacterLabel")
-continue_indicator = NodePath("ContinueIndicator")
+text_label = NodePath("../VBoxContainer/VBoxContainer/TextLabel")
+character_label = NodePath("../VBoxContainer/VBoxContainer/CharacterLabel")
+continue_indicator = NodePath("../VBoxContainer/ContinueContainer/ContinueIndicator")
 characters_per_second = 80.0
 
-[node name="CharacterLabel" type="Label" parent="DialogueContainer/MarginContainer/LinePresenter" unique_id=1541781004]
+[node name="OptionsPresenter" type="Node" parent="DialogueContainer/MarginContainer" unique_id=1168826445 node_paths=PackedStringArray("options_container", "last_line_text", "last_line_character_name_text")]
+script = ExtResource("4_amlgq")
+options_container = NodePath("../VBoxContainer/ContinueContainer")
+option_button_scene = ExtResource("5_dj2iw")
+show_last_line = true
+last_line_text = NodePath("../VBoxContainer/VBoxContainer/TextLabel")
+last_line_character_name_text = NodePath("../VBoxContainer/VBoxContainer/CharacterLabel")
+metadata/_custom_type_script = "uid://bl0pf7s2b4a3a"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueContainer/MarginContainer" unique_id=248185974]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueContainer/MarginContainer/VBoxContainer" unique_id=1359208252]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+alignment = 2
+
+[node name="CharacterLabel" type="Label" parent="DialogueContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1541781004]
 layout_mode = 2
 
-[node name="TextLabel" type="RichTextLabel" parent="DialogueContainer/MarginContainer/LinePresenter" unique_id=998883105]
+[node name="TextLabel" type="RichTextLabel" parent="DialogueContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=998883105]
 layout_mode = 2
 mouse_filter = 2
 fit_content = true
 
-[node name="ContinueIndicator" type="Label" parent="DialogueContainer/MarginContainer/LinePresenter" unique_id=1541672656]
+[node name="ContinueContainer" type="VBoxContainer" parent="DialogueContainer/MarginContainer/VBoxContainer" unique_id=1944313825]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+mouse_filter = 2
+
+[node name="ContinueIndicator" type="Label" parent="DialogueContainer/MarginContainer/VBoxContainer/ContinueContainer" unique_id=1541672656]
 layout_mode = 2
 text = "Continue"
-
-[node name="OptionsPresenter" type="VBoxContainer" parent="DialogueContainer/MarginContainer" unique_id=127302028 node_paths=PackedStringArray("options_container", "last_line_text", "last_line_character_name_text")]
-layout_mode = 2
-script = ExtResource("3_dj2iw")
-options_container = NodePath(".")
-option_button_scene = ExtResource("4_amlgq")
-show_last_line = true
-last_line_text = NodePath("TextLabel")
-last_line_character_name_text = NodePath("CharacterLabel")
-
-[node name="CharacterLabel" type="Label" parent="DialogueContainer/MarginContainer/OptionsPresenter" unique_id=857587369]
-layout_mode = 2
-
-[node name="TextLabel" type="RichTextLabel" parent="DialogueContainer/MarginContainer/OptionsPresenter" unique_id=530666989]
-layout_mode = 2
-mouse_filter = 2
-fit_content = true

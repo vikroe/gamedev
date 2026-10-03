@@ -194,13 +194,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8599421, 1.0171208, -0.355
 transform = Transform3D(0.6129484, 0, -0.7901229, 0, 1, 0, 0.7901229, 0, 0.6129484, -2.076326, 1.0171208, -0.3297398)
 
 [node name="Rifle" parent="." unique_id=1425378954 instance=ExtResource("8_4mrxx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60891986, -2.6394253)
+transform = Transform3D(1, 0, 0, 0, 0.0053586364, 0.99998564, 0, -0.99998564, 0.0053586364, -1.3908296, 0.06356683, -6.534491)
 
 [node name="Sword" parent="." unique_id=655598646 instance=ExtResource("10_five3")]
 transform = Transform3D(0.9981155, -0.023469279, -0.056697704, -0.05567284, 0.04223302, -0.99755555, 0.02580642, 0.99883217, 0.040846825, 0.87074685, 0.9373435, -6.727598)
 
 [node name="Container" parent="." unique_id=1685988617 instance=ExtResource("10_0fl2i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -7.1525574e-07, -3)
+transform = Transform3D(0.41561857, 0, -0.909539, 0, 1, 0, 0.909539, 0, 0.41561857, -6.969034, -7.1525574e-07, -7.7821803)
 
 [node name="PatrolWaypoints" type="Node3D" parent="." unique_id=1175420712]
 
