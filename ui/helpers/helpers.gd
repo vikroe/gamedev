@@ -18,8 +18,11 @@ func setup(new_player: PlayerController) -> void:
  
 
 func _on_inventory_button_up():
-  GuiEvents.dialog_open_requested.emit(player.current_character, Globals.DialogContextType.INVENTORY)
+  var character := player.get_selected_character()
+  if not character: return
+  GuiEvents.dialog_open_requested.emit(character, Globals.DialogContextType.INVENTORY)
 
 
 func _on_journal_button_up():
-  GuiEvents.dialog_open_requested.emit(player.current_character, Globals.DialogContextType.JOURNAL)
+  var character := player.get_selected_character()
+  GuiEvents.dialog_open_requested.emit(character, Globals.DialogContextType.JOURNAL)

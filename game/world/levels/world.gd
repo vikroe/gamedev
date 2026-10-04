@@ -1,7 +1,7 @@
 class_name World extends Node3D
 
 @onready var region = $Region
-@onready var current_character = $PlayerCharacter
+@onready var current_character: GameObject = $PlayerCharacter
 @onready var player_controller: PlayerController = $Player
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var gui: GUI = $UI
@@ -18,7 +18,7 @@ func _ready() -> void:
   $DebugPoint.csr = NavigationManager.sampler
 
   # Player character and turn manager
-  player_controller.current_character = current_character
+  player_controller.select_character(current_character)
   turn_manager.player_controller = player_controller
 
   dialogue_manager.setup(player_controller)

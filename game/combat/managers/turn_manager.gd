@@ -150,13 +150,14 @@ func on_actor_finished_turn():
 
 
 func end_turn_button_pressed():
-  if not player_controller or not player_controller.current_character:
+  var character := player_controller.get_selected_character()
+  if not character:
     return
   if not len(actors) or current_index < 0 or current_index >= len(actors):
     return
-  if not player_controller.current_character.turn_agent:
+  if not character.turn_agent:
     return
-  if player_controller.current_character.turn_agent == actors[current_index]:
+  if character.turn_agent == actors[current_index]:
     actors[current_index].end_turn()
 
 

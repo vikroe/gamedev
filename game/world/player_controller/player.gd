@@ -2,8 +2,7 @@ class_name PlayerController extends CharacterBody3D
 
 signal speech_started(target: GameObject, character: GameObject)
 
-var current_character: GameObject:
-  set = _set_current_character
+var _selected_character: GameObject
 var selected_action: AbilityEntry:
   set = set_hotbar_action
 var hovered_object: Node3D
@@ -32,15 +31,15 @@ func _ready() -> void:
   Signals.safe_connect(GuiEvents.dialog_close_requested, _on_dialog_close_requested)
 
 
-func _set_current_character(new_character: GameObject):
-  if current_character and is_instance_valid(current_character):
-    Signals.safe_disconnect(current_character.tree_exited, _unset_current_character)
+func select_character(new_character: GameObject):
+  if _selected_character and is_instance_valid(_selected_character):
+    Signals.safe_disconnect(_selected_character.tree_exited, select_character.bind(null))
     Signals.safe_disconnect(
-      current_character.speach_started, speech_started.emit.bind(current_character)
+      _selected_character.speach_started, speech_started.emit.bind(_selected_character)
     )
-  current_character = new_character
+  _selected_character = new_character
   if new_character and is_instance_valid(new_character):
-    Signals.safe_connect(new_character.tree_exited, _unset_current_character)
+    Signals.safe_connect(new_character.tree_exited, select_character.bind(null))
     Signals.safe_connect(new_character.speach_started, speech_started.emit.bind(new_character))
     controller.set_tracking_target(new_character)
   else:
@@ -49,22 +48,24 @@ func _set_current_character(new_character: GameObject):
   WorldEvents.selected_character_changed.emit(new_character)
 
 
-func _unset_current_character():
-  current_character = null
+func get_selected_character() -> GameObject:
+  if not Utils.node_exists(_selected_character):
+    return null
+  return _selected_character
 
 
 func set_hotbar_action(entry: AbilityEntry) -> void:
   if entry == null:
     selected_action = entry
     return
-  if not current_character:
+  if not _selected_character:
     return
-  var turn_agent = current_character.turn_agent
-  if not current_character.ability_caster.cached_abilities.has(entry.id):
+  var turn_agent = _selected_character.turn_agent
+  if not _selected_character.ability_caster.cached_abilities.has(entry.id):
     return
   if entry.action.target_type == Globals.AbilityTargetType.SELF:
-    var interaction := current_character.resolve_interaction(
-      current_character, current_character.origin, entry
+    var interaction := _selected_character.resolve_interaction(
+      _selected_character, _selected_character.origin, entry
     )
     _trigger_interaction(interaction)
     return
@@ -82,9 +83,9 @@ func _unhandled_input(_event: InputEvent) -> void:
   if Input.is_action_just_pressed("LMB"):
     var ray_hit := _get_ray_hit()
     cached_ray_cast.update(ray_hit)
-    if ray_hit[0] == Vector3.INF or not current_character:
+    if ray_hit[0] == Vector3.INF or not _selected_character:
       return
-    var interaction := current_character.resolve_interaction(
+    var interaction := _selected_character.resolve_interaction(
       cached_ray_cast.collider, cached_ray_cast.position, selected_action
     )
     _trigger_interaction(interaction)
@@ -98,7 +99,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 
 func _trigger_interaction(interaction: InteractionResult) -> void:
   _close_open_bin_if_needed(interaction)
-  current_character.execute_interaction(interaction)
+  _selected_character.execute_interaction(interaction)
 
 
 func _on_dialog_open_requested(source: Node3D, flag: Globals.DialogContextType) -> void:
@@ -138,18 +139,18 @@ func _physics_process(delta: float) -> void:
 
   update_outline(cached_ray_cast.collider)
 
-  if current_character and cached_ray_cast.position != Vector3.INF:
-    var new_interaction := current_character.resolve_interaction(
+  if _selected_character and cached_ray_cast.position != Vector3.INF:
+    var new_interaction := _selected_character.resolve_interaction(
       cached_ray_cast.collider, cached_ray_cast.position, selected_action
     )
     _update_interaction(new_interaction)
-    guide_handler.handle_guides(current_character, new_interaction, _cached_nav_point)
+    guide_handler.handle_guides(_selected_character, new_interaction, _cached_nav_point)
 
     if (
       new_interaction.type == InteractionResult.Type.ABILITY
-      and new_interaction.ability_target != current_character
+      and new_interaction.ability_target != _selected_character
     ):
-      current_character.track(new_interaction.target_position, delta)
+      _selected_character.track(new_interaction.target_position, delta)
 
   else:
     _clear_interaction()
@@ -162,12 +163,12 @@ func _update_interaction(new_interaction: InteractionResult) -> void:
     or _current_interaction.type != new_interaction.type
     or new_interaction.type == InteractionResult.Type.ABILITY
     or new_interaction.type == InteractionResult.Type.MOVE
-    or current_character.origin.distance_to(_cached_char_origin) > 0.1
+    or _selected_character.origin.distance_to(_cached_char_origin) > 0.1
   )
   if not changed:
     return
   _current_interaction = new_interaction
-  _cached_char_origin = current_character.origin
+  _cached_char_origin = _selected_character.origin
   _request_nav_point(new_interaction)
 
 
@@ -187,8 +188,8 @@ func _request_nav_point(interaction: InteractionResult) -> void:
     return
   _nav_query_id += 1
   var query_id := _nav_query_id
-  var result = await current_character.resolve_nav_target(interaction)
-  if query_id != _nav_query_id or not is_instance_valid(current_character):
+  var result = await _selected_character.resolve_nav_target(interaction)
+  if query_id != _nav_query_id or not is_instance_valid(_selected_character):
     return
   _cached_nav_point = result
 
@@ -210,16 +211,16 @@ func _get_ray_hit() -> Array:
 #region save_utils
 func get_save_data() -> Dictionary:
   var character_guid = ""
-  if current_character:
-    character_guid = current_character.guid
-  return {"transform": transform, "current_character": character_guid}
+  if _selected_character:
+    character_guid = _selected_character.guid
+  return {"transform": transform, "_selected_character": character_guid}
 
 
 func load_save_data(data: Dictionary):
   transform = data.get("transform", transform)
-  var character_guid = data.get("current_character", "")
+  var character_guid = data.get("_selected_character", "")
   if EntityRegistry.has(character_guid):
-    current_character = EntityRegistry.get_node_by_guid(character_guid)
+    _selected_character = EntityRegistry.get_node_by_guid(character_guid)
   else:
-    current_character = null
+    _selected_character = null
 #endregion

@@ -21,15 +21,15 @@ func _register_yarn_functions():
 
 
 func has_equipped_item(item_name: StringName) -> bool:
-  var character := _player_controller.current_character
-  if not Utils.node_exists(character) or not Utils.node_exists(character.equipment_manager):
+  var character := _player_controller.get_selected_character()
+  if not character or not Utils.node_exists(character.equipment_manager):
     return false
   return character.equipment_manager.has_equipped_item(item_name)
 
 
 func has_item_in_inventory(item_name: StringName) -> bool:
-  var character := _player_controller.current_character
-  if not Utils.node_exists(character) or not Utils.node_exists(character.inventory):
+  var character := _player_controller.get_selected_character()
+  if not character or not Utils.node_exists(character.inventory):
     return false
   return character.inventory.has_item_in_inventory(item_name)
 

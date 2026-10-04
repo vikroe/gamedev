@@ -35,7 +35,7 @@ func before_each() -> void:
   _bin_b = BinScript.new()
   add_child(_bin_b)
 
-  _player.current_character = _character
+  _player.set_selected_character(_character)
 
 
 func after_each() -> void:

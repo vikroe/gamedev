@@ -100,7 +100,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   casting = false
 
 
-static func collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
+func collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
   # Collect from source
   var source_modifiers: Array[AbilityModifier] = []
   match entry.source_type:

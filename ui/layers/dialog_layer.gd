@@ -20,11 +20,14 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
   if event.is_action_pressed("inventory"):
-    if not player_controller or not player_controller.current_character:
-      return
+    var character: GameObject
+    if not player_controller: return
+    character = player_controller.get_selected_character()
+    if not character: return
+
     var inventory = _open_dialog(inventory_scene, "inventory")
     if Utils.node_exists(inventory):
-      inventory.setup(player_controller.current_character, drag_preview_layer)
+      inventory.setup(character, drag_preview_layer)
       Signals.safe_connect(WorldEvents.selected_character_changed, inventory.set_character)
 
   if event.is_action_pressed("journal"):
@@ -56,12 +59,9 @@ func on_tooltip_cleared(source: Control):
 
 func on_action_button_hovered(ability: AbilityEntry, pos: Vector2):
   var modifiers: Array[AbilityModifier] = []
-  if (
-    player_controller
-    and player_controller.current_character
-    and player_controller.current_character.ability_caster
-  ):
-    modifiers = AbilityCaster.collect_modifiers(ability)
+  var character := player_controller.get_selected_character()
+  if character and character.ability_caster:
+    modifiers = character.ability_caster.collect_modifiers(ability)
   _ability_tooltip.show_tooltip(ability, pos, modifiers)
 
 

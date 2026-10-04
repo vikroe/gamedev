@@ -21,7 +21,6 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Signals="*uid://wmo7afguyfr"
 Highlighter="*uid://dwarg3ss2k0k4"
 NavigationManager="*uid://b7umhjj6v3iok"
 SaveManager="*uid://c7xpxghxgqjt4"

@@ -62,6 +62,7 @@ func set_tracking_target(new_target: GameObject) -> void:
 
 
 func track_current_character() -> void:
-  if not Utils.node_exists(move_parent.current_character):
+  var character = move_parent.get_selected_character()
+  if not character:
     printerr("[CAMERA]: Cannot track character because parent is not connected.")
-  set_tracking_target(move_parent.current_character)
+  set_tracking_target(character)
