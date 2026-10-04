@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b1mg0icspxnui"]
+
+[ext_resource type="Script" uid="uid://flra500ihbix" path="res://addons/yarn_spinner/dialogue_runner.gd" id="2_w7oxi"]
+[ext_resource type="Resource" uid="uid://bl2agdvef3yuw" path="res://yarn/project.yarnproject" id="3_i2hyp"]
+
+[node name="DialogueManager" type="Node" unique_id=201934137]
+script = ExtResource("2_w7oxi")
+yarn_project = ExtResource("3_i2hyp")
+auto_discover_commands = false
+metadata/_custom_type_script = "uid://flra500ihbix"

@@ -1,14 +1,5 @@
 {
-  "commands": [
-    {
-      "async": false,
-      "definitionName": "start_quest",
-      "fileName": "world.gd",
-      "language": "gdscript",
-      "parameters": [],
-      "yarnName": "start_quest"
-    }
-  ],
+  "commands": [],
   "functions": [],
   "version": 1
 }

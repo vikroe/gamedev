@@ -16,7 +16,7 @@ func setup(
   player_controller: PlayerController,
   turn_manager: TurnManager,
   mask_texture: Texture2D,
-  dialogue_runner: YarnDialogueRunner
+  dialogue_manager: DialogueManager
 ):
   if not turn_manager or not player_controller:
     printerr("[GUI]: Failed to initialize due to missing dependencies.")
@@ -35,4 +35,4 @@ func setup(
   Signals.safe_connect(Highlighter.color_changed, _outline_layer.on_highlighter_color_change)
 
   # Setup dialogue layer
-  _dialogue_layer.setup(dialogue_runner, player_controller)
+  _dialogue_layer.setup(dialogue_manager)

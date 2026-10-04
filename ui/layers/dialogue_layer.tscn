@@ -30,8 +30,8 @@ script = ExtResource("1_jidrh")
 [node name="DialogueContainer" type="PanelContainer" parent="." unique_id=465367155]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.6970486
-anchor_right = 0.9140625
+anchor_left = 0.6779514
+anchor_right = 0.9383681
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0

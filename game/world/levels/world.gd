@@ -2,12 +2,12 @@ class_name World extends Node3D
 
 @onready var region = $Region
 @onready var current_character = $PlayerCharacter
-@onready var player_controller = $Player
+@onready var player_controller: PlayerController = $Player
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var gui: GUI = $UI
 @onready var outline_mask_viewport: SubViewport = $OutlineMaskViewport
 @onready var outline_viewport_camera: Camera3D = $OutlineMaskViewport/OutlineMaskCamera
-@onready var dialogue_runner := $YarnDialogueRunner
+@onready var dialogue_manager: DialogueManager = $DialogueManager
 
 
 func _ready() -> void:
@@ -20,15 +20,14 @@ func _ready() -> void:
   # Player character and turn manager
   player_controller.current_character = current_character
   turn_manager.player_controller = player_controller
-  player_controller.setup(dialogue_runner)
 
-  dialogue_runner.add_command("start_quest", QuestLog.start_quest)
+  dialogue_manager.setup(player_controller)
 
   # Outline mask viewport setup
   outline_viewport_camera.main_camera = player_controller.camera
 
   # GUI setters
-  gui.setup(player_controller, turn_manager, outline_mask_viewport.get_texture(), dialogue_runner)
+  gui.setup(player_controller, turn_manager, outline_mask_viewport.get_texture(), dialogue_manager)
 
   # Check in game_objects already in scene
   var game_objects = get_tree().get_nodes_in_group("game_objects") as Array[GameObject]

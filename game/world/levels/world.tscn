@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://beudo61go50cs" path="res://game/world/levels/world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://1rcrh0dd71ux" path="res://game/world/player_controller/player.tscn" id="2_4wyf3"]
 [ext_resource type="Script" uid="uid://yoeg3ch8d738" path="res://game/world/camera/outline_mask_camera.gd" id="2_7gkdn"]
-[ext_resource type="Script" uid="uid://flra500ihbix" path="res://addons/yarn_spinner/dialogue_runner.gd" id="2_ndftf"]
+[ext_resource type="Script" uid="uid://b8yus232s1wcg" path="res://game/world/dialogue_manager/dialogue_manager.gd" id="2_xx7nr"]
 [ext_resource type="PackedScene" uid="uid://cocvrdc8q7743" path="res://game/actors/data/player/player_character.tscn" id="3_4wyf3"]
-[ext_resource type="Resource" uid="uid://bl2agdvef3yuw" path="res://yarn/project.yarnproject" id="3_xx7nr"]
+[ext_resource type="Resource" uid="uid://bl2agdvef3yuw" path="res://yarn/project.yarnproject" id="3_ktd1x"]
 [ext_resource type="Script" uid="uid://b66hadr1yf086" path="res://game/combat/managers/turn_manager.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://cxvsguho4oqp" path="res://game/actors/data/guard/guard.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://1ob7i86hhkt7" path="res://game/actors/components/game_object/visual/debug_point/debug_point.gd" id="7_i7141"]
@@ -80,10 +80,11 @@ shader_parameter/alpha_threshold = 0.01
 [node name="World" type="Node3D" unique_id=1301664980]
 script = ExtResource("1_tlwt5")
 
-[node name="YarnDialogueRunner" type="Node" parent="." unique_id=522883926]
-script = ExtResource("2_ndftf")
-yarn_project = ExtResource("3_xx7nr")
-metadata/_custom_type_script = "uid://flra500ihbix"
+[node name="DialogueManager" type="Node" parent="." unique_id=1743085473]
+script = ExtResource("2_xx7nr")
+yarn_project = ExtResource("3_ktd1x")
+auto_discover_commands = false
+metadata/_custom_type_script = "uid://b8yus232s1wcg"
 
 [node name="OutlineMaskViewport" type="SubViewport" parent="." unique_id=2121663824]
 transparent_bg = true
