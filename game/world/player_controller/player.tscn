@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://1rcrh0dd71ux"]
 
 [ext_resource type="Script" uid="uid://eoyydl11bbwm" path="res://game/world/player_controller/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cytr8f3d2nswt" path="res://game/world/player_controller/mouse_handler.gd" id="2_d25wq"]
 [ext_resource type="Material" uid="uid://d2y2aa3jrmx5v" path="res://assets/materials/outline/stencil_masker.tres" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://pqnxjxy3dupi" path="res://game/actors/components/game_object/visual/curve_renderer/curve_renderer.tscn" id="3_qhqgy"]
 [ext_resource type="Shader" uid="uid://ia5lfy18peqn" path="res://assets/shaders/curve_renderer.gdshader" id="3_qlg0r"]
@@ -23,7 +24,7 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_d25wq"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_4ehti"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
@@ -35,7 +36,7 @@ shader_parameter/cutoff = 0.2
 shader_parameter/dash_frequency = 2.5
 shader_parameter/dash_speed = -0.33
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_4ehti"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_rfr2r"]
 resource_local_to_scene = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tuyoq"]
@@ -87,19 +88,23 @@ use_model_front = true
 [node name="Camera3D" type="Camera3D" parent="CameraController/Path3D/PathFollow3D" unique_id=1220149812]
 transform = Transform3D(1, 0, 0, 0, 1.0000284, 0, 0, 0, 1.0000285, 0, 0, 0)
 
+[node name="MouseHandler" type="Node3D" parent="." unique_id=846191832 node_paths=PackedStringArray("camera")]
+script = ExtResource("2_d25wq")
+camera = NodePath("../CameraController/Path3D/PathFollow3D/Camera3D")
+
 [node name="GuideHandler" type="Node3D" parent="." unique_id=314122265]
 script = ExtResource("4_4c8uv")
 
 [node name="InaccessiblePath" parent="GuideHandler" unique_id=1027564357 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_d25wq")
+mesh = SubResource("ImmediateMesh_4ehti")
 skeleton = NodePath("../PathGuide")
 thickness = 0.1
 material = SubResource("ShaderMaterial_dqkch")
 
 [node name="PathGuide" parent="GuideHandler" unique_id=234196440 instance=ExtResource("3_qhqgy")]
 material_override = null
-mesh = SubResource("ImmediateMesh_4ehti")
+mesh = SubResource("ImmediateMesh_rfr2r")
 skeleton = NodePath("../..")
 thickness = 0.1
 material = SubResource("ShaderMaterial_tuyoq")

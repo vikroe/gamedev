@@ -5,8 +5,6 @@ signal speech_started(target: GameObject, character: GameObject)
 var _selected_character: GameObject
 var selected_action: AbilityEntry:
   set = set_hotbar_action
-var hovered_object: Node3D
-var cached_ray_cast: RayCastHit = RayCastHit.new()
 
 var _current_interaction: InteractionResult
 var _cached_nav_point: Vector3 = Vector3.INF
@@ -14,11 +12,11 @@ var _cached_char_origin: Vector3 = Vector3.INF
 var _nav_query_id: int = 0
 var _open_bin: Bin
 
-var _ray_query := PhysicsRayQueryParameters3D.new()
-
-@onready var camera := $CameraController/Path3D/PathFollow3D/Camera3D
 @onready var controller: CameraController = $CameraController
-@onready var guide_handler := $GuideHandler
+@onready var camera: Camera3D = $CameraController/Path3D/PathFollow3D/Camera3D
+
+@onready var _guide_handler := $GuideHandler
+@onready var _mouse_handler: MouseHandler = $MouseHandler
 
 
 func _enter_tree():
@@ -81,12 +79,11 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
 
 func _unhandled_input(_event: InputEvent) -> void:
   if Input.is_action_just_pressed("LMB"):
-    var ray_hit := _get_ray_hit()
-    cached_ray_cast.update(ray_hit)
-    if ray_hit[0] == Vector3.INF or not _selected_character:
-      return
+    var hit := _mouse_handler.request_ray_hit()
+    if not hit or not _selected_character: return
+    var current_cast := _mouse_handler.cached_ray_cast
     var interaction := _selected_character.resolve_interaction(
-      cached_ray_cast.collider, cached_ray_cast.position, selected_action
+      current_cast.collider, current_cast.position, selected_action
     )
     _trigger_interaction(interaction)
     if selected_action:
@@ -124,27 +121,14 @@ func _close_open_bin_if_needed(interaction: InteractionResult) -> void:
   _open_bin.close()
 
 
-func update_outline(ray_collider: Node3D) -> void:
-  var object = ray_collider
-  if not object is GameObject and not object is Item and not object is Bin:
-    object = null
-  if hovered_object != object:
-    WorldEvents.new_hover.emit(object)
-    hovered_object = object
-
-
 func _physics_process(delta: float) -> void:
-  var ray_hit := _get_ray_hit()
-  cached_ray_cast.update(ray_hit)
-
-  update_outline(cached_ray_cast.collider)
-
-  if _selected_character and cached_ray_cast.position != Vector3.INF:
+  var current_cast := _mouse_handler.cached_ray_cast
+  if _selected_character and current_cast.position != Vector3.INF:
     var new_interaction := _selected_character.resolve_interaction(
-      cached_ray_cast.collider, cached_ray_cast.position, selected_action
+      current_cast.collider, current_cast.position, selected_action
     )
     _update_interaction(new_interaction)
-    guide_handler.handle_guides(_selected_character, new_interaction, _cached_nav_point)
+    _guide_handler.handle_guides(_selected_character, new_interaction, _cached_nav_point)
 
     if (
       new_interaction.type == InteractionResult.Type.ABILITY
@@ -176,7 +160,7 @@ func _clear_interaction() -> void:
   _current_interaction = null
   _cached_nav_point = Vector3.INF
   _cached_char_origin = Vector3.INF
-  guide_handler.reset_guides()
+  _guide_handler.reset_guides()
 
 
 func _request_nav_point(interaction: InteractionResult) -> void:
@@ -192,20 +176,6 @@ func _request_nav_point(interaction: InteractionResult) -> void:
   if query_id != _nav_query_id or not is_instance_valid(_selected_character):
     return
   _cached_nav_point = result
-
-
-func _get_ray_hit() -> Array:
-  var mouse_position = camera.get_viewport().get_mouse_position()
-  var from = camera.project_ray_origin(mouse_position)
-  var to = from + camera.project_ray_normal(mouse_position) * 1000
-
-  _ray_query.from = from
-  _ray_query.to = to
-  var result := get_world_3d().direct_space_state.intersect_ray(_ray_query)
-  if result and result.has("position"):
-    return [result.position, result.collider]
-  else:
-    return [Vector3.INF, null]
 
 
 #region save_utils
