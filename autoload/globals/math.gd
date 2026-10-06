@@ -1,15 +1,14 @@
-extends Node
+class_name Math extends Object
 
-
-func horizontal(vector: Vector3) -> Vector3:
+static func horizontal(vector: Vector3) -> Vector3:
   return Vector3(vector.x, 0, vector.z)
 
 
-func horizontal_distance(vector1: Vector3, vector2: Vector3) -> float:
+static func horizontal_distance(vector1: Vector3, vector2: Vector3) -> float:
   return horizontal(vector1).distance_to(horizontal(vector2))
 
 
-func calculate_distance(start: Vector3, path: PackedVector3Array) -> float:
+static func calculate_distance(start: Vector3, path: PackedVector3Array) -> float:
   var distance = 0
   var current_waypoint = start
   if path.is_empty():
@@ -20,7 +19,7 @@ func calculate_distance(start: Vector3, path: PackedVector3Array) -> float:
   return distance
 
 
-func trim_path(path: PackedVector3Array, max_distance: float) -> PackedVector3Array:
+static func trim_path(path: PackedVector3Array, max_distance: float) -> PackedVector3Array:
   if len(path) == 0:
     return path
   var distance = 0
@@ -41,7 +40,7 @@ func trim_path(path: PackedVector3Array, max_distance: float) -> PackedVector3Ar
 
 
 # Similar to trim path but also returns the remainder
-func split_path_by_distance(
+static func split_path_by_distance(
   path: PackedVector3Array, max_distance: float
 ) -> Array[PackedVector3Array]:
   if len(path) == 0:
@@ -68,7 +67,7 @@ func split_path_by_distance(
   return [actual_path, remainder]
 
 
-func die_roll(dice: Array[int], coefficient: int = 0) -> int:
+static func die_roll(dice: Array[int], coefficient: int = 0) -> int:
   var result = coefficient
   for die in dice:
     result += randi_range(1, die)

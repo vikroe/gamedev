@@ -1,4 +1,4 @@
-extends Node
+class_name Globals extends Object
 
 enum Faction { PLAYERS, GUARDS, TRADER, NUM_FACTIONS }
 
