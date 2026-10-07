@@ -2,14 +2,15 @@ class_name MouseHandler extends Node3D
 
 @export var camera: Camera3D
 
-var cached_ray_cast: RayCastHit = RayCastHit.new()
+var last_collider: Node3D
+var last_position: Vector3
 
 var _ray_query := PhysicsRayQueryParameters3D.new()
 var _hovered_object: Node3D
 
 func _physics_process(_delta: float) -> void:
   request_ray_hit()
-  update_outline(cached_ray_cast.collider)
+  update_outline(last_collider)
 
 
 func update_outline(ray_collider: Node3D) -> void:
@@ -30,8 +31,10 @@ func request_ray_hit() -> bool:
   _ray_query.to = to
   var result := get_world_3d().direct_space_state.intersect_ray(_ray_query)
   if result and result.has("position"):
-    cached_ray_cast.update([result.position, result.collider])
+    last_collider = result.collider
+    last_position = result.position
     return true
   else:
-    cached_ray_cast.update([Vector3.INF, null])
+    last_collider = null
+    last_position = Vector3.INF
     return false

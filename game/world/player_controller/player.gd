@@ -81,9 +81,8 @@ func _unhandled_input(_event: InputEvent) -> void:
   if Input.is_action_just_pressed("LMB"):
     var hit := _mouse_handler.request_ray_hit()
     if not hit or not _selected_character: return
-    var current_cast := _mouse_handler.cached_ray_cast
     var interaction := _selected_character.resolve_interaction(
-      current_cast.collider, current_cast.position, selected_action
+      _mouse_handler.last_collider, _mouse_handler.last_position, selected_action
     )
     _trigger_interaction(interaction)
     if selected_action:
@@ -122,10 +121,9 @@ func _close_open_bin_if_needed(interaction: InteractionResult) -> void:
 
 
 func _physics_process(delta: float) -> void:
-  var current_cast := _mouse_handler.cached_ray_cast
-  if _selected_character and current_cast.position != Vector3.INF:
+  if _selected_character and _mouse_handler.last_position != Vector3.INF:
     var new_interaction := _selected_character.resolve_interaction(
-      current_cast.collider, current_cast.position, selected_action
+      _mouse_handler.last_collider, _mouse_handler.last_position, selected_action
     )
     _update_interaction(new_interaction)
     _guide_handler.handle_guides(_selected_character, new_interaction, _cached_nav_point)
