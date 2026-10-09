@@ -187,7 +187,8 @@ func get_ability_guide(start: Vector3, end: Vector3, ability_id: String = "") ->
 
 
 func _perform_interaction(interaction: InteractionResult) -> void:
-  if not Utils.node_exists(interaction.collider): return
+  if not Utils.node_exists(interaction.collider):
+    return
   match interaction.type:
     InteractionResult.Type.ITEM_PICKUP:
       if inventory:

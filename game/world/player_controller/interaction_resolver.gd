@@ -10,11 +10,7 @@ var _cached_char_origin: Vector3 = Vector3.INF
 var _nav_query_id: int = 0
 
 
-func update(
-  col: Node3D,
-  hit_position: Vector3,
-  ability: AbilityEntry = null
-) -> bool:
+func update(col: Node3D, hit_position: Vector3, ability: AbilityEntry = null) -> bool:
   if not Utils.node_exists(_selected_character):
     return false
   if not Utils.node_exists(col):
@@ -52,6 +48,7 @@ func clear() -> void:
   _cached_char_origin = Vector3.INF
 
 
+# Used strictly for guides - does not result in character movement
 func _request_nav_point() -> void:
   if not Utils.node_exists(_selected_character):
     return
@@ -71,9 +68,7 @@ func _request_nav_point() -> void:
 
 
 func _resolve_interaction(
-  col: Node3D,
-  hit_position: Vector3,
-  ability: AbilityEntry = null
+  col: Node3D, hit_position: Vector3, ability: AbilityEntry = null
 ) -> InteractionResult:
   if not Utils.node_exists(_selected_character):
     return
@@ -116,12 +111,16 @@ func _set_proximity_target(
     return
 
   var target_radius := NavigationManager.get_obstacle_radius(target_obstacle)
-  var player_radius := _selected_character.navigation_agent.radius if _selected_character.navigation_agent else 0.0
+  var player_radius := (
+    _selected_character.navigation_agent.radius if _selected_character.navigation_agent else 0.0
+  )
   result.type = type
   result.target_position = target.global_position
   result.min_distance = target_radius + player_radius
   result.max_distance = result.min_distance + _selected_character.pickup_distance
-  result.needs_nav_query = _selected_character.origin.distance_to(target.global_position) > result.max_distance
+  result.needs_nav_query = (
+    _selected_character.origin.distance_to(target.global_position) > result.max_distance
+  )
 
 
 func _resolve_ability_interaction(

@@ -7,5 +7,5 @@ func get_timer(timeout: float) -> SceneTreeTimer:
   return get_tree().create_timer(timeout)
 
 
-func node_exists(target: Node) -> bool:
+func node_exists(target: Variant) -> bool:
   return target and is_instance_valid(target)

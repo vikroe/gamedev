@@ -2,6 +2,7 @@ class_name DialogueOptionButton extends Button
 
 var _original_text = ""
 
+
 func _ready() -> void:
   mouse_entered.connect(_on_mouse_entered)
   focus_exited.connect(_on_focus_exited)

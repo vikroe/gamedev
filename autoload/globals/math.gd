@@ -1,5 +1,6 @@
 class_name Math extends Object
 
+
 static func horizontal(vector: Vector3) -> Vector3:
   return Vector3(vector.x, 0, vector.z)
 

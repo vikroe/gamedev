@@ -1,5 +1,6 @@
 class_name ExtendedYarnOptionsPresenter extends YarnOptionsPresenter
 
+
 func _create_option_buttons() -> void:
   for i in range(_current_options.size()):
     var option := _current_options[i]

@@ -11,7 +11,8 @@ func setup(player_controller: PlayerController, turn_manager: TurnManager):
     return
 
   var character := player_controller.get_selected_character()
-  if not character: return
+  if not character:
+    return
 
   _turn_gui.setup(character, turn_manager)
   Signals.safe_connect(WorldEvents.selected_character_changed, _turn_gui.update_selected_character)

@@ -8,6 +8,7 @@ var last_position: Vector3
 var _ray_query := PhysicsRayQueryParameters3D.new()
 var _hovered_object: Node3D
 
+
 func _physics_process(_delta: float) -> void:
   request_ray_hit()
   update_outline(last_collider)

@@ -22,14 +22,6 @@ enum EquipmentSlotType {
   BOOTS,
 }
 
-const EquipmentSlotTypeName := {
-  EquipmentSlotType.HELMET: "Head",
-  EquipmentSlotType.ARMOR: "Body",
-  EquipmentSlotType.GLOVES: "Arms",
-  EquipmentSlotType.BOOTS: "Legs",
-  EquipmentSlotType.WEAPON: "Weapon",
-}
-
 enum AbilityTargetType {  ## Selects the target type
   SELF,  ## can only target the caster entity
   SINGLE,  ## can target any position or single entity
@@ -57,6 +49,13 @@ enum DialogContextType { INVENTORY, JOURNAL }
 
 enum QuestState { ACTIVE, FINISHED, FAILED }
 
+const EQUIPMENT_SLOT_TYPE_NAME := {
+  EquipmentSlotType.HELMET: "Head",
+  EquipmentSlotType.ARMOR: "Body",
+  EquipmentSlotType.GLOVES: "Arms",
+  EquipmentSlotType.BOOTS: "Legs",
+  EquipmentSlotType.WEAPON: "Weapon",
+}
 const ENEMY_OUTLINE := Color(0.9607843, 0.4627451, 0.4627451, 0.9)
 const ALLY_OUTLINE := Color(0.4627451, 0.4627451, 0.9607843, 0.9)
 const NEUTRAL_OUTLINE := Color(0.3, 0.9607843, 0.9607843, 0.9)

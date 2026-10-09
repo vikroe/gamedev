@@ -3,10 +3,10 @@ class_name PlayerController extends CharacterBody3D
 signal speech_started(target: GameObject, character: GameObject)
 signal interaction_triggered(interaction: InteractionResult)
 
-var _selected_character: GameObject
 var selected_action: AbilityEntry:
   set = set_hotbar_action
 
+var _selected_character: GameObject
 
 @onready var controller: CameraController = $CameraController
 @onready var camera: Camera3D = $CameraController/Path3D/PathFollow3D/Camera3D
@@ -60,9 +60,7 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
   if not _selected_character.ability_caster.cached_abilities.has(entry.id):
     return
   if entry.action.target_type == Globals.AbilityTargetType.SELF:
-    _interactions.update(
-      _selected_character, _selected_character.origin, entry
-    )
+    _interactions.update(_selected_character, _selected_character.origin, entry)
     _interactions.trigger()
     return
   if turn_agent.acting or not turn_agent.encounter:
@@ -78,11 +76,10 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
 func _unhandled_input(_event: InputEvent) -> void:
   if Input.is_action_just_pressed("LMB"):
     var hit := _mouse_handler.request_ray_hit()
-    if not hit or not _selected_character: return
+    if not hit or not _selected_character:
+      return
     _interactions.update(
-      _mouse_handler.last_collider,
-      _mouse_handler.last_position,
-      selected_action
+      _mouse_handler.last_collider, _mouse_handler.last_position, selected_action
     )
     _interactions.trigger()
     if selected_action:
@@ -94,12 +91,15 @@ func _unhandled_input(_event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-  if _selected_character and _mouse_handler.last_position != Vector3.INF:
+  if (
+    _selected_character
+    and _mouse_handler.last_position != Vector3.INF
+    and Utils.node_exists(_mouse_handler.last_collider)
+  ):
     var interaction_updated = _interactions.update(
-      _mouse_handler.last_collider,
-      _mouse_handler.last_position,
-      selected_action)
-    
+      _mouse_handler.last_collider, _mouse_handler.last_position, selected_action
+    )
+
     if interaction_updated:
       var interaction := _interactions.current_interaction
       _guide_handler.handle_guides(_selected_character, interaction, _interactions.cached_nav_point)

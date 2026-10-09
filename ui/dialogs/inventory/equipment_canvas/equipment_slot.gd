@@ -15,7 +15,7 @@ var equipable_data: EquipableData:
 func _ready() -> void:
   if placeholder_icon:
     icon.texture = placeholder_icon
-  label.text = Globals.EquipmentSlotTypeName[slot_type]
+  label.text = Globals.EQUIPMENT_SLOT_TYPE_NAME[slot_type]
 
 
 func _set_item(new_item: EquipableData):

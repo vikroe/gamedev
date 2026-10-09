@@ -6,7 +6,7 @@ var action: AbilityEntry = null:
   set = _set_action
 var _hovered: bool = false
 
-@onready var icon_texture: TextureRect = $Icon 
+@onready var icon_texture: TextureRect = $Icon
 
 
 func _set_action(new_action: AbilityEntry) -> void:
