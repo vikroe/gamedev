@@ -1,22 +1,19 @@
 class_name PlayerController extends CharacterBody3D
 
 signal speech_started(target: GameObject, character: GameObject)
+signal interaction_triggered(interaction: InteractionResult)
 
 var _selected_character: GameObject
 var selected_action: AbilityEntry:
   set = set_hotbar_action
 
-var _current_interaction: InteractionResult
-var _cached_nav_point: Vector3 = Vector3.INF
-var _cached_char_origin: Vector3 = Vector3.INF
-var _nav_query_id: int = 0
-var _open_bin: Bin
 
 @onready var controller: CameraController = $CameraController
 @onready var camera: Camera3D = $CameraController/Path3D/PathFollow3D/Camera3D
 
 @onready var _guide_handler := $GuideHandler
 @onready var _mouse_handler: MouseHandler = $MouseHandler
+@onready var _interactions: InteractionResolver = $InteractionResolver
 
 
 func _enter_tree():
@@ -25,8 +22,7 @@ func _enter_tree():
 
 func _ready() -> void:
   controller.move_parent = self
-  Signals.safe_connect(GuiEvents.dialog_open_requested, _on_dialog_open_requested)
-  Signals.safe_connect(GuiEvents.dialog_close_requested, _on_dialog_close_requested)
+  _interactions.interaction_triggered.connect(interaction_triggered.emit)
 
 
 func select_character(new_character: GameObject):
@@ -40,9 +36,11 @@ func select_character(new_character: GameObject):
     Signals.safe_connect(new_character.tree_exited, select_character.bind(null))
     Signals.safe_connect(new_character.speach_started, speech_started.emit.bind(new_character))
     controller.set_tracking_target(new_character)
+
+    _interactions._selected_character = _selected_character
   else:
     set_hotbar_action(null)
-    _clear_interaction()
+    _interactions.clear()
   WorldEvents.selected_character_changed.emit(new_character)
 
 
@@ -62,10 +60,10 @@ func set_hotbar_action(entry: AbilityEntry) -> void:
   if not _selected_character.ability_caster.cached_abilities.has(entry.id):
     return
   if entry.action.target_type == Globals.AbilityTargetType.SELF:
-    var interaction := _selected_character.resolve_interaction(
+    _interactions.update(
       _selected_character, _selected_character.origin, entry
     )
-    _trigger_interaction(interaction)
+    _interactions.trigger()
     return
   if turn_agent.acting or not turn_agent.encounter:
     if (
@@ -81,10 +79,12 @@ func _unhandled_input(_event: InputEvent) -> void:
   if Input.is_action_just_pressed("LMB"):
     var hit := _mouse_handler.request_ray_hit()
     if not hit or not _selected_character: return
-    var interaction := _selected_character.resolve_interaction(
-      _mouse_handler.last_collider, _mouse_handler.last_position, selected_action
+    _interactions.update(
+      _mouse_handler.last_collider,
+      _mouse_handler.last_position,
+      selected_action
     )
-    _trigger_interaction(interaction)
+    _interactions.trigger()
     if selected_action:
       set_hotbar_action(null)
   elif Input.is_action_just_pressed("ui_cancel"):
@@ -93,87 +93,26 @@ func _unhandled_input(_event: InputEvent) -> void:
     selected_action = null
 
 
-func _trigger_interaction(interaction: InteractionResult) -> void:
-  _close_open_bin_if_needed(interaction)
-  _selected_character.execute_interaction(interaction)
-
-
-func _on_dialog_open_requested(source: Node3D, flag: Globals.DialogContextType) -> void:
-  if flag == Globals.DialogContextType.INVENTORY and source is Bin:
-    _open_bin = source as Bin
-
-
-func _on_dialog_close_requested(source: Node3D, flag: Globals.DialogContextType) -> void:
-  if flag == Globals.DialogContextType.INVENTORY and source == _open_bin:
-    _open_bin = null
-
-
-func _close_open_bin_if_needed(interaction: InteractionResult) -> void:
-  if not _open_bin or not is_instance_valid(_open_bin):
-    _open_bin = null
-    return
-  if not _open_bin.opened:
-    _open_bin = null
-    return
-  if interaction.type == InteractionResult.Type.BIN_OPEN and interaction.collider == _open_bin:
-    return
-  _open_bin.close()
-
-
 func _physics_process(delta: float) -> void:
   if _selected_character and _mouse_handler.last_position != Vector3.INF:
-    var new_interaction := _selected_character.resolve_interaction(
-      _mouse_handler.last_collider, _mouse_handler.last_position, selected_action
-    )
-    _update_interaction(new_interaction)
-    _guide_handler.handle_guides(_selected_character, new_interaction, _cached_nav_point)
+    var interaction_updated = _interactions.update(
+      _mouse_handler.last_collider,
+      _mouse_handler.last_position,
+      selected_action)
+    
+    if interaction_updated:
+      var interaction := _interactions.current_interaction
+      _guide_handler.handle_guides(_selected_character, interaction, _interactions.cached_nav_point)
 
-    if (
-      new_interaction.type == InteractionResult.Type.ABILITY
-      and new_interaction.ability_target != _selected_character
-    ):
-      _selected_character.track(new_interaction.target_position, delta)
+      if (
+        interaction.type == InteractionResult.Type.ABILITY
+        and interaction.ability_target != _selected_character
+      ):
+        _selected_character.track(interaction.target_position, delta)
 
   else:
-    _clear_interaction()
-
-
-func _update_interaction(new_interaction: InteractionResult) -> void:
-  var changed := (
-    not _current_interaction
-    or _current_interaction.collider != new_interaction.collider
-    or _current_interaction.type != new_interaction.type
-    or new_interaction.type == InteractionResult.Type.ABILITY
-    or new_interaction.type == InteractionResult.Type.MOVE
-    or _selected_character.origin.distance_to(_cached_char_origin) > 0.1
-  )
-  if not changed:
-    return
-  _current_interaction = new_interaction
-  _cached_char_origin = _selected_character.origin
-  _request_nav_point(new_interaction)
-
-
-func _clear_interaction() -> void:
-  _current_interaction = null
-  _cached_nav_point = Vector3.INF
-  _cached_char_origin = Vector3.INF
-  _guide_handler.reset_guides()
-
-
-func _request_nav_point(interaction: InteractionResult) -> void:
-  if interaction.type == InteractionResult.Type.ABILITY:
-    _cached_nav_point = Vector3.INF
-    return
-  if not interaction.needs_nav_query:
-    _cached_nav_point = interaction.nav_target
-    return
-  _nav_query_id += 1
-  var query_id := _nav_query_id
-  var result = await _selected_character.resolve_nav_target(interaction)
-  if query_id != _nav_query_id or not is_instance_valid(_selected_character):
-    return
-  _cached_nav_point = result
+    _interactions.clear()
+    _guide_handler.reset_guides()
 
 
 #region save_utils

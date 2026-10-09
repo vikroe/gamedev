@@ -50,29 +50,34 @@ func _ready():
     attack_string_id = data.attack_string_id
 
   _context = _build_context()
-  if navigator and is_instance_valid(navigator):
+  if Utils.node_exists(navigator):
     navigator.setup(_context, data)
 
-  if turn_agent and is_instance_valid(turn_agent):
+  if Utils.node_exists(turn_agent):
     turn_agent.setup(_context, data)
 
-  if behavior and is_instance_valid(behavior):
+  if Utils.node_exists(behavior):
     behavior.setup(_context, data)
 
-  if health and is_instance_valid(health):
+  if Utils.node_exists(health):
     health.setup(_context, data)
 
-  if equipment_manager and is_instance_valid(equipment_manager):
+  if Utils.node_exists(equipment_manager):
     equipment_manager.setup(_context, data)
 
-  if ability_caster and is_instance_valid(ability_caster):
+  if Utils.node_exists(ability_caster):
     ability_caster.setup(_context, data)
 
-  if animator and is_instance_valid(animator):
+  if Utils.node_exists(animator):
     animator.setup(_context, data)
 
-  if inventory and is_instance_valid(inventory):
+  if Utils.node_exists(inventory):
     inventory.setup(_context, data)
+
+
+func _deinitialize():
+  if turn_agent:
+    turn_agent.deinitialize()
 
 
 func _build_context() -> GameObjectContext:
@@ -106,72 +111,8 @@ func _get_resource_data() -> GameObjectData:
 
 
 func check_in(world: World):
-  if not world or not is_instance_valid(world):
-    return
-  if behavior and is_instance_valid(behavior):
+  if Utils.node_exists(world) and Utils.node_exists(behavior):
     behavior.bind_turn_manager(world.turn_manager)
-
-
-func _deinitialize():
-  if turn_agent:
-    turn_agent.deinitialize()
-
-
-func resolve_interaction(
-  col: Node3D, hit_position: Vector3, ability: AbilityEntry = null
-) -> InteractionResult:
-  var result := InteractionResult.new()
-  result.collider = col
-  result.target_position = hit_position
-
-  if ability:
-    _resolve_ability_interaction(col, ability, result)
-
-  elif col is Item and inventory:
-    _set_proximity_target(result, col, InteractionResult.Type.ITEM_PICKUP)
-
-  elif col is Bin:
-    _set_proximity_target(result, col, InteractionResult.Type.BIN_OPEN, col.obstacle)
-
-  elif col is GameObject and not col == self:
-    var object = col as GameObject
-    var relationship = Game.relationship_with(object.faction)
-    if relationship == Globals.FactionRelationship.ENEMY:
-      _resolve_ability_interaction(col, ability_caster.get_attack(), result)
-    else:
-      _set_proximity_target(result, col, InteractionResult.Type.SPEAK, object.obstacle)
-
-  else:
-    result.type = InteractionResult.Type.MOVE
-    result.nav_target = hit_position
-
-  return result
-
-
-func _set_proximity_target(
-  result: InteractionResult,
-  target: Node3D,
-  type: InteractionResult.Type,
-  target_obstacle: NavigationObstacle3D = null
-) -> void:
-  var target_radius := NavigationManager.get_obstacle_radius(target_obstacle)
-  var player_radius := navigation_agent.radius if navigation_agent else 0.0
-  result.type = type
-  result.target_position = target.global_position
-  result.min_distance = target_radius + player_radius
-  result.max_distance = result.min_distance + pickup_distance
-  result.needs_nav_query = origin.distance_to(target.global_position) > result.max_distance
-
-
-func _resolve_ability_interaction(
-  target: Node3D, ability: AbilityEntry, interaction: InteractionResult
-):
-  interaction.type = InteractionResult.Type.ABILITY
-  interaction.ability_id = ability.id
-  interaction.ability_target = target if target is GameObject else null
-  if ability.action.target_type == Globals.AbilityTargetType.SELF:
-    interaction.ability_target = self
-    interaction.target_position = origin
 
 
 func resolve_nav_target(interaction: InteractionResult) -> Vector3:
@@ -202,6 +143,7 @@ func execute_interaction(interaction: InteractionResult) -> void:
 
   match interaction.type:
     InteractionResult.Type.ITEM_PICKUP, InteractionResult.Type.BIN_OPEN:
+      print("Picking up")
       _perform_interaction(interaction)
 
     InteractionResult.Type.SPEAK:
@@ -245,8 +187,7 @@ func get_ability_guide(start: Vector3, end: Vector3, ability_id: String = "") ->
 
 
 func _perform_interaction(interaction: InteractionResult) -> void:
-  if not interaction.collider or not is_instance_valid(interaction.collider):
-    return
+  if not Utils.node_exists(interaction.collider): return
   match interaction.type:
     InteractionResult.Type.ITEM_PICKUP:
       if inventory:

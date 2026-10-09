@@ -26,8 +26,8 @@ func setup(
   _hud_layer.setup(player_controller, turn_manager)
 
   # Setup dialog layer
-  _dialog_layer.player_controller = player_controller
-  _dialog_layer.drag_preview_layer = _drag_preview_layer
+  _dialog_layer._player_controller = player_controller
+  _dialog_layer._drag_preview_layer = _drag_preview_layer
 
   # Setup outline layer
   if mask_texture:
