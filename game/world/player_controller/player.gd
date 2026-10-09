@@ -22,7 +22,6 @@ func _enter_tree():
 
 func _ready() -> void:
   controller.move_parent = self
-  Signals.safe_connect(_interactions.interaction_triggered, print.bind("triggered"))
   Signals.safe_connect(_interactions.interaction_triggered, interaction_triggered.emit)
 
 
