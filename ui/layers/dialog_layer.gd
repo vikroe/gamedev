@@ -1,5 +1,7 @@
 class_name DialogLayer extends Control
 
+signal dialog_closed
+
 var registry: Dictionary[String, Node] = {}
 
 var _player_controller: PlayerController
@@ -41,7 +43,7 @@ func setup(player_controller: PlayerController, drag_preview_layer: DragPreviewL
   Signals.safe_connect(_player_controller.interaction_triggered, _on_interaction_triggered)
 
 
-func _close_menu(identifier: String) -> bool:
+func _close_dialog(identifier: String) -> bool:
   if registry.has(identifier):
     var menu = registry[identifier]
     if menu is InventoryCard and is_instance_valid(menu) and _player_controller:
@@ -49,6 +51,7 @@ func _close_menu(identifier: String) -> bool:
     if is_instance_valid(menu):
       menu.queue_free()
     registry.erase(identifier)
+    dialog_closed.emit()
     return true
   return false
 
@@ -81,12 +84,12 @@ func on_dialog_open_request(source: Node3D, flag: Globals.DialogContextType):
     Globals.DialogContextType.INVENTORY:
       if source is Bin:
         var bin := source as Bin
-        var id := _bin_inventory_id(bin)
+        var id := bin_inventory_id(bin)
         if Utils.node_exists(bin.inventory):
           var inventory := _open_dialog(bin_inventory_scene, id, false)
           if Utils.node_exists(inventory):
             inventory.setup(bin, _drag_preview_layer)
-            inventory.close_button.button_up.connect(bin.close)
+            Signals.safe_connect(dialog_closed, bin.on_dialog_closed.bind(id, dialog_closed))
       if source is GameObject:
         var game_object = source as GameObject
         if Utils.node_exists(game_object.inventory):
@@ -101,19 +104,19 @@ func on_dialog_close_request(source: Node3D, flag: Globals.DialogContextType):
   match flag:
     Globals.DialogContextType.INVENTORY:
       if source is Bin:
-        _close_menu(_bin_inventory_id(source as Bin))
+        _close_dialog(bin_inventory_id(source as Bin))
 
 
-func _bin_inventory_id(bin: Bin) -> String:
+static func bin_inventory_id(bin: Bin) -> String:
   return "bin_" + str(bin.get_rid())
 
 
 func _open_dialog(dialog_scene: PackedScene, dialog_id: String, close_if_open: bool = true) -> Draggable:
-  if close_if_open and _close_menu(dialog_id):
+  if close_if_open and _close_dialog(dialog_id):
     return
   var dialog := dialog_scene.instantiate() as Draggable
   add_child(dialog)
-  dialog.close_button.button_up.connect(_close_menu.bind(dialog_id))
+  dialog.close_button.button_up.connect(_close_dialog.bind(dialog_id))
   registry.set(dialog_id, dialog)
   _center_dialog(dialog)
   return dialog
@@ -135,4 +138,4 @@ func _on_interaction_triggered(interaction: InteractionResult):
   
   var bin_dialog_ids = registry.keys().filter(func(id: String): return id.begins_with("bin_"))
   for id in bin_dialog_ids:
-    _close_menu(id)
+    _close_dialog(id)

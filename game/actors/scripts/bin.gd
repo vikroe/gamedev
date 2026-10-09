@@ -75,6 +75,12 @@ func close():
     state_machine.travel("close")
 
 
+func on_dialog_closed(id: String, signal_source: Signal):
+  if DialogLayer.bin_inventory_id(self) == id:
+    close()
+    Signals.safe_disconnect(signal_source, on_dialog_closed.bind(id))
+
+
 #region save_utils
 func get_save_data():
   var save_data = {

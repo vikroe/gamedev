@@ -22,7 +22,8 @@ func _enter_tree():
 
 func _ready() -> void:
   controller.move_parent = self
-  _interactions.interaction_triggered.connect(interaction_triggered.emit)
+  Signals.safe_connect(_interactions.interaction_triggered, print.bind("triggered"))
+  Signals.safe_connect(_interactions.interaction_triggered, interaction_triggered.emit)
 
 
 func select_character(new_character: GameObject):
