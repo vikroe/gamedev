@@ -18,15 +18,16 @@ const GAME_OBJECTS: Registry = preload("res://game/actors/data/game_object_regis
 @export var behavior: Behavior
 @export var resource_id: StringName = &""
 @export var guid: StringName = &""
-
 @export var origin_offset: Vector3 = Vector3.UP * 0.5
-var origin: Vector3:
-  get = _get_global_position
 
+var origin: Vector3:
+  get:
+    return global_position + origin_offset
 var attack_string_id: StringName = &"attack"
 var faction: Globals.Faction
 var angular_speed: float = 0.0
 var pickup_distance := 2.0
+
 var _context: GameObjectContext
 
 
@@ -36,10 +37,6 @@ func _enter_tree():
     printerr("[GAME OBJECT]: New object entered without GUID, generating a new one.")
     guid = name + "_" + str(get_instance_id())
   EntityRegistry.register(self)
-
-
-func _get_global_position():
-  return global_position + origin_offset
 
 
 func _ready():
