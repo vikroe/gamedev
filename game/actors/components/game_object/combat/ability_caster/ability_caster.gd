@@ -16,10 +16,7 @@ var _context: GameObjectContext
 func setup(context: GameObjectContext, _data: GameObjectData):
   sources = []
   if _context:
-    if _context.equipment_manager:
-      Signals.safe_disconnect(_context.equipment_manager.equipment_updated, update_cache)
-    if _context.inventory:
-      Signals.safe_disconnect(_context.inventory.inventory_updated, update_cache)
+    printerr("[ABILITY CASTER]: setup can only be run once")
 
   _context = context
   if _context.equipment_manager:
@@ -33,19 +30,20 @@ func setup(context: GameObjectContext, _data: GameObjectData):
       )
     )
     Signals.safe_connect(_context.equipment_manager.equipment_updated, update_cache)
+  else:
+    var unarmed_action = func unarmed_action():
+      return AbilityUtils.make_ability_entry(
+        _context.attack_string_id,
+        Globals.AbilitySourceType.CHARACTER,
+        _context.host
+      )
+
+    sources = [unarmed_action]
+
   if _context.inventory:
     sources.append_array([_context.inventory.get_consumable_abilities])
     Signals.safe_connect(_context.inventory.inventory_updated, update_cache)
-  else:
-    var unarmed_action = func unarmed_action():
-      var entry = AbilityEntry.new()
-      entry.id = ABILITIES.get_uid(_context.attack_string_id)
-      entry.action = ABILITIES.load_entry(_context.attack_string_id)
-      entry.source = _context.host
-      entry.source_type = Globals.AbilitySourceType.CHARACTER
-      return entry
 
-    sources = [unarmed_action]
   update_cache()
 
 
@@ -66,7 +64,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
   casting = true
 
   var ability := entry.action
-  # Play the casting animation
+  # Rotate to target
   if ability.target_type != Globals.AbilityTargetType.SELF:
     var rotating = _context.navigator.look_at_point(target_position)
     if rotating:
@@ -88,7 +86,11 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     var projectile_origin := host.origin as Vector3
     if _context.rig and is_instance_valid(_context.rig) and _context.rig.projectile_origin:
       projectile_origin = _context.rig.projectile_origin.global_position
-    var curve := get_guide(projectile_origin, target_position, ability.projectile.arc_height_ratio)
+    var curve := AbilityUtils.get_projectile_curve(
+      projectile_origin,
+      target_position,
+      ability.projectile.arc_height_ratio
+    )
     var instance = ability.projectile.instantiate(
       curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
     )
@@ -113,18 +115,18 @@ func collect_modifiers(entry: AbilityEntry) -> Array[AbilityModifier]:
 
 # Triggered by signal when any sources is updated
 func update_cache():
-  var next: Dictionary[String, AbilityEntry] = {}
+  var new_cache: Dictionary[String, AbilityEntry] = {}
 
   for source in sources:
-    var s = source.call()
-    if s is Array:
-      for a in s:
-        if a:
-          next[a.id] = a
+    var source_list = source.call()
+    if source_list is Array:
+      for ability in source_list:
+        if ability:
+          new_cache[ability.id] = ability
     else:
-      if s:
-        next[s.id] = s
-  cached_abilities = next
+      if source_list:
+        new_cache[source_list.id] = source_list
+  cached_abilities = new_cache
   cache_updated.emit()
 
 
@@ -152,35 +154,10 @@ func _default_filter(x: AbilityEntry):
 func find_abilities(filter: Callable = _default_filter) -> Array[AbilityEntry]:
   var out: Array[AbilityEntry] = []
   var entries = get_abilities()
-  print(entries)
   for entry in entries:
     if filter.call(entry):
       out.push_back(entry)
   return out
-
-
-func get_guide(start: Vector3, end: Vector3, arc_height_ratio: float = 0.15) -> Curve3D:
-  var curve := Curve3D.new()
-  curve.bake_interval = 0.05
-
-  var delta := end - start
-  var horizontal := Vector3(delta.x, 0, delta.z)
-  var horizontal_distance := horizontal.length()
-  if horizontal_distance < 0.1:
-    curve.add_point(start)
-    curve.add_point(end)
-    return curve
-
-  var horizontal_dir := horizontal / horizontal_distance
-  var arc_height := horizontal_distance * arc_height_ratio
-  # Cubic Bezier peak sits at 3/4 the control-point height; compensate so the
-  # rendered apex actually reaches arc_height.
-  var control_height := arc_height * 4.0 / 3.0
-  var tangent_horizontal := horizontal_dir * (horizontal_distance / 3.0)
-
-  curve.add_point(start, Vector3.ZERO, tangent_horizontal + Vector3.UP * control_height)
-  curve.add_point(end, -tangent_horizontal + Vector3.UP * control_height, Vector3.ZERO)
-  return curve
 
 
 func can_cast(
@@ -202,7 +179,7 @@ func can_cast_from_position(
   target: GameObject,
   ray_position: Vector3,
   use_arc: bool = false
-):
+) -> bool:
   if ability.target_type == Globals.AbilityTargetType.SELF:
     return true
   if ability.target_type == Globals.AbilityTargetType.ENTITY and not target:
@@ -211,39 +188,21 @@ func can_cast_from_position(
     return false
 
   var space_state := _context.host.get_world_3d().direct_space_state
-
   if use_arc and ability.projectile:
-    var curve := get_guide(position, ray_position, ability.projectile.arc_height_ratio)
-    var length := curve.get_baked_length()
-    var samples := 20
-    var prev := position
-    for i in range(1, samples + 1):
-      var t := length * float(i) / samples
-      var p := curve.sample_baked(t)
-      var arc_query := PhysicsRayQueryParameters3D.create(prev, p)
-      var arc_result := space_state.intersect_ray(arc_query)
-      if arc_result:
-        var arc_hit_collider = arc_result.get("collider")
-        var arc_hit_position = arc_result.get("position")
-        if target:
-          return arc_hit_collider == target
-        if arc_hit_position.distance_to(ray_position) > 0.05:
-          return false
-      prev = p
-    return true
+    return AbilityUtils.sample_projectile_curve(
+      ability.projectile.arc_height_ratio,
+      position,
+      target,
+      ray_position,
+      space_state
+    )
 
-  var query = PhysicsRayQueryParameters3D.create(position, ray_position)
-  var result := space_state.intersect_ray(query)
-
-  if not result:
-    return true
-  var hit_collider = result.get("collider")
-  var hit_position = result.get("position")
-  if target and hit_collider != target:
-    return false
-  elif not target and hit_collider and hit_position.distance_to(ray_position) > 0.05:
-    return false
-  return true
+  return AbilityUtils.check_line_of_sight(
+    position,
+    target,
+    ray_position,
+    space_state
+  )
 
 
 func _apply_effects(
@@ -299,28 +258,3 @@ func get_attack() -> AbilityEntry:
     elif _context.host is GameObject:
       return cached_abilities.get(_context.host.attack_string_id)
   return null
-
-
-func debug_cast(ability_id: StringName, target: GameObject, target_position: Vector3):
-  var entry := cached_abilities.get(ability_id) as AbilityEntry
-  if not entry or not _context or not _context.host:
-    return
-  var host := _context.host
-
-  casting = true
-
-  var ability := entry.action
-  var modifiers := collect_modifiers(entry)
-
-  if ability.projectile:
-    var projectile_origin := host.origin as Vector3
-    var curve := get_guide(projectile_origin, target_position, ability.projectile.arc_height_ratio)
-    var instance = ability.projectile.instantiate(
-      curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
-    )
-    host.add_child(instance)
-    await instance.hit
-  else:
-    _apply_effects(ability, host, target, target_position, modifiers)
-  ability_cast.emit(entry)
-  casting = false

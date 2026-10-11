@@ -179,11 +179,10 @@ func can_cast_ability(
 
 func get_ability_guide(start: Vector3, end: Vector3, ability_id: String = "") -> Curve3D:
   var arc_height_ratio := 0.0
-  if ability_id != "":
-    var ability := ability_caster.get_ability_by_id(ability_id)
-    if ability and ability.projectile:
-      arc_height_ratio = ability.projectile.arc_height_ratio
-  return ability_caster.get_guide(start, end, arc_height_ratio)
+  var ability := AbilityUtils.find_ability_by_id(ability_id)
+  if ability and ability.projectile:
+    arc_height_ratio = ability.projectile.arc_height_ratio
+  return AbilityUtils.get_projectile_curve(start, end, arc_height_ratio)
 
 
 func _perform_interaction(interaction: InteractionResult) -> void:
