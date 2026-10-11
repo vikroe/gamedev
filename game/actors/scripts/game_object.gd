@@ -19,11 +19,11 @@ const GAME_OBJECTS: Registry = preload("res://game/actors/data/game_object_regis
 @export var resource_id: StringName = &""
 @export var guid: StringName = &""
 @export var origin_offset: Vector3 = Vector3.UP * 0.5
+@export var attack_string_id: StringName = &"attack"
 
 var origin: Vector3:
   get:
     return global_position + origin_offset
-var attack_string_id: StringName = &"attack"
 var faction: Globals.Faction
 var angular_speed: float = 0.0
 var pickup_distance := 2.0
