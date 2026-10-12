@@ -78,19 +78,7 @@ func reset():
 
 func move_to_point(target: Vector3, max_distance: float = INF, check_traversable := true):
   await NavigationManager.wait_for_map_sync()
-  if not _context:
-    target_reached.emit({"interrupted": true, "reason": "missing_context"})
-    return
-  if not _context.host or not is_instance_valid(_context.host):
-    target_reached.emit({"interrupted": true, "reason": "missing_host"})
-    return
   var nav_agent := _context.navigation_agent
-  if not nav_agent or not is_instance_valid(nav_agent):
-    target_reached.emit({"interrupted": true, "reason": "missing_navigation_agent"})
-    return
-  if not nav_agent.get_parent() or not nav_agent.is_inside_tree():
-    target_reached.emit({"interrupted": true, "reason": "detached_navigation_agent"})
-    return
 
   if check_traversable and not await NavigationManager.is_traversable_point(target):
     target_reached.emit({"interrupted": true, "reason": "not_traversable"})
@@ -136,17 +124,23 @@ func move_to_distance(
   return move_pos
 
 
+func _angle_diff(host: GameObject, target: Vector3) -> float:
+  var pos := host.position
+  var rot := host.rotation
+
+  var target_pos := Vector3(target.x, pos.y, target.z)
+  var to_target := -(target_pos - pos).normalized()
+  var target_angle := atan2(to_target.x, to_target.z)
+  return wrapf(target_angle - rot.y, -PI, PI)
+
+
 func face_toward(target: Vector3, delta: float) -> void:
   if not _context or not _context.host or delta <= 0.0:
     return
   var host := _context.host as GameObject
-  var pos = host.position
-  var rot = host.rotation
+  var rot := host.rotation
 
-  var target_pos = Vector3(target.x, pos.y, target.z)
-  var to_target = -(target_pos - pos).normalized()
-  var target_angle = atan2(to_target.x, to_target.z)
-  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+  var angle_diff := _angle_diff(host, target)
 
   if _facing:
     if abs(angle_diff) < FACE_DEADZONE_EXIT:
@@ -169,13 +163,7 @@ func look_at_point(target: Vector3) -> bool:
     return false
   _interrupted = false
   var host := _context.host as GameObject
-  var pos = host.position
-  var rot = host.rotation
-
-  var target_pos = Vector3(target.x, pos.y, target.z)
-  var to_target = -(target_pos - pos).normalized()
-  var target_angle = atan2(to_target.x, to_target.z)
-  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+  var angle_diff := _angle_diff(host, target)
 
   if abs(angle_diff) > 0.01:
     _rotation_offset = angle_diff
@@ -233,10 +221,7 @@ func move(delta: float):
       _next_target = _navigation_target
 
   # Calculate angle to target position
-  var target_pos = Vector3(_next_target.x, pos.y, _next_target.z)
-  var to_target = -(target_pos - pos).normalized()
-  var target_angle = atan2(to_target.x, to_target.z)
-  var angle_diff = wrapf(target_angle - rot.y, -PI, PI)
+  var angle_diff = _angle_diff(host, _next_target)
 
   # Update rotation if it is needed
   if abs(angle_diff) > 0.01:
