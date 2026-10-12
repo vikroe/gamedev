@@ -9,6 +9,7 @@ offset_bottom = 23.0
 size_flags_horizontal = 3
 theme = ExtResource("1_wjs52")
 theme_type_variation = &"TextButton"
+alignment = 0
 autowrap_mode = 3
 autowrap_trim_flags = 192
 script = ExtResource("1_v460p")
