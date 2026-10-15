@@ -10,8 +10,10 @@ const FACE_SMOOTHING := 12.0
 const FACE_DEADZONE_ENTER := 0.02
 const FACE_DEADZONE_EXIT := 0.005
 
-var angular_speed := 8.0
+var angular_speed := 20.0
 var speed := 2.0
+
+var _current_angular_speed := 0.0
 
 var _context: GameObjectContext
 var _navigation_target: Vector3
@@ -26,19 +28,23 @@ var _interrupted = false
 var _safe_velocity := Vector3.ZERO
 
 
-func register_interrupt(sig: Signal, flag = 0):
-  Signals.safe_connect(sig, interrupt, flag)
+func _ready():
+  target_reached.connect(Signals.log_emission.bind(owner, "target_reached"))
 
 
-func unregister_interrupt(sig: Signal):
-  Signals.safe_disconnect(sig, interrupt)
-
-
-func interrupt(..._a):
-  if _rotating or _moving:
-    target_reached.emit({"interrupted": true, "reason": "external"})
-  reset()
-  _interrupted = true
+func _physics_process(delta: float) -> void:
+  if _interrupted:
+    if _rotating or _moving:
+      target_reached.emit({"interrupted": true, "reason": "external"})
+    reset()
+    return
+  if _rotating:
+    rotate_to(delta)
+    return
+  if _moving:
+    move(delta)
+  elif _context and _context.navigation_agent and _context.navigation_agent.avoidance_enabled:
+    _context.navigation_agent.velocity = Vector3.ZERO
 
 
 func setup(context: GameObjectContext, data: GameObjectData):
@@ -51,6 +57,7 @@ func setup(context: GameObjectContext, data: GameObjectData):
   assert(_context)
   assert(_context.turn_agent)
   assert(_context.navigation_agent)
+  assert(_context.host)
 
   reset()
   Signals.safe_connect(_context.turn_agent.turn_finished, reset)
@@ -69,7 +76,7 @@ func reset():
   _next_target = host.position
   _moving = false
   host.velocity = Vector3.ZERO
-  host.angular_speed = 0.0
+  _current_angular_speed = 0.0
   _rotation_offset = 0.0
   _rotating = false
   _facing = false
@@ -134,6 +141,10 @@ func _angle_diff(host: GameObject, target: Vector3) -> float:
   return wrapf(target_angle - rot.y, -PI, PI)
 
 
+func _angular_speed_step(unclamped: float, d: float) -> float:
+  return clamp(unclamped, -angular_speed * d, angular_speed * d)
+
+
 func face_toward(target: Vector3, delta: float) -> void:
   if not _context or not _context.host or delta <= 0.0:
     return
@@ -149,12 +160,12 @@ func face_toward(target: Vector3, delta: float) -> void:
     _facing = true
 
   if not _facing:
-    host.angular_speed = 0.0
+    _current_angular_speed = 0.0
     return
 
   var smoothing = 1.0 - exp(-FACE_SMOOTHING * delta)
-  var step = clamp(angle_diff * smoothing, -angular_speed * delta, angular_speed * delta)
-  host.angular_speed = step
+  var step = _angular_speed_step(angle_diff * smoothing, delta)
+  _current_angular_speed = step
   host.rotation.y = wrapf(rot.y + step, -PI, PI)
 
 
@@ -179,17 +190,13 @@ func rotate_to(delta: float):
   if abs(_rotation_offset) < 0.1:
     _rotating = false
     _rotation_offset = 0.0
-    host.angular_speed = 0.0
+    _current_angular_speed = 0.0
     _interrupted = false
     target_reached.emit({"interrupted": false})
     return
-  host.angular_speed = clamp(
-    _rotation_offset,
-    -angular_speed * delta,
-    angular_speed * delta,
-  )
-  _rotation_offset -= host.angular_speed
-  host.rotation.y += host.angular_speed
+  _current_angular_speed = _angular_speed_step(_rotation_offset, delta)
+  _rotation_offset -= _current_angular_speed
+  host.rotation.y += _current_angular_speed
 
 
 func move(delta: float):
@@ -203,7 +210,7 @@ func move(delta: float):
   if Math.horizontal_distance(pos, _navigation_target) < 0.05:
     # Reset owner properties
     host.velocity = Vector3.ZERO
-    host.angular_speed = 0
+    _current_angular_speed = 0
 
     _moving = false
     _interrupted = false
@@ -225,16 +232,12 @@ func move(delta: float):
 
   # Update rotation if it is needed
   if abs(angle_diff) > 0.01:
-    host.angular_speed = clamp(
-      angle_diff,
-      -angular_speed * delta,
-      angular_speed * delta,
-    )
-    rot.y += host.angular_speed
+    _current_angular_speed = _angular_speed_step(angle_diff, delta)
+    rot.y += _current_angular_speed
 
   # Update horizontal velocity
   var velocity = Vector3.ZERO
-  if abs(angle_diff) < 0.5:
+  if abs(angle_diff) < PI/3:
     var direction := Vector3.FORWARD.rotated(Vector3.UP, rot.y)
     velocity = direction * speed
 
@@ -262,24 +265,31 @@ func move(delta: float):
     character_moved.emit(pos, host.position)
 
 
+func get_relative_speed() -> float:
+  if _context.host is not GameObject:
+    return 0
+  
+  return Math.horizontal(_context.host.velocity).length() / speed
+
+
+func get_relative_angular_speed() -> float:
+  return _current_angular_speed / angular_speed
+
+
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
   _safe_velocity = safe_velocity
 
 
-func _ready():
-  target_reached.connect(Signals.log_emission.bind(owner, "target_reached"))
+func register_interrupt(sig: Signal, flag = 0):
+  Signals.safe_connect(sig, interrupt, flag)
 
 
-func _physics_process(delta: float) -> void:
-  if _interrupted:
-    if _rotating or _moving:
-      target_reached.emit({"interrupted": true, "reason": "external"})
-    reset()
-    return
-  if _rotating:
-    rotate_to(delta)
-    return
-  if _moving:
-    move(delta)
-  elif _context and _context.navigation_agent and _context.navigation_agent.avoidance_enabled:
-    _context.navigation_agent.velocity = Vector3.ZERO
+func unregister_interrupt(sig: Signal):
+  Signals.safe_disconnect(sig, interrupt)
+
+
+func interrupt(..._a):
+  if _rotating or _moving:
+    target_reached.emit({"interrupted": true, "reason": "external"})
+  reset()
+  _interrupted = true

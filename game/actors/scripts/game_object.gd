@@ -25,7 +25,6 @@ var origin: Vector3:
   get:
     return global_position + origin_offset
 var faction: Globals.Faction
-var angular_speed: float = 0.0
 var pickup_distance := 2.0
 
 var _context: GameObjectContext
