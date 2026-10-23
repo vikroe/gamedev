@@ -124,6 +124,12 @@ func get_attack_ability() -> AbilityEntry:
   return ability
 
 
+func get_weapon_type() -> Globals.WeaponType:
+  if equipment_data.has(Globals.EquipmentSlotType.WEAPON):
+    return equipment_data[Globals.EquipmentSlotType.WEAPON].weapon_type
+  return Globals.WeaponType.UNARMED
+
+
 func _clear_equipments():
   var occupied_slots = equipment_data.keys()
   for slot in occupied_slots:

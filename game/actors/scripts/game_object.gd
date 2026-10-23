@@ -51,7 +51,7 @@ func _ready():
 
   if Utils.node_exists(turn_agent):
     turn_agent.setup(_context, data)
-    Signals.safe_connect(turn_agent.encounter_joined, _on_encounter_joined)
+    Signals.safe_connect(turn_agent.encounter_joined, _on_combat_stance_update)
     Signals.safe_connect(turn_agent.encounter_left, _on_encounter_left)
 
   if Utils.node_exists(behavior):
@@ -62,6 +62,7 @@ func _ready():
 
   if Utils.node_exists(equipment_manager):
     equipment_manager.setup(_context, data)
+    Signals.safe_connect(equipment_manager.equipment_updated, _on_combat_stance_update)
 
   if Utils.node_exists(ability_caster):
     ability_caster.setup(_context, data)
@@ -194,14 +195,20 @@ func _perform_interaction(interaction: InteractionResult) -> void:
       interaction.collider.interact()
 
 
-func _on_encounter_joined():
-  if Utils.node_exists(animator):
-    animator.switch_stance(Animator.UNARMED_LIBRARY)
+func _on_combat_stance_update():
+  if Utils.node_exists(animator) and Utils.node_exists(turn_agent):
+    if turn_agent.encounter:
+
+      var weapon_type := Globals.WeaponType.UNARMED
+      if Utils.node_exists(equipment_manager):
+        weapon_type = equipment_manager.get_weapon_type()
+
+      animator.assume_combat_stance(weapon_type)
 
 
 func _on_encounter_left():
   if Utils.node_exists(animator):
-    animator.switch_stance(Animator.FRIENDLY_LIBRARY)
+    animator.leave_combat_stance()
 
 
 #region save_utils

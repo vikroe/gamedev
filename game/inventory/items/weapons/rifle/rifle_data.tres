@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cgoaajw6ux7ko" path="res://game/combat/abilities/modifiers/ability_modifier.gd" id="2_0ggya"]
 [ext_resource type="Script" uid="uid://drn8a4qqk1p3w" path="res://game/inventory/equipable_data.gd" id="2_7c4r5"]
-[ext_resource type="PackedScene" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="2_41ibq"]
+[ext_resource type="PackedScene" uid="uid://fbwnnlvkgkur" path="res://game/inventory/items/weapons/rifle/rifle.tscn" id="2_41ibq"]
 [ext_resource type="Texture2D" uid="uid://bou8u7hd705h1" path="res://assets/icons/free_guns_pack/Icon29_22.png" id="3_0rw6j"]
 
 [resource]
 script = ExtResource("2_7c4r5")
 attack_ability_string_id = &"attack"
+weapon_type = 4
 accepted_slots = Array[int]([1])
 type = 1
 name = &"Rifle"

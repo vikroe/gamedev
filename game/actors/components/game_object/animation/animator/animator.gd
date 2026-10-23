@@ -18,7 +18,7 @@ var action_clip := animation_tree.tree_root.get_node(&"ActionAnimation") as Anim
 
 
 func _ready() -> void:
-  switch_stance(FRIENDLY_LIBRARY)
+  _switch_stance(FRIENDLY_LIBRARY)
 
 
 func _physics_process(_delta: float) -> void:
@@ -38,7 +38,21 @@ func setup(context: GameObjectContext, _data: GameObjectData):
   _context = context
 
 
-func switch_stance(_animation_library: AnimationLibrary):
+func assume_combat_stance(weapon_type: Globals.WeaponType):
+  var stance: AnimationLibrary
+  match weapon_type:
+    Globals.WeaponType.UNARMED:
+      stance = UNARMED_LIBRARY
+    _: 
+      stance = SWORD_AND_SHIELD_LIBRARY
+  _switch_stance(stance)
+
+
+func leave_combat_stance():
+  _switch_stance(FRIENDLY_LIBRARY)
+
+
+func _switch_stance(_animation_library: AnimationLibrary):
   if animation_player.has_animation_library("stance"):
     animation_player.remove_animation_library("stance")
   animation_player.add_animation_library("stance", _animation_library)
