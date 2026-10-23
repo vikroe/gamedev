@@ -1,0 +1,104 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://bicwpurh2784i"]
+
+[ext_resource type="Animation" uid="uid://bgk404j818e8x" path="res://assets/animations/humanoid/sword_and_shield/block_idle.res" id="10_2o2ne"]
+[ext_resource type="Animation" uid="uid://c0hphf2lvc8hl" path="res://assets/animations/humanoid/sword_and_shield/block_hit.res" id="12_q8tm3"]
+[ext_resource type="Animation" uid="uid://dnq0mui8nqpsb" path="res://assets/animations/humanoid/sword_and_shield/block_to_idle.res" id="13_1n6p5"]
+[ext_resource type="Animation" uid="uid://6815igoem3ks" path="res://assets/animations/humanoid/sword_and_shield/crouch_block_hit.res" id="13_e8swc"]
+[ext_resource type="Animation" uid="uid://dked20vdys2y" path="res://assets/animations/humanoid/sword_and_shield/crouch_block_idle.res" id="14_fei0b"]
+[ext_resource type="Animation" uid="uid://swtefafw6mty" path="res://assets/animations/humanoid/sword_and_shield/cast.res" id="14_8ivbn"]
+[ext_resource type="Animation" uid="uid://bkdxti2ws14dh" path="res://assets/animations/humanoid/sword_and_shield/crouch_block_to_crouch.res" id="15_q8tm3"]
+[ext_resource type="Animation" uid="uid://cioso73vdxdr2" path="res://assets/animations/humanoid/sword_and_shield/crouch_hit.res" id="16_1n6p5"]
+[ext_resource type="Animation" uid="uid://d2bkoxphkhma3" path="res://assets/animations/humanoid/sword_and_shield/crouch_idle.res" id="17_8ivbn"]
+[ext_resource type="Animation" uid="uid://8qq8aaq1n68i" path="res://assets/animations/humanoid/sword_and_shield/die_back.res" id="17_wr2lb"]
+[ext_resource type="Animation" uid="uid://b5gjxrjdiqsl5" path="res://assets/animations/humanoid/sword_and_shield/crouch_slash.res" id="18_mjw3s"]
+[ext_resource type="Animation" uid="uid://b1ass6d66hpf1" path="res://assets/animations/humanoid/sword_and_shield/crouch_to_crouch_block.res" id="19_ant1e"]
+[ext_resource type="Animation" uid="uid://bqlkp2mxivft8" path="res://assets/animations/humanoid/sword_and_shield/hit.res" id="20_q6fbj"]
+[ext_resource type="Animation" uid="uid://dn6it2uoa827j" path="res://assets/animations/humanoid/sword_and_shield/crouch_to_idle.res" id="20_wr2lb"]
+[ext_resource type="Animation" uid="uid://de2qooenxknfg" path="res://assets/animations/humanoid/sword_and_shield/idle.res" id="21_gyuv5"]
+[ext_resource type="Animation" uid="uid://dxnt00sqs3x1n" path="res://assets/animations/humanoid/sword_and_shield/die_front.res" id="22_cdyjh"]
+[ext_resource type="Animation" uid="uid://djje2b4cros7p" path="res://assets/animations/humanoid/sword_and_shield/idle_to_block.res" id="24_rvegp"]
+[ext_resource type="Animation" uid="uid://dpp5vrveoeywt" path="res://assets/animations/humanoid/sword_and_shield/hit_big.res" id="24_gbrg3"]
+[ext_resource type="Animation" uid="uid://cgknfwdltdiaw" path="res://assets/animations/humanoid/sword_and_shield/idle_look_around.res" id="26_q6fbj"]
+[ext_resource type="Animation" uid="uid://dq3i418odwiff" path="res://assets/animations/humanoid/sword_and_shield/idle_mess_around.res" id="27_gyuv5"]
+[ext_resource type="Animation" uid="uid://rwmdp3kmsx0o" path="res://assets/animations/humanoid/sword_and_shield/idle_stretch.res" id="28_gtkcj"]
+[ext_resource type="Animation" uid="uid://c6f254t50t7tr" path="res://assets/animations/humanoid/sword_and_shield/idle_to_crouch.res" id="30_bqnip"]
+[ext_resource type="Animation" uid="uid://b542cu642e1yt" path="res://assets/animations/humanoid/sword_and_shield/kick.res" id="30_vobqe"]
+[ext_resource type="Animation" uid="uid://chxidafgrexv4" path="res://assets/animations/humanoid/sword_and_shield/pommel_strike.res" id="32_rvegp"]
+[ext_resource type="Animation" uid="uid://cosm7yubxdf5x" path="res://assets/animations/humanoid/sword_and_shield/rage.res" id="33_ai36q"]
+[ext_resource type="Animation" uid="uid://dml83gkg7yly0" path="res://assets/animations/humanoid/sword_and_shield/run_jump.res" id="36_qbral"]
+[ext_resource type="Animation" uid="uid://bu83ik5m7detc" path="res://assets/animations/humanoid/sword_and_shield/run.res" id="37_e1q57"]
+[ext_resource type="Animation" uid="uid://5g22w84yas3k" path="res://assets/animations/humanoid/sword_and_shield/run_jump_attack.res" id="37_mbtrd"]
+[ext_resource type="Animation" uid="uid://chbx43y0tlf4y" path="res://assets/animations/humanoid/sword_and_shield/run_back.res" id="38_femls"]
+[ext_resource type="Animation" uid="uid://bcha1t3yhhxu7" path="res://assets/animations/humanoid/sword_and_shield/run_strafe_left.res" id="38_2ffnm"]
+[ext_resource type="Animation" uid="uid://du2rmt1xuru4h" path="res://assets/animations/humanoid/sword_and_shield/run_strafe_right.res" id="39_wixke"]
+[ext_resource type="Animation" uid="uid://c06drvkiair4m" path="res://assets/animations/humanoid/sword_and_shield/run_turn_180.res" id="40_4ikx7"]
+[ext_resource type="Animation" uid="uid://cp5m14ucfb2pq" path="res://assets/animations/humanoid/sword_and_shield/sheath.res" id="41_hr4sp"]
+[ext_resource type="Animation" uid="uid://dkq4ksikjihdb" path="res://assets/animations/humanoid/sword_and_shield/sheath_to_stand.res" id="42_vobqe"]
+[ext_resource type="Animation" uid="uid://dgs482q7jbplc" path="res://assets/animations/humanoid/sword_and_shield/slash.res" id="43_dvtiy"]
+[ext_resource type="Animation" uid="uid://bhcte2b3hla1h" path="res://assets/animations/humanoid/sword_and_shield/shield_cast.res" id="43_os3nd"]
+[ext_resource type="Animation" uid="uid://ci3shb8wcy8do" path="res://assets/animations/humanoid/sword_and_shield/slash_backhand.res" id="45_0gf1s"]
+[ext_resource type="Animation" uid="uid://b3fqxfk43obwy" path="res://assets/animations/humanoid/sword_and_shield/slash_combo.res" id="46_ai36q"]
+[ext_resource type="Animation" uid="uid://ck1dxpn2te00c" path="res://assets/animations/humanoid/sword_and_shield/spin_attack.res" id="47_n32tb"]
+[ext_resource type="Animation" uid="uid://bdjsfhy7k5kfc" path="res://assets/animations/humanoid/sword_and_shield/spin_power_attack.res" id="48_rc4o2"]
+[ext_resource type="Animation" uid="uid://564cxtxs7ssl" path="res://assets/animations/humanoid/sword_and_shield/spin_slash.res" id="49_xijdu"]
+[ext_resource type="Animation" uid="uid://ol514qve1inl" path="res://assets/animations/humanoid/sword_and_shield/strafe_left.res" id="50_e1q57"]
+[ext_resource type="Animation" uid="uid://ol4q0ls58be6" path="res://assets/animations/humanoid/sword_and_shield/strafe_right.res" id="51_femls"]
+[ext_resource type="Animation" uid="uid://h60vmbdttdon" path="res://assets/animations/humanoid/sword_and_shield/turn_left.res" id="52_m55tf"]
+[ext_resource type="Animation" uid="uid://d6isajclcplf" path="res://assets/animations/humanoid/sword_and_shield/turn_right.res" id="53_4ikx7"]
+[ext_resource type="Animation" uid="uid://b07d1omo8lll6" path="res://assets/animations/humanoid/sword_and_shield/walk_jump.res" id="56_6x32u"]
+[ext_resource type="Animation" uid="uid://biw8qj0phibdq" path="res://assets/animations/humanoid/sword_and_shield/walk.res" id="56_wfowu"]
+[ext_resource type="Animation" uid="uid://dtfem53syahik" path="res://assets/animations/humanoid/sword_and_shield/walk_turn_180.res" id="57_ofd7o"]
+[ext_resource type="Animation" uid="uid://dhhybrfxh4ape" path="res://assets/animations/humanoid/sword_and_shield/walk_back.res" id="57_0vcme"]
+
+[resource]
+_data = {
+&"block_hit": ExtResource("12_q8tm3"),
+&"block_idle": ExtResource("10_2o2ne"),
+&"block_to_idle": ExtResource("13_1n6p5"),
+&"cast": ExtResource("14_8ivbn"),
+&"crouch_block_hit": ExtResource("13_e8swc"),
+&"crouch_block_idle": ExtResource("14_fei0b"),
+&"crouch_block_to_crouch": ExtResource("15_q8tm3"),
+&"crouch_hit": ExtResource("16_1n6p5"),
+&"crouch_idle": ExtResource("17_8ivbn"),
+&"crouch_slash": ExtResource("18_mjw3s"),
+&"crouch_to_crouch_block": ExtResource("19_ant1e"),
+&"crouch_to_idle": ExtResource("20_wr2lb"),
+&"die_back": ExtResource("17_wr2lb"),
+&"die_front": ExtResource("22_cdyjh"),
+&"hit": ExtResource("20_q6fbj"),
+&"hit_big": ExtResource("24_gbrg3"),
+&"idle": ExtResource("21_gyuv5"),
+&"idle_look_around": ExtResource("26_q6fbj"),
+&"idle_mess_around": ExtResource("27_gyuv5"),
+&"idle_stretch": ExtResource("28_gtkcj"),
+&"idle_to_block": ExtResource("24_rvegp"),
+&"idle_to_crouch": ExtResource("30_bqnip"),
+&"kick": ExtResource("30_vobqe"),
+&"pommel_strike": ExtResource("32_rvegp"),
+&"rage": ExtResource("33_ai36q"),
+&"run": ExtResource("37_e1q57"),
+&"run_back": ExtResource("38_femls"),
+&"run_jump": ExtResource("36_qbral"),
+&"run_jump_attack": ExtResource("37_mbtrd"),
+&"run_strafe_left": ExtResource("38_2ffnm"),
+&"run_strafe_right": ExtResource("39_wixke"),
+&"run_turn_180": ExtResource("40_4ikx7"),
+&"sheath": ExtResource("41_hr4sp"),
+&"sheath_to_stand": ExtResource("42_vobqe"),
+&"shield_cast": ExtResource("43_os3nd"),
+&"slash": ExtResource("43_dvtiy"),
+&"slash_backhand": ExtResource("45_0gf1s"),
+&"slash_combo": ExtResource("46_ai36q"),
+&"spin_attack": ExtResource("47_n32tb"),
+&"spin_power_attack": ExtResource("48_rc4o2"),
+&"spin_slash": ExtResource("49_xijdu"),
+&"strafe_left": ExtResource("50_e1q57"),
+&"strafe_right": ExtResource("51_femls"),
+&"turn_left": ExtResource("52_m55tf"),
+&"turn_right": ExtResource("53_4ikx7"),
+&"walk": ExtResource("56_wfowu"),
+&"walk_back": ExtResource("57_0vcme"),
+&"walk_jump": ExtResource("56_6x32u"),
+&"walk_turn_180": ExtResource("57_ofd7o")
+}

@@ -16,6 +16,8 @@ dest_files=["res://.godot/imported/mixamo_sword_and_shield.glb-8ab4945d36242becb
 nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=100.0
 nodes/import_as_skeleton_bones=false
@@ -2097,7 +2099,7 @@ _subresources={
 },
 "sas_block_hit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_block_hit.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/block_hit.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c0hphf2lvc8hl",
 "settings/loop_mode": 0,
@@ -4153,7 +4155,7 @@ _subresources={
 },
 "sas_block_idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_block_idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/block_idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bgk404j818e8x",
 "settings/loop_mode": 0,
@@ -6209,7 +6211,7 @@ _subresources={
 },
 "sas_block_to_idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_block_to_idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/block_to_idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dnq0mui8nqpsb",
 "settings/loop_mode": 0,
@@ -8265,7 +8267,7 @@ _subresources={
 },
 "sas_cast": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_cast.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/cast.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://swtefafw6mty",
 "settings/loop_mode": 0,
@@ -10321,7 +10323,7 @@ _subresources={
 },
 "sas_crouch_block_hit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_block_hit.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_block_hit.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://6815igoem3ks",
 "settings/loop_mode": 0,
@@ -12377,7 +12379,7 @@ _subresources={
 },
 "sas_crouch_block_idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_block_idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_block_idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dked20vdys2y",
 "settings/loop_mode": 0,
@@ -14433,7 +14435,7 @@ _subresources={
 },
 "sas_crouch_block_to_crouch": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_block_to_crouch.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_block_to_crouch.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bkdxti2ws14dh",
 "settings/loop_mode": 0,
@@ -16489,7 +16491,7 @@ _subresources={
 },
 "sas_crouch_hit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_hit.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_hit.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cioso73vdxdr2",
 "settings/loop_mode": 0,
@@ -18545,7 +18547,7 @@ _subresources={
 },
 "sas_crouch_idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://d2bkoxphkhma3",
 "settings/loop_mode": 0,
@@ -20601,7 +20603,7 @@ _subresources={
 },
 "sas_crouch_slash": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_slash.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_slash.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b5gjxrjdiqsl5",
 "settings/loop_mode": 0,
@@ -22657,7 +22659,7 @@ _subresources={
 },
 "sas_crouch_to_crouch_block": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_to_crouch_block.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_to_crouch_block.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b1ass6d66hpf1",
 "settings/loop_mode": 0,
@@ -24713,7 +24715,7 @@ _subresources={
 },
 "sas_crouch_to_idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_crouch_to_idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/crouch_to_idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dn6it2uoa827j",
 "settings/loop_mode": 0,
@@ -26769,7 +26771,7 @@ _subresources={
 },
 "sas_die_back": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_die_back.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/die_back.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://8qq8aaq1n68i",
 "settings/loop_mode": 0,
@@ -28825,7 +28827,7 @@ _subresources={
 },
 "sas_die_front": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_die_front.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/die_front.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dxnt00sqs3x1n",
 "settings/loop_mode": 0,
@@ -30881,7 +30883,7 @@ _subresources={
 },
 "sas_hit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_hit.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/hit.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bqlkp2mxivft8",
 "settings/loop_mode": 0,
@@ -32937,7 +32939,7 @@ _subresources={
 },
 "sas_hit_big": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_hit_big.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/hit_big.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dpp5vrveoeywt",
 "settings/loop_mode": 0,
@@ -34993,7 +34995,7 @@ _subresources={
 },
 "sas_idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_idle.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://de2qooenxknfg",
 "settings/loop_mode": 0,
@@ -37049,7 +37051,7 @@ _subresources={
 },
 "sas_idle_look_around": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_idle_look_around.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/idle_look_around.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cgknfwdltdiaw",
 "settings/loop_mode": 0,
@@ -39105,7 +39107,7 @@ _subresources={
 },
 "sas_idle_mess_around": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_idle_mess_around.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/idle_mess_around.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dq3i418odwiff",
 "settings/loop_mode": 0,
@@ -41161,7 +41163,7 @@ _subresources={
 },
 "sas_idle_stretch": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_idle_stretch.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/idle_stretch.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://rwmdp3kmsx0o",
 "settings/loop_mode": 0,
@@ -43217,7 +43219,7 @@ _subresources={
 },
 "sas_idle_to_block": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_idle_to_block.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/idle_to_block.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://djje2b4cros7p",
 "settings/loop_mode": 0,
@@ -45273,7 +45275,7 @@ _subresources={
 },
 "sas_idle_to_crouch": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_idle_to_crouch.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/idle_to_crouch.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c6f254t50t7tr",
 "settings/loop_mode": 0,
@@ -47329,7 +47331,7 @@ _subresources={
 },
 "sas_kick": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_kick.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/kick.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b542cu642e1yt",
 "settings/loop_mode": 0,
@@ -49385,7 +49387,7 @@ _subresources={
 },
 "sas_pommel_strike": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_pommel_strike.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/pommel_strike.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://chxidafgrexv4",
 "settings/loop_mode": 0,
@@ -51441,7 +51443,7 @@ _subresources={
 },
 "sas_rage": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_rage.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/rage.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cosm7yubxdf5x",
 "settings/loop_mode": 0,
@@ -53497,7 +53499,7 @@ _subresources={
 },
 "sas_run": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_run.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/run.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dlj4avnwvkovk",
 "settings/loop_mode": 0,
@@ -55553,7 +55555,7 @@ _subresources={
 },
 "sas_run_back": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_run_back.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/run_back.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://chbx43y0tlf4y",
 "settings/loop_mode": 0,
@@ -57609,7 +57611,7 @@ _subresources={
 },
 "sas_run_jump": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_run_jump.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/run_jump.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dml83gkg7yly0",
 "settings/loop_mode": 0,
@@ -59665,7 +59667,7 @@ _subresources={
 },
 "sas_run_jump_attack": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_run_jump_attack.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/run_jump_attack.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://5g22w84yas3k",
 "settings/loop_mode": 0,
@@ -61721,7 +61723,7 @@ _subresources={
 },
 "sas_run_strafe_left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_run_strafe_left.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/run_strafe_left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bcha1t3yhhxu7",
 "settings/loop_mode": 0,
@@ -63777,7 +63779,7 @@ _subresources={
 },
 "sas_run_strafe_right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_run_strafe_right.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/run_strafe_right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://du2rmt1xuru4h",
 "settings/loop_mode": 0,
@@ -65833,7 +65835,7 @@ _subresources={
 },
 "sas_run_turn_180": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_run_turn_180.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/run_turn_180.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c06drvkiair4m",
 "settings/loop_mode": 0,
@@ -67889,7 +67891,7 @@ _subresources={
 },
 "sas_sheath": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_sheath.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sheath.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cp5m14ucfb2pq",
 "settings/loop_mode": 0,
@@ -69945,7 +69947,7 @@ _subresources={
 },
 "sas_sheath_to_stand": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_sheath_to_stand.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sheath_to_stand.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dkq4ksikjihdb",
 "settings/loop_mode": 0,
@@ -72001,7 +72003,7 @@ _subresources={
 },
 "sas_shield_cast": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_shield_cast.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/shield_cast.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bhcte2b3hla1h",
 "settings/loop_mode": 0,
@@ -74057,7 +74059,7 @@ _subresources={
 },
 "sas_slash": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_slash.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/slash.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dgs482q7jbplc",
 "settings/loop_mode": 0,
@@ -76113,7 +76115,7 @@ _subresources={
 },
 "sas_slash_backhand": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_slash_backhand.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/slash_backhand.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ci3shb8wcy8do",
 "settings/loop_mode": 0,
@@ -78169,7 +78171,7 @@ _subresources={
 },
 "sas_slash_combo": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_slash_combo.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/slash_combo.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b3fqxfk43obwy",
 "settings/loop_mode": 0,
@@ -80225,7 +80227,7 @@ _subresources={
 },
 "sas_spin_attack": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_spin_attack.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/spin_attack.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ck1dxpn2te00c",
 "settings/loop_mode": 0,
@@ -82281,7 +82283,7 @@ _subresources={
 },
 "sas_spin_power_attack": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_spin_power_attack.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/spin_power_attack.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bdjsfhy7k5kfc",
 "settings/loop_mode": 0,
@@ -84337,7 +84339,7 @@ _subresources={
 },
 "sas_spin_slash": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_spin_slash.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/spin_slash.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://564cxtxs7ssl",
 "settings/loop_mode": 0,
@@ -86393,7 +86395,7 @@ _subresources={
 },
 "sas_strafe_left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_strafe_left.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/strafe_left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ol514qve1inl",
 "settings/loop_mode": 0,
@@ -88449,7 +88451,7 @@ _subresources={
 },
 "sas_strafe_right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_strafe_right.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/strafe_right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ol4q0ls58be6",
 "settings/loop_mode": 0,
@@ -90505,7 +90507,7 @@ _subresources={
 },
 "sas_turn_left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_turn_left.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/turn_left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://h60vmbdttdon",
 "settings/loop_mode": 0,
@@ -92561,7 +92563,7 @@ _subresources={
 },
 "sas_turn_right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_turn_right.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/turn_right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://d6isajclcplf",
 "settings/loop_mode": 0,
@@ -94617,7 +94619,7 @@ _subresources={
 },
 "sas_walk": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_walk.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/walk.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://clwtvpknyd0rc",
 "settings/loop_mode": 0,
@@ -96673,7 +96675,7 @@ _subresources={
 },
 "sas_walk_back": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_walk_back.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/walk_back.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dhhybrfxh4ape",
 "settings/loop_mode": 0,
@@ -98729,7 +98731,7 @@ _subresources={
 },
 "sas_walk_jump": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_walk_jump.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/walk_jump.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://b07d1omo8lll6",
 "settings/loop_mode": 0,
@@ -100785,7 +100787,7 @@ _subresources={
 },
 "sas_walk_turn_180": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/sas_walk_turn_180.res",
+"save_to_file/fallback_path": "res://assets/animations/humanoid/sword_and_shield/walk_turn_180.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dtfem53syahik",
 "settings/loop_mode": 0,
@@ -102852,3 +102854,4 @@ _subresources={
 }
 gltf/naming_version=2
 gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

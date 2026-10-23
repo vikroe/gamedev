@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://48mpaip28nov"]
+
+[ext_resource type="Animation" uid="uid://dom36svm7yigr" path="res://assets/animations/humanoid/friendly/cast.anim" id="1_nefio"]
+[ext_resource type="Animation" uid="uid://d1sunlcatjxi5" path="res://assets/animations/humanoid/friendly/idle.anim" id="2_m7kqi"]
+[ext_resource type="Animation" uid="uid://duvh0epdncxdo" path="res://assets/animations/humanoid/friendly/run.anim" id="3_s20h3"]
+[ext_resource type="Animation" uid="uid://byrxq3fg3i5ta" path="res://assets/animations/humanoid/friendly/throw.anim" id="4_xn4n5"]
+
+[resource]
+_data = {
+&"cast": ExtResource("1_nefio"),
+&"idle": ExtResource("2_m7kqi"),
+&"run": ExtResource("3_s20h3"),
+&"throw": ExtResource("4_xn4n5")
+}

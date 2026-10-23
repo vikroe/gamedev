@@ -51,6 +51,8 @@ func _ready():
 
   if Utils.node_exists(turn_agent):
     turn_agent.setup(_context, data)
+    Signals.safe_connect(turn_agent.encounter_joined, _on_encounter_joined)
+    Signals.safe_connect(turn_agent.encounter_left, _on_encounter_left)
 
   if Utils.node_exists(behavior):
     behavior.setup(_context, data)
@@ -190,6 +192,16 @@ func _perform_interaction(interaction: InteractionResult) -> void:
         inventory.insert_item_node(interaction.collider)
     InteractionResult.Type.BIN_OPEN:
       interaction.collider.interact()
+
+
+func _on_encounter_joined():
+  if Utils.node_exists(animator):
+    animator.switch_stance(Animator.UNARMED_LIBRARY)
+
+
+func _on_encounter_left():
+  if Utils.node_exists(animator):
+    animator.switch_stance(Animator.FRIENDLY_LIBRARY)
 
 
 #region save_utils

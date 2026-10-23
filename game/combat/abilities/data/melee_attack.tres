@@ -19,6 +19,6 @@ icon = ExtResource("3_5bcqk")
 name = "Melee Attack"
 max_distance = 1.6
 effects = Array[ExtResource("1_smbcf")]([SubResource("Resource_6ydtu")])
-animation = &"sas_slash"
+animation = &"slash"
 action_point_cost = 2
 metadata/_custom_type_script = "uid://v5qi505nhm5i"

@@ -1,23 +1,17 @@
 [gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://canmpqt40tsle"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3iiwq"]
-animation = &"humanoid/throw"
+animation = &"stance/throw"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ywdx4"]
 fadein_time = 0.1
 fadeout_time = 0.1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qhsco"]
-animation = &"humanoid/sas_idle"
+animation = &"stance/idle"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hkemi"]
-animation = &"humanoid/sas_run"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s41jm"]
-animation = &"humanoid/sas_turn_left"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lhk75"]
-animation = &"humanoid/sas_turn_right"
+animation = &"stance/run"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lhk75"]
 xfade_time = 0.3
@@ -36,46 +30,6 @@ switch_mode = 1
 advance_mode = 2
 advance_condition = &"idle"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_20n40"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"strafe_right"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s6chw"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"run"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0n8ee"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"idle"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bufsr"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"strafe_right"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f3ujk"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"strafe_left"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cv4jq"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"idle"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t45tq"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"run"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2m74w"]
-switch_mode = 1
-advance_mode = 2
-advance_condition = &"strafe_left"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qhsco"]
 advance_mode = 2
 
@@ -83,24 +37,20 @@ advance_mode = 2
 allow_transition_to_self = true
 states/End/position = Vector2(1029, 130)
 states/Idle/node = SubResource("AnimationNodeAnimation_qhsco")
-states/Idle/position = Vector2(612, 130)
+states/Idle/position = Vector2(613, 130)
 states/Run/node = SubResource("AnimationNodeAnimation_hkemi")
-states/Run/position = Vector2(871, 130)
+states/Run/position = Vector2(872, 130)
 states/Start/position = Vector2(420, 130)
-"states/Strafe Left/node" = SubResource("AnimationNodeAnimation_s41jm")
-"states/Strafe Left/position" = Vector2(748, -6)
-"states/Strafe Right/node" = SubResource("AnimationNodeAnimation_lhk75")
-"states/Strafe Right/position" = Vector2(748, 262)
-transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_lhk75"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_ih7sg"), "Idle", "Strafe Right", SubResource("AnimationNodeStateMachineTransition_20n40"), "Strafe Right", "Run", SubResource("AnimationNodeStateMachineTransition_s6chw"), "Strafe Right", "Idle", SubResource("AnimationNodeStateMachineTransition_0n8ee"), "Run", "Strafe Right", SubResource("AnimationNodeStateMachineTransition_bufsr"), "Idle", "Strafe Left", SubResource("AnimationNodeStateMachineTransition_f3ujk"), "Strafe Left", "Idle", SubResource("AnimationNodeStateMachineTransition_cv4jq"), "Strafe Left", "Run", SubResource("AnimationNodeStateMachineTransition_t45tq"), "Run", "Strafe Left", SubResource("AnimationNodeStateMachineTransition_2m74w"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_qhsco")]
-graph_offset = Vector2(135, -44)
+transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_lhk75"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_ih7sg"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_qhsco")]
+graph_offset = Vector2(278, -105)
 
 [resource]
-graph_offset = Vector2(268.02386, 37.14792)
+graph_offset = Vector2(344, 92)
 nodes/output/position = Vector2(1100, 240)
 nodes/movement/node = SubResource("AnimationNodeStateMachine_s6chw")
 nodes/movement/position = Vector2(540, 180)
 nodes/ActionOneShot/node = SubResource("AnimationNodeOneShot_ywdx4")
 nodes/ActionOneShot/position = Vector2(840, 220)
 nodes/ActionAnimation/node = SubResource("AnimationNodeAnimation_3iiwq")
-nodes/ActionAnimation/position = Vector2(540, 480)
+nodes/ActionAnimation/position = Vector2(540, 500)
 node_connections = [&"output", 0, &"ActionOneShot", &"ActionOneShot", 0, &"movement", &"ActionOneShot", 1, &"ActionAnimation"]
