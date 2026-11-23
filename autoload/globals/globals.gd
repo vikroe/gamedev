@@ -22,6 +22,14 @@ enum EquipmentSlotType {
   BOOTS,
 }
 
+enum WeaponType {
+  UNARMED,
+  ONE_HANDED_MELEE,
+  TWO_HANDED_MELEE,
+  ONE_HANDED_RANGED,
+  TWO_HANDED_RANGED,
+}
+
 enum AbilityTargetType {  ## Selects the target type
   SELF,  ## can only target the caster entity
   SINGLE,  ## can target any position or single entity
@@ -56,6 +64,7 @@ const EQUIPMENT_SLOT_TYPE_NAME := {
   EquipmentSlotType.BOOTS: "Legs",
   EquipmentSlotType.WEAPON: "Weapon",
 }
+
 const ENEMY_OUTLINE := Color(0.9607843, 0.4627451, 0.4627451, 0.9)
 const ALLY_OUTLINE := Color(0.4627451, 0.4627451, 0.9607843, 0.9)
 const NEUTRAL_OUTLINE := Color(0.3, 0.9607843, 0.9607843, 0.9)

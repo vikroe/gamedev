@@ -1,12 +1,5 @@
 [gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://canmpqt40tsle"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3iiwq"]
-animation = &"stance/throw"
-
-[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ywdx4"]
-fadein_time = 0.1
-fadeout_time = 0.1
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qhsco"]
 animation = &"stance/idle"
 
@@ -45,12 +38,8 @@ transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_l
 graph_offset = Vector2(278, -105)
 
 [resource]
-graph_offset = Vector2(344, 92)
-nodes/output/position = Vector2(1100, 240)
+graph_offset = Vector2(333.2727, 49)
+nodes/output/position = Vector2(1240, 180)
 nodes/movement/node = SubResource("AnimationNodeStateMachine_s6chw")
 nodes/movement/position = Vector2(540, 180)
-nodes/ActionOneShot/node = SubResource("AnimationNodeOneShot_ywdx4")
-nodes/ActionOneShot/position = Vector2(840, 220)
-nodes/ActionAnimation/node = SubResource("AnimationNodeAnimation_3iiwq")
-nodes/ActionAnimation/position = Vector2(540, 500)
-node_connections = [&"output", 0, &"ActionOneShot", &"ActionOneShot", 0, &"movement", &"ActionOneShot", 1, &"ActionAnimation"]
+node_connections = [&"output", 0, &"movement"]

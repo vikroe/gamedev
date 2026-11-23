@@ -11,10 +11,13 @@ const SWORD_AND_SHIELD_LIBRARY: AnimationLibrary = preload("res://assets/animati
 var _context: GameObjectContext
 var _one_shot_awaiter: Awaiter
 
+var _has_exit := false
+var _has_enter := false
+
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready
-var action_clip := animation_tree.tree_root.get_node(&"ActionAnimation") as AnimationNodeAnimation
+var action_clip := animation_tree.tree_root.get_node(&"action") as AnimationNodeAnimation
 
 
 func _ready() -> void:
@@ -52,10 +55,20 @@ func leave_combat_stance():
   _switch_stance(FRIENDLY_LIBRARY)
 
 
-func _switch_stance(_animation_library: AnimationLibrary):
-  if animation_player.has_animation_library("stance"):
-    animation_player.remove_animation_library("stance")
-  animation_player.add_animation_library("stance", _animation_library)
+func _update_library(animation_library: AnimationLibrary, library_name: StringName):
+  if animation_player.has_animation_library(library_name):
+    animation_player.remove_animation_library(library_name)
+  animation_player.add_animation_library(library_name, animation_library)
+
+
+func _switch_stance(animation_library: AnimationLibrary):
+  _update_library(animation_library, "next")
+
+  var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
+  state_machine.travel("transition")
+
+  animation_player.remove_animation_library("next")
+  _update_library(animation_library, "stance")
 
 
 func one_shot(animation_name: StringName) -> bool:

@@ -5,9 +5,15 @@
 [ext_resource type="Animation" uid="uid://duvh0epdncxdo" path="res://assets/animations/humanoid/friendly/run.anim" id="3_s20h3"]
 [ext_resource type="Animation" uid="uid://byrxq3fg3i5ta" path="res://assets/animations/humanoid/friendly/throw.anim" id="4_xn4n5"]
 
+[sub_resource type="Animation" id="Animation_nefio"]
+
+[sub_resource type="Animation" id="Animation_m7kqi"]
+
 [resource]
 _data = {
 &"cast": ExtResource("1_nefio"),
+&"enter": SubResource("Animation_nefio"),
+&"exit": SubResource("Animation_m7kqi"),
 &"idle": ExtResource("2_m7kqi"),
 &"run": ExtResource("3_s20h3"),
 &"throw": ExtResource("4_xn4n5")
