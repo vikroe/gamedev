@@ -125,8 +125,9 @@ func resolve_nav_target(interaction: InteractionResult) -> Vector3:
 func execute_interaction(interaction: InteractionResult) -> void:
   if ability_caster and ability_caster.casting:
     return
-  if animator:
-    await animator.wait_for_one_shot()
+  
+  # if animator:
+    # await animator.wait_for_one_shot()
 
   if interaction.max_distance != 0.0:
     if origin.distance_to(interaction.target_position) > interaction.max_distance:
