@@ -1,9 +1,10 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://48mpaip28nov"]
 
 [ext_resource type="Animation" uid="uid://dom36svm7yigr" path="res://assets/animations/humanoid/friendly/cast.anim" id="1_nefio"]
-[ext_resource type="Animation" uid="uid://d1sunlcatjxi5" path="res://assets/animations/humanoid/friendly/idle.anim" id="2_m7kqi"]
-[ext_resource type="Animation" uid="uid://duvh0epdncxdo" path="res://assets/animations/humanoid/friendly/run.anim" id="3_s20h3"]
+[ext_resource type="Animation" uid="uid://bq8b2vpot42o4" path="res://assets/animations/humanoid/friendly/idle_01.res" id="2_m7kqi"]
+[ext_resource type="Animation" uid="uid://bn5c6y15jhiie" path="res://assets/animations/humanoid/friendly/run_forward.res" id="3_s20h3"]
 [ext_resource type="Animation" uid="uid://byrxq3fg3i5ta" path="res://assets/animations/humanoid/friendly/throw.anim" id="4_xn4n5"]
+[ext_resource type="Animation" uid="uid://40wcjb2cr687" path="res://assets/animations/humanoid/friendly/walk_forward.res" id="5_wk7fd"]
 
 [sub_resource type="Animation" id="Animation_nefio"]
 
@@ -16,5 +17,6 @@ _data = {
 &"exit": SubResource("Animation_m7kqi"),
 &"idle": ExtResource("2_m7kqi"),
 &"run": ExtResource("3_s20h3"),
-&"throw": ExtResource("4_xn4n5")
+&"throw": ExtResource("4_xn4n5"),
+&"walk": ExtResource("5_wk7fd")
 }
