@@ -13,4 +13,5 @@ max_action_points = 5
 speed = 4.0
 angular_speed = 10.0
 scene = ExtResource("2_qrcxc")
+default_stance = &"friendly"
 metadata/_custom_type_script = "uid://soqpuswce43p"

@@ -23,3 +23,6 @@ class_name GameObjectData extends Resource
 
 # A scene that allows easy spawning through script
 @export var scene: PackedScene = null
+
+# Animator
+@export var default_stance: StringName = &""

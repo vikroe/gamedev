@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Stance" format=3 uid="uid://bg2ogircovo12"]
+
+[ext_resource type="Animation" uid="uid://cd2pl6q4igqd3" path="res://assets/animations/humanoid/melee/combat_idle_1h.res" id="1_jknn1"]
+[ext_resource type="Script" uid="uid://da8uaeefsyxyo" path="res://game/actors/components/game_object/animation/stances/stance.gd" id="1_oqmdb"]
+[ext_resource type="Animation" uid="uid://deeohhnx4pw82" path="res://assets/animations/humanoid/friendly/run_forward.res" id="2_b15mq"]
+
+[resource]
+script = ExtResource("1_oqmdb")
+idle = ExtResource("1_jknn1")
+run = ExtResource("2_b15mq")
+metadata/_custom_type_script = "uid://da8uaeefsyxyo"

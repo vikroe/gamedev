@@ -2,14 +2,14 @@ class_name Animator extends Node3D
 
 signal marker_reached(animation_id: StringName)
 
-const FRIENDLY_LIBRARY: AnimationLibrary = preload("res://assets/animations/humanoid/friendly/friendly.tres")
-const UNARMED_LIBRARY: AnimationLibrary = preload("res://assets/animations/humanoid/unarmed/unarmed.tres")
-const SWORD_AND_SHIELD_LIBRARY: AnimationLibrary = preload("res://assets/animations/humanoid/sword_and_shield/sword_and_shield.tres")
+const STANCE_REGISTRY: Registry = preload("res://game/actors/components/game_object/animation/stances/stance_registry.tres")
 
 @export var animation_library_prefix: StringName
 
 var _context: GameObjectContext
 var _one_shot_awaiter: Awaiter
+var _default_stance: StringName
+var _tree_clips: Dictionary = {}
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -18,7 +18,8 @@ var action_clip := animation_tree.tree_root.get_node(&"action") as AnimationNode
 
 
 func _ready() -> void:
-  _switch_stance(FRIENDLY_LIBRARY)
+  animation_tree.tree_root = animation_tree.tree_root.duplicate(true)
+  _collect_nodes(animation_tree.tree_root)
 
 
 func _physics_process(_delta: float) -> void:
@@ -34,45 +35,55 @@ func _physics_process(_delta: float) -> void:
   # animation_tree["parameters/movement/conditions/strafe_left"] = angular < -0.1
 
 
+func _collect_nodes(graph: AnimationNode) -> void:
+  for child_name: StringName in graph.get_node_list():
+    var child: AnimationNode = graph.get_node(child_name)
+    if child is AnimationNodeAnimation:
+      _tree_clips.get_or_add(child_name, []).append(child)
+    elif child is AnimationNodeStateMachine or child is AnimationNodeBlendTree:
+      _collect_nodes(child)
+
+
 func setup(context: GameObjectContext, _data: GameObjectData):
   _context = context
 
-
-func assume_combat_stance(weapon_type: Globals.WeaponType):
-  var stance: AnimationLibrary
-  match weapon_type:
-    Globals.WeaponType.UNARMED:
-      stance = UNARMED_LIBRARY
-    _: 
-      stance = SWORD_AND_SHIELD_LIBRARY
-  _switch_stance(stance)
+  _default_stance = _data.default_stance
+  _switch_stance(_default_stance)
 
 
-func leave_combat_stance():
-  _switch_stance(FRIENDLY_LIBRARY)
+func assume_combat_stance(weapon_type: Globals.WeaponType) -> StringName:
+  var stance_id = "unarmed"
+  if Globals.WEAPON_TYPE_STANCE.has(weapon_type):
+    stance_id = Globals.WEAPON_TYPE_STANCE[weapon_type]
+  
+  _switch_stance(stance_id)
+  return stance_id
 
 
-func _update_library(animation_library: AnimationLibrary, library_name: StringName):
-  if animation_player.has_animation_library(library_name):
-    animation_player.remove_animation_library(library_name)
-  animation_player.add_animation_library(library_name, animation_library)
+func return_to_default_stance():
+  _switch_stance(_default_stance)
 
 
-func _switch_stance(animation_library: AnimationLibrary):
-  if animation_player.get_animation_library("stance") == animation_library:
-    return
+func _prepare_stance(stance_id: StringName) -> Stance:
+  var stance: Stance = STANCE_REGISTRY.load_entry(stance_id)
 
-  _update_library(animation_library, "next")
+  if stance and not animation_player.has_animation_library(stance_id):
+    animation_player.add_animation_library(stance_id, stance.get_animation_library())
+  return stance
 
-  var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
-  state_machine.travel("transition")
-  var switch_awaiter = Awaiter.new(
-    [state_machine.state_finished], 1, 2.0, {"state_finished": "transition"}
-  )
-  await switch_awaiter.done
 
-  animation_player.remove_animation_library("next")
-  _update_library(animation_library, "stance")
+func _switch_stance(stance_id: StringName):
+  var stance = _prepare_stance(stance_id)
+  if stance == null: return
+
+  for slot in Stance.KEYS:
+    for clip: AnimationNodeAnimation in _tree_clips.get(slot, []):
+      if stance.get_animation(slot):
+        clip.animation = "%s/%s" % [stance_id, slot]
+      else:
+        var override = stance.key_override(slot)
+        if stance.get_animation(override):
+          clip.animation = "%s/%s" % [stance_id, override]
 
 
 func one_shot(animation_name: StringName) -> bool:

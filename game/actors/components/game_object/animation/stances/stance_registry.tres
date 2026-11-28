@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Registry" format=3 uid="uid://da6lfwvkawlmf"]
+
+[ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_45v1s"]
+
+[resource]
+script = ExtResource("1_45v1s")
+_version = 2
+_scan_rulesets = Array[Dictionary]([{
+&"allowed_file_extensions": Array[String]([]),
+&"class_restrictions": Array[StringName]([&"\"res://game/actors/components/game_object/animation/stances/stance.gd\""]),
+&"recursive_scan": true,
+&"scan_directories": Array[String](["res://game/actors/components/game_object/animation/stances/data"]),
+&"scan_regex_exclude": "",
+&"scan_regex_include": ""
+}])
+_uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://bg2ogircovo12": &"1h_melee",
+&"uid://cri0gs1dfwtgh": &"friendly",
+&"uid://cxkdbyrbi5ji1": &"unarmed"
+})
+_string_ids_to_uids = Dictionary[StringName, StringName]({
+&"1h_melee": &"uid://bg2ogircovo12",
+&"friendly": &"uid://cri0gs1dfwtgh",
+&"unarmed": &"uid://cxkdbyrbi5ji1"
+})
