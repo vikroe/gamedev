@@ -10,6 +10,7 @@ var _context: GameObjectContext
 var _one_shot_awaiter: Awaiter
 var _default_stance: StringName
 var _tree_clips: Dictionary = {}
+var _tree_blends: Dictionary = {}
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -19,7 +20,7 @@ var action_clip := animation_tree.tree_root.get_node(&"action") as AnimationNode
 
 func _ready() -> void:
   animation_tree.tree_root = animation_tree.tree_root.duplicate(true)
-  _collect_nodes(animation_tree.tree_root)
+  _collect_nodes(animation_tree.tree_root, "parameters")
 
 
 func _physics_process(_delta: float) -> void:
@@ -35,13 +36,16 @@ func _physics_process(_delta: float) -> void:
   # animation_tree["parameters/movement/conditions/strafe_left"] = angular < -0.1
 
 
-func _collect_nodes(graph: AnimationNode) -> void:
+func _collect_nodes(graph: AnimationNode, path: String) -> void:
   for child_name: StringName in graph.get_node_list():
     var child: AnimationNode = graph.get_node(child_name)
+    var child_path := "%s/%s" % [path, child_name]
     if child is AnimationNodeAnimation:
       _tree_clips.get_or_add(child_name, []).append(child)
+    if child is AnimationNodeBlend2:
+      _tree_blends.get_or_add(child_name, []).append(child_path + "/blend_amount")
     elif child is AnimationNodeStateMachine or child is AnimationNodeBlendTree:
-      _collect_nodes(child)
+      _collect_nodes(child, child_path)
 
 
 func setup(context: GameObjectContext, _data: GameObjectData):
@@ -84,6 +88,11 @@ func _switch_stance(stance_id: StringName):
         var override = stance.key_override(slot)
         if stance.get_animation(override):
           clip.animation = "%s/%s" % [stance_id, override]
+  
+  for blend in Stance.BLEND_KEYS:
+    for path: String in _tree_blends.get(blend, []):
+      if stance.get(blend) != null:
+        animation_tree[path] = stance.get(blend) 
 
 
 func one_shot(animation_name: StringName) -> bool:

@@ -15,11 +15,13 @@ _scan_rulesets = Array[Dictionary]([{
 }])
 _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://bg2ogircovo12": &"1h_melee",
+&"uid://cmg22qgwwe4q8": &"rifle",
 &"uid://cri0gs1dfwtgh": &"friendly",
 &"uid://cxkdbyrbi5ji1": &"unarmed"
 })
 _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"1h_melee": &"uid://bg2ogircovo12",
 &"friendly": &"uid://cri0gs1dfwtgh",
+&"rifle": &"uid://cmg22qgwwe4q8",
 &"unarmed": &"uid://cxkdbyrbi5ji1"
 })

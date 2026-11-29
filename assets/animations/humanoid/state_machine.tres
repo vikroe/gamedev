@@ -7,12 +7,14 @@ animation = &"stance/cast"
 animation = &"stance/idle"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_rr031"]
+filter_enabled = true
 filters = ["%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kvl8n"]
 animation = &"stance/run"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_kvl8n"]
+filter_enabled = true
 filters = ["%GeneralSkeleton:LeftMiddleDistal", "%GeneralSkeleton:LeftMiddleIntermediate", "%GeneralSkeleton:LeftMiddleProximal", "%GeneralSkeleton:LeftThumbDistal", "%GeneralSkeleton:LeftThumbMetacarpal", "%GeneralSkeleton:LeftThumbProximal", "%GeneralSkeleton:RightMiddleDistal", "%GeneralSkeleton:RightMiddleIntermediate", "%GeneralSkeleton:RightMiddleProximal", "%GeneralSkeleton:RightThumbDistal", "%GeneralSkeleton:RightThumbMetacarpal", "%GeneralSkeleton:RightThumbProximal"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jun20"]
@@ -22,7 +24,7 @@ animation = &"stance/run"
 animation = &"stance/run"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jun20"]
-graph_offset = Vector2(-56.790466, 33.598816)
+graph_offset = Vector2(-45.389587, 81.00424)
 nodes/output/position = Vector2(820, 160)
 nodes/run/node = SubResource("AnimationNodeAnimation_uph10")
 nodes/run/position = Vector2(120, 160)

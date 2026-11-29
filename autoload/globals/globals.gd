@@ -68,6 +68,7 @@ const EQUIPMENT_SLOT_TYPE_NAME := {
 const WEAPON_TYPE_STANCE := {
   WeaponType.UNARMED: "unarmed",
   WeaponType.ONE_HANDED_MELEE: "1h_melee",
+  WeaponType.TWO_HANDED_RANGED: "rifle",
 }
 
 const ENEMY_OUTLINE := Color(0.9607843, 0.4627451, 0.4627451, 0.9)
