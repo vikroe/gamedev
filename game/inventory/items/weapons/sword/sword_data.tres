@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("4_1rtsg")
 attack_ability_string_id = &"melee_attack"
-accepted_slots = Array[int]([1])
+slot = 1
 type = 1
 name = &"Sword"
 base_value = 15

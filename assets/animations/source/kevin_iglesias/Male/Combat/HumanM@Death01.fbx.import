@@ -44,7 +44,7 @@ _subresources={
 "HumanM_Death01": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/animations/humanoid/melee/death.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dncibldsd76i3",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,

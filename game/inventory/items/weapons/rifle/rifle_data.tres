@@ -9,7 +9,7 @@
 script = ExtResource("2_7c4r5")
 attack_ability_string_id = &"attack"
 weapon_type = 4
-accepted_slots = Array[int]([1])
+slot = 1
 type = 1
 name = &"Rifle"
 scene = ExtResource("2_41ibq")

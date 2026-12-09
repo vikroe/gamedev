@@ -46,4 +46,4 @@ func update_slots():
 
 
 func _on_slot_drop_received(data: EquipableData, slot: Globals.EquipmentSlotType):
-  slot_updated.emit(data, slot, null, true)
+  slot_updated.emit(data, slot, true)

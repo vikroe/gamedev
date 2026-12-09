@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://da8uaeefsyxyo" path="res://game/actors/components/game_object/animation/stances/stance.gd" id="1_kx070"]
 [ext_resource type="Animation" uid="uid://cf1qs4ab6ggar" path="res://assets/animations/humanoid/poses/weapon_hold_rifle.res" id="1_ygxjf"]
+[ext_resource type="Animation" uid="uid://bpnq4qeep322" path="res://assets/animations/humanoid/sheathe/sheathe_back_right.res" id="2_byrbe"]
 [ext_resource type="Animation" uid="uid://cngn3pdw8j786" path="res://assets/animations/humanoid/firearms/aim_rifle.res" id="2_ygxjf"]
 [ext_resource type="Animation" uid="uid://deeohhnx4pw82" path="res://assets/animations/humanoid/friendly/run_forward.res" id="3_byrbe"]
+[ext_resource type="Animation" uid="uid://5rlk8pttun8b" path="res://assets/animations/humanoid/sheathe/unsheathe_back_right.res" id="3_dqgbv"]
 
 [resource]
 script = ExtResource("1_kx070")
@@ -11,4 +13,6 @@ idle = ExtResource("2_ygxjf")
 run = ExtResource("3_byrbe")
 arms_pose = ExtResource("1_ygxjf")
 arms_blend = 1.0
+enter = ExtResource("2_byrbe")
+exit = ExtResource("3_dqgbv")
 metadata/_custom_type_script = "uid://da8uaeefsyxyo"

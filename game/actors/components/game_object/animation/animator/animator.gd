@@ -1,6 +1,8 @@
 class_name Animator extends Node3D
 
 signal marker_reached(animation_id: StringName)
+signal weapon_sheathed
+signal weapon_unsheathed
 
 const STANCE_REGISTRY: Registry = preload("res://game/actors/components/game_object/animation/stances/stance_registry.tres")
 
@@ -9,18 +11,29 @@ const STANCE_REGISTRY: Registry = preload("res://game/actors/components/game_obj
 var _context: GameObjectContext
 var _one_shot_awaiter: Awaiter
 var _default_stance: StringName
-var _tree_clips: Dictionary = {}
-var _tree_blends: Dictionary = {}
+
+var _current_stance: Stance
+var _current_stance_id: StringName
+
+var _dirty_transition: bool = false
+
+var _pending_stance_id: StringName
+
+var _tree_clips: Dictionary[String, Array] = {}
+var _tree_blends: Dictionary[String, Array] = {}
+
+var _action_clip: AnimationNodeAnimation
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready
-var action_clip := animation_tree.tree_root.get_node(&"action") as AnimationNodeAnimation
-
 
 func _ready() -> void:
   animation_tree.tree_root = animation_tree.tree_root.duplicate(true)
   _collect_nodes(animation_tree.tree_root, "parameters")
+  _action_clip = animation_tree.tree_root.get_node(&"action")
+
+  var playback := animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
+  Signals.safe_connect(playback.state_finished, _on_movement_state_finished)
 
 
 func _physics_process(_delta: float) -> void:
@@ -34,6 +47,10 @@ func _physics_process(_delta: float) -> void:
   animation_tree["parameters/movement/conditions/run"] = speed > 0 # and abs(angular) < 0.1
   # animation_tree["parameters/movement/conditions/strafe_right"] = angular > 0.1
   # animation_tree["parameters/movement/conditions/strafe_left"] = angular < -0.1
+
+
+func _transition_busy(playback: AnimationNodeStateMachinePlayback) -> bool:
+  return playback.get_current_node() == &"transition" or playback.get_fading_from_node() != &""
 
 
 func _collect_nodes(graph: AnimationNode, path: String) -> void:
@@ -68,6 +85,27 @@ func return_to_default_stance():
   _switch_stance(_default_stance)
 
 
+func _set_transitions(new_stance: Stance, new_stance_id: StringName) -> bool:
+  var has_exit := _current_stance.get_animation("exit") != null
+  var has_enter := new_stance.get_animation("enter") != null
+
+  if not has_exit and not has_enter:
+    return false
+
+  if has_exit:
+    _set_clips(&"exit", "%s/exit" % _current_stance_id)
+
+  if has_enter:
+    _set_clips(&"enter", "%s/enter" % new_stance_id)
+
+  animation_tree["parameters/transition/conditions/exit_enter"] = has_enter
+  animation_tree["parameters/transition/conditions/exit_end"] = not has_enter
+  animation_tree["parameters/transition/conditions/start_enter"] = not has_exit and has_enter
+  animation_tree["parameters/transition/conditions/start_exit"] = has_exit
+
+  return true
+
+
 func _prepare_stance(stance_id: StringName) -> Stance:
   var stance: Stance = STANCE_REGISTRY.load_entry(stance_id)
 
@@ -76,23 +114,45 @@ func _prepare_stance(stance_id: StringName) -> Stance:
   return stance
 
 
-func _switch_stance(stance_id: StringName):
-  var stance = _prepare_stance(stance_id)
-  if stance == null: return
-
+func _apply_movement_clips():
   for slot in Stance.KEYS:
-    for clip: AnimationNodeAnimation in _tree_clips.get(slot, []):
-      if stance.get_animation(slot):
-        clip.animation = "%s/%s" % [stance_id, slot]
-      else:
-        var override = stance.key_override(slot)
-        if stance.get_animation(override):
-          clip.animation = "%s/%s" % [stance_id, override]
+    if slot == &"enter" or slot == &"exit":
+      continue
+    var key := slot if _current_stance.get_animation(slot) else _current_stance.key_override(slot)
+    if _current_stance.get_animation(key):
+      _set_clips(slot, "%s/%s" % [_current_stance_id, key])
   
   for blend in Stance.BLEND_KEYS:
     for path: String in _tree_blends.get(blend, []):
-      if stance.get(blend) != null:
-        animation_tree[path] = stance.get(blend) 
+      if _current_stance.get(blend) != null:
+        animation_tree[path] = _current_stance.get(blend) 
+
+
+func _switch_stance(stance_id: StringName):
+  var stance := _prepare_stance(stance_id)
+  if stance == null: return
+
+  var playback := animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
+  if _transition_busy(playback):
+    _pending_stance_id = stance_id
+    return
+
+  var transitioning = _current_stance and _set_transitions(stance, stance_id)
+  if transitioning:
+    playback.travel("transition")
+  
+  _current_stance = stance
+  _current_stance_id = stance_id
+  if transitioning:
+    _dirty_transition = true
+  else:
+    _apply_movement_clips()
+
+
+
+func _set_clips(slot: StringName, animation: StringName):
+  for clip: AnimationNodeAnimation in _tree_clips.get(slot, []):
+    clip.animation = animation
 
 
 func one_shot(animation_name: StringName) -> bool:
@@ -101,7 +161,7 @@ func one_shot(animation_name: StringName) -> bool:
   if not animation_player.has_animation(animation):
     return false
 
-  action_clip.animation = animation
+  _action_clip.animation = animation
   animation_tree["parameters/ActionOneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
   var await_filter := {"animation_finished": animation_name, "marker_reached": animation_name}
@@ -137,3 +197,21 @@ func animation_callback(animation_id: StringName) -> void:
 func health_animation_handler(_new_health, change: int):
   if change < 0:
     one_shot("combat_hit")
+
+
+func _on_movement_state_finished(state: StringName) -> void:
+  if state == &"movement" and _dirty_transition:
+    _dirty_transition = false
+    _apply_movement_clips()
+  if _pending_stance_id:
+    var next := _pending_stance_id
+    _pending_stance_id = &""
+    _switch_stance(next)
+
+
+func _on_weapon_sheathed() -> void:
+  weapon_sheathed.emit()
+
+
+func _on_weapon_unsheathed() -> void:
+  weapon_unsheathed.emit()

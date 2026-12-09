@@ -36,7 +36,7 @@ func clear(_d: DragData):
 func _can_accept(data: DragData) -> bool:
   match data.data_type:
     DragData.Type.EQUIPABLE:
-      if slot_type in data.data.accepted_slots:
+      if slot_type == data.data.slot:
         return true
   return false
 

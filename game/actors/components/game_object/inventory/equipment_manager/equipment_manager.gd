@@ -20,41 +20,31 @@ func check_in(world: World):
 
 
 func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotType) -> bool:
-  if _context.rig and not _context.rig.equipment_slots.has(slot):
+  if _equipment.slot != slot:
     return false
   return true
 
 
 func equip(
-  equipable: EquipableData, slot: Globals.EquipmentSlotType, item: Item = null, emit: bool = false
+  equipable: EquipableData, slot: Globals.EquipmentSlotType, emit: bool = false
 ):
   if not _slot_requirements(equipable, slot):
     return
 
-  # TODO: Update animation on different equip
   _unequip_slot(slot, false, emit)
 
   if not equipable:
     return
 
-  # TODO: Update animation on different equip
   equipment_data.set(slot, equipable)
-
-  # TODO: Update animation on different equip
-  if _context.rig:
+  if _context.rig and _context.rig.equipment_slots.has(slot):
     var attachment := _context.rig.equipment_slots.get(slot) as Node3D
     if attachment.has_node("Offset"):
       attachment = attachment.get_node("Offset")
-    if not item:
-      var equipment_scene = equipable.scene.instantiate() as Item
-      attachment.add_child(equipment_scene)
-      equipment_scene.freeze = true
-      equipment_nodes.set(slot, equipment_scene)
-    else:
-      item.reparent(attachment, false)
-      item.global_transform = attachment.global_transform
-      item.freeze = true
-      equipment_nodes.set(slot, item)
+    var equipment_scene = equipable.scene.instantiate() as Item
+    attachment.add_child(equipment_scene)
+    equipment_scene.freeze = true
+    equipment_nodes.set(slot, equipment_scene)
   if emit:
     equipment_updated.emit()
 

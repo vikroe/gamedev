@@ -44,7 +44,7 @@ _subresources={
 "HumanM_DualGun_Aim01": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/animations/humanoid/firearms/aim_dual_gun.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://b80qw4opqbtgw",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,

@@ -44,7 +44,7 @@ _subresources={
 "HumanM_ObjectGripShoulder01_L": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/animations/humanoid/poses/object_grip_shoulder_01_left.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://ccnxsko78kidg",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,

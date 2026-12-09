@@ -44,7 +44,7 @@ _subresources={
 "HumanM_Run01_BackwardLeft": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/animations/humanoid/friendly/run_backward_left.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://7jtvvvx6xy3m",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,

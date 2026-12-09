@@ -1,6 +1,6 @@
 class_name Stance extends Resource
 
-const KEYS: Array[StringName] = ["idle", "run", "arms_pose", "hands_pose"]
+const KEYS: Array[StringName] = ["idle", "run", "arms_pose", "hands_pose", "enter", "exit"]
 const BLEND_KEYS: Array[StringName] = ["arms_blend", "hands_blend"]
 
 @export var idle: Animation
@@ -10,6 +10,8 @@ const BLEND_KEYS: Array[StringName] = ["arms_blend", "hands_blend"]
 @export var hands_pose: Animation
 @export var hands_blend: float = 0
 @export var parent_stance: Stance = null
+
+@export var enter: Animation
 
 var _library: AnimationLibrary
 
