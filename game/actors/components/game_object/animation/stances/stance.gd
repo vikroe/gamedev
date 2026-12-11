@@ -12,6 +12,7 @@ const BLEND_KEYS: Array[StringName] = ["arms_blend", "hands_blend"]
 @export var parent_stance: Stance = null
 
 @export var enter: Animation
+@export var exit: Animation
 
 var _library: AnimationLibrary
 

@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="Stance" format=3 uid="uid://cmg22qgwwe4q8"]
 
 [ext_resource type="Script" uid="uid://da8uaeefsyxyo" path="res://game/actors/components/game_object/animation/stances/stance.gd" id="1_kx070"]
-[ext_resource type="Animation" uid="uid://cf1qs4ab6ggar" path="res://assets/animations/humanoid/poses/weapon_hold_rifle.res" id="1_ygxjf"]
-[ext_resource type="Animation" uid="uid://bpnq4qeep322" path="res://assets/animations/humanoid/sheathe/sheathe_back_right.res" id="2_byrbe"]
-[ext_resource type="Animation" uid="uid://cngn3pdw8j786" path="res://assets/animations/humanoid/firearms/aim_rifle.res" id="2_ygxjf"]
+[ext_resource type="Animation" uid="uid://e0fcw4lxas52" path="res://assets/animations/humanoid/poses/weapon_hold_rifle.res" id="1_ygxjf"]
+[ext_resource type="Animation" uid="uid://dgbrjrd483hli" path="res://assets/animations/humanoid/combined/draw_rifle.res" id="2_byrbe"]
+[ext_resource type="Animation" uid="uid://d3ju7wqxomd10" path="res://assets/animations/humanoid/firearms/aim_rifle.res" id="2_ygxjf"]
 [ext_resource type="Animation" uid="uid://deeohhnx4pw82" path="res://assets/animations/humanoid/friendly/run_forward.res" id="3_byrbe"]
-[ext_resource type="Animation" uid="uid://5rlk8pttun8b" path="res://assets/animations/humanoid/sheathe/unsheathe_back_right.res" id="3_dqgbv"]
+[ext_resource type="Animation" uid="uid://dagg0du0h4auk" path="res://assets/animations/humanoid/combined/stow_rifle.res" id="3_dqgbv"]
 
 [resource]
 script = ExtResource("1_kx070")

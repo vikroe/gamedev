@@ -1,11 +1,15 @@
 [gd_resource type="Resource" script_class="Stance" format=3 uid="uid://cxkdbyrbi5ji1"]
 
 [ext_resource type="Script" uid="uid://da8uaeefsyxyo" path="res://game/actors/components/game_object/animation/stances/stance.gd" id="1_564wj"]
-[ext_resource type="Animation" uid="uid://dc0iutf53hwfr" path="res://assets/animations/humanoid/melee/combat_idle.res" id="1_ufijw"]
+[ext_resource type="Animation" uid="uid://d3j8kejpi0wlo" path="res://assets/animations/humanoid/melee/combat_idle.res" id="1_ufijw"]
+[ext_resource type="Animation" uid="uid://7gifc000ctal" path="res://assets/animations/humanoid/melee/combat_enter_1h.res" id="1_utnmq"]
 [ext_resource type="Animation" uid="uid://deeohhnx4pw82" path="res://assets/animations/humanoid/friendly/run_forward.res" id="2_eacut"]
+[ext_resource type="Animation" uid="uid://ca8e4xfpqup54" path="res://assets/animations/humanoid/melee/combat_exit_1h.res" id="2_fp8l0"]
 
 [resource]
 script = ExtResource("1_564wj")
 idle = ExtResource("1_ufijw")
 run = ExtResource("2_eacut")
+enter = ExtResource("1_utnmq")
+exit = ExtResource("2_fp8l0")
 metadata/_custom_type_script = "uid://da8uaeefsyxyo"

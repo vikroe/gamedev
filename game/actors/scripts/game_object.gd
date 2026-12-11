@@ -209,7 +209,7 @@ func _on_combat_stance_update():
 
 func _on_encounter_left():
   if Utils.node_exists(animator):
-    animator.return_to_default_stance()
+    animator.exit_combat_stance()
 
 
 #region save_utils

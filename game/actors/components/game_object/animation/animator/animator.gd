@@ -33,7 +33,7 @@ func _ready() -> void:
   _action_clip = animation_tree.tree_root.get_node(&"action")
 
   var playback := animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
-  Signals.safe_connect(playback.state_finished, _on_movement_state_finished)
+  Signals.safe_connect(playback.state_finished, _on_animation_state_finished)
 
 
 func _physics_process(_delta: float) -> void:
@@ -41,12 +41,8 @@ func _physics_process(_delta: float) -> void:
     return
 
   var speed := _context.navigator.get_relative_speed()
-  # var angular := _context.navigator.get_relative_angular_speed()
-
-  animation_tree["parameters/movement/conditions/idle"] = speed == 0 # and abs(angular) < 0.1
-  animation_tree["parameters/movement/conditions/run"] = speed > 0 # and abs(angular) < 0.1
-  # animation_tree["parameters/movement/conditions/strafe_right"] = angular > 0.1
-  # animation_tree["parameters/movement/conditions/strafe_left"] = angular < -0.1
+  animation_tree["parameters/movement/conditions/idle"] = speed == 0
+  animation_tree["parameters/movement/conditions/run"] = speed > 0
 
 
 func _transition_busy(playback: AnimationNodeStateMachinePlayback) -> bool:
@@ -69,7 +65,7 @@ func setup(context: GameObjectContext, _data: GameObjectData):
   _context = context
 
   _default_stance = _data.default_stance
-  _switch_stance(_default_stance)
+  _enter_stance(_default_stance)
 
 
 func assume_combat_stance(weapon_type: Globals.WeaponType) -> StringName:
@@ -77,33 +73,33 @@ func assume_combat_stance(weapon_type: Globals.WeaponType) -> StringName:
   if Globals.WEAPON_TYPE_STANCE.has(weapon_type):
     stance_id = Globals.WEAPON_TYPE_STANCE[weapon_type]
   
-  _switch_stance(stance_id)
+  _enter_stance(stance_id)
   return stance_id
 
 
-func return_to_default_stance():
-  _switch_stance(_default_stance)
+func exit_combat_stance():
+  if _default_stance == _current_stance_id:
+    return
+  
+  var playback := animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
+  playback.travel("exit")
+
+  _current_stance = _prepare_stance(_default_stance)
+  _current_stance_id = _default_stance
+  # animations are reset after exit state is finished
 
 
-func _set_transitions(new_stance: Stance, new_stance_id: StringName) -> bool:
-  var has_exit := _current_stance.get_animation("exit") != null
-  var has_enter := new_stance.get_animation("enter") != null
-
-  if not has_exit and not has_enter:
+func _set_enter_transition(new_stance: Stance, new_stance_id: StringName) -> bool:
+  if new_stance_id == _current_stance_id:
+    if _current_stance.get_animation("enter") != null:
+      return true
     return false
-
-  if has_exit:
-    _set_clips(&"exit", "%s/exit" % _current_stance_id)
-
-  if has_enter:
+  
+  if new_stance.get_animation("enter") != null:
     _set_clips(&"enter", "%s/enter" % new_stance_id)
+    return true
 
-  animation_tree["parameters/transition/conditions/exit_enter"] = has_enter
-  animation_tree["parameters/transition/conditions/exit_end"] = not has_enter
-  animation_tree["parameters/transition/conditions/start_enter"] = not has_exit and has_enter
-  animation_tree["parameters/transition/conditions/start_exit"] = has_exit
-
-  return true
+  return false
 
 
 func _prepare_stance(stance_id: StringName) -> Stance:
@@ -116,7 +112,7 @@ func _prepare_stance(stance_id: StringName) -> Stance:
 
 func _apply_movement_clips():
   for slot in Stance.KEYS:
-    if slot == &"enter" or slot == &"exit":
+    if slot == &"enter":
       continue
     var key := slot if _current_stance.get_animation(slot) else _current_stance.key_override(slot)
     if _current_stance.get_animation(key):
@@ -128,7 +124,7 @@ func _apply_movement_clips():
         animation_tree[path] = _current_stance.get(blend) 
 
 
-func _switch_stance(stance_id: StringName):
+func _enter_stance(stance_id: StringName):
   var stance := _prepare_stance(stance_id)
   if stance == null: return
 
@@ -137,9 +133,9 @@ func _switch_stance(stance_id: StringName):
     _pending_stance_id = stance_id
     return
 
-  var transitioning = _current_stance and _set_transitions(stance, stance_id)
+  var transitioning = _current_stance and _set_enter_transition(stance, stance_id)
   if transitioning:
-    playback.travel("transition")
+    playback.travel("enter")
   
   _current_stance = stance
   _current_stance_id = stance_id
@@ -147,7 +143,6 @@ func _switch_stance(stance_id: StringName):
     _dirty_transition = true
   else:
     _apply_movement_clips()
-
 
 
 func _set_clips(slot: StringName, animation: StringName):
@@ -199,14 +194,17 @@ func health_animation_handler(_new_health, change: int):
     one_shot("combat_hit")
 
 
-func _on_movement_state_finished(state: StringName) -> void:
+func _on_animation_state_finished(state: StringName) -> void:
   if state == &"movement" and _dirty_transition:
     _dirty_transition = false
+    _apply_movement_clips()
+  if state == &"exit":
+    _pending_stance_id = &""
     _apply_movement_clips()
   if _pending_stance_id:
     var next := _pending_stance_id
     _pending_stance_id = &""
-    _switch_stance(next)
+    _enter_stance(next)
 
 
 func _on_weapon_sheathed() -> void:

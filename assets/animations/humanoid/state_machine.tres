@@ -3,6 +3,12 @@
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lp5ab"]
 animation = &"stance/cast"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rr031"]
+animation = &"stance/enter"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x0m7c"]
+animation = &"stance/exit"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_25l4f"]
 animation = &"stance/idle"
 
@@ -62,43 +68,6 @@ states/run/node = SubResource("AnimationNodeBlendTree_jun20")
 states/run/position = Vector2(596, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_lp5ab"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_ud7rw"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_cmvxc")]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rr031"]
-animation = &"stance/enter"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x0m7c"]
-animation = &"stance/exit"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cohjc"]
-advance_mode = 2
-advance_condition = &"start_enter"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_td0ak"]
-switch_mode = 2
-advance_mode = 2
-advance_condition = &"exit_end"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vi28c"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b7w8l"]
-advance_mode = 2
-advance_condition = &"start_exit"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rr031"]
-switch_mode = 2
-advance_mode = 2
-advance_condition = &"exit_enter"
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_21e5r"]
-states/End/position = Vector2(678, 216)
-states/Start/position = Vector2(306, 100)
-states/enter/node = SubResource("AnimationNodeAnimation_rr031")
-states/enter/position = Vector2(486, 216)
-states/exit/node = SubResource("AnimationNodeAnimation_x0m7c")
-states/exit/position = Vector2(486, 100)
-transitions = ["Start", "enter", SubResource("AnimationNodeStateMachineTransition_cohjc"), "exit", "End", SubResource("AnimationNodeStateMachineTransition_td0ak"), "enter", "End", SubResource("AnimationNodeStateMachineTransition_vi28c"), "Start", "exit", SubResource("AnimationNodeStateMachineTransition_b7w8l"), "exit", "enter", SubResource("AnimationNodeStateMachineTransition_rr031")]
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_25l4f"]
 advance_mode = 2
 
@@ -110,19 +79,26 @@ xfade_time = 0.05
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0hlan"]
-xfade_time = 0.1
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cohjc"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ygrrp"]
-xfade_time = 0.1
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b7w8l"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jckxm"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vi28c"]
 switch_mode = 2
 advance_mode = 2
 
 [resource]
 states/action/node = SubResource("AnimationNodeAnimation_lp5ab")
 states/action/position = Vector2(401, 209)
+states/enter/node = SubResource("AnimationNodeAnimation_rr031")
+states/enter/position = Vector2(401, -32)
+states/exit/node = SubResource("AnimationNodeAnimation_x0m7c")
+states/exit/position = Vector2(607, 100)
 states/movement/node = SubResource("AnimationNodeStateMachine_0f66q")
 states/movement/position = Vector2(401, 100)
-states/transition/node = SubResource("AnimationNodeStateMachine_21e5r")
-states/transition/position = Vector2(596, 100)
-transitions = ["Start", "movement", SubResource("AnimationNodeStateMachineTransition_25l4f"), "movement", "action", SubResource("AnimationNodeStateMachineTransition_0f66q"), "action", "movement", SubResource("AnimationNodeStateMachineTransition_dtu2p"), "movement", "transition", SubResource("AnimationNodeStateMachineTransition_0hlan"), "transition", "movement", SubResource("AnimationNodeStateMachineTransition_ygrrp")]
+transitions = ["Start", "movement", SubResource("AnimationNodeStateMachineTransition_25l4f"), "movement", "action", SubResource("AnimationNodeStateMachineTransition_0f66q"), "action", "movement", SubResource("AnimationNodeStateMachineTransition_dtu2p"), "movement", "enter", SubResource("AnimationNodeStateMachineTransition_cohjc"), "enter", "movement", SubResource("AnimationNodeStateMachineTransition_b7w8l"), "movement", "exit", SubResource("AnimationNodeStateMachineTransition_jckxm"), "exit", "movement", SubResource("AnimationNodeStateMachineTransition_vi28c")]
+graph_offset = Vector2(28, -132)
