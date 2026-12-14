@@ -7,7 +7,6 @@ const EQUIPABLES: Registry = preload("res://game/inventory/items/item_registry.t
 
 var _context: GameObjectContext
 @onready var equipment_data: Dictionary[Globals.EquipmentSlotType, EquipableData] = {}
-@onready var equipment_nodes: Dictionary[Globals.EquipmentSlotType, Node] = {}
 
 
 func setup(context: GameObjectContext, _data: GameObjectData):
@@ -37,14 +36,7 @@ func equip(
     return
 
   equipment_data.set(slot, equipable)
-  if _context.rig and _context.rig.equipment_slots.has(slot):
-    var attachment := _context.rig.equipment_slots.get(slot) as Node3D
-    if attachment.has_node("Offset"):
-      attachment = attachment.get_node("Offset")
-    var equipment_scene = equipable.scene.instantiate() as Item
-    attachment.add_child(equipment_scene)
-    equipment_scene.freeze = true
-    equipment_nodes.set(slot, equipment_scene)
+  if _context.rig: _context.rig.attach_equipment(slot, equipable)
   if emit:
     equipment_updated.emit()
 
@@ -52,19 +44,12 @@ func equip(
 func _unequip_slot(slot: Globals.EquipmentSlotType, dropped: bool = false, emit: bool = true):
   if not equipment_data.has(slot):
     return
-  # TODO: Remove node from animation
 
-  var scene := equipment_nodes.get(slot) as Item
-  if dropped:
-    if scene:
-      scene.reparent(_context.world)
-      scene.freeze = false
-  else:
+  var drop_parent = _context.world if dropped else null
+  if _context.rig: _context.rig.remove_equipment(slot, drop_parent)
+  if not dropped:
     _context.inventory.insert_item(equipment_data.get(slot) as EquipableData)
-    if scene:
-      scene.queue_free()
 
-  equipment_nodes.erase(slot)
   equipment_data.erase(slot)
   if emit:
     equipment_updated.emit()
