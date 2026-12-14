@@ -33,9 +33,7 @@ func setup(context: GameObjectContext, _data: GameObjectData):
   else:
     var unarmed_action = func unarmed_action():
       return AbilityUtils.make_ability_entry(
-        _context.attack_string_id,
-        Globals.AbilitySourceType.CHARACTER,
-        _context.host
+        _context.attack_string_id, Globals.AbilitySourceType.CHARACTER, _context.host
       )
 
     sources = [unarmed_action]
@@ -44,6 +42,8 @@ func setup(context: GameObjectContext, _data: GameObjectData):
     sources.append_array([_context.inventory.get_consumable_abilities])
     Signals.safe_connect(_context.inventory.inventory_updated, update_cache)
 
+
+func start():
   update_cache()
 
 
@@ -87,9 +87,7 @@ func cast_ability(ability_id: String, target: GameObject, target_position: Vecto
     if _context.rig and is_instance_valid(_context.rig) and _context.rig.projectile_origin:
       projectile_origin = _context.rig.projectile_origin.global_position
     var curve := AbilityUtils.get_projectile_curve(
-      projectile_origin,
-      target_position,
-      ability.projectile.arc_height_ratio
+      projectile_origin, target_position, ability.projectile.arc_height_ratio
     )
     var instance = ability.projectile.instantiate(
       curve, _apply_effects.bind(ability, host, target, target_position, modifiers)
@@ -190,19 +188,10 @@ func can_cast_from_position(
   var space_state := _context.host.get_world_3d().direct_space_state
   if use_arc and ability.projectile:
     return AbilityUtils.sample_projectile_curve(
-      ability.projectile.arc_height_ratio,
-      position,
-      target,
-      ray_position,
-      space_state
+      ability.projectile.arc_height_ratio, position, target, ray_position, space_state
     )
 
-  return AbilityUtils.check_line_of_sight(
-    position,
-    target,
-    ray_position,
-    space_state
-  )
+  return AbilityUtils.check_line_of_sight(position, target, ray_position, space_state)
 
 
 func _apply_effects(

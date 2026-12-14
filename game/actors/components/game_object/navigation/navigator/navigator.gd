@@ -237,7 +237,7 @@ func move(delta: float):
 
   # Update horizontal velocity
   var velocity = Vector3.ZERO
-  if abs(angle_diff) < PI/3:
+  if abs(angle_diff) < PI / 3:
     var direction := Vector3.FORWARD.rotated(Vector3.UP, rot.y)
     velocity = direction * speed
 
@@ -268,7 +268,7 @@ func move(delta: float):
 func get_relative_speed() -> float:
   if _context.host is not GameObject:
     return 0
-  
+
   return Math.horizontal(_context.host.velocity).length() / speed
 
 

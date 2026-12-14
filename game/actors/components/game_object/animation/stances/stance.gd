@@ -36,10 +36,9 @@ func get_animation_library() -> AnimationLibrary:
 
 func key_override(key: StringName) -> StringName:
   match key:
-    "arms_pose": 
+    "arms_pose":
       return "run"
     "hands_pose":
       return "run"
     _:
       return key
-  

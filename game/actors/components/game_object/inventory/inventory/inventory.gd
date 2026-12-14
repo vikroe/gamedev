@@ -168,9 +168,7 @@ func get_consumable_abilities() -> Array[AbilityEntry]:
     var item := items[slot]
     if item.consume_ability:
       var new_entry = AbilityUtils.make_ability_entry(
-        item.consume_ability,
-        Globals.AbilitySourceType.CONSUMABLE,
-        item, slot
+        item.consume_ability, Globals.AbilitySourceType.CONSUMABLE, item, slot
       )
       entries.push_back(new_entry)
   return entries

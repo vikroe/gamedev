@@ -24,9 +24,7 @@ func _slot_requirements(_equipment: EquipableData, slot: Globals.EquipmentSlotTy
   return true
 
 
-func equip(
-  equipable: EquipableData, slot: Globals.EquipmentSlotType, emit: bool = false
-):
+func equip(equipable: EquipableData, slot: Globals.EquipmentSlotType, emit: bool = false):
   if not _slot_requirements(equipable, slot):
     return
 
@@ -36,7 +34,8 @@ func equip(
     return
 
   equipment_data.set(slot, equipable)
-  if _context.rig: _context.rig.attach_equipment(slot, equipable)
+  if _context.rig:
+    _context.rig.attach_equipment(slot, equipable)
   if emit:
     equipment_updated.emit()
 
@@ -46,7 +45,8 @@ func _unequip_slot(slot: Globals.EquipmentSlotType, dropped: bool = false, emit:
     return
 
   var drop_parent = _context.world if dropped else null
-  if _context.rig: _context.rig.remove_equipment(slot, drop_parent)
+  if _context.rig:
+    _context.rig.remove_equipment(slot, drop_parent)
   if not dropped:
     _context.inventory.insert_item(equipment_data.get(slot) as EquipableData)
 
@@ -92,9 +92,7 @@ func get_attack_ability() -> AbilityEntry:
     )
   else:
     ability = AbilityUtils.make_ability_entry(
-      _context.attack_string_id,
-      Globals.AbilitySourceType.CHARACTER,
-      _context.host
+      _context.attack_string_id, Globals.AbilitySourceType.CHARACTER, _context.host
     )
   return ability
 

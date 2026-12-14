@@ -2,7 +2,10 @@ class_name AbilityUtils extends Object
 
 const ABILITIES: Registry = preload("res://game/combat/abilities/ability_registry.tres")
 
-static func get_projectile_curve(start: Vector3, end: Vector3, arc_height_ratio: float = 0.15) -> Curve3D:
+
+static func get_projectile_curve(
+  start: Vector3, end: Vector3, arc_height_ratio: float = 0.15
+) -> Curve3D:
   var curve := Curve3D.new()
   curve.bake_interval = 0.05
 
@@ -73,7 +76,9 @@ static func check_line_of_sight(
   return true
 
 
-static func make_ability_entry(id: StringName, type: Globals.AbilitySourceType, source: Variant, slot: int = -1) -> AbilityEntry:
+static func make_ability_entry(
+  id: StringName, type: Globals.AbilitySourceType, source: Variant, slot: int = -1
+) -> AbilityEntry:
   if not ABILITIES.has(id):
     return null
 

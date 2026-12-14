@@ -21,7 +21,8 @@ func attach_equipment(slot: Globals.EquipmentSlotType, data: EquipableData):
 
 func remove_equipment(slot: Globals.EquipmentSlotType, drop_parent: Node3D):
   var scene := equipment_nodes.get(slot) as Item
-  if not scene: return
+  if not scene:
+    return
 
   if drop_parent:
     scene.reparent(drop_parent)

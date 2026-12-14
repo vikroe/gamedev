@@ -4,7 +4,9 @@ signal marker_reached(animation_id: StringName)
 signal weapon_sheathed
 signal weapon_unsheathed
 
-const STANCE_REGISTRY: Registry = preload("res://game/actors/components/game_object/animation/stances/stance_registry.tres")
+const STANCE_REGISTRY: Registry = preload(
+  "res://game/actors/components/game_object/animation/stances/stance_registry.tres"
+)
 
 @export var animation_library_prefix: StringName
 
@@ -26,6 +28,7 @@ var _action_clip: AnimationNodeAnimation
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 
 func _ready() -> void:
   animation_tree.tree_root = animation_tree.tree_root.duplicate(true)
@@ -63,24 +66,34 @@ func _collect_nodes(graph: AnimationNode, path: String) -> void:
 
 func setup(context: GameObjectContext, _data: GameObjectData):
   _context = context
+  if context.turn_agent:
+    Signals.safe_connect(context.turn_agent.encounter_joined, assume_combat_stance)
+    Signals.safe_connect(context.turn_agent.encounter_left, exit_combat_stance)
+  if context.equipment_manager:
+    Signals.safe_connect(context.equipment_manager.equipment_updated, assume_combat_stance)
 
   _default_stance = _data.default_stance
   _enter_stance(_default_stance)
 
 
-func assume_combat_stance(weapon_type: Globals.WeaponType) -> StringName:
+func assume_combat_stance() -> void:
+  if not (Utils.node_exists(_context.turn_agent) and _context.turn_agent.encounter):
+    return 
+  var weapon_type := Globals.WeaponType.UNARMED
+  if Utils.node_exists(_context.equipment_manager):
+    weapon_type = _context.equipment_manager.get_weapon_type()
+
   var stance_id = "unarmed"
   if Globals.WEAPON_TYPE_STANCE.has(weapon_type):
     stance_id = Globals.WEAPON_TYPE_STANCE[weapon_type]
-  
+
   _enter_stance(stance_id)
-  return stance_id
 
 
 func exit_combat_stance():
   if _default_stance == _current_stance_id:
     return
-  
+
   var playback := animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
   playback.travel("exit")
 
@@ -94,7 +107,7 @@ func _set_enter_transition(new_stance: Stance, new_stance_id: StringName) -> boo
     if _current_stance.get_animation("enter") != null:
       return true
     return false
-  
+
   if new_stance.get_animation("enter") != null:
     _set_clips(&"enter", "%s/enter" % new_stance_id)
     return true
@@ -117,16 +130,17 @@ func _apply_movement_clips():
     var key := slot if _current_stance.get_animation(slot) else _current_stance.key_override(slot)
     if _current_stance.get_animation(key):
       _set_clips(slot, "%s/%s" % [_current_stance_id, key])
-  
+
   for blend in Stance.BLEND_KEYS:
     for path: String in _tree_blends.get(blend, []):
       if _current_stance.get(blend) != null:
-        animation_tree[path] = _current_stance.get(blend) 
+        animation_tree[path] = _current_stance.get(blend)
 
 
 func _enter_stance(stance_id: StringName):
   var stance := _prepare_stance(stance_id)
-  if stance == null: return
+  if stance == null:
+    return
 
   var playback := animation_tree["parameters/playback"] as AnimationNodeStateMachinePlayback
   if _transition_busy(playback):
@@ -136,7 +150,7 @@ func _enter_stance(stance_id: StringName):
   var transitioning = _current_stance and _set_enter_transition(stance, stance_id)
   if transitioning:
     playback.travel("enter")
-  
+
   _current_stance = stance
   _current_stance_id = stance_id
   if transitioning:

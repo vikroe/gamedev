@@ -4,30 +4,42 @@ signal speach_started(target: GameObject)
 
 const GAME_OBJECTS: Registry = preload("res://game/actors/data/game_object_registry.tres")
 
-@export var navigation_agent: NavigationAgent3D
-@export var turn_agent: TurnAgent
-@export var navigator: Navigator
-@export var obstacle: NavigationObstacle3D
-@export var collider: CollisionShape3D
-@export var health: Health
-@export var animator: Animator
-@export var character_rig: CharacterRig
-@export var equipment_manager: EquipmentManager
-@export var inventory: Inventory
-@export var ability_caster: AbilityCaster
-@export var behavior: Behavior
 @export var resource_id: StringName = &""
 @export var guid: StringName = &""
 @export var origin_offset: Vector3 = Vector3.UP * 0.5
 @export var attack_string_id: StringName = &"attack"
+@export var faction: Globals.Faction
 
+var pickup_distance := 2.0
 var origin: Vector3:
   get:
     return global_position + origin_offset
-var faction: Globals.Faction
-var pickup_distance := 2.0
+var navigation_agent: NavigationAgent3D:
+  get: return _context.navigation_agent
+var turn_agent: TurnAgent:
+  get: return _context.turn_agent
+var navigator: Navigator:
+  get: return _context.navigator
+var obstacle: NavigationObstacle3D:
+  get: return _context.obstacle
+var collider: CollisionShape3D:
+  get: return _context.collider
+var health: Health:
+  get: return _context.health
+var animator: Animator:
+  get: return _context.animator
+var character_rig: CharacterRig:
+  get: return _context.rig
+var equipment_manager: EquipmentManager:
+  get: return _context.equipment_manager
+var inventory: Inventory:
+  get: return _context.inventory
+var ability_caster: AbilityCaster:
+  get: return _context.ability_caster
+var behavior: Behavior:
+  get: return _context.behavior
 
-var _context: GameObjectContext
+var _context := GameObjectContext.new()
 
 
 func _enter_tree():
@@ -45,62 +57,21 @@ func _ready():
     faction = data.faction
     attack_string_id = data.attack_string_id
 
-  _context = _build_context()
-  if Utils.node_exists(navigator):
-    navigator.setup(_context, data)
+  _context.host = self
+  _context.attack_string_id = attack_string_id
+  _context.faction = faction
 
-  if Utils.node_exists(turn_agent):
-    turn_agent.setup(_context, data)
-    Signals.safe_connect(turn_agent.encounter_joined, _on_combat_stance_update)
-    Signals.safe_connect(turn_agent.encounter_left, _on_encounter_left)
-
-  if Utils.node_exists(behavior):
-    behavior.setup(_context, data)
-
-  if Utils.node_exists(health):
-    health.setup(_context, data)
-
-  if Utils.node_exists(equipment_manager):
-    equipment_manager.setup(_context, data)
-    Signals.safe_connect(equipment_manager.equipment_updated, _on_combat_stance_update)
-
-  if Utils.node_exists(ability_caster):
-    ability_caster.setup(_context, data)
-
-  if Utils.node_exists(animator):
-    animator.setup(_context, data)
-
-  if Utils.node_exists(inventory):
-    inventory.setup(_context, data)
+  var components := _context.collect(self)
+  for c in components:
+    c.setup(_context, data)
+  for c in components:
+    if c.has_method("start"):
+      c.start()
 
 
 func _deinitialize():
   if turn_agent:
     turn_agent.deinitialize()
-
-
-func _build_context() -> GameObjectContext:
-  var context := GameObjectContext.new()
-  _populate_context(context)
-  return context
-
-
-func _populate_context(context: GameObjectContext):
-  context.host = self
-  context.navigation_agent = navigation_agent
-  context.turn_agent = turn_agent
-  context.navigator = navigator
-  context.obstacle = obstacle
-  context.collider = collider
-  context.health = health
-  context.animator = animator
-  context.faction = faction
-  context.inventory = inventory
-  context.equipment_manager = equipment_manager
-  context.ability_caster = ability_caster
-  context.behavior = behavior
-  context.rig = character_rig
-  context.attack_string_id = attack_string_id
 
 
 func _get_resource_data() -> GameObjectData:
@@ -125,9 +96,9 @@ func resolve_nav_target(interaction: InteractionResult) -> Vector3:
 func execute_interaction(interaction: InteractionResult) -> void:
   if ability_caster and ability_caster.casting:
     return
-  
+
   # if animator:
-    # await animator.wait_for_one_shot()
+  # await animator.wait_for_one_shot()
 
   if interaction.max_distance != 0.0:
     if origin.distance_to(interaction.target_position) > interaction.max_distance:
@@ -194,22 +165,6 @@ func _perform_interaction(interaction: InteractionResult) -> void:
         inventory.insert_item_node(interaction.collider)
     InteractionResult.Type.BIN_OPEN:
       interaction.collider.interact()
-
-
-func _on_combat_stance_update():
-  if Utils.node_exists(animator) and Utils.node_exists(turn_agent):
-    if turn_agent.encounter:
-
-      var weapon_type := Globals.WeaponType.UNARMED
-      if Utils.node_exists(equipment_manager):
-        weapon_type = equipment_manager.get_weapon_type()
-
-      animator.assume_combat_stance(weapon_type)
-
-
-func _on_encounter_left():
-  if Utils.node_exists(animator):
-    animator.exit_combat_stance()
 
 
 #region save_utils

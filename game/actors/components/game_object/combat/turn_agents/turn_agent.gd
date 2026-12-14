@@ -131,7 +131,7 @@ func join_encounter(turn_manager: TurnManager):
     _context.obstacle.affect_navigation_mesh = true
   if is_instance_valid(_context.navigator):
     _context.navigator.interrupt()
-  
+
   encounter_joined.emit()
   return true
 
@@ -149,7 +149,7 @@ func leave_encounter():
     _context.obstacle.affect_navigation_mesh = false
   if _can_start_idle_behavior():
     _context.behavior.start_idle()
-  
+
   encounter_left.emit()
 
 
