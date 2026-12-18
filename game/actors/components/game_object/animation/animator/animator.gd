@@ -71,6 +71,9 @@ func setup(context: GameObjectContext, _data: GameObjectData):
     Signals.safe_connect(context.turn_agent.encounter_left, exit_combat_stance)
   if context.equipment_manager:
     Signals.safe_connect(context.equipment_manager.equipment_updated, assume_combat_stance)
+  if context.rig:
+    Signals.safe_connect(weapon_sheathed, context.rig.unequip_weapon)
+    Signals.safe_connect(weapon_unsheathed, context.rig.equip_weapon)
 
   _default_stance = _data.default_stance
   _enter_stance(_default_stance)
@@ -78,7 +81,7 @@ func setup(context: GameObjectContext, _data: GameObjectData):
 
 func assume_combat_stance() -> void:
   if not (Utils.node_exists(_context.turn_agent) and _context.turn_agent.encounter):
-    return 
+    return
   var weapon_type := Globals.WeaponType.UNARMED
   if Utils.node_exists(_context.equipment_manager):
     weapon_type = _context.equipment_manager.get_weapon_type()

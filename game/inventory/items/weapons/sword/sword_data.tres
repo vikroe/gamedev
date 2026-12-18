@@ -9,6 +9,7 @@
 script = ExtResource("4_1rtsg")
 attack_ability_string_id = &"melee_attack"
 slot = 1
+equip_offset = Transform3D(0.9992417, 0.008606836, 0.037997425, -0.008711852, 0.99996054, 0.0025975835, -0.037972637, -0.002927204, 0.9992752, -0.015890494, 0.013425469, 0.019313604)
 type = 1
 name = &"Sword"
 base_value = 15

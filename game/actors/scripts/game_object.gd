@@ -15,29 +15,41 @@ var origin: Vector3:
   get:
     return global_position + origin_offset
 var navigation_agent: NavigationAgent3D:
-  get: return _context.navigation_agent
+  get:
+    return _context.navigation_agent
 var turn_agent: TurnAgent:
-  get: return _context.turn_agent
+  get:
+    return _context.turn_agent
 var navigator: Navigator:
-  get: return _context.navigator
+  get:
+    return _context.navigator
 var obstacle: NavigationObstacle3D:
-  get: return _context.obstacle
+  get:
+    return _context.obstacle
 var collider: CollisionShape3D:
-  get: return _context.collider
+  get:
+    return _context.collider
 var health: Health:
-  get: return _context.health
+  get:
+    return _context.health
 var animator: Animator:
-  get: return _context.animator
+  get:
+    return _context.animator
 var character_rig: CharacterRig:
-  get: return _context.rig
+  get:
+    return _context.rig
 var equipment_manager: EquipmentManager:
-  get: return _context.equipment_manager
+  get:
+    return _context.equipment_manager
 var inventory: Inventory:
-  get: return _context.inventory
+  get:
+    return _context.inventory
 var ability_caster: AbilityCaster:
-  get: return _context.ability_caster
+  get:
+    return _context.ability_caster
 var behavior: Behavior:
-  get: return _context.behavior
+  get:
+    return _context.behavior
 
 var _context := GameObjectContext.new()
 
