@@ -30,7 +30,7 @@ animation = &"stance/run"
 animation = &"stance/run"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jun20"]
-graph_offset = Vector2(-87.90912, 77.81818)
+graph_offset = Vector2(-191.53647, 10.246429)
 nodes/output/position = Vector2(820, 160)
 nodes/run/node = SubResource("AnimationNodeAnimation_uph10")
 nodes/run/position = Vector2(120, 160)
@@ -80,12 +80,14 @@ switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cohjc"]
+xfade_time = 0.15
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b7w8l"]
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jckxm"]
+xfade_time = 0.15
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vi28c"]
 switch_mode = 2
