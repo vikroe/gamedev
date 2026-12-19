@@ -16,23 +16,15 @@
 [ext_resource type="ArrayMesh" uid="uid://o17ktcgytuty" path="res://assets/models/actors/low_poly_human/meshes/shoes.res" id="12_pk6jy"]
 [ext_resource type="Script" uid="uid://bvmor3vv3ntrs" path="res://game/inventory/items/weapons/weapon_offset_previewer.gd" id="14_xewfj"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://5v3imirni444" path="res://assets/animations/humanoid/state_machine.tres" id="15_3ashp"]
-[ext_resource type="Resource" uid="uid://dr0u1b35075bh" path="res://game/inventory/items/weapons/sword/sword_data.tres" id="15_bionv"]
+[ext_resource type="Resource" uid="uid://130oipayylru" path="res://game/inventory/items/weapons/rifle/rifle_data.tres" id="15_bionv"]
 [ext_resource type="AnimationLibrary" uid="uid://48mpaip28nov" path="res://assets/animations/humanoid/friendly/friendly.tres" id="16_3ashp"]
 [ext_resource type="Animation" uid="uid://cuahh0cguwple" path="res://assets/animations/humanoid/friendly/idle_01_to_02.res" id="17_lp5ab"]
-[ext_resource type="Animation" uid="uid://bkynw8akp73sk" path="res://assets/animations/humanoid/sheathe/sheathe_back_both.res" id="18_3yvqf"]
 [ext_resource type="Animation" uid="uid://ca8e4xfpqup54" path="res://assets/animations/humanoid/melee/combat_exit_1h.res" id="18_32080"]
-[ext_resource type="Animation" uid="uid://b5kknbt2fdrmo" path="res://assets/animations/humanoid/sheathe/sheathe_back_left.res" id="19_32080"]
-[ext_resource type="Animation" uid="uid://b3n3thiodxsjh" path="res://assets/animations/humanoid/sheathe/sheathe_back_right.res" id="20_o1nio"]
+[ext_resource type="Animation" uid="uid://d3ju7wqxomd10" path="res://assets/animations/humanoid/firearms/aim_rifle.res" id="20_2qgfo"]
 [ext_resource type="Animation" uid="uid://bfqa8uukt1ctq" path="res://assets/animations/humanoid/melee/combat_idle_1h.res" id="20_xewfj"]
-[ext_resource type="Animation" uid="uid://kwao3cica8n7" path="res://assets/animations/humanoid/sheathe/sheathe_hips_both.res" id="21_gpjhv"]
-[ext_resource type="Animation" uid="uid://cv1lxytapicmp" path="res://assets/animations/humanoid/sheathe/sheathe_hips_left.res" id="22_xewfj"]
-[ext_resource type="Animation" uid="uid://caitvtis0nswr" path="res://assets/animations/humanoid/sheathe/sheathe_hips_right.res" id="23_bionv"]
-[ext_resource type="Animation" uid="uid://x2tyibj7dfdy" path="res://assets/animations/humanoid/sheathe/unsheathe_back_both.res" id="24_fsc5h"]
-[ext_resource type="Animation" uid="uid://cj18akcu1oxe8" path="res://assets/animations/humanoid/sheathe/unsheathe_back_left.res" id="25_11efs"]
-[ext_resource type="Animation" uid="uid://dxs5hapswwg2j" path="res://assets/animations/humanoid/sheathe/unsheathe_back_right.res" id="26_5ljy3"]
-[ext_resource type="Animation" uid="uid://b30lrxmxqfseq" path="res://assets/animations/humanoid/sheathe/unsheathe_general_dual.res" id="27_p2ik8"]
-[ext_resource type="Animation" uid="uid://cao0t215k1dma" path="res://assets/animations/humanoid/sheathe/unsheathe_general_left.res" id="28_eyt16"]
-[ext_resource type="Animation" uid="uid://dqwqrptotmppp" path="res://assets/animations/humanoid/sheathe/unsheathe_general_right.res" id="29_myow0"]
+[ext_resource type="Animation" uid="uid://dgbrjrd483hli" path="res://assets/animations/humanoid/combined/draw_rifle.res" id="22_fsc5h"]
+[ext_resource type="Animation" uid="uid://dagg0du0h4auk" path="res://assets/animations/humanoid/combined/stow_rifle.res" id="24_imjn8"]
+[ext_resource type="Animation" uid="uid://e0fcw4lxas52" path="res://assets/animations/humanoid/poses/weapon_hold_rifle.res" id="28_imjn8"]
 [ext_resource type="Animation" uid="uid://ja1j0mwshdap" path="res://assets/animations/humanoid/sheathe/unsheathe_hips_both.res" id="30_7tmyi"]
 [ext_resource type="Animation" uid="uid://bcr4vih5ljhtx" path="res://assets/animations/humanoid/sheathe/unsheathe_hips_left.res" id="31_amlfr"]
 [ext_resource type="Animation" uid="uid://brf2er0kwe2tc" path="res://assets/animations/humanoid/sheathe/unsheathe_hips_right.res" id="32_x5lcm"]
@@ -49,23 +41,15 @@ _data = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lp5ab"]
 _data = {
 &"HumanM_Idle01-Idle02": ExtResource("17_lp5ab"),
+&"aim_rifle": ExtResource("20_2qgfo"),
 &"combat_exit_1h": ExtResource("18_32080"),
 &"combat_idle_1h": ExtResource("20_xewfj"),
-&"sheathe_back_both": ExtResource("18_3yvqf"),
-&"sheathe_back_left": ExtResource("19_32080"),
-&"sheathe_back_right": ExtResource("20_o1nio"),
-&"sheathe_hips_both": ExtResource("21_gpjhv"),
-&"sheathe_hips_left": ExtResource("22_xewfj"),
-&"sheathe_hips_right": ExtResource("23_bionv"),
-&"unsheathe_back_both": ExtResource("24_fsc5h"),
-&"unsheathe_back_left": ExtResource("25_11efs"),
-&"unsheathe_back_right": ExtResource("26_5ljy3"),
-&"unsheathe_general_dual": ExtResource("27_p2ik8"),
-&"unsheathe_general_left": ExtResource("28_eyt16"),
-&"unsheathe_general_right": ExtResource("29_myow0"),
+&"draw_rifle": ExtResource("22_fsc5h"),
+&"stow_rifle": ExtResource("24_imjn8"),
 &"unsheathe_hips_both": ExtResource("30_7tmyi"),
 &"unsheathe_hips_left": ExtResource("31_amlfr"),
-&"unsheathe_hips_right": ExtResource("32_x5lcm")
+&"unsheathe_hips_right": ExtResource("32_x5lcm"),
+&"weapon_hold_rifle": ExtResource("28_imjn8")
 }
 
 [node name="PlayerCharacter" type="CharacterBody3D" unique_id=420173825]
@@ -122,11 +106,12 @@ metadata/_custom_type_script = "uid://bm75drmrgsbcp"
 script = ExtResource("1_2qahw")
 metadata/_custom_type_script = "uid://d3umy4binlg27"
 
-[node name="Rig" type="Node3D" parent="." unique_id=2127499779 node_paths=PackedStringArray("projectile_origin", "weapon_handle", "left_hip_sheathe")]
+[node name="Rig" type="Node3D" parent="." unique_id=2127499779 node_paths=PackedStringArray("projectile_origin", "weapon_handle", "back_sheathe", "left_hip_sheathe")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 script = ExtResource("8_jktp3")
 projectile_origin = NodePath("GeneralSkeleton/AbilityOrigin")
 weapon_handle = NodePath("GeneralSkeleton/WeaponHandle/WeaponHandleOffset")
+back_sheathe = NodePath("GeneralSkeleton/RightBackSheathe/RightBackSheatheOffset")
 left_hip_sheathe = NodePath("GeneralSkeleton/LeftHipSheathe/LeftHipSheatheOffset")
 
 [node name="GeneralSkeleton" type="Skeleton3D" parent="Rig" unique_id=1867735909]
@@ -143,22 +128,22 @@ bones/1/name = "Hips"
 bones/1/parent = 0
 bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011646607, 0.851832, -0.047176432)
 bones/1/enabled = true
-bones/1/position = Vector3(-0.001989122, 0.8185941, 0.0044493377)
-bones/1/rotation = Quaternion(-0.00817594, -0.053433195, 0.00781867, 0.9985074)
+bones/1/position = Vector3(0.00027883612, 0.7695194, 0.02572332)
+bones/1/rotation = Quaternion(0.027759194, -0.13578801, 0.022046037, 0.9901036)
 bones/1/scale = Vector3(0.9999999, 0.9999999, 1)
 bones/2/name = "Spine"
 bones/2/parent = 1
 bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0011646599, 0.19922094, 0.031681888)
 bones/2/enabled = true
 bones/2/position = Vector3(-0.0011646599, 0.19922094, 0.031681888)
-bones/2/rotation = Quaternion(0.018608376, 0.0045784395, -0.008241487, 0.9997824)
+bones/2/rotation = Quaternion(0.16653523, 0.16267553, -0.04645645, 0.97141373)
 bones/2/scale = Vector3(1, 0.99999994, 1)
 bones/3/name = "Chest"
 bones/3/parent = 2
 bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8314573e-10, 0.12215339, 0.015134061)
 bones/3/enabled = true
 bones/3/position = Vector3(1.8314573e-10, 0.12215339, 0.015134061)
-bones/3/rotation = Quaternion(0.04514571, -0.022518132, 0.010625243, 0.9986701)
+bones/3/rotation = Quaternion(0.049796324, 0.007110711, 0.012464064, 0.9986564)
 bones/3/scale = Vector3(1.0000001, 0.9999997, 0.9999998)
 bones/4/name = "UpperChest"
 bones/4/parent = 3
@@ -172,182 +157,182 @@ bones/5/parent = 4
 bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4692037e-10, 0.17341122, -0.0049546114)
 bones/5/enabled = true
 bones/5/position = Vector3(2.4692037e-10, 0.17341122, -0.0049546114)
-bones/5/rotation = Quaternion(0.15698119, 0.12147213, -0.01635098, 0.97996634)
+bones/5/rotation = Quaternion(-0.044564445, -0.021509781, -0.0007587904, 0.99877465)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/name = "Head"
 bones/6/parent = 5
 bones/6/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.00568914e-10, 0.070196934, -0.012542355)
 bones/6/enabled = true
 bones/6/position = Vector3(1.00568914e-10, 0.070196934, -0.012542355)
-bones/6/rotation = Quaternion(-0.11862954, -0.045792267, -0.002896184, 0.99187785)
+bones/6/rotation = Quaternion(-0.16466384, -0.01926022, -0.0029030838, 0.9861575)
 bones/6/scale = Vector3(1, 0.9999999, 1.0000001)
 bones/7/name = "LeftShoulder"
 bones/7/parent = 4
 bones/7/rest = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.031567775, 0.1454618, 0.033286683)
 bones/7/enabled = true
 bones/7/position = Vector3(0.031567775, 0.1454618, 0.033286683)
-bones/7/rotation = Quaternion(0.5454081, 0.45431957, 0.50958025, -0.48626298)
+bones/7/rotation = Quaternion(0.6163185, 0.5273991, 0.42898893, -0.3974546)
 bones/7/scale = Vector3(1.0000001, 1, 0.9999998)
 bones/8/name = "LeftUpperArm"
 bones/8/parent = 7
 bones/8/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.4430952e-08, 0.1958447, -3.3294782e-08)
 bones/8/enabled = true
 bones/8/position = Vector3(1.4430952e-08, 0.1958447, -3.3294782e-08)
-bones/8/rotation = Quaternion(-0.04834417, 0.8187774, -0.566707, -0.07816518)
+bones/8/rotation = Quaternion(0.14760795, 0.7295343, -0.32356822, -0.5842047)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/name = "LeftLowerArm"
 bones/9/parent = 8
 bones/9/rest = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.078681e-09, 0.27614167, 1.35008e-08)
 bones/9/enabled = true
 bones/9/position = Vector3(3.078681e-09, 0.27614167, 1.35008e-08)
-bones/9/rotation = Quaternion(0.2497266, -0.659726, 0.25179464, 0.6625689)
+bones/9/rotation = Quaternion(0.5395595, -0.457421, 0.5331069, 0.4641537)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/name = "LeftHand"
 bones/10/parent = 9
 bones/10/rest = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.3807134e-08, 0.26600525, -9.869296e-10)
 bones/10/enabled = true
 bones/10/position = Vector3(4.3807134e-08, 0.26600525, -9.869296e-10)
-bones/10/rotation = Quaternion(-0.053943004, 0.67347187, -0.046635587, 0.73576546)
+bones/10/rotation = Quaternion(0.29371676, -0.36297807, 0.5021431, 0.72789407)
 bones/10/scale = Vector3(1, 1, 1)
 bones/11/name = "LeftThumbMetacarpal"
 bones/11/parent = 10
 bones/11/rest = Transform3D(0, -0.577, 0.816, 0, 0.816, 0.577, -1, 0, 0, -0.03982664, 0.029638516, 0.020517917)
 bones/11/enabled = true
 bones/11/position = Vector3(-0.03982664, 0.029638516, 0.020517917)
-bones/11/rotation = Quaternion(0.009722409, 0.7785232, 0.2743851, 0.5643757)
-bones/11/scale = Vector3(1, 0.99939233, 0.99939233)
+bones/11/rotation = Quaternion(0.22611718, 0.69145525, 0.36883405, 0.57855177)
+bones/11/scale = Vector3(0.99834764, 0.9988916, 1.0016308)
 bones/12/name = "LeftThumbProximal"
 bones/12/parent = 11
 bones/12/rest = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 2.9802322e-08, 0, -2.9802322e-08, 0.9999999, 5.2300813e-08, 0.03950773, 5.4746625e-09)
 bones/12/enabled = true
 bones/12/position = Vector3(5.2300813e-08, 0.03950773, 5.4746625e-09)
-bones/12/rotation = Quaternion(0.12936008, -0.000686354, 0.003622125, 0.9915909)
-bones/12/scale = Vector3(0.99999994, 0.9999999, 0.9999999)
+bones/12/rotation = Quaternion(0.52801055, -0.0037397046, 0.038995348, 0.84833384)
+bones/12/scale = Vector3(1.0000015, 0.9999949, 1.0000209)
 bones/13/name = "LeftThumbDistal"
 bones/13/parent = 12
 bones/13/rest = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 1.0815203e-08, 0.04300936, -2.6729305e-09)
 bones/13/enabled = true
 bones/13/position = Vector3(1.0815203e-08, 0.04300936, -2.6729305e-09)
-bones/13/rotation = Quaternion(0.090982914, 0.0011937658, 0.005141251, 0.99583846)
-bones/13/scale = Vector3(1, 1.0000001, 1.0000001)
+bones/13/rotation = Quaternion(0.49852422, 0.00658113, 0.028237667, 0.86639076)
+bones/13/scale = Vector3(1.000009, 0.9976162, 1.0023807)
 bones/14/name = "LeftMiddleProximal"
 bones/14/parent = 10
 bones/14/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.73576e-09, 0.083325855, -1.0193617e-08)
 bones/14/enabled = true
 bones/14/position = Vector3(-2.73576e-09, 0.083325855, -1.0193617e-08)
-bones/14/rotation = Quaternion(0.09769238, -0.0025599631, -0.037088957, 0.9945221)
+bones/14/rotation = Quaternion(0.47660768, 0.044095214, -0.053450875, 0.8763811)
 bones/14/scale = Vector3(1, 1, 1)
 bones/15/name = "LeftMiddleIntermediate"
 bones/15/parent = 14
 bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4475413e-09, 0.0340065, -5.3165138e-08)
 bones/15/enabled = true
 bones/15/position = Vector3(2.4475413e-09, 0.0340065, -5.3165138e-08)
-bones/15/rotation = Quaternion(0.3006262, 0.0025558104, -0.01669175, 0.95359254)
-bones/15/scale = Vector3(1, 1, 1)
+bones/15/rotation = Quaternion(0.7571968, 0.008074344, -0.062136885, 0.65017456)
+bones/15/scale = Vector3(0.99999964, 0.9999958, 0.9999929)
 bones/16/name = "LeftMiddleDistal"
 bones/16/parent = 15
 bones/16/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.356848e-09, 0.033649735, 4.2695106e-08)
 bones/16/enabled = true
 bones/16/position = Vector3(1.356848e-09, 0.033649735, 4.2695106e-08)
-bones/16/rotation = Quaternion(0.22286545, -0.002870146, -0.011192222, 0.97478074)
-bones/16/scale = Vector3(1, 1, 1)
+bones/16/rotation = Quaternion(0.70374936, -0.009056947, -0.035348017, 0.70951056)
+bones/16/scale = Vector3(1.0000043, 1.0000029, 0.99997914)
 bones/17/name = "RightShoulder"
 bones/17/parent = 4
 bones/17/rest = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -0.031567775, 0.1454618, 0.033286683)
 bones/17/enabled = true
 bones/17/position = Vector3(-0.031567775, 0.1454618, 0.033286683)
-bones/17/rotation = Quaternion(0.5556064, -0.4443588, -0.4927262, -0.5010665)
+bones/17/rotation = Quaternion(0.42223227, -0.5060439, -0.59306157, -0.46251225)
 bones/17/scale = Vector3(0.9999999, 1, 0.99999964)
 bones/18/name = "RightUpperArm"
 bones/18/parent = 17
 bones/18/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.4430952e-08, 0.1958447, -3.3294782e-08)
 bones/18/enabled = true
 bones/18/position = Vector3(-1.4430952e-08, 0.1958447, -3.3294782e-08)
-bones/18/rotation = Quaternion(-0.029746976, 0.8302884, -0.51742893, 0.20494764)
+bones/18/rotation = Quaternion(-0.34199238, 0.93171024, -0.08164226, 0.091059566)
 bones/18/scale = Vector3(1, 1, 1)
 bones/19/name = "RightLowerArm"
 bones/19/parent = 18
 bones/19/rest = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.136097e-09, 0.27614167, 1.35008e-08)
 bones/19/enabled = true
 bones/19/position = Vector3(-5.136097e-09, 0.27614167, 1.35008e-08)
-bones/19/rotation = Quaternion(0.22408563, 0.66895485, -0.22674146, 0.671471)
+bones/19/rotation = Quaternion(0.6371452, 0.31334576, -0.62655944, 0.32137778)
 bones/19/scale = Vector3(1, 1, 1)
 bones/20/name = "RightHand"
 bones/20/parent = 19
 bones/20/rest = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.4006512e-08, 0.26600525, -9.969838e-10)
 bones/20/enabled = true
 bones/20/position = Vector3(-4.4006512e-08, 0.26600525, -9.969838e-10)
-bones/20/rotation = Quaternion(0.008802775, -0.6507575, 0.047257923, 0.75776255)
+bones/20/rotation = Quaternion(-0.10074531, -0.29109898, 0.2771483, 0.91011024)
 bones/20/scale = Vector3(1, 1, 1)
 bones/21/name = "RightThumbMetacarpal"
 bones/21/parent = 20
 bones/21/rest = Transform3D(0, 0.577, -0.816, 0, 0.816, 0.577, 1, 0, 0, 0.03982664, 0.029638514, 0.020517917)
 bones/21/enabled = true
 bones/21/position = Vector3(0.03982664, 0.029638514, 0.020517917)
-bones/21/rotation = Quaternion(0.03881266, -0.6525435, -0.30494073, 0.69259775)
-bones/21/scale = Vector3(1, 0.99939233, 0.99939233)
+bones/21/rotation = Quaternion(0.22747202, -0.6921953, -0.36740616, 0.5780442)
+bones/21/scale = Vector3(0.99986434, 0.9989465, 0.99997944)
 bones/22/name = "RightThumbProximal"
 bones/22/parent = 21
 bones/22/rest = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 2.9802322e-08, 0, -2.9802322e-08, 0.9999999, -5.2300813e-08, 0.039507724, 5.4746616e-09)
 bones/22/enabled = true
 bones/22/position = Vector3(-5.2300813e-08, 0.039507724, 5.4746616e-09)
-bones/22/rotation = Quaternion(0.14451447, 0.0008021291, -0.0049424414, 0.98949003)
+bones/22/rotation = Quaternion(0.529671, 0.00375528, -0.039136533, 0.8472916)
 bones/22/scale = Vector3(0.99999994, 0.9999999, 0.99999976)
 bones/23/name = "RightThumbDistal"
 bones/23/parent = 22
 bones/23/rest = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -1.0815211e-08, 0.04300936, -2.6729305e-09)
 bones/23/enabled = true
 bones/23/position = Vector3(-1.0815211e-08, 0.04300936, -2.6729305e-09)
-bones/23/rotation = Quaternion(0.106248036, -0.0013939369, -0.0060010683, 0.9943206)
-bones/23/scale = Vector3(1, 1.0000001, 1.0000001)
+bones/23/rotation = Quaternion(0.4972664, -0.0065310076, -0.028091043, 0.86711854)
+bones/23/scale = Vector3(1.0000031, 0.999367, 1.0006212)
 bones/24/name = "RightMiddleProximal"
 bones/24/parent = 20
 bones/24/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.48199e-09, 0.083325855, -1.0193617e-08)
 bones/24/enabled = true
 bones/24/position = Vector3(4.48199e-09, 0.083325855, -1.0193617e-08)
-bones/24/rotation = Quaternion(0.09769567, 0.0025603743, 0.037091885, 0.9945217)
+bones/24/rotation = Quaternion(0.48287195, 0.060034946, 0.25922006, 0.83428746)
 bones/24/scale = Vector3(1, 1, 1)
 bones/25/name = "RightMiddleIntermediate"
 bones/25/parent = 24
 bones/25/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7507786e-09, 0.0340065, -5.3165138e-08)
 bones/25/enabled = true
 bones/25/position = Vector3(-1.7507786e-09, 0.0340065, -5.3165138e-08)
-bones/25/rotation = Quaternion(0.30063805, -0.0025565925, 0.016701452, 0.9535887)
-bones/25/scale = Vector3(0.9999996, 0.9999889, 0.99998933)
+bones/25/rotation = Quaternion(0.7575354, -0.008078461, 0.062195294, 0.6497742)
+bones/25/scale = Vector3(1.0000005, 0.99998885, 0.9999885)
 bones/26/name = "RightMiddleDistal"
 bones/26/parent = 25
 bones/26/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4486948e-09, 0.033649735, 4.2481012e-08)
 bones/26/enabled = true
 bones/26/position = Vector3(-2.4486948e-09, 0.033649735, 4.2481012e-08)
-bones/26/rotation = Quaternion(0.2228648, 0.0028708782, 0.011198867, 0.97478086)
-bones/26/scale = Vector3(1.0000004, 0.99998677, 0.99998885)
+bones/26/rotation = Quaternion(0.7038148, 0.009053562, 0.035346538, 0.70944595)
+bones/26/scale = Vector3(1.0000037, 0.99999064, 0.9999821)
 bones/27/name = "LeftUpperLeg"
 bones/27/parent = 1
 bones/27/rest = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0.09378333, 0.0140659325, 0.051538236)
 bones/27/enabled = true
 bones/27/position = Vector3(0.09378333, 0.0140659325, 0.051538236)
-bones/27/rotation = Quaternion(0.04717928, 0.16374241, 0.98296165, -0.06891313)
+bones/27/rotation = Quaternion(0.103419684, 0.3810437, 0.91737807, -0.050276954)
 bones/27/scale = Vector3(1, 1, 1.0000001)
 bones/28/name = "LeftLowerLeg"
 bones/28/parent = 27
 bones/28/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.042465e-09, 0.4017837, 3.9959396e-09)
 bones/28/enabled = true
 bones/28/position = Vector3(-3.042465e-09, 0.4017837, 3.9959396e-09)
-bones/28/rotation = Quaternion(0.042228542, 0.95642066, -0.2888006, -0.008401475)
+bones/28/rotation = Quaternion(0.041476153, 0.96832705, -0.24612463, -0.0067340727)
 bones/28/scale = Vector3(0.99999994, 1, 0.9999999)
 bones/29/name = "LeftFoot"
 bones/29/parent = 28
 bones/29/rest = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 2.8634182e-09, 0.4205109, -8.631642e-09)
 bones/29/enabled = true
 bones/29/position = Vector3(2.8634182e-09, 0.4205109, -8.631642e-09)
-bones/29/rotation = Quaternion(0.0012260526, 0.817989, -0.57040715, 0.07435264)
+bones/29/rotation = Quaternion(0.034732167, 0.85358906, -0.51874995, 0.03283189)
 bones/29/scale = Vector3(0.99999994, 1.0000002, 0.9999997)
 bones/30/name = "LeftToes"
 bones/30/parent = 29
 bones/30/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.2480837e-09, 0.10420292, 2.0999016e-09)
 bones/30/enabled = true
 bones/30/position = Vector3(2.2480837e-09, 0.10420292, 2.0999016e-09)
-bones/30/rotation = Quaternion(5.61338e-09, 1, -2.2649767e-06, -2.3028752e-09)
+bones/30/rotation = Quaternion(0.00016710497, 0.99435383, 0.10611558, -4.4897015e-06)
 bones/30/scale = Vector3(0.99999994, 0.9999999, 0.99999994)
 bones/31/name = "heel.02.L"
 bones/31/parent = 29
@@ -361,29 +346,29 @@ bones/32/parent = 1
 bones/32/rest = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -0.09611264, 0.014065873, 0.051538244)
 bones/32/enabled = true
 bones/32/position = Vector3(-0.09611264, 0.014065873, 0.051538244)
-bones/32/rotation = Quaternion(0.011769056, 0.0638972, 0.99572027, 0.06572637)
-bones/32/scale = Vector3(0.9999883, 0.9999979, 0.9999777)
+bones/32/rotation = Quaternion(0.1018858, -0.13972159, 0.9805455, 0.09288602)
+bones/32/scale = Vector3(0.9999913, 0.99999255, 0.9999789)
 bones/33/name = "RightLowerLeg"
 bones/33/parent = 32
 bones/33/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.700727e-09, 0.40178365, 1.3587124e-08)
 bones/33/enabled = true
 bones/33/position = Vector3(-2.700727e-09, 0.40178365, 1.3587124e-08)
-bones/33/rotation = Quaternion(-0.04215006, 0.9578498, -0.28404173, 0.008212351)
-bones/33/scale = Vector3(1.0000008, 1.0000106, 0.99999243)
+bones/33/rotation = Quaternion(-0.045206465, 0.87617147, -0.47959253, 0.01646444)
+bones/33/scale = Vector3(1.0000018, 1.0000262, 0.99998116)
 bones/34/name = "RightFoot"
 bones/34/parent = 33
 bones/34/rest = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 2.3246947e-09, 0.42051086, 1.4914192e-09)
 bones/34/enabled = true
 bones/34/position = Vector3(2.3246947e-09, 0.42051086, 1.4914192e-09)
-bones/34/rotation = Quaternion(-0.011814599, 0.7550884, -0.64790034, -0.09963612)
-bones/34/scale = Vector3(1.000001, 1.0000118, 0.99998635)
+bones/34/rotation = Quaternion(-0.027848095, 0.96321416, -0.26671955, 0.017426785)
+bones/34/scale = Vector3(0.9999996, 0.9999913, 1.000008)
 bones/35/name = "RightToes"
 bones/35/parent = 34
 bones/35/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.1856238e-10, 0.10420292, -3.4960486e-09)
 bones/35/enabled = true
 bones/35/position = Vector3(1.1856238e-10, 0.10420292, -3.4960486e-09)
-bones/35/rotation = Quaternion(2.614087e-09, 1, -1.5795233e-06, 5.665543e-07)
-bones/35/scale = Vector3(0.99999475, 0.9999865, 1.000002)
+bones/35/rotation = Quaternion(0.0009638152, 0.99944496, -0.033299956, -2.853298e-05)
+bones/35/scale = Vector3(0.9999949, 0.9999877, 1.0000001)
 bones/36/name = "heel.02.R"
 bones/36/parent = 34
 bones/36/rest = Transform3D(-0.030026484, 0.99811965, 0.053541258, -0.9474953, -0.011361534, -0.3195696, -0.31835854, -0.060325287, 0.94604915, -0.038690217, -0.019752795, -0.049357157)
@@ -409,12 +394,12 @@ mesh = ExtResource("11_vife2")
 skin = ExtResource("10_rtgn6")
 
 [node name="AbilityOrigin" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=393127607]
-transform = Transform3D(0.05696642, 0.06472258, 0.99627596, 0.121042736, -0.9909822, 0.0574577, 0.9910111, 0.11731895, -0.064286925, -0.38521942, 0.83646685, 0.06250253)
+transform = Transform3D(0.849943, 0.13588609, -0.50905, 0.52572054, -0.28263873, 0.80232906, -0.034852207, -0.94955206, -0.31166536, -0.045139514, 1.0755122, 0.4832217)
 bone_name = "RightMiddleProximal"
 bone_idx = 24
 
 [node name="WeaponHandle" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=2106760819]
-transform = Transform3D(0.05696642, 0.06472258, 0.99627596, 0.121042736, -0.9909822, 0.0574577, 0.9910111, 0.11731895, -0.064286925, -0.38521942, 0.83646685, 0.06250253)
+transform = Transform3D(0.849943, 0.13588609, -0.50905, 0.52572054, -0.28263873, 0.80232906, -0.034852207, -0.94955206, -0.31166536, -0.045139514, 1.0755122, 0.4832217)
 bone_name = "RightMiddleProximal"
 bone_idx = 24
 
@@ -422,19 +407,27 @@ bone_idx = 24
 transform = Transform3D(0.99948555, 0.019183217, 0.02571033, -0.021298394, 0.99617946, 0.08469219, -0.023987457, -0.08519614, 0.99607515, 1.5423936e-08, -1.7881425e-07, 2.4337533e-07)
 
 [node name="WeaponOffsetPreviewer" type="Node3D" parent="Rig/GeneralSkeleton/WeaponHandle/WeaponHandleOffset" unique_id=1558725919]
-transform = Transform3D(0.9992417, 0.008606836, 0.037997425, -0.008711852, 0.99996054, 0.0025975835, -0.037972637, -0.002927204, 0.9992752, -0.015890494, 0.013425469, 0.019313604)
+transform = Transform3D(0.7571609, 0.6527538, 0.024960227, -0.44007292, 0.48147988, 0.7579677, 0.48274797, -0.5848881, 0.65181625, 0.005859792, 0.029353857, 0.052362442)
 script = ExtResource("14_xewfj")
 data = ExtResource("15_bionv")
 sheathed = false
 metadata/_custom_type_script = "uid://bvmor3vv3ntrs"
 
 [node name="LeftHipSheathe" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=1155878919]
-transform = Transform3D(0.9941674, -0.014740264, -0.10683473, 0.0146610215, 0.9998913, -0.0015271353, 0.10684562, -4.8078597e-05, 0.9942756, -0.001989122, 0.818398, 0.01846041)
+transform = Transform3D(0.96215105, -0.05119444, -0.2676644, 0.03148823, 0.9965021, -0.07740642, 0.27069092, 0.06604838, 0.9603978, 0.00027883612, 0.7689664, 0.03889127)
 bone_name = "Hips"
 bone_idx = 1
 
 [node name="LeftHipSheatheOffset" type="Node3D" parent="Rig/GeneralSkeleton/LeftHipSheathe" unique_id=727302766]
 transform = Transform3D(-2.188608e-08, -3.8126018e-08, 1, -0.8660254, 0.49999994, -9.531504e-10, -0.49999994, -0.8660253, -4.377216e-08, 0.19982964, 0.08129422, 3.5390258e-08)
+
+[node name="RightBackSheathe" type="BoneAttachment3D" parent="Rig/GeneralSkeleton" unique_id=1970274024]
+transform = Transform3D(0.9965799, -0.0091278115, 0.08212906, 0.048030607, 0.8727363, -0.48582247, -0.06724265, 0.48810557, 0.87019, -0.017481823, 1.0710807, 0.14455946)
+bone_name = "Chest"
+bone_idx = 3
+
+[node name="RightBackSheatheOffset" type="Node3D" parent="Rig/GeneralSkeleton/RightBackSheathe" unique_id=1159513474]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000011, 0, 0, 0, 1.0000011, -0.07986683, 0.29517782, -0.2079744)
 
 [node name="Animator" type="Node3D" parent="." unique_id=1619724718]
 script = ExtResource("9_mwecl")
@@ -445,7 +438,7 @@ tree_root = ExtResource("15_3ashp")
 anim_player = NodePath("../AnimationPlayer")
 parameters/movement/conditions/idle = false
 parameters/movement/conditions/run = false
-parameters/movement/run/arms_blend/blend_amount = 0.0
+parameters/movement/run/arms_blend/blend_amount = 1.0
 parameters/movement/run/hands_blend/blend_amount = 0.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Animator" unique_id=1610991300]
